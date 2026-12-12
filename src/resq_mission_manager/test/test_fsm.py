@@ -1,0 +1,225 @@
+from resq_mission_manager.fsm import Action, MissionConfig, MissionLogic, State
+
+ROBOT = (0.0, 0.0)
+
+
+def kinds(actions):
+    return [a.kind for a in actions if a.kind != "EVENT"]
+
+
+def find(actions, kind):
+    return next(a for a in actions if a.kind == kind)
+
+
+def events(actions, etype):
+    return [a for a in actions if a.kind == "EVENT" and a.data["type"] == etype]
+
+
+def survivor(sid="S-0001", x=3.0, y=0.0, status="LOCATED", last_seen=0.0):
+    return {"id": sid, "x": x, "y": y, "status": status, "last_seen": last_seen}
+
+
+def clue(cid="C-0001"):
+    return {"clue_id": cid, "source_survivor_id": "S-0001", "target_entity_type": "SURVIVOR",
+            "landmark_type": "RED_TANK", "spatial_relation": "BESIDE", "search_radius_m": 2.0}
+
+
+def ready(first_seen=5.0):
+    return {"status": "REGION_READY", "candidate_ids": ["L-0001"], "target": (6.0, 4.0), "radius": 2.0,
+            "search_goals": [(5.0, 4.0, 0.0), (7.0, 4.0, 3.14)], "reason": "ok",
+            "memory_reference_revision": 12, "landmark_first_seen": first_seen}
+
+
+def nav_ok(m, now, robot=ROBOT, ok=True):
+    return m.on_nav_result(m.nav_token, ok, now, robot)
+
+
+def rescue(m, sid, now):
+    acts = m.on_survivor(survivor(sid), now, ROBOT)
+    assert m.state == State.APPROACHING_SURVIVOR
+    nav_ok(m, now + 1, robot=(2.3, 0.0))
+    assert m.state == State.VERIFYING_SURVIVOR
+    acts = m.on_survivor(survivor(sid, last_seen=now + 2), now + 2, (2.3, 0.0))
+    assert m.state == State.REQUESTING_RESCUE_CONFIRMATION
+    assert find(acts, "REQUEST_CONFIRMATION").data["id"] == sid
+    return m.on_confirmation(sid, True, f"LOCAL-SIM-CONF-{sid}", "ok", now + 3, (2.3, 0.0))
+
+
+def started(**kw):
+    m = MissionLogic(MissionConfig(**kw))
+    assert kinds(m.start(0.0)) == ["START_EXPLORATION"]
+    return m
+
+
+def test_survivor_interrupts_exploration_and_approaches_standoff_pose():
+    m = started()
+    acts = m.on_survivor(survivor(), 10.0, ROBOT)
+    assert kinds(acts)[:2] == ["STOP_EXPLORATION", "SET_SURVIVOR_STATUS"]
+    nav = find(acts, "NAVIGATE").data
+    assert nav["purpose"] == "APPROACH"
+    assert abs(nav["x"] - 2.3) < 1e-9 and abs(nav["y"]) < 1e-9
+
+
+def test_unverified_survivor_ignored():
+    m = started()
+    assert m.on_survivor(survivor(status="UNVERIFIED"), 1.0, ROBOT) == []
+    assert m.state == State.EXPLORING
+
+
+def test_full_rescue_then_clue_led_revisit_and_second_rescue():
+    m = started()
+    acts = rescue(m, "S-0001", 10.0)
+    assert m.rescued == ["S-0001"]
+    assert m.state == State.EXPLORING and "START_EXPLORATION" in kinds(acts)
+
+    acts = m.on_clue(clue(), 14.0)
+    assert m.state == State.PROCESSING_CLUE
+    assert "RESOLVE_CLUE" in kinds(acts)
+    acts = m.on_clue_resolution(ready(first_seen=5.0), 15.0, ROBOT)
+    assert m.state == State.REVISITING_LANDMARK
+    assert find(acts, "NAVIGATE").data["purpose"] == "REVISIT"
+    ev = m.revisit_evidence["C-0001"]
+    assert ev["landmark_predates_clue"] and ev["memory_reference_revision"] == 12
+
+    acts = nav_ok(m, 30.0)
+    assert m.state == State.SEARCHING_CLUE_REGION and "SPIN" in kinds(acts)
+    assert ev["revisit_reached"]
+
+    acts = m.on_survivor(survivor("S-0002", x=6.5, y=4.5), 32.0, (5.0, 4.0))
+    assert m.state == State.APPROACHING_SURVIVOR
+    nav_ok(m, 40.0, (6.0, 4.0))
+    m.on_survivor(survivor("S-0002", x=6.5, y=4.5, last_seen=41.0), 41.0, (6.0, 4.0))
+    acts = m.on_confirmation("S-0002", True, "LOCAL-SIM-CONF-0002", "ok", 42.0, (6.0, 4.0))
+    assert any(a.kind == "SET_CLUE_STATUS" and a.data["status"] == "RESOLVED" for a in acts)
+    assert m.state == State.RETURNING_TO_BASE
+    assert find(acts, "NAVIGATE").data["purpose"] == "RETURN"
+    acts = nav_ok(m, 60.0)
+    assert m.state == State.MISSION_COMPLETE
+    assert {"SAVE", "SUMMARY"} <= set(kinds(acts))
+
+
+def test_failed_confirmation_keeps_unrescued_and_bounded():
+    m = started(max_confirmation_attempts=2)
+    m.on_survivor(survivor(), 1.0, ROBOT)
+    nav_ok(m, 2.0, (2.3, 0))
+    m.on_survivor(survivor(last_seen=3.0), 3.0, (2.3, 0))
+    acts = m.on_confirmation("S-0001", False, "", "too far", 4.0, (2.3, 0))
+    assert m.state == State.APPROACHING_SURVIVOR
+    assert find(acts, "NAVIGATE").data["purpose"] == "APPROACH"
+    nav_ok(m, 5.0, (2.6, 0))
+    m.on_survivor(survivor(last_seen=6.0), 6.0, (2.6, 0))
+    acts = m.on_confirmation("S-0001", False, "", "too far", 7.0, (2.6, 0))
+    assert m.rescued == []
+    assert any(a.kind == "SET_SURVIVOR_STATUS" and a.data["status"] == "LOCATED" for a in acts)
+    assert m.state == State.EXPLORING
+
+
+def test_confirmation_for_wrong_survivor_ignored():
+    m = started()
+    acts = m.on_confirmation("S-0009", True, "X", "ok", 1.0, ROBOT)
+    assert m.rescued == [] and events(acts, "CONFIRMATION_IGNORED")
+
+
+def test_verify_timeout_does_local_search_then_stale():
+    m = started(verify_timeout_sec=5.0, max_local_searches=1)
+    m.on_survivor(survivor(), 1.0, ROBOT)
+    nav_ok(m, 2.0, (2.3, 0))
+    acts = m.tick(8.0, (2.3, 0))
+    assert "SPIN" in kinds(acts) and m.state == State.VERIFYING_SURVIVOR
+    m.on_nav_result(m.nav_token, True, 12.0, (2.3, 0))
+    acts = m.tick(18.0, (2.3, 0))
+    assert any(a.kind == "SET_SURVIVOR_STATUS" and a.data["status"] == "STALE" for a in acts)
+    assert m.state == State.EXPLORING
+
+
+def test_clue_pending_landmark_explores_then_retries_on_landmark_update():
+    m = started()
+    rescue(m, "S-0001", 1.0)
+    m.on_clue(clue(), 5.0)
+    acts = m.on_clue_resolution({"status": "PENDING_LANDMARK", "reason": "none yet"}, 6.0, ROBOT)
+    assert m.state == State.WAITING_FOR_LANDMARK and "START_EXPLORATION" in kinds(acts)
+    acts = m.on_landmark_update(20.0)
+    assert m.state == State.PROCESSING_CLUE and "RESOLVE_CLUE" in kinds(acts)
+
+
+def test_ambiguous_clue_is_not_silently_resolved():
+    m = started()
+    rescue(m, "S-0001", 1.0)
+    m.on_clue(clue(), 5.0)
+    acts = m.on_clue_resolution({"status": "AMBIGUOUS", "reason": "2 tanks"}, 6.0, ROBOT)
+    assert m.state == State.CLUE_AMBIGUOUS
+    assert "NAVIGATE" not in kinds(acts)
+    assert find(acts, "SET_CLUE_STATUS").data["status"] == "AMBIGUOUS"
+
+
+def test_blocked_revisit_retries_then_tries_alternate_viewpoint():
+    m = started(max_nav_retries=1)
+    rescue(m, "S-0001", 1.0)
+    m.on_clue(clue(), 5.0)
+    m.on_clue_resolution(ready(), 6.0, ROBOT)
+    acts = nav_ok(m, 10.0, ok=False)
+    assert "CLEAR_COSTMAPS" in kinds(acts)
+    assert find(acts, "NAVIGATE").data["x"] == 5.0
+    acts = nav_ok(m, 20.0, ok=False)
+    assert events(acts, "ROUTE_BLOCKED")
+    assert find(acts, "NAVIGATE").data["x"] == 7.0
+    nav_ok(m, 30.0, ok=False)
+    acts = nav_ok(m, 40.0, ok=False)
+    assert any(a.kind == "SET_CLUE_STATUS" and a.data["status"] == "UNRESOLVED" for a in acts)
+    assert m.active_clue is None
+
+
+def test_search_exhausted_marks_unresolved():
+    m = started()
+    rescue(m, "S-0001", 1.0)
+    m.on_clue(clue(), 5.0)
+    m.on_clue_resolution(ready(), 6.0, ROBOT)
+    nav_ok(m, 10.0)
+    nav_ok(m, 12.0)
+    nav_ok(m, 20.0)
+    acts = nav_ok(m, 22.0)
+    assert any(a.kind == "SET_CLUE_STATUS" and a.data["status"] == "UNRESOLVED" for a in acts)
+
+
+def test_timeout_triggers_return_with_buffer():
+    m = started(mission_timeout_sec=100, return_buffer_sec=30)
+    assert m.tick(69.0, ROBOT) == []
+    acts = m.tick(70.0, ROBOT)
+    assert m.state == State.RETURNING_TO_BASE
+    assert find(acts, "NAVIGATE").data["purpose"] == "RETURN"
+    assert m.tick(80.0, ROBOT) == []
+
+
+def test_return_failure_retries_then_safe_stop():
+    m = started(mission_timeout_sec=10, return_buffer_sec=5, max_nav_retries=1)
+    m.tick(6.0, ROBOT)
+    nav_ok(m, 7.0, ok=False)
+    acts = nav_ok(m, 8.0, ok=False)
+    assert m.state == State.SAFE_STOP and "SAVE" in kinds(acts)
+
+
+def test_stale_nav_results_ignored():
+    m = started()
+    m.on_survivor(survivor(), 1.0, ROBOT)
+    old = m.nav_token
+    m.on_survivor(survivor(x=5.0), 2.0, ROBOT)  # estimate moved -> replan, new token
+    assert m.nav_token == old + 1
+    assert m.on_nav_result(old, True, 3.0, ROBOT) == []
+    assert m.state == State.APPROACHING_SURVIVOR
+
+
+def test_exploration_complete_without_tasks_returns_home():
+    m = started()
+    m.on_exploration_complete(50.0, ROBOT)
+    assert m.state == State.RETURNING_TO_BASE
+
+
+def test_abort_saves():
+    m = started()
+    assert {"CANCEL_NAVIGATION", "SAVE", "SUMMARY"} <= set(kinds(m.abort("operator", 3.0)))
+    assert m.state == State.MISSION_ABORTED
+    assert m.abort("again", 4.0) == []
+
+
+def test_action_is_plain_data():
+    assert Action("X").data == {}
