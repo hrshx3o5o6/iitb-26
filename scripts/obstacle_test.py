@@ -22,8 +22,9 @@ from rclpy.time import Time
 from tf2_ros import Buffer, TransformListener
 
 WORLD = "resq_disaster"
-CASES = {"partial": ("blk_partial", 2.0, 0.35, 0.5, 0.6), "full": ("blk_full", 2.0, 0.0, 0.3, 1.85)}
-GOAL = (3.5, 0.0)
+# name, obstacle x, y, size x, size y, goal (the full case runs second, from the far side)
+CASES = {"partial": ("blk_partial", 2.0, 0.35, 0.5, 0.6, (3.5, 0.0)),
+         "full": ("blk_full", 1.6, 0.0, 0.3, 1.85, (0.3, 0.0))}
 
 
 def spawn(name, x, y, sx, sy):
@@ -39,7 +40,7 @@ def spawn(name, x, y, sx, sy):
 
 def main():
     case = sys.argv[1]
-    name, x, y, sx, sy = CASES[case]
+    name, x, y, sx, sy, goal_xy = CASES[case]
     rclpy.init()
     node = Node("obstacle_test")
     buf = Buffer()
@@ -52,13 +53,13 @@ def main():
     while time.time() < end:
         rclpy.spin_once(node, timeout_sec=0.1)
     start = buf.lookup_transform("map", "base_footprint", Time()).transform.translation
-    print(f"robot at ({start.x:.2f}, {start.y:.2f}); goal ({GOAL[0]}, {GOAL[1]}) beyond x={x}")
+    print(f"robot at ({start.x:.2f}, {start.y:.2f}); goal {goal_xy} beyond obstacle at x={x}")
     spawn(name, x, y, sx, sy)
     time.sleep(2.0)
     goal = NavigateToPose.Goal()
     goal.pose = PoseStamped()
     goal.pose.header.frame_id = "map"
-    goal.pose.pose.position.x, goal.pose.pose.position.y = GOAL
+    goal.pose.pose.position.x, goal.pose.pose.position.y = goal_xy
     goal.pose.pose.orientation.w = 1.0
     fut = nav.send_goal_async(goal)
     rclpy.spin_until_future_complete(node, fut, timeout_sec=10)
@@ -70,7 +71,7 @@ def main():
     lateral = [max(abs(p.pose.position.y) for p in pl.poses if abs(p.pose.position.x - x) < 0.4)
                for pl in plans if any(abs(p.pose.position.x - x) < 0.4 for p in pl.poses)]
     print(f"result status={status} (4=SUCCEEDED, 6=ABORTED) after {time.time() - t0:.0f}s; "
-          f"robot at ({pos.x:.2f}, {pos.y:.2f}), {math.hypot(pos.x - GOAL[0], pos.y - GOAL[1]):.2f} m from goal")
+          f"robot at ({pos.x:.2f}, {pos.y:.2f}), {math.hypot(pos.x - goal_xy[0], pos.y - goal_xy[1]):.2f} m from goal")
     print(f"plans received: {len(plans)}; max |y| of plan near obstacle: "
           f"{max(lateral):.2f} m" if lateral else f"plans received: {len(plans)}")
     rclpy.shutdown()
