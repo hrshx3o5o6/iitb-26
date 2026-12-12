@@ -26,3 +26,6 @@ src/resq_ml_navigation/models/*
 
 # Pretrained person detector weights (AGPL-3.0, Ultralytics); fetch with scripts/fetch_person_model.sh
 src/resq_perception/models/*.onnx
+
+# Gazebo Fuel model cache mounted into the container
+.cache/

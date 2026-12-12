@@ -8,7 +8,8 @@ IMAGE="${RESQ_IMAGE:-resq:jazzy}"
 NAME="${RESQ_CONTAINER:-}"
 TTY_FLAGS=(-i)
 [ -t 0 ] && [ -t 1 ] && TTY_FLAGS=(-it)
-EXTRA=()
+mkdir -p "$ROOT/.cache/gz"
+EXTRA=(-v "$ROOT/.cache/gz":/root/.gz)
 [ -n "$NAME" ] && EXTRA+=(--name "$NAME")
 if [ $# -eq 0 ]; then
   exec docker run --rm "${TTY_FLAGS[@]}" "${EXTRA[@]}" -v "$ROOT":/ws -w /ws "$IMAGE" bash
