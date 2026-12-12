@@ -10,7 +10,8 @@ from nav2_msgs.action import NavigateToPose, Spin
 from nav2_msgs.srv import ClearEntireCostmap
 from rclpy.action import ActionClient
 from rclpy.node import Node
-from std_msgs.msg import String
+from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy
+from std_msgs.msg import Float64MultiArray, String
 from std_srvs.srv import SetBool, Trigger
 from tf2_ros import Buffer, TransformException, TransformListener
 
@@ -43,7 +44,9 @@ class MissionNode(Node):
             max_confirmation_attempts=p("max_confirmation_attempts", 2).value,
             verify_timeout_sec=p("verify_timeout_sec", 6.0).value,
             max_local_searches=p("max_local_searches", 1).value,
-            max_approach_cycles=p("max_approach_cycles", 2).value)
+            max_approach_cycles=p("max_approach_cycles", 2).value,
+            clue_focus_margin_m=p("clue_focus_margin_m", 1.5).value,
+            clue_focus_timeout_sec=p("clue_focus_timeout_sec", 180.0).value)
         self.landmark_retry_sec = p("landmark_retry_period_sec", 3.0).value
         self.logic = MissionLogic(self.cfg)
         self.started = False
@@ -65,6 +68,8 @@ class MissionNode(Node):
         self.cli_clear = [self.create_client(ClearEntireCostmap, n) for n in (
             "/global_costmap/clear_entirely_global_costmap", "/local_costmap/clear_entirely_local_costmap")]
         self.pub_event = self.create_publisher(MissionEvent, "/resq/events", 50)
+        latched = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL, reliability=ReliabilityPolicy.RELIABLE)
+        self.pub_focus = self.create_publisher(Float64MultiArray, "/resq/exploration/focus", latched)
         self.pub_state = self.create_publisher(String, "/resq/mission_state", 10)
         self.create_subscription(SurvivorRecord, "/resq/memory/survivors", self.on_survivor, 50)
         self.create_subscription(LandmarkRecord, "/resq/memory/landmarks", self.on_landmark, 50)
@@ -143,6 +148,8 @@ class MissionNode(Node):
     def on_event(self, msg: MissionEvent) -> None:
         if msg.event_type == "EXPLORATION_COMPLETE" and self.started:
             self.run(self.logic.on_exploration_complete(self.now(), self.xy()))
+        elif msg.event_type == "EXPLORATION_FOCUS_EXHAUSTED" and self.started:
+            self.run(self.logic.on_focus_exhausted(self.now(), self.xy()))
 
     # ---------------- actions ----------------
     def do_event(self, d) -> None:
@@ -154,6 +161,9 @@ class MissionNode(Node):
 
     def do_start_exploration(self, _) -> None:
         self.cli_explore.call_async(SetBool.Request(data=True))
+
+    def do_set_exploration_focus(self, d) -> None:
+        self.pub_focus.publish(Float64MultiArray(data=[d["x"], d["y"], d["radius"]] if d else []))
 
     def do_stop_exploration(self, _) -> None:
         self.cli_explore.call_async(SetBool.Request(data=False))

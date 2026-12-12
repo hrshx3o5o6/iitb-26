@@ -99,9 +99,53 @@ def test_unresolved_reason_distinguishes_reached_viewpoints():
     m.on_clue_resolution(ready(), 6.0, ROBOT)
     nav_ok(m, 10.0)
     nav_ok(m, 12.0)
-    acts = nav_ok(m, 14.0, ok=False)
+    nav_ok(m, 14.0, ok=False)
+    acts = m.on_focus_exhausted(20.0, ROBOT)
     status = find(acts, "SET_CLUE_STATUS").data
-    assert status["status"] == "UNRESOLVED" and status["reason"].startswith("reached viewpoints")
+    assert status["status"] == "UNRESOLVED" and "viewpoints reached" in status["reason"]
+
+
+def focused(m):
+    rescue(m, "S-0001", 1.0)
+    m.on_clue(clue(), 5.0)
+    m.on_clue_resolution(ready(), 6.0, ROBOT)
+    for t in (10.0, 12.0, 20.0, 22.0):
+        nav_ok(m, t)
+    assert m.state == State.SEARCHING_CLUE_REGION and m.clue_focus is not None
+
+
+def test_clue_region_focus_times_out():
+    m = started(clue_focus_timeout_sec=60.0)
+    focused(m)
+    assert m.tick(50.0, ROBOT) == []
+    acts = m.tick(90.0, ROBOT)
+    status = find(acts, "SET_CLUE_STATUS").data
+    assert status["status"] == "UNRESOLVED" and status["reason"].startswith("clue region search timed out")
+
+
+def test_survivor_found_in_clue_region_resolves_clue_and_clears_focus():
+    m = started()
+    focused(m)
+    acts = m.on_survivor(survivor("S-0002", x=6.5, y=4.5), 30.0, ROBOT)
+    assert "STOP_EXPLORATION" in kinds(acts) and m.state == State.APPROACHING_SURVIVOR
+    nav_ok(m, 31.0, robot=(6.0, 4.0))
+    m.on_survivor(survivor("S-0002", x=6.5, y=4.5, last_seen=32.0), 32.0, (6.0, 4.0))
+    acts = m.on_confirmation("S-0002", True, "C2", "ok", 33.0, (6.0, 4.0))
+    status = find(acts, "SET_CLUE_STATUS").data
+    assert status["status"] == "RESOLVED"
+    assert find(acts, "SET_EXPLORATION_FOCUS").data == {}
+    assert m.clue_focus is None and m.state == State.RETURNING_TO_BASE
+
+
+def test_unrelated_rescue_resumes_clue_region_focus():
+    m = started(target_rescues=3)
+    focused(m)
+    m.on_survivor(survivor("S-0003", x=-5.0, y=0.0), 30.0, ROBOT)
+    nav_ok(m, 31.0, robot=(-4.3, 0.0))
+    m.on_survivor(survivor("S-0003", x=-5.0, y=0.0, last_seen=32.0), 32.0, (-4.3, 0.0))
+    acts = m.on_confirmation("S-0003", True, "C3", "ok", 33.0, (-4.3, 0.0))
+    assert m.state == State.SEARCHING_CLUE_REGION and "START_EXPLORATION" in kinds(acts)
+    assert not any(a.kind == "SET_CLUE_STATUS" for a in acts)
 
 
 def test_full_rescue_then_clue_led_revisit_and_second_rescue():
@@ -203,8 +247,12 @@ def test_blocked_revisit_retries_then_tries_alternate_viewpoint():
     assert find(acts, "NAVIGATE").data["x"] == 7.0
     nav_ok(m, 30.0, ok=False)
     acts = nav_ok(m, 40.0, ok=False)
-    assert any(a.kind == "SET_CLUE_STATUS" and a.data["status"] == "UNRESOLVED" for a in acts)
-    assert m.active_clue is None
+    assert m.state == State.SEARCHING_CLUE_REGION
+    assert find(acts, "SET_EXPLORATION_FOCUS").data["radius"] == 3.5
+    acts = m.on_focus_exhausted(50.0, ROBOT)
+    status = find(acts, "SET_CLUE_STATUS").data
+    assert status["status"] == "UNRESOLVED" and "viewpoints unreachable" in status["reason"]
+    assert m.active_clue is None and m.clue_focus is None
 
 
 def test_search_exhausted_marks_unresolved():
@@ -216,7 +264,13 @@ def test_search_exhausted_marks_unresolved():
     nav_ok(m, 12.0)
     nav_ok(m, 20.0)
     acts = nav_ok(m, 22.0)
-    assert any(a.kind == "SET_CLUE_STATUS" and a.data["status"] == "UNRESOLVED" for a in acts)
+    assert not any(a.kind == "SET_CLUE_STATUS" for a in acts)
+    assert kinds(acts)[-2:] == ["SET_EXPLORATION_FOCUS", "START_EXPLORATION"]
+    focus = find(acts, "SET_EXPLORATION_FOCUS").data
+    assert (focus["x"], focus["y"]) == (6.0, 4.0)
+    acts = m.on_focus_exhausted(30.0, ROBOT)
+    assert kinds(acts)[:3] == ["STOP_EXPLORATION", "SET_CLUE_STATUS", "SET_EXPLORATION_FOCUS"]
+    assert find(acts, "SET_EXPLORATION_FOCUS").data == {}
 
 
 def test_timeout_triggers_return_with_buffer():

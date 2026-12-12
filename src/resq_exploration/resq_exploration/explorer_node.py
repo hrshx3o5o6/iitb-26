@@ -10,6 +10,7 @@ from nav_msgs.msg import OccupancyGrid
 from rclpy.action import ActionClient
 from rclpy.node import Node
 from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy
+from std_msgs.msg import Float64MultiArray
 from std_srvs.srv import SetBool
 from tf2_ros import Buffer, TransformException, TransformListener
 from visualization_msgs.msg import Marker, MarkerArray
@@ -49,6 +50,8 @@ class ExplorerNode(Node):
         self.pending = False
         self.empty_checks = 0
         self.complete_reported = False
+        self.focus = None
+        self.focus_reported = False
 
         self.tf_buffer = Buffer()
         self.tf_listener = TransformListener(self.tf_buffer, self)
@@ -56,6 +59,7 @@ class ExplorerNode(Node):
         qos = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL, reliability=ReliabilityPolicy.RELIABLE)
         self.create_subscription(OccupancyGrid, "/map", self.on_map, qos)
         self.create_subscription(TraversabilityScores, "/resq/traversability", self.on_scores, 5)
+        self.create_subscription(Float64MultiArray, "/resq/exploration/focus", self.on_focus, qos)
         self.create_service(SetBool, "/resq/exploration/enable", self.on_enable)
         self.pub_event = self.create_publisher(MissionEvent, "/resq/events", 20)
         self.pub_markers = self.create_publisher(MarkerArray, "/resq/frontiers", 1)
@@ -69,6 +73,14 @@ class ExplorerNode(Node):
 
     def on_scores(self, msg):
         self.scores = msg
+
+    def on_focus(self, msg):
+        """[x, y, radius] restricts frontier choice to that circle; an empty array clears it."""
+        self.focus = tuple(msg.data) if len(msg.data) == 3 else None
+        self.focus_reported = False
+        self.empty_checks = 0
+        self.get_logger().info("[EXPLORE] focus " + ("cleared" if self.focus is None else
+                               "({:.2f}, {:.2f}) r={:.1f} m".format(*self.focus)))
 
     def on_enable(self, req, resp):
         if req.data != self.enabled:
@@ -131,15 +143,21 @@ class ExplorerNode(Node):
             return
         grid = np.array(self.map.data, dtype=np.int16).reshape(info.height, info.width)
         ginfo = GridInfo(info.resolution, info.origin.position.x, info.origin.position.y, info.width, info.height)
-        frontiers = find_frontiers(grid, ginfo, robot[:2], self.cfg, self.blacklist, self.now(), self.ml_penalty(robot))
+        frontiers = find_frontiers(grid, ginfo, robot[:2], self.cfg, self.blacklist, self.now(),
+                                   self.ml_penalty(robot), self.focus)
         self.publish_markers(frontiers)
         if not frontiers:
-            if find_frontiers(grid, ginfo, robot[:2], self.cfg):
+            if find_frontiers(grid, ginfo, robot[:2], self.cfg, focus=self.focus):
                 self.empty_checks = 0
                 self.get_logger().info("[EXPLORE] all frontiers on failed-goal cooldown; waiting",
                                        throttle_duration_sec=10.0)
                 return
             self.empty_checks += 1
+            if self.focus is not None:
+                if self.empty_checks >= self.empty_checks_to_finish and not self.focus_reported:
+                    self.focus_reported = True
+                    self.event("EXPLORATION_FOCUS_EXHAUSTED", "", "no reachable frontiers in focus region")
+                return
             if self.empty_checks >= self.empty_checks_to_finish and not self.complete_reported:
                 self.complete_reported = True
                 self.event("EXPLORATION_COMPLETE", "", "no reachable frontiers remain")

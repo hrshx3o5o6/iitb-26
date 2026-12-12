@@ -20,6 +20,8 @@ mission_manager:
     verify_timeout_sec: 8.0
     max_local_searches: 1
     max_approach_cycles: 2
+    clue_focus_margin_m: 1.5
+    clue_focus_timeout_sec: 180.0
     landmark_retry_period_sec: 3.0
 
 frontier_explorer:

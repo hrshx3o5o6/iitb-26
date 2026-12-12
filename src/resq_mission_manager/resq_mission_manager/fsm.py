@@ -65,6 +65,8 @@ class MissionConfig:
     verify_timeout_sec: float = 6.0
     max_local_searches: int = 1
     max_approach_cycles: int = 2
+    clue_focus_margin_m: float = 1.5
+    clue_focus_timeout_sec: float = 180.0
 
 
 def _d(a: XY, b: XY) -> float:
@@ -98,6 +100,7 @@ class MissionLogic:
         self.active_clue: Optional[dict] = None
         self.resolution: Optional[dict] = None
         self.search_goals: List[Tuple[float, float, float]] = []
+        self.clue_focus: Optional[dict] = None
         self.exploration_complete = False
         self.return_reason = ""
         self.revisit_evidence: Dict[str, dict] = {}
@@ -145,6 +148,8 @@ class MissionLogic:
     def tick(self, now: float, robot_xy: XY) -> List[Action]:
         if self.state in TERMINAL or self.start_time is None:
             return []
+        if self.clue_focus and self.state == State.SEARCHING_CLUE_REGION and now > self.clue_focus["deadline"]:
+            return self._finish_focus("clue region search timed out", now, robot_xy)
         if self.state != State.RETURNING_TO_BASE and now >= self.deadline():
             return self._return_to_base(f"time budget reached at t={now - self.start_time:.0f}s "
                                         f"(reserving {self.cfg.return_buffer_sec:.0f}s to return)", now)
@@ -160,7 +165,9 @@ class MissionLogic:
         for clue in self.clue_queue + self.deferred_clues + ([self.active_clue] if self.active_clue else []):
             acts.append(Action("SET_CLUE_STATUS", {"id": clue["clue_id"], "status": "UNRESOLVED",
                                                    "reason": f"mission returning: {reason}"}))
-        self.clue_queue, self.deferred_clues, self.active_clue = [], [], None
+        if self.clue_focus:
+            acts.append(Action("SET_EXPLORATION_FOCUS", {}))
+        self.clue_queue, self.deferred_clues, self.active_clue, self.clue_focus = [], [], None, None
         return acts + [self._navigate(self.cfg.base_x, self.cfg.base_y, self.cfg.base_yaw, RETURN)]
 
     # ---------------- task selection ----------------
@@ -168,6 +175,13 @@ class MissionLogic:
         acts = self._go(State.RESOLVING_NEXT_TASK, "selecting next task", now)
         if self.pending:
             return acts + self._approach_nearest(now, robot_xy)
+        if self.active_clue and self.clue_focus:
+            if self.clue_focus.get("done") or now > self.clue_focus["deadline"]:
+                acts += self._end_clue("UNRESOLVED", self._focus_reason(
+                    self.clue_focus.get("done") or "clue region search timed out"))
+            else:
+                return acts + self._go(State.SEARCHING_CLUE_REGION, "resuming clue region exploration", now) + \
+                    [Action("START_EXPLORATION")]
         if self.active_clue and self.search_goals:
             x, y, yaw = self.search_goals[0]
             return acts + self._go(State.REVISITING_LANDMARK, "continuing clue search", now) + [
@@ -331,14 +345,44 @@ class MissionLogic:
         res = self.resolution
         if _d(survivor_xy, tuple(res["target"])) > res["radius"]:
             return []
-        cid = self.active_clue["clue_id"]
-        self.active_clue, self.resolution, self.search_goals = None, None, []
-        return [Action("SET_CLUE_STATUS", {"id": cid, "status": "RESOLVED",
-                                           "reason": f"survivor {sid} rescued within {res['radius']:.1f} m of landmark"})]
+        return self._end_clue("RESOLVED", f"survivor {sid} rescued within {res['radius']:.1f} m of landmark")
+
+    def _end_clue(self, status: str, reason: str) -> List[Action]:
+        acts = [Action("SET_CLUE_STATUS", {"id": self.active_clue["clue_id"], "status": status, "reason": reason})]
+        if self.clue_focus:
+            acts.append(Action("SET_EXPLORATION_FOCUS", {}))
+        self.active_clue, self.resolution, self.search_goals, self.clue_focus = None, None, [], None
+        return acts
+
+    def _focus_reason(self, why: str) -> str:
+        ev = self.revisit_evidence.get(self.active_clue["clue_id"]) or {}
+        return f"{why}; viewpoints {'reached' if ev.get('revisit_reached') else 'unreachable'}, no survivor detected"
+
+    def _focus_clue_region(self, now: float) -> List[Action]:
+        """Viewpoints are used up: explore the still-unmapped part of the clue region before giving up."""
+        (tx, ty), r = self.resolution["target"], self.resolution["radius"] + self.cfg.clue_focus_margin_m
+        self.clue_focus = {"x": tx, "y": ty, "radius": r, "deadline": now + self.cfg.clue_focus_timeout_sec}
+        return self._go(State.SEARCHING_CLUE_REGION,
+                        f"viewpoints searched; exploring unmapped part of clue region (r={r:.1f} m)", now) + \
+            [Action("SET_EXPLORATION_FOCUS", {"x": tx, "y": ty, "radius": r}), Action("START_EXPLORATION")]
+
+    def _finish_focus(self, why: str, now: float, robot_xy: XY) -> List[Action]:
+        self.clue_focus["done"] = why
+        return [Action("STOP_EXPLORATION")] + self._next_task(now, robot_xy)
+
+    def on_focus_exhausted(self, now: float, robot_xy: XY) -> List[Action]:
+        if not self.clue_focus:
+            return []
+        if self.state != State.SEARCHING_CLUE_REGION:
+            self.clue_focus["done"] = "clue region explored"
+            return []
+        return self._finish_focus("clue region explored", now, robot_xy)
 
     # ---------------- navigation ----------------
     def on_exploration_complete(self, now: float, robot_xy: XY) -> List[Action]:
         self.exploration_complete = True
+        if self.clue_focus:
+            return self.on_focus_exhausted(now, robot_xy)
         if self.state in (State.EXPLORING, State.WAITING_FOR_LANDMARK, State.CLUE_AMBIGUOUS):
             acts = [Action("SET_CLUE_STATUS", {"id": c["clue_id"], "status": "UNRESOLVED",
                                                "reason": "exploration exhausted before landmark resolved"})
@@ -387,11 +431,7 @@ class MissionLogic:
                 x, y, yaw = self.search_goals[0]
                 return acts + self._go(State.REVISITING_LANDMARK, "next viewpoint around landmark", now) + \
                     [self._navigate(x, y, yaw, REVISIT, self.active_clue["clue_id"])]
-            cid = self.active_clue["clue_id"]
-            self.active_clue, self.resolution = None, None
-            return acts + [Action("SET_CLUE_STATUS", {"id": cid, "status": "UNRESOLVED",
-                                                      "reason": "search region exhausted without a detection"})] + \
-                self._next_task(now, robot_xy)
+            return acts + self._focus_clue_region(now)
         return acts
 
     def _retry_or(self, now: float, robot_xy: XY, give_up) -> List[Action]:
@@ -417,9 +457,5 @@ class MissionLogic:
         acts = [self._event("ROUTE_BLOCKED", cid,
                             {"x": x, "y": y, "radius_m": 0.5, "reason": "Nav2 failed after retries on current costmap"})]
         if not self.search_goals:
-            reached = (self.revisit_evidence.get(cid) or {}).get("revisit_reached", False)
-            self.active_clue, self.resolution = None, None
-            reason = ("reached viewpoints showed no survivor; remaining viewpoints unreachable" if reached
-                      else "every viewpoint around the landmark was unreachable")
-            acts.append(Action("SET_CLUE_STATUS", {"id": cid, "status": "UNRESOLVED", "reason": reason}))
+            return acts + self._focus_clue_region(now)
         return acts + self._next_task(now, robot_xy)

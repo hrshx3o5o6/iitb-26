@@ -117,12 +117,13 @@ class Blacklist:
 
 def find_frontiers(grid: np.ndarray, info: GridInfo, robot_xy: Tuple[float, float], cfg: FrontierConfig,
                    blacklist: Optional[Blacklist] = None, now: float = 0.0,
-                   direction_penalty: Optional[Callable[[float, float], Tuple[float, str]]] = None
-                   ) -> List[Frontier]:
+                   direction_penalty: Optional[Callable[[float, float], Tuple[float, str]]] = None,
+                   focus: Optional[Tuple[float, float, float]] = None) -> List[Frontier]:
     """Return candidate frontiers sorted by descending utility.
 
     ``direction_penalty(x, y)`` optionally returns (penalty, note) for a goal;
     used to fold in the ML traversability classifier as a soft preference.
+    ``focus`` = (x, y, radius) keeps only frontiers whose goal lies in that circle.
     """
     radius_cells = max(1, int(math.ceil(cfg.clearance_m / info.resolution)))
     frontiers = []
@@ -139,6 +140,8 @@ def find_frontiers(grid: np.ndarray, info: GridInfo, robot_xy: Tuple[float, floa
         gx, gy = cell_to_world(info, *goal)
         dist = math.hypot(gx - robot_xy[0], gy - robot_xy[1])
         if dist < cfg.min_goal_distance_m:
+            continue
+        if focus is not None and math.hypot(gx - focus[0], gy - focus[1]) > focus[2]:
             continue
         if blacklist is not None and blacklist.blocked(gx, gy, now):
             continue

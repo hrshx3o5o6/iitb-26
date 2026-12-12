@@ -80,3 +80,11 @@ def test_utility_prefers_larger_and_closer_and_applies_penalty():
                                direction_penalty=lambda x, y: (100.0, "ML veto") if x > 0 else (0.0, ""))
     assert penalised[0].goal_xy[0] < 0
     assert "ML veto" in penalised[1].notes
+
+
+def test_focus_keeps_only_frontiers_inside_circle():
+    g = known_left_half()
+    goal = find_frontiers(g, INFO, robot_xy=(-1.5, 0.5), cfg=CFG)[0].goal_xy
+    inside = find_frontiers(g, INFO, robot_xy=(-1.5, 0.5), cfg=CFG, focus=(goal[0], goal[1], 0.3))
+    assert [f.goal_xy for f in inside] == [goal]
+    assert find_frontiers(g, INFO, robot_xy=(-1.5, 0.5), cfg=CFG, focus=(-1.5, 0.5, 0.5)) == []
