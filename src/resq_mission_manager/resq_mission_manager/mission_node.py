@@ -181,7 +181,7 @@ class MissionNode(Node):
 
     def do_spin(self, d) -> None:
         self.do_cancel_navigation(None)
-        goal = Spin.Goal(target_yaw=float(d["angle"]), time_allowance=Duration(sec=30))
+        goal = Spin.Goal(target_yaw=float(d["angle"]), time_allowance=Duration(sec=60))
         self.get_logger().info(f"[NAV] {d['purpose']}: rotating in place to look for survivors")
         self._send(self.spin_client, goal, d["token"])
 

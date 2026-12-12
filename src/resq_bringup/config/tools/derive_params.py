@@ -47,6 +47,9 @@ for cm in ("local_costmap", "global_costmap"):
 vs = nav["velocity_smoother"]["ros__parameters"]
 vs.update({"max_velocity": [MAX_V, 0.0, MAX_W], "min_velocity": [-MAX_V, 0.0, -MAX_W],
            "max_accel": [1.0, 0.0, 1.5], "max_decel": [-1.0, 0.0, -1.5]})
+# Slow search spins: perception skips frames above 0.3 rad/s (image/TF timing).
+nav["behavior_server"]["ros__parameters"].update(
+    {"max_rotational_vel": 0.2, "min_rotational_vel": 0.1, "rotational_acc_lim": 1.0})
 set_sim_time(nav)
 yaml.safe_dump(nav, open(os.path.join(OUT, "nav2_params.yaml"), "w"), sort_keys=False)
 

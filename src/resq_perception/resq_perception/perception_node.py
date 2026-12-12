@@ -1,4 +1,5 @@
 """Camera perception: YOLO persons + HSV landmarks, depth range, TF at image stamp -> map-frame detections."""
+import math
 import os
 
 import cv2
@@ -33,6 +34,9 @@ class PerceptionNode(Node):
         self.max_range = p("max_detection_range_m", 8.0).value
         self.base_uncertainty = p("base_uncertainty_m", 0.15).value
         self.tf_timeout = Duration(seconds=p("tf_timeout_sec", 0.2).value)
+        self.base_frame = p("base_frame", "base_link").value
+        self.max_yaw_rate = p("max_yaw_rate_radps", 0.3).value
+        self.yaw_rate_window = Duration(seconds=0.3)
         model = p("person_model", os.path.join(share, "models", "yolo11n.onnx")).value
         self.hsv = self.load_hsv_params()
         self.detector = None
@@ -82,6 +86,12 @@ class PerceptionNode(Node):
         if self.K is None or now - self.last < self.rate_period:
             return
         self.last = now
+        rate = self.yaw_rate(img_msg.header.stamp)
+        if rate is None or rate > self.max_yaw_rate:
+            self.get_logger().info(f"[PERCEPTION] frame skipped: robot yaw rate "
+                                   f"{'unknown' if rate is None else f'{rate:.2f} rad/s'} at image stamp "
+                                   "(image/TF timing unreliable while turning)", throttle_duration_sec=10.0)
+            return
         bgr = self.bridge.imgmsg_to_cv2(img_msg, "bgr8")
         depth = self.bridge.imgmsg_to_cv2(depth_msg, "passthrough").astype(np.float32)
         if depth_msg.encoding == "16UC1":
@@ -100,6 +110,20 @@ class PerceptionNode(Node):
             out = self.bridge.cv2_to_imgmsg(bgr, "bgr8")
             out.header = img_msg.header
             self.pub_debug.publish(out)
+
+    def yaw_rate(self, stamp):
+        """Robot yaw rate in the map frame over the window ending at the image stamp."""
+        t1 = rclpy.time.Time.from_msg(stamp)
+        try:
+            a = self.tf_buffer.lookup_transform(self.map_frame, self.base_frame, t1 - self.yaw_rate_window,
+                                                timeout=self.tf_timeout)
+            b = self.tf_buffer.lookup_transform(self.map_frame, self.base_frame, t1, timeout=self.tf_timeout)
+        except TransformException:
+            return None
+        yaw = [math.atan2(2 * (q.w * q.z + q.x * q.y), 1 - 2 * (q.y * q.y + q.z * q.z))
+               for q in (a.transform.rotation, b.transform.rotation)]
+        d = math.atan2(math.sin(yaw[1] - yaw[0]), math.cos(yaw[1] - yaw[0]))
+        return abs(d) / (self.yaw_rate_window.nanoseconds * 1e-9)
 
     def publish(self, det, depth, header):
         rng = robust_depth(depth, det.bbox, max_range=self.max_range)

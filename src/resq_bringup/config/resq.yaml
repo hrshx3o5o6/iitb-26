@@ -43,6 +43,8 @@ perception:
     landmark_min_confidence: 0.5
     max_detection_range_m: 8.0
     person_input_size: 640
+    max_yaw_rate_radps: 0.3
+    tf_timeout_sec: 0.2
 
 semantic_memory:
   ros__parameters:
