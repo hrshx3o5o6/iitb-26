@@ -1,53 +1,57 @@
-# RESQ — Autonomous Disaster-Response Robot (ROS 2 / Gazebo)
+# RESQ: Autonomous Disaster-Response Robot (ROS 2 Jazzy / Gazebo Harmonic)
 
-**Status: scaffold only — no implementation yet.**
+A simulated differential-drive robot. Starting from a rescue base in an unknown
+building, it does the following:
 
-This repository is scaffolded directly from the full engineering
-implementation spec at
-[`docs/RESQ_End_to_End_Agent_Implementation_Spec.md`](docs/RESQ_End_to_End_Agent_Implementation_Spec.md).
-**Read that file first and in full before writing any code** — it is
-the authoritative source of truth for architecture, interfaces,
-acceptance criteria, the 3-day build plan, and the non-negotiable
-engineering rules (no fake autonomy/perception/rescue, inspect-before-
-changing, etc.).
+- Explores with frontier selection on a live SLAM Toolbox map.
+- Detects people (YOLO11n) and landmarks (OpenCV HSV) from an RGB-D camera.
+- Stores map-frame semantic memory.
+- Confirms rescues only through an explicit adapter.
+- Resolves the structured clue released after a confirmed rescue, and revisits the remembered landmark through Nav2.
+- Finds and confirms a second survivor, then returns to base.
 
-## What exists right now
+The spec is [`docs/RESQ_End_to_End_Agent_Implementation_Spec.md`](docs/RESQ_End_to_End_Agent_Implementation_Spec.md).
+Status and evidence for each requirement are in [`docs/acceptance_matrix.md`](docs/acceptance_matrix.md).
 
-- The full `src/` package layout from spec Section 12, with empty
-  subdirectories matching each ROS package's expected structure.
-- Placeholder `package.xml` / `setup.py` / `CMakeLists.txt` for every
-  package (ament_cmake for `resq_interfaces`, `resq_robot_description`,
-  `resq_simulation`, `resq_bringup`; ament_python for the rest) —
-  enough for `colcon build` to discover them, but **no nodes, no logic,
-  no URDF, no world file, no launch files yet.**
-- `docs/` stubs for the files the spec requires
-  (`environment_report.md`, `architecture.md`, `interfaces.md`,
-  `assumptions_and_limitations.md`, `acceptance_matrix.md`,
-  `demo_script.md`, `troubleshooting.md`) — each just a heading and a
-  pointer back to the relevant spec section, to be filled in as work
-  progresses.
-- `scripts/` stubs (`setup_environment.sh`, `build.sh`,
-  `launch_demo.sh`, `run_unit_tests.sh`, `collect_demo_evidence.sh`) —
-  each currently just an `exit 1` placeholder with a TODO, so a stale
-  no-op script is never silently treated as "done."
-- `runs/` (gitignored contents, directory kept via `.gitkeep`) for
-  per-mission output (maps, semantic memory JSON, logs).
+## Quick start (macOS or Linux with Docker)
 
-## What does NOT exist yet (next steps for whoever picks this up)
+```bash
+scripts/setup_environment.sh   # build resq:jazzy (ROS 2 Jazzy, Gazebo Harmonic, Nav2, SLAM Toolbox), ~6 min
+scripts/fetch_person_model.sh  # host: export YOLO11n to ONNX (pip install ultralytics); AGPL-3.0 weights, gitignored
+scripts/build.sh               # colcon build inside the container
+scripts/run_unit_tests.sh      # 75 ROS-free unit tests, inside the container
+scripts/launch_demo.sh demo    # full headless mission; trains the ML model first if missing
+scripts/collect_demo_evidence.sh demo   # audit runs/demo/ from its own records
+```
 
-Everything else. In the spec's own words (Section 0.1, rule 1):
-**"Inspect before changing."** The very first real step is environment
-discovery (Section 3.1 / Milestone 1 in Section 14) — do not assume a
-ROS distro, Gazebo version, or host OS; run the discovery commands in
-Section 3.1 and write real findings into `docs/environment_report.md`
-before installing anything.
+`scripts/dev.sh` opens a shell in the container (repo mounted at `/ws`). Gazebo
+Fuel models are cached in `.cache/gz`.
 
-Follow the 3-day plan in spec Section 14 in order. The strict priority
-list in Section 19 is the tie-breaker if time runs short.
+## Layout
 
-## Repository layout
+| Path | What |
+|---|---|
+| `docker/Dockerfile` | the arm64/amd64 Ubuntu 24.04 environment |
+| `src/resq_interfaces` | domain msgs/srvs |
+| `src/resq_robot_description` | URDF/xacro: diff drive, 2D LiDAR, RGB-D camera |
+| `src/resq_simulation` | world generator + SDF, ros_gz bridge, sim launch |
+| `src/resq_bringup` | full launch, mission YAML, Nav2/SLAM params, RViz config |
+| `src/resq_semantic_memory` | records, association, atomic JSON persistence, markers, map saving |
+| `src/resq_perception` | YOLO ONNX + HSV, depth, TF at image stamp |
+| `src/resq_exploration` | frontier explorer |
+| `src/resq_clue_resolver` | structured clue resolution |
+| `src/resq_rescue_adapter` | confirmation boundary + clue gate |
+| `src/resq_mission_manager` | event-driven mission FSM |
+| `src/resq_ml_navigation` | LiDAR traversability RandomForest: data generation, training, runtime node |
+| `docs/` | environment report, architecture, interfaces, assumptions, acceptance matrix, demo script, troubleshooting |
+| `runs/` | per-mission outputs (gitignored) |
 
-See spec Section 12 for the full annotated tree and the rationale for
-each package boundary. The layout below is what's physically present on
-disk right now — all directories exist, all are currently empty except
-for the placeholder build files listed above.
+## Honesty notes
+
+- The rescue confirmation is a **simulated local adapter**, labelled `LOCAL_SIMULATION`
+  in every message. The organizer API is unknown and sits behind
+  `OrganizerRescueAdapter` (`docs/interfaces.md`).
+- Survivor and landmark poses in the world file are used only to build the world.
+  No runtime node reads them.
+- The ML model is trained offline on a 2D geometric simulator, not on Gazebo data
+  (`docs/assumptions_and_limitations.md`).
