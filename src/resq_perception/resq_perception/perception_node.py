@@ -19,7 +19,7 @@ from tf2_ros import Buffer, TransformException, TransformListener
 from resq_interfaces.msg import SemanticDetection
 
 from .vision import (DEFAULT_HSV_CLASSES, OnnxPersonDetector, back_project, detect_color_landmarks,
-                     hsv_classes_from_params, robust_depth)
+                     hsv_classes_from_params, robust_depth, suppress_inside_people)
 
 
 class PerceptionNode(Node):
@@ -96,9 +96,13 @@ class PerceptionNode(Node):
         depth = self.bridge.imgmsg_to_cv2(depth_msg, "passthrough").astype(np.float32)
         if depth_msg.encoding == "16UC1":
             depth = depth / 1000.0
-        dets = [d for d in detect_color_landmarks(bgr, self.hsv) if d.confidence >= self.landmark_min_conf]
-        if self.detector is not None:
-            dets += self.detector.detect(bgr)
+        landmarks = [d for d in detect_color_landmarks(bgr, self.hsv) if d.confidence >= self.landmark_min_conf]
+        people = self.detector.detect(bgr) if self.detector is not None else []
+        kept = suppress_inside_people(landmarks, people)
+        if len(kept) < len(landmarks):
+            self.get_logger().info(f"[PERCEPTION] {len(landmarks) - len(kept)} colour blob(s) inside a person box "
+                                   "ignored (clothing)", throttle_duration_sec=10.0)
+        dets = kept + people
         for det in dets:
             self.publish(det, depth, img_msg.header)
         if self.pub_debug.get_subscription_count() > 0:

@@ -66,6 +66,18 @@ def detect_color_landmarks(bgr: np.ndarray, classes: Sequence[HsvClass] = DEFAUL
     return out
 
 
+def suppress_inside_people(landmarks: Sequence[Detection2D], people: Sequence[Detection2D],
+                           max_overlap: float = 0.5) -> List[Detection2D]:
+    """Drop colour blobs lying mostly inside a person box (clothing is not a landmark)."""
+    def inside(a, b):
+        ax, ay, aw, ah = a
+        bx, by, bw, bh = b
+        iw = max(0, min(ax + aw, bx + bw) - max(ax, bx))
+        ih = max(0, min(ay + ah, by + bh) - max(ay, by))
+        return iw * ih / float(max(1, aw * ah))
+    return [d for d in landmarks if all(inside(d.bbox, p.bbox) <= max_overlap for p in people)]
+
+
 def robust_depth(depth_m: np.ndarray, bbox: Tuple[int, int, int, int], inner_fraction: float = 0.5,
                  min_valid: int = 10, min_range: float = 0.1, max_range: float = 10.0) -> Optional[Tuple[float, float]]:
     """Median depth over the bbox centre region; returns (depth, spread) or None."""

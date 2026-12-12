@@ -1,8 +1,8 @@
 import cv2
 import numpy as np
 
-from resq_perception.vision import (back_project, decode_yolo, detect_color_landmarks, hsv_classes_from_params,
-                                    robust_depth, yolo_input)
+from resq_perception.vision import (Detection2D, back_project, decode_yolo, detect_color_landmarks,
+                                    hsv_classes_from_params, robust_depth, suppress_inside_people, yolo_input)
 
 
 def scene():
@@ -76,3 +76,12 @@ def test_decode_yolo_maps_back_to_image_and_nms():
     x, y, w, h = dets[0].bbox
     assert (x, y, w, h) == (135, 70, 50, 100)
     assert dets[0].label == "PERSON" and abs(dets[0].confidence - 0.9) < 1e-6
+
+
+def test_colour_blob_inside_person_box_is_suppressed():
+    person = Detection2D("PERSON", 0.9, (100, 50, 80, 200))
+    shirt = Detection2D("BLUE_CONTAINER", 0.6, (115, 90, 50, 60))
+    tank = Detection2D("RED_TANK", 0.98, (10, 60, 50, 120))
+    edge = Detection2D("RED_TANK", 0.9, (160, 60, 80, 80))  # only a quarter inside the person box
+    assert suppress_inside_people([shirt, tank, edge], [person]) == [tank, edge]
+    assert suppress_inside_people([shirt], []) == [shirt]
