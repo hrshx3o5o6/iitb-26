@@ -27,7 +27,8 @@ class RescueAdapterNode(Node):
         p = self.declare_parameter
         self.map_frame = p("map_frame", "map").value
         self.base_frame = p("base_frame", "base_link").value
-        self.adapter = make_adapter(p("adapter", "local_simulation").value, p("assistance_radius_m", 1.0).value)
+        radius = p("assistance_radius_m", 1.0).value
+        self.adapter = make_adapter(p("adapter", "local_simulation").value, radius)
         self.gate = ClueGate(parse_clues(p("clues", ["SURVIVOR,RED_TANK,BESIDE,2.0"]).value))
         self.tf_buffer = Buffer()
         self.tf_listener = TransformListener(self.tf_buffer, self)
@@ -35,7 +36,7 @@ class RescueAdapterNode(Node):
         self.pub_clue = self.create_publisher(RescueClue, "/resq/clues", 10)
         self.create_service(ConfirmRescue, "/resq/confirm_rescue", self.on_confirm)
         self.get_logger().warn(f"[RESCUE] adapter={self.adapter.name} (SIMULATED stand-in for the organizer "
-                               f"interface), assistance radius {p('assistance_radius_m', 1.0).value} m")
+                               f"interface), assistance radius {radius} m")
 
     def on_confirm(self, req, resp):
         self.get_logger().info(f"[RESCUE] Confirmation requested for {req.survivor_id}")
