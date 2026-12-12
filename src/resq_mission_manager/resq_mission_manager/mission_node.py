@@ -42,7 +42,8 @@ class MissionNode(Node):
             max_nav_retries=p("max_nav_retries", 2).value,
             max_confirmation_attempts=p("max_confirmation_attempts", 2).value,
             verify_timeout_sec=p("verify_timeout_sec", 6.0).value,
-            max_local_searches=p("max_local_searches", 1).value)
+            max_local_searches=p("max_local_searches", 1).value,
+            max_approach_cycles=p("max_approach_cycles", 2).value)
         self.landmark_retry_sec = p("landmark_retry_period_sec", 3.0).value
         self.logic = MissionLogic(self.cfg)
         self.started = False

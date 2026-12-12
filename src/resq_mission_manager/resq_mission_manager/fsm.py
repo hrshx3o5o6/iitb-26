@@ -62,6 +62,7 @@ class MissionConfig:
     max_confirmation_attempts: int = 2
     verify_timeout_sec: float = 6.0
     max_local_searches: int = 1
+    max_approach_cycles: int = 2
 
 
 def _d(a: XY, b: XY) -> float:
@@ -81,6 +82,9 @@ class MissionLogic:
         self.nav_stats = {"succeeded": 0, "failed": 0}
         self.pending: Dict[str, dict] = {}
         self.handled: set = set()
+        self.exhausted: set = set()
+        self.approach_cycles: Dict[str, int] = {}
+        self.approach_started = 0.0
         self.rescued: List[str] = []
         self.current: Optional[dict] = None
         self.confirm_attempts = 0
@@ -180,7 +184,7 @@ class MissionLogic:
             return []
         if self.current and sid == self.current["id"]:
             return self._update_current(rec, now, robot_xy)
-        if sid in self.handled or rec["status"] != "LOCATED":
+        if sid in self.exhausted or rec["status"] != "LOCATED":
             return []
         new = sid not in self.pending
         self.pending[sid] = rec
@@ -203,6 +207,10 @@ class MissionLogic:
         sid = min(self.pending, key=lambda k: _d(robot_xy, (self.pending[k]["x"], self.pending[k]["y"])))
         self.current = self.pending.pop(sid)
         self.handled.add(sid)
+        self.approach_cycles[sid] = self.approach_cycles.get(sid, 0) + 1
+        if self.approach_cycles[sid] >= self.cfg.max_approach_cycles:
+            self.exhausted.add(sid)
+        self.approach_started = now
         self.confirm_attempts = 0
         self.local_searches = 0
         self.nav_retries = 0
@@ -348,6 +356,8 @@ class MissionLogic:
         if purpose == APPROACH:
             if succeeded:
                 self.arrival_time = now
+                if self.current["last_seen"] > self.approach_started:
+                    return acts + self._request_confirmation(now, "camera re-detected survivor during approach")
                 self.verify_deadline = now + self.cfg.verify_timeout_sec
                 return acts + self._go(State.VERIFYING_SURVIVOR, "at approach pose; awaiting fresh detection", now)
             return acts + self._retry_or(now, robot_xy, lambda: self._give_up_survivor(now, robot_xy))

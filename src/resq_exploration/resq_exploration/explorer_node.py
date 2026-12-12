@@ -75,7 +75,9 @@ class ExplorerNode(Node):
             self.get_logger().info(f"[EXPLORE] {'enabled' if req.data else 'paused by mission manager'}")
         self.enabled = req.data
         if not req.data:
-            self.cancel()
+            # Do not cancel: the mission's own goal preempts ours in Nav2, and a cancel
+            # racing that preemption would abort the mission goal instead.
+            self.goal_handle, self.goal_xy, self.pending = None, None, False
         else:
             self.complete_reported = False
             self.empty_checks = 0
@@ -161,8 +163,6 @@ class ExplorerNode(Node):
     def on_goal_response(self, fut, xy):
         handle = fut.result()
         if self.goal_xy != xy:
-            if handle.accepted:
-                handle.cancel_goal_async()
             return
         self.pending = False
         if not handle.accepted:

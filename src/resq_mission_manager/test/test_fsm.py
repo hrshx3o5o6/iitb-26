@@ -223,3 +223,26 @@ def test_abort_saves():
 
 def test_action_is_plain_data():
     assert Action("X").data == {}
+
+
+def test_detection_during_approach_counts_as_verification():
+    m = started()
+    m.on_survivor(survivor(last_seen=0.5), 1.0, ROBOT)
+    m.on_survivor(survivor(last_seen=3.0), 3.0, (1.0, 0.0))  # re-detected while driving
+    acts = nav_ok(m, 5.0, (2.3, 0.0))
+    assert m.state == State.REQUESTING_RESCUE_CONFIRMATION
+    assert find(acts, "REQUEST_CONFIRMATION").data["id"] == "S-0001"
+
+
+def test_verify_failure_allows_bounded_requeue():
+    m = started(verify_timeout_sec=1.0, max_local_searches=0, max_approach_cycles=2)
+    m.on_survivor(survivor(), 1.0, ROBOT)
+    nav_ok(m, 2.0, (2.3, 0))
+    m.tick(4.0, (2.3, 0))
+    assert m.state == State.EXPLORING
+    m.on_survivor(survivor(last_seen=10.0), 10.0, ROBOT)  # perception re-locates it
+    assert m.state == State.APPROACHING_SURVIVOR
+    nav_ok(m, 11.0, (2.3, 0))
+    m.tick(13.0, (2.3, 0))
+    assert m.state == State.EXPLORING
+    assert m.on_survivor(survivor(last_seen=20.0), 20.0, ROBOT) == []  # cycles exhausted
