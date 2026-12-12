@@ -1,15 +1,25 @@
 cmake_minimum_required(VERSION 3.8)
 project(resq_interfaces)
 
-if(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
-  add_compile_options(-Wall -Wextra -Wpedantic)
-endif()
-
 find_package(ament_cmake REQUIRED)
+find_package(rosidl_default_generators REQUIRED)
+find_package(builtin_interfaces REQUIRED)
+find_package(std_msgs REQUIRED)
+find_package(geometry_msgs REQUIRED)
 
-# TODO: not yet implemented -- scaffold only.
-# find_package(rosidl_default_generators REQUIRED) for resq_interfaces
-# rosidl_generate_interfaces(...) for resq_interfaces msg/srv/action
-# install(DIRECTORY ...) for launch/urdf/worlds/config in the other packages
+rosidl_generate_interfaces(${PROJECT_NAME}
+  "msg/SemanticDetection.msg"
+  "msg/SurvivorRecord.msg"
+  "msg/LandmarkRecord.msg"
+  "msg/RescueClue.msg"
+  "msg/MissionEvent.msg"
+  "msg/RescueConfirmation.msg"
+  "msg/TraversabilityScores.msg"
+  "srv/GetSemanticMemory.srv"
+  "srv/ResolveClue.srv"
+  "srv/ConfirmRescue.srv"
+  DEPENDENCIES builtin_interfaces std_msgs geometry_msgs
+)
 
+ament_export_dependencies(rosidl_default_runtime)
 ament_package()

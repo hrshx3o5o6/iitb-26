@@ -1,1 +1,0 @@
-"""Resolves structured RescueClue messages against semantic memory into a search region. See spec Section 8.\n\nNot yet implemented -- scaffold only.\n"""\n

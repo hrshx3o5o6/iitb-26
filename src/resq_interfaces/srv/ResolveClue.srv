@@ -1,0 +1,11 @@
+resq_interfaces/RescueClue clue
+---
+string resolution_status      # REGION_READY | PENDING_LANDMARK | AMBIGUOUS | UNSUPPORTED | INVALID
+string[] candidate_landmark_ids
+geometry_msgs/PoseStamped target_pose
+geometry_msgs/PoseStamped[] search_goals
+float32 search_radius_m
+float32 confidence
+string reason
+uint64 memory_reference_revision
+float64 landmark_first_seen_sec

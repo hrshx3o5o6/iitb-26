@@ -1,1 +1,0 @@
-"""Trained local-traversability classifier (Random Forest on LiDAR features) informing exploration direction. See spec Section 10.\n\nNot yet implemented -- scaffold only.\n"""\n

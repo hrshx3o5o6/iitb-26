@@ -1,0 +1,12 @@
+string entity_kind            # LANDMARK | SURVIVOR | ALL
+string type_filter            # landmark type, empty = any
+string id_filter              # empty = any
+string status_filter          # empty = any
+bool use_region
+float64 region_x
+float64 region_y
+float64 region_radius_m
+---
+resq_interfaces/LandmarkRecord[] landmarks
+resq_interfaces/SurvivorRecord[] survivors
+uint64 revision

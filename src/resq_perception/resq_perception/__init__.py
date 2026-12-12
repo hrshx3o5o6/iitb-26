@@ -1,1 +1,0 @@
-"""Camera-based person detection (YOLO) and OpenCV landmark detection, with depth/range association. See spec Section 6.\n\nNot yet implemented -- scaffold only.\n"""\n
