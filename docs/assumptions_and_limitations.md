@@ -41,7 +41,21 @@
   held-out worlds. It only biases frontier utility; Nav2 keeps collision
   authority. `RESTRICTED` is the weakest class (recall ~0.65).
 - **Exploration** is greedy frontier selection (size − 0.5 × distance). It is
-  not guaranteed to find survivors in any particular order.
+  not guaranteed to find survivors in any particular order. A second survivor
+  can be found by exploration before any clue points to it; the clue is then
+  resolved only if a rescue lands inside its radius while it is active.
+- **Clue search** visits viewpoints on the current costmap around the
+  remembered landmark, then explores frontiers clipped to the clue region
+  (radius + 1.5 m) for at most 180 s before marking the clue UNRESOLVED.
+- **Single-sighting survivor candidates** are approached to check them.
+  Confirmation still needs a fresh detection, and a candidate that is not
+  re-detected after a bounded local search becomes STALE.
+- **SLAM loop closure is disabled.** Simulated wheel odometry is accurate after
+  the wheel-collision fix; in a long featureless corridor a wrong closure costs
+  more than the drift it removes over a 15-min mission.
+- **Perception skips frames** while the robot turns faster than 0.3 rad/s
+  (image/TF timing risk). Nav2 search spins are limited to 0.2 rad/s so they
+  still produce frames.
 
 ## Platform limitations
 

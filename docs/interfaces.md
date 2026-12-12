@@ -16,6 +16,7 @@ detections are in the `map` frame unless stated otherwise.
 | `/resq/rescue_confirmations` | `RescueConfirmation` | adapter → memory | every decision, confirmed or not |
 | `/resq/clues` | `RescueClue` | adapter → memory, mission | only after a confirmed rescue (ClueGate) |
 | `/resq/traversability` | `TraversabilityScores` | ML node → explorer | per candidate action: class + P(SAFE), P(BLOCKED) |
+| `/resq/exploration/focus` | `std_msgs/Float64MultiArray` (transient local) | mission → explorer | `[x, y, radius]` restricts frontiers to the clue region (clipped to the circle); `[]` clears it |
 | `/resq/events` | `MissionEvent` | all RESQ nodes → memory | `header.frame_id` = publishing node name |
 | `/resq/mission_state` | `std_msgs/String` | mission | current FSM state (simple status text) |
 | `/resq/markers`, `/resq/frontiers` | `visualization_msgs/MarkerArray` | memory, explorer → RViz | full DELETEALL+ADD each cycle, so markers are never stale |
@@ -50,7 +51,7 @@ detections are in the `map` frame unless stated otherwise.
 |---|---|
 | mission_manager | `STATE_TRANSITION`, `SURVIVOR_QUEUED`, `APPROACH_REPLAN`, `VERIFY_LOCAL_SEARCH`, `VERIFY_FAILED`, `RESCUE_CONFIRMED`, `RESCUE_REJECTED`, `CONFIRMATION_IGNORED`, `CLUE_RECEIVED`, `CLUE_RESOLVED_TO_LANDMARK`, `NAV_RESULT` (JSON detail), `ROUTE_BLOCKED` (JSON detail), `MISSION_SUMMARY` (JSON detail) |
 | semantic_memory | `SURVIVOR_CANDIDATE`, `SURVIVOR_LOCATED`, `SURVIVOR_STATUS`, `SURVIVOR_ASSOCIATION_AMBIGUOUS`, `LANDMARK_CONFIRMED`, `CLUE_STATUS`, `RESCUE_NOT_CONFIRMED_RECORDED`, `MEMORY_SHUTDOWN` |
-| explorer | `EXPLORATION_DECISION` (frontier choice with ML notes), `EXPLORATION_COMPLETE` |
+| explorer | `EXPLORATION_DECISION` (frontier choice with ML notes), `EXPLORATION_COMPLETE`, `EXPLORATION_FOCUS_EXHAUSTED` (no reachable frontier left in the focus circle) |
 | clue_resolver | `CLUE_RESOLUTION` |
 
 ## Rescue adapter boundary
