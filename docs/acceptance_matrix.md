@@ -1,9 +1,56 @@
-# Acceptance matrix
+# Acceptance matrix (spec §15)
 
-**Status: not yet filled in — no tests have been run.**
+All runs: 2026-12-12/13. arm64 Ubuntu 24.04 container `resq:jazzy` (ROS 2 Jazzy, Gazebo Harmonic 8.15) on an
+8 GB M3 Mac (OrbStack), headless CPU rendering. Fresh container per run.
 
-Copy the acceptance test table from spec Section 15 (A01-A23) here and
-fill in, per test: date/run ID, command, expected result, actual
-result, pass/fail, and a link to log/screenshot evidence. Per spec
-Section 0.1 rule 12: do not claim a requirement is complete until its
-acceptance test passes.
+Command for every mission run:
+`RESQ_CONTAINER=resq_demo scripts/dev.sh ros2 launch resq_bringup resq_demo.launch.py mission_id:=<id>`
+(`scripts/launch_demo.sh <id>` does the same plus build and log capture). Run artifacts are in `runs/<id>/`.
+`runs/` is gitignored, so quotes below are copied from those logs.
+
+| Run | Result | Notes |
+|---|---|---|
+| `demo_004` | **MISSION_COMPLETE**: S-0001 and S-0002 rescued, returned to base (0.24 m from base pose) | First full run after the odometry fix (commit 9edab68). Clue C-0001 ended UNRESOLVED: the viewpoints could not see into room C. Fixed in b087082 / 12c53cb. |
+| `demo_005` | **MISSION_COMPLETE**: 2 rescues, returned to base | Clue-region focus ran but discarded the room-C frontier (fixed in 12c53cb). Obstacle tests A04/A19 ran on this stack afterwards. |
+| `demo_006` | see A15–A20 notes | First run with frontier clipping. |
+| `evidence_odom_slip` (demo_003) | rejected | Live A11/A13/A14 check. The run also exposed the odometry fault. |
+| `evidence_slam_loop_closure` (demo_002) | SAFE_STOP | Mission-level ROUTE_BLOCKED, timeout return. |
+| `evidence_ambiguous_phantom` (demo_001) | stopped | Live AMBIGUOUS clue handling. |
+
+Status key: **PASS** = shown in a live run. **PASS (unit)** = covered by ROS-free unit tests only.
+**PARTIAL** = shown, with the caveat stated.
+
+| ID | Requirement | Expected | Actual (evidence) | Status |
+|---|---|---|---|---|
+| A01 | Unknown-world exploration | Robot explores from sensor data with no map | `demo_004`: `[MISSION] Exploration started (no prior map)` → `INITIALIZING -> EXPLORING: mission started without a map`; frontier goals chosen on the live SLAM map, e.g. `[EXPLORE] 9 frontiers; chose (3.91, 2.74) utility=41.71 [size=43.05m dist=2.68m]` | PASS |
+| A02 | SLAM | Map updates during motion and is saved | SLAM Toolbox online async on `/scan`. The memory node writes `runs/demo_004/map.pgm` + `map.yaml` periodically and at mission end (atomic write) | PASS |
+| A03 | Localization | `map -> odom -> base` chain valid | Live `tf2_echo` (demo_006): `map->odom` from SLAM, `odom->base_footprint` from DiffDrive at sim time, `base_footprint->laser_frame` [0.05, 0, 0.22], `->camera_optical_frame` [0.18, 0, 0.36]. Odometry checked against Gazebo ground truth with `scripts/odom_slip_test.py`: spin 158.4 vs 158.2 deg, arc 135.5 vs 136.0 deg, 0.70 vs 0.70 m | PASS |
+| A04 | Obstacle avoidance | Avoid or safely replan | `scripts/obstacle_test.py partial` after demo_005: a 0.5 x 0.6 m box spawned at (2.0, 0.35) on the route. `result status=4 (SUCCEEDED) after 17s; robot at (3.30, -0.14), 0.24 m from goal; plans received: 17; max abs(y) of plan near obstacle: 0.49 m` (replanned around it) | PASS |
+| A05 | Person detection | Camera detector publishes person detection | YOLO11n ONNX on the RGB image. `demo_004`: `[PERCEPTION] PERSON candidate confidence=0.87 map=(0.82, 3.76) range=3.46 m` (ground truth: survivor_1 at (0.8, 3.9)) | PASS |
+| A06 | Landmark detection | OpenCV detector publishes landmark | HSV detector. `demo_004`: `[PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.26, -0.51) range=4.08 m`, then `[MEMORY] LANDMARK_CONFIRMED L-0001 RED_TANK at (4.26, -0.51)` | PASS |
+| A07 | Position estimation | Map-frame position plausible | Depth back-projection with TF at the image stamp. Errors vs world setup: S-0001 (0.84, 3.78) vs (0.8, 3.9); S-0002 (5.10, -2.57) vs (5.0, -2.6). The tank record (4.51, -0.44) is the fused visible surface of a 0.35 m-radius tank centred at (4.6, -0.55). Before the odometry fix, errors reached 1.2 m (`evidence_odom_slip`) | PASS |
+| A08 | ML model | Trained model produces a navigation decision score | RandomForest (seed 42, val accuracy 0.887, macro-F1 0.854: `src/resq_ml_navigation/models/metrics.json`). Live: `[ML] FORWARD=SAFE(0.01) TURN_LEFT=BLOCKED(0.51) TURN_RIGHT=RESTRICTED(0.23)`. Used as a soft frontier penalty: `EXPLORATION_DECISION chosen=(-0.67,0.03); (0.8,-0.1) ML FORWARD=SAFE p_blocked=0.01` | PASS |
+| A09 | Semantic memory | One record updated, not duplicated | `demo_004` `semantic_memory.json`: 1 RED_TANK record with `observation_count` 49 from 28 logged candidates (plus unlogged repeats); S-0001 fused from 8 observations. Unit: `test_memory.py` association tests | PASS |
+| A10 | Persistence | JSON and map artifacts exist | `runs/demo_004/`: `semantic_memory.json` (schema_version 1, 46 visited poses, 7 routes, revision 127), `mission_summary.json`, `map.pgm`, `map.yaml` | PASS |
+| A11 | Rescue outside radius fails | Confirmation fails | `scripts/check_rescue_gating.py S-0001` mid-mission (demo_003): `robot at (2.96, 1.60); distance 3.07 m` → `adapter: confirmed=False id='' reason='robot 2.93 m from survivor > assistance radius 1.20 m'`. Also in-mission: `RESCUE_REJECTED S-0001 {"attempt": 1, "reason": "robot 1.28 m from survivor > assistance radius 1.20 m"}` | PASS |
+| A12 | Rescue inside radius succeeds | Confirmation succeeds | `demo_004`: `RESCUE_CONFIRMED S-0001 {"confirmation_id": "LOCAL-SIM-CONF-0001", "reason": "SIMULATED: robot within assistance radius (0.94 m)"}`. The adapter is the labelled local simulation, not the organizer API | PASS |
+| A13 | Status integrity | Survivor remains unrescued after failure | Same check: `survivor S-0001 status after: APPROACHING` (not RESCUED); memory logs `RESCUE_NOT_CONFIRMED_RECORDED` | PASS |
+| A14 | Clue gating | No clue on failed rescue | Same check: `clues published during check: none`. In `demo_004`, `[CLUE] Released C-0001 ... after LOCAL-SIM-CONF-0001` appears only after the confirmation | PASS |
+| A15 | Clue resolution | Existing landmark record retrieved | `demo_004`: `[MEMORY] Landmark L-0001 retrieved; first seen t=0.7s (revision 1)`; `CLUE_RESOLVED_TO_LANDMARK C-0001 {"landmark_id": "L-0001", ..., "clue_received_at": 61.212, "landmark_predates_clue": true}` | PASS |
+| A16 | Unknown landmark | Clue pending; robot explores | `test_fsm.py::test_clue_pending_landmark_explores_then_retries_on_landmark_update`, `test_resolver.py` PENDING_LANDMARK cases. Not reached live: the demo clue's landmark is always seen before the first rescue | PASS (unit) |
+| A17 | Ambiguity | No arbitrary silent selection | `evidence_ambiguous_phantom`: `[CLUE] C-0001 AMBIGUOUS: 2 plausible RED_TANK landmarks: ['L-0001', 'L-0002']` → `CLUE_AMBIGUOUS`; the clue was deferred and re-evaluated, never resolved to one of them. The second record was caused by the odometry fault, but the behaviour on two candidates is what A17 tests. Unit: `test_ambiguous_clue_is_not_silently_resolved` | PASS |
+| A18 | Revisit | Robot navigates to stored location | `demo_004`: `PROCESSING_CLUE -> REVISITING_LANDMARK: revisiting remembered RED_TANK`; `[NAV] REVISIT goal (3.34, 0.41) ref=C-0001`; `REVISITING_LANDMARK -> SEARCHING_CLUE_REGION: at clue search viewpoint`; summary `"revisit_reached": true` | PASS |
+| A19 | Blocked route | Replanning or safe failure | `scripts/obstacle_test.py full` after demo_005: a wall across the corridor at x=1.6. Nav2 ran recoveries (spin, costmap clear), then `failed to plan ... Aborting`; `result status=6 (ABORTED) after 32s; robot at (3.34, -0.47)` with no contact. Mission level (demo_002): `ROUTE_BLOCKED C-0001 {..., "reason": "Nav2 failed after retries on current costmap"}` then alternate viewpoints and `RETURNING_TO_BASE -> SAFE_STOP: cannot reach base` | PASS |
+| A20 | Survivor verification | Actual camera detection required | Confirmation is requested only after a fresh detection: `camera re-detected survivor during approach` or `fresh camera detection at approach pose`. Without one: `VERIFY_FAILED S-0002 survivor not re-detected after local search` (demo_003) → STALE, no rescue. The clue search itself never confirms anything. Unit: `test_verify_timeout_does_local_search_then_stale` | PASS |
+| A21 | Return to base | Robot navigates to base | `demo_004`: `RESOLVING_NEXT_TASK -> RETURNING_TO_BASE: all objectives complete (2 rescues)` → `RETURNING_TO_BASE -> MISSION_COMPLETE: returned to base`; summary `"returned_to_base": true, "final_distance_to_base_m": 0.24` | PASS |
+| A22 | Timeout | Return-to-base on timeout | demo_002 and demo_003: `EXPLORING -> RETURNING_TO_BASE: time budget reached at t=780s (reserving 120s to return)` (timeout 900 s, buffer 120 s); open clues marked `UNRESOLVED: mission returning: time budget reached` | PASS |
+| A23 | Reproducibility | Documented commands recreate the demo | demo_004, demo_005 and demo_006 were each launched in a fresh container with the command above; both completed runs reached MISSION_COMPLETE with 2 rescues. World layout and ML seed are fixed; Nav2/SLAM timing is not deterministic, so paths and timings differ between runs | PARTIAL |
+
+## Known gaps
+
+- The clue-led search did not find the second survivor in demo_004 or demo_005: in both, ordinary exploration found S-0002
+  first. Viewpoints around the tank are in the corridor and cannot see into room C. The clue-region focus
+  (b087082, 12c53cb) addresses this; demo_006 is the first run with it.
+- A16 is covered only by unit tests.
+- The rescue adapter is the local simulation (`LOCAL-SIM-CONF-*`, reasons prefixed `SIMULATED`). The organizer API is
+  not implemented (`OrganizerRescueAdapter` raises `NotImplementedError`).
