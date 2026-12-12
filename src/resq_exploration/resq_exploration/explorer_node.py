@@ -134,6 +134,11 @@ class ExplorerNode(Node):
         frontiers = find_frontiers(grid, ginfo, robot[:2], self.cfg, self.blacklist, self.now(), self.ml_penalty(robot))
         self.publish_markers(frontiers)
         if not frontiers:
+            if find_frontiers(grid, ginfo, robot[:2], self.cfg):
+                self.empty_checks = 0
+                self.get_logger().info("[EXPLORE] all frontiers on failed-goal cooldown; waiting",
+                                       throttle_duration_sec=10.0)
+                return
             self.empty_checks += 1
             if self.empty_checks >= self.empty_checks_to_finish and not self.complete_reported:
                 self.complete_reported = True

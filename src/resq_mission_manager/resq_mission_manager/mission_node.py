@@ -59,6 +59,9 @@ class MissionNode(Node):
         self.cli_resolve = self.create_client(ResolveClue, "/resq/resolve_clue")
         self.cli_status = self.create_client(UpdateRecordStatus, "/resq/memory/update_status")
         self.cli_save = self.create_client(Trigger, "/resq/memory/save")
+        self.cli_nav_active = self.create_client(Trigger, "/lifecycle_manager_navigation/is_active")
+        self.nav_active = False
+        self.nav_active_pending = False
         self.cli_clear = [self.create_client(ClearEntireCostmap, n) for n in (
             "/global_costmap/clear_entirely_global_costmap", "/local_costmap/clear_entirely_local_costmap")]
         self.pub_event = self.create_publisher(MissionEvent, "/resq/events", 50)
@@ -90,7 +93,9 @@ class MissionNode(Node):
     # ---------------- inputs ----------------
     def on_tick(self) -> None:
         if not self.started:
-            ready = self.nav.server_is_ready() and self.robot_xy() is not None and self.cli_explore.service_is_ready()
+            self.poll_nav_active()
+            ready = (self.nav_active and self.nav.server_is_ready() and self.robot_xy() is not None
+                     and self.cli_explore.service_is_ready())
             if ready:
                 self.started = True
                 self.get_logger().info("[MISSION] Exploration started (no prior map)")
@@ -101,6 +106,18 @@ class MissionNode(Node):
             return
         self.run(self.logic.tick(self.now(), self.xy()))
         self.pub_state.publish(String(data=self.logic.state.value))
+
+    def poll_nav_active(self) -> None:
+        # The action server is advertised before Nav2's lifecycle nodes are active;
+        # goals sent in that window are rejected.
+        if self.nav_active or self.nav_active_pending or not self.cli_nav_active.service_is_ready():
+            return
+        self.nav_active_pending = True
+
+        def done(fut):
+            self.nav_active_pending = False
+            self.nav_active = bool(fut.result() and fut.result().success)
+        self.cli_nav_active.call_async(Trigger.Request()).add_done_callback(done)
 
     def on_survivor(self, msg: SurvivorRecord) -> None:
         if not self.started:
