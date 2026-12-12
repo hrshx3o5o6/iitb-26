@@ -1,0 +1,78 @@
+import cv2
+import numpy as np
+
+from resq_perception.vision import (back_project, decode_yolo, detect_color_landmarks, hsv_classes_from_params,
+                                    robust_depth, yolo_input)
+
+
+def scene():
+    img = np.full((240, 320, 3), 200, dtype=np.uint8)
+    cv2.rectangle(img, (40, 60), (90, 180), (20, 20, 220), -1)     # red, tall (tank-like)
+    cv2.rectangle(img, (180, 120), (290, 180), (200, 60, 20), -1)  # blue, wide (container)
+    return img
+
+
+def test_detects_red_and_blue_with_bboxes():
+    dets = {d.label: d for d in detect_color_landmarks(scene())}
+    assert set(dets) == {"RED_TANK", "BLUE_CONTAINER"}
+    x, y, w, h = dets["RED_TANK"].bbox
+    assert abs(x - 40) <= 2 and abs(w - 51) <= 3 and abs(h - 121) <= 3
+    assert 0 < dets["RED_TANK"].confidence <= 1
+
+
+def test_red_hue_wraparound():
+    img = np.full((240, 320, 3), 200, dtype=np.uint8)
+    hsv_red_high = np.uint8([[[176, 230, 200]]])
+    bgr = cv2.cvtColor(hsv_red_high, cv2.COLOR_HSV2BGR)[0, 0].tolist()
+    cv2.rectangle(img, (40, 60), (90, 180), bgr, -1)
+    assert [d.label for d in detect_color_landmarks(img)] == ["RED_TANK"]
+
+
+def test_small_or_wrong_shape_rejected():
+    img = np.full((240, 320, 3), 200, dtype=np.uint8)
+    cv2.rectangle(img, (10, 10), (20, 20), (20, 20, 220), -1)     # too small
+    cv2.rectangle(img, (40, 100), (300, 120), (20, 20, 220), -1)  # red stripe, too wide for a tank
+    assert detect_color_landmarks(img) == []
+
+
+def test_params_roundtrip():
+    classes = hsv_classes_from_params({"RED_TANK": {"ranges": [[0, 120, 70, 10, 255, 255]], "min_area_px": 50}})
+    assert classes[0].ranges[0] == ((0, 120, 70), (10, 255, 255))
+    assert classes[0].min_area_px == 50
+
+
+def test_robust_depth_rejects_outliers_and_invalid():
+    d = np.full((100, 100), 3.0, dtype=np.float32)
+    d[40:60, 40:60] = 2.0
+    d[45, 45] = np.nan
+    d[50, 50] = 0.0
+    d[52, 52] = 50.0
+    depth, spread = robust_depth(d, (30, 30, 40, 40))
+    assert abs(depth - 2.0) < 1e-6 and spread < 0.01
+    assert robust_depth(np.full((100, 100), np.inf, np.float32), (0, 0, 50, 50)) is None
+
+
+def test_back_project_optical_frame():
+    K = [500.0, 0, 320.0, 0, 500.0, 240.0, 0, 0, 1]
+    assert back_project(320, 240, 2.0, K) == (0.0, 0.0, 2.0)
+    x, y, z = back_project(420, 140, 2.0, K)
+    assert (x, y, z) == (0.4, -0.4, 2.0)  # right of centre is +x, above centre is -y
+
+
+def test_decode_yolo_maps_back_to_image_and_nms():
+    img = np.zeros((240, 320, 3), np.uint8)
+    blob, scale, pad = yolo_input(img, 640)
+    assert blob.shape == (1, 3, 640, 640) and scale == 2.0 and pad == (0, 80)
+    out = np.zeros((1, 84, 3), np.float32)
+    # two overlapping person boxes (in letterboxed coords) and one low-score box
+    out[0, :4, 0] = [320, 320, 100, 200]
+    out[0, 4, 0] = 0.9
+    out[0, :4, 1] = [322, 322, 100, 200]
+    out[0, 4, 1] = 0.8
+    out[0, :4, 2] = [100, 200, 50, 50]
+    out[0, 4, 2] = 0.1
+    dets = decode_yolo(out, scale, pad, (320, 240), conf_threshold=0.45)
+    assert len(dets) == 1
+    x, y, w, h = dets[0].bbox
+    assert (x, y, w, h) == (135, 70, 50, 100)
+    assert dets[0].label == "PERSON" and abs(dets[0].confidence - 0.9) < 1e-6
