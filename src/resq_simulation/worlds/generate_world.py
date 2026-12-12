@@ -52,7 +52,7 @@ def cylinder(name, x, y, r, h, rgb):
 def world() -> str:
     parts = []
     for i, (x1, y1, x2, y2) in enumerate(WALLS):
-        length = math.hypot(x2 - x1, y2 - y1) + T
+        length = math.hypot(x2 - x1, y2 - y1)  # exact: door gaps stay as specified; corners overlap by T/2
         parts.append(box(f"wall_{i}", (x1 + x2) / 2, (y1 + y2) / 2, H / 2, length, T, H,
                          math.atan2(y2 - y1, x2 - x1), "0.75 0.75 0.72"))
     for name, x, y, sx, sy, sz, yaw in DEBRIS_BOXES:

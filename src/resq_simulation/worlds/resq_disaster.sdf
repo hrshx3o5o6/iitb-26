@@ -17,63 +17,63 @@
           <material><ambient>0.55 0.55 0.5 1</ambient><diffuse>0.55 0.55 0.5 1</diffuse></material></visual>
       </link></model>
     <model name='wall_0'><static>true</static><pose>5.5 -5.0 1.0 0 0 0.0</pose>
-      <link name='link'><collision name='c'><geometry><box><size>14.15 0.15 2.0</size></box></geometry></collision>
-        <visual name='v'><geometry><box><size>14.15 0.15 2.0</size></box></geometry>
+      <link name='link'><collision name='c'><geometry><box><size>14.0 0.15 2.0</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>14.0 0.15 2.0</size></box></geometry>
           <material><ambient>0.75 0.75 0.72 1</ambient><diffuse>0.75 0.75 0.72 1</diffuse></material></visual>
       </link></model>
     <model name='wall_1'><static>true</static><pose>5.5 5.0 1.0 0 0 0.0</pose>
-      <link name='link'><collision name='c'><geometry><box><size>14.15 0.15 2.0</size></box></geometry></collision>
-        <visual name='v'><geometry><box><size>14.15 0.15 2.0</size></box></geometry>
+      <link name='link'><collision name='c'><geometry><box><size>14.0 0.15 2.0</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>14.0 0.15 2.0</size></box></geometry>
           <material><ambient>0.75 0.75 0.72 1</ambient><diffuse>0.75 0.75 0.72 1</diffuse></material></visual>
       </link></model>
     <model name='wall_2'><static>true</static><pose>-1.5 0.0 1.0 0 0 1.5707963267948966</pose>
-      <link name='link'><collision name='c'><geometry><box><size>10.15 0.15 2.0</size></box></geometry></collision>
-        <visual name='v'><geometry><box><size>10.15 0.15 2.0</size></box></geometry>
+      <link name='link'><collision name='c'><geometry><box><size>10.0 0.15 2.0</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>10.0 0.15 2.0</size></box></geometry>
           <material><ambient>0.75 0.75 0.72 1</ambient><diffuse>0.75 0.75 0.72 1</diffuse></material></visual>
       </link></model>
     <model name='wall_3'><static>true</static><pose>12.5 0.0 1.0 0 0 1.5707963267948966</pose>
-      <link name='link'><collision name='c'><geometry><box><size>10.15 0.15 2.0</size></box></geometry></collision>
-        <visual name='v'><geometry><box><size>10.15 0.15 2.0</size></box></geometry>
+      <link name='link'><collision name='c'><geometry><box><size>10.0 0.15 2.0</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>10.0 0.15 2.0</size></box></geometry>
           <material><ambient>0.75 0.75 0.72 1</ambient><diffuse>0.75 0.75 0.72 1</diffuse></material></visual>
       </link></model>
     <model name='wall_4'><static>true</static><pose>0.5 1.0 1.0 0 0 0.0</pose>
-      <link name='link'><collision name='c'><geometry><box><size>4.15 0.15 2.0</size></box></geometry></collision>
-        <visual name='v'><geometry><box><size>4.15 0.15 2.0</size></box></geometry>
+      <link name='link'><collision name='c'><geometry><box><size>4.0 0.15 2.0</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>4.0 0.15 2.0</size></box></geometry>
           <material><ambient>0.75 0.75 0.72 1</ambient><diffuse>0.75 0.75 0.72 1</diffuse></material></visual>
       </link></model>
     <model name='wall_5'><static>true</static><pose>6.0 1.0 1.0 0 0 0.0</pose>
-      <link name='link'><collision name='c'><geometry><box><size>5.15 0.15 2.0</size></box></geometry></collision>
-        <visual name='v'><geometry><box><size>5.15 0.15 2.0</size></box></geometry>
+      <link name='link'><collision name='c'><geometry><box><size>5.0 0.15 2.0</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>5.0 0.15 2.0</size></box></geometry>
           <material><ambient>0.75 0.75 0.72 1</ambient><diffuse>0.75 0.75 0.72 1</diffuse></material></visual>
       </link></model>
     <model name='wall_6'><static>true</static><pose>11.0 1.0 1.0 0 0 0.0</pose>
-      <link name='link'><collision name='c'><geometry><box><size>3.15 0.15 2.0</size></box></geometry></collision>
-        <visual name='v'><geometry><box><size>3.15 0.15 2.0</size></box></geometry>
+      <link name='link'><collision name='c'><geometry><box><size>3.0 0.15 2.0</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>3.0 0.15 2.0</size></box></geometry>
           <material><ambient>0.75 0.75 0.72 1</ambient><diffuse>0.75 0.75 0.72 1</diffuse></material></visual>
       </link></model>
     <model name='wall_7'><static>true</static><pose>2.25 -1.0 1.0 0 0 0.0</pose>
-      <link name='link'><collision name='c'><geometry><box><size>7.65 0.15 2.0</size></box></geometry></collision>
-        <visual name='v'><geometry><box><size>7.65 0.15 2.0</size></box></geometry>
+      <link name='link'><collision name='c'><geometry><box><size>7.5 0.15 2.0</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>7.5 0.15 2.0</size></box></geometry>
           <material><ambient>0.75 0.75 0.72 1</ambient><diffuse>0.75 0.75 0.72 1</diffuse></material></visual>
       </link></model>
     <model name='wall_8'><static>true</static><pose>8.95 -1.0 1.0 0 0 0.0</pose>
-      <link name='link'><collision name='c'><geometry><box><size>4.25 0.15 2.0</size></box></geometry></collision>
-        <visual name='v'><geometry><box><size>4.25 0.15 2.0</size></box></geometry>
+      <link name='link'><collision name='c'><geometry><box><size>4.1 0.15 2.0</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>4.1 0.15 2.0</size></box></geometry>
           <material><ambient>0.75 0.75 0.72 1</ambient><diffuse>0.75 0.75 0.72 1</diffuse></material></visual>
       </link></model>
     <model name='wall_9'><static>true</static><pose>12.25 -1.0 1.0 0 0 0.0</pose>
-      <link name='link'><collision name='c'><geometry><box><size>0.65 0.15 2.0</size></box></geometry></collision>
-        <visual name='v'><geometry><box><size>0.65 0.15 2.0</size></box></geometry>
+      <link name='link'><collision name='c'><geometry><box><size>0.5 0.15 2.0</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>0.5 0.15 2.0</size></box></geometry>
           <material><ambient>0.75 0.75 0.72 1</ambient><diffuse>0.75 0.75 0.72 1</diffuse></material></visual>
       </link></model>
     <model name='wall_10'><static>true</static><pose>6.0 3.0 1.0 0 0 1.5707963267948966</pose>
-      <link name='link'><collision name='c'><geometry><box><size>4.15 0.15 2.0</size></box></geometry></collision>
-        <visual name='v'><geometry><box><size>4.15 0.15 2.0</size></box></geometry>
+      <link name='link'><collision name='c'><geometry><box><size>4.0 0.15 2.0</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>4.0 0.15 2.0</size></box></geometry>
           <material><ambient>0.75 0.75 0.72 1</ambient><diffuse>0.75 0.75 0.72 1</diffuse></material></visual>
       </link></model>
     <model name='wall_11'><static>true</static><pose>3.0 -3.0 1.0 0 0 1.5707963267948966</pose>
-      <link name='link'><collision name='c'><geometry><box><size>4.15 0.15 2.0</size></box></geometry></collision>
-        <visual name='v'><geometry><box><size>4.15 0.15 2.0</size></box></geometry>
+      <link name='link'><collision name='c'><geometry><box><size>4.0 0.15 2.0</size></box></geometry></collision>
+        <visual name='v'><geometry><box><size>4.0 0.15 2.0</size></box></geometry>
           <material><ambient>0.75 0.75 0.72 1</ambient><diffuse>0.75 0.75 0.72 1</diffuse></material></visual>
       </link></model>
     <model name='debris_a'><static>true</static><pose>-0.3 2.2 0.25 0 0 0.3</pose>

@@ -2,14 +2,24 @@
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematron="http://download.ros.org/schema/package_format3.xsd"?>
 <package format="3">
   <name>resq_bringup</name>
-  <version>0.0.0</version>
+  <version>0.1.0</version>
   <description>Top-level launch and parameter orchestration tying all nodes together. See spec Section 2.2.</description>
-  <maintainer email="todo@example.com">TODO: set maintainer</maintainer>
-  <license>TODO</license>
+  <maintainer email="kayalanubhav14@gmail.com">RESQ team</maintainer>
+  <license>Apache-2.0</license>
 
   <buildtool_depend>ament_cmake</buildtool_depend>
-
-  <!-- TODO: add real dependencies as this package is implemented -->
+  <exec_depend>resq_simulation</exec_depend>
+  <exec_depend>resq_semantic_memory</exec_depend>
+  <exec_depend>resq_perception</exec_depend>
+  <exec_depend>resq_ml_navigation</exec_depend>
+  <exec_depend>resq_rescue_adapter</exec_depend>
+  <exec_depend>resq_clue_resolver</exec_depend>
+  <exec_depend>resq_exploration</exec_depend>
+  <exec_depend>resq_mission_manager</exec_depend>
+  <exec_depend>slam_toolbox</exec_depend>
+  <exec_depend>nav2_bringup</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>rviz2</exec_depend>
 
   <export>
     <build_type>ament_cmake</build_type>

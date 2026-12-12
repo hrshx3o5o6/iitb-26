@@ -1,0 +1,81 @@
+# RESQ mission configuration (spec Section 13). Initial values, tuned for resq_disaster.sdf.
+/**:
+  ros__parameters:
+    use_sim_time: true
+    map_frame: map
+    base_frame: base_link
+
+mission_manager:
+  ros__parameters:
+    mission_timeout_sec: 900.0
+    return_buffer_sec: 120.0
+    base_x: 0.0
+    base_y: 0.0
+    base_yaw: 0.0
+    target_rescues: 2
+    approach_standoff_m: 0.75
+    assistance_radius_m: 1.2
+    max_nav_retries: 2
+    max_confirmation_attempts: 2
+    verify_timeout_sec: 8.0
+    max_local_searches: 1
+    landmark_retry_period_sec: 3.0
+
+frontier_explorer:
+  ros__parameters:
+    min_frontier_size: 8
+    clearance_m: 0.35
+    min_goal_distance_m: 0.6
+    information_gain_weight: 1.0
+    distance_weight: 0.5
+    min_goal_separation_m: 0.8
+    goal_blacklist_sec: 30.0
+    goal_timeout_sec: 90.0
+    empty_checks_to_finish: 8
+    ml_penalty_weight: 3.0
+    ml_max_age_sec: 2.0
+
+perception:
+  ros__parameters:
+    confidence_threshold: 0.45
+    inference_rate_hz: 2.0
+    landmark_min_confidence: 0.3
+    max_detection_range_m: 8.0
+    person_input_size: 640
+
+semantic_memory:
+  ros__parameters:
+    output_directory: runs
+    survivor_association_distance_m: 0.8
+    landmark_association_distance_m: 1.0
+    ambiguity_margin_m: 0.3
+    survivor_min_observations: 3
+    landmark_min_observations: 3
+    landmark_min_confidence: 0.65
+    stale_after_sec: 300.0
+    save_period_sec: 5.0
+
+rescue_adapter:
+  ros__parameters:
+    adapter: local_simulation
+    assistance_radius_m: 1.2
+    # Clues released in rescue order: TARGET,LANDMARK,RELATION,RADIUS_M
+    clues: ["SURVIVOR,RED_TANK,BESIDE,2.5"]
+
+clue_resolver:
+  ros__parameters:
+    landmark_types: ["RED_TANK", "BLUE_CONTAINER"]
+    default_near_radius_m: 2.5
+    default_beside_radius_m: 1.5
+    min_landmark_confidence: 0.75
+    ambiguity_distance_margin_m: 0.5
+    landmark_stale_after_sec: 1800.0
+    viewpoint_count: 8
+    viewpoint_standoff_m: 1.3
+    viewpoint_max_cost: 50
+    # Room rectangles from the world layout, used only for INSIDE: name,xmin,ymin,xmax,ymax
+    rooms: ["room_a,-1.5,1,6,5", "room_b,6,1,12.5,5", "room_c,3,-5,12.5,-1", "corridor,-1.5,-1,12.5,1"]
+
+traversability_classifier:
+  ros__parameters:
+    rate_hz: 2.0
