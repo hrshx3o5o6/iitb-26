@@ -35,7 +35,9 @@
   <xacro:macro name="wheel" params="side y">
     <link name="${side}_wheel">
       <visual><origin rpy="${pi/2} 0 0"/><geometry><cylinder radius="${wheel_r}" length="${wheel_w}"/></geometry><material name="dark"/></visual>
-      <collision><origin rpy="${pi/2} 0 0"/><geometry><cylinder radius="${wheel_r}" length="${wheel_w}"/></geometry></collision>
+      <!-- Sphere collision: cylinder-ground contacts landed on the inner rims, an effective track of
+           0.30 m instead of 0.34 m, so odometry under-reported every rotation by ~13%. -->
+      <collision><geometry><sphere radius="${wheel_r}"/></geometry></collision>
       <inertial><mass value="0.5"/>
         <inertia ixx="${0.5*(3*wheel_r*wheel_r+wheel_w*wheel_w)/12}" ixy="0" ixz="0"
                  iyy="${0.5*(3*wheel_r*wheel_r+wheel_w*wheel_w)/12}" iyz="0" izz="${0.5*wheel_r*wheel_r/2}"/></inertial>
