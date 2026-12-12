@@ -18,6 +18,7 @@ rosidl_generate_interfaces(${PROJECT_NAME}
   "srv/GetSemanticMemory.srv"
   "srv/ResolveClue.srv"
   "srv/ConfirmRescue.srv"
+  "srv/UpdateRecordStatus.srv"
   DEPENDENCIES builtin_interfaces std_msgs geometry_msgs
 )
 

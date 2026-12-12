@@ -1,8 +1,5 @@
 #!/usr/bin/env bash
-# colcon build wrapper (spec Section 14 build gates).
-#
-# NOT YET IMPLEMENTED -- scaffold only. Intentionally exits non-zero so
-# this is never silently treated as a working/passing step.
+# colcon build inside the container. Extra args are passed to colcon.
 set -euo pipefail
-echo "TODO: build.sh is not implemented yet. See docs/RESQ_End_to_End_Agent_Implementation_Spec.md" >&2
-exit 1
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+exec "$ROOT/scripts/dev.sh" bash -c 'source /opt/ros/jazzy/setup.bash && cd /ws && colcon build --symlink-install --event-handlers console_direct- "$@"' _ "$@"

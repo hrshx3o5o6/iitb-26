@@ -1,0 +1,71 @@
+{
+  "feature_schema_version": 1,
+  "model_version": "rf-v1-seed42",
+  "feature_names": [
+    "primary_min",
+    "primary_mean",
+    "primary_p10",
+    "primary_frac_close",
+    "primary_frac_invalid",
+    "side_a_min",
+    "side_a_mean",
+    "side_a_p10",
+    "side_a_frac_close",
+    "side_a_frac_invalid",
+    "side_b_min",
+    "side_b_mean",
+    "side_b_p10",
+    "side_b_frac_close",
+    "side_b_frac_invalid",
+    "action_FORWARD",
+    "action_TURN_LEFT",
+    "action_TURN_RIGHT"
+  ],
+  "classes": [
+    "SAFE",
+    "RESTRICTED",
+    "BLOCKED"
+  ],
+  "sectors_deg": [
+    [
+      "front",
+      -20.0,
+      20.0
+    ],
+    [
+      "front_left",
+      20.0,
+      60.0
+    ],
+    [
+      "front_right",
+      -60.0,
+      -20.0
+    ],
+    [
+      "left",
+      60.0,
+      120.0
+    ],
+    [
+      "right",
+      -120.0,
+      -60.0
+    ]
+  ],
+  "lidar": {
+    "samples": 360,
+    "angle_min": -3.141592653589793,
+    "range_min": 0.12,
+    "range_max": 10.0,
+    "noise_std": 0.01,
+    "dropout": 0.01
+  },
+  "labels": {
+    "robot_radius_m": 0.22,
+    "collision_margin_m": 0.05,
+    "restricted_margin_m": 0.25,
+    "primitive_length_m": 1.0
+  },
+  "sklearn_version": "1.4.1.post1"
+}

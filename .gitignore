@@ -16,6 +16,8 @@ src/resq_ml_navigation/data/*
 src/resq_ml_navigation/models/*
 !src/resq_ml_navigation/data/.gitkeep
 !src/resq_ml_navigation/models/.gitkeep
+!src/resq_ml_navigation/models/metrics.json
+!src/resq_ml_navigation/models/feature_schema.json
 
 # OS/editor cruft
 .DS_Store

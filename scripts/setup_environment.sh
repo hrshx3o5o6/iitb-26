@@ -1,8 +1,5 @@
 #!/usr/bin/env bash
-# Environment discovery + dependency installation (spec Section 3).
-#
-# NOT YET IMPLEMENTED -- scaffold only. Intentionally exits non-zero so
-# this is never silently treated as a working/passing step.
+# Build the ROS 2 Jazzy + Gazebo Harmonic + Nav2 + SLAM Toolbox image (docker/Dockerfile).
 set -euo pipefail
-echo "TODO: setup_environment.sh is not implemented yet. See docs/RESQ_End_to_End_Agent_Implementation_Spec.md" >&2
-exit 1
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+docker build -t "${RESQ_IMAGE:-resq:jazzy}" "$ROOT/docker"

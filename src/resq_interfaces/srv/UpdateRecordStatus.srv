@@ -1,0 +1,9 @@
+# Mission-manager -> memory status updates. RESCUED is refused here: it is
+# only ever set from a confirmed RescueConfirmation published by the adapter.
+string record_kind            # SURVIVOR | CLUE
+string record_id
+string status
+string detail
+---
+bool success
+string message

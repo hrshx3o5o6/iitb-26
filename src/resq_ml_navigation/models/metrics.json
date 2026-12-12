@@ -1,0 +1,93 @@
+{
+  "model_version": "rf-v1-seed42",
+  "split": "GroupShuffleSplit by simulated world id (no world appears in both sets)",
+  "n_train": 10800,
+  "n_val": 3600,
+  "train_worlds": 300,
+  "val_worlds": 100,
+  "class_counts": {
+    "SAFE": 6139,
+    "RESTRICTED": 2716,
+    "BLOCKED": 5545
+  },
+  "accuracy": 0.8872222222222222,
+  "macro_f1": 0.8540884060087771,
+  "confusion_matrix": {
+    "labels": [
+      "SAFE",
+      "RESTRICTED",
+      "BLOCKED"
+    ],
+    "matrix": [
+      [
+        1317,
+        65,
+        0
+      ],
+      [
+        227,
+        464,
+        20
+      ],
+      [
+        23,
+        71,
+        1413
+      ]
+    ]
+  },
+  "per_class": {
+    "SAFE": {
+      "precision": 0.8404594767070837,
+      "recall": 0.9529667149059334,
+      "f1-score": 0.8931841302136317,
+      "support": 1382.0
+    },
+    "RESTRICTED": {
+      "precision": 0.7733333333333333,
+      "recall": 0.6526019690576652,
+      "f1-score": 0.7078565980167811,
+      "support": 711.0
+    },
+    "BLOCKED": {
+      "precision": 0.9860432658757851,
+      "recall": 0.9376244193762442,
+      "f1-score": 0.9612244897959183,
+      "support": 1507.0
+    },
+    "accuracy": 0.8872222222222222,
+    "macro avg": {
+      "precision": 0.8666120253054007,
+      "recall": 0.8477310344466144,
+      "f1-score": 0.8540884060087771,
+      "support": 3600.0
+    },
+    "weighted avg": {
+      "precision": 0.8881450551344439,
+      "recall": 0.8872222222222222,
+      "f1-score": 0.8850643931298943,
+      "support": 3600.0
+    }
+  },
+  "feature_importances": {
+    "primary_min": 0.24741579491732732,
+    "primary_mean": 0.09252675252192279,
+    "primary_p10": 0.2917546595080635,
+    "primary_frac_close": 0.026551642507848118,
+    "primary_frac_invalid": 0.005348421558278029,
+    "side_a_min": 0.06649088647004565,
+    "side_a_mean": 0.02845820766337491,
+    "side_a_p10": 0.051776871442420325,
+    "side_a_frac_close": 0.011939897601502967,
+    "side_a_frac_invalid": 0.004620127707651324,
+    "side_b_min": 0.06702276397762365,
+    "side_b_mean": 0.029419818132553514,
+    "side_b_p10": 0.04382202930442826,
+    "side_b_frac_close": 0.020394751691188637,
+    "side_b_frac_invalid": 0.005638733983542657,
+    "action_FORWARD": 0.0027286372204120618,
+    "action_TURN_LEFT": 0.0022187460231964957,
+    "action_TURN_RIGHT": 0.0018712577686199863
+  },
+  "sklearn_version": "1.4.1.post1"
+}

@@ -1,8 +1,13 @@
 #!/usr/bin/env bash
-# Run all package unit tests (spec Section 16.1).
-#
-# NOT YET IMPLEMENTED -- scaffold only. Intentionally exits non-zero so
-# this is never silently treated as a working/passing step.
+# Run every package's ROS-free unit tests with pytest inside the container.
 set -euo pipefail
-echo "TODO: run_unit_tests.sh is not implemented yet. See docs/RESQ_End_to_End_Agent_Implementation_Spec.md" >&2
-exit 1
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+exec "$ROOT/scripts/dev.sh" bash -c '
+set -e
+status=0
+for pkg in /ws/src/resq_*/; do
+  [ -d "$pkg/test" ] || continue
+  echo "== $(basename "$pkg")"
+  (cd "$pkg" && python3 -m pytest -q -p no:cacheprovider test/) || status=1
+done
+exit $status'
