@@ -1,12 +1,9 @@
 """ResolveClue service: fetches landmark records from semantic memory, checks viewpoints on the live costmap."""
 import math
-import threading
 
 import rclpy
 from geometry_msgs.msg import PoseStamped
 from nav_msgs.msg import OccupancyGrid
-from rclpy.callback_groups import MutuallyExclusiveCallbackGroup, ReentrantCallbackGroup
-from rclpy.executors import MultiThreadedExecutor
 from rclpy.node import Node
 from tf2_ros import Buffer, TransformException, TransformListener
 
@@ -40,11 +37,12 @@ class ClueResolverNode(Node):
         self.costmap = None
         self.tf_buffer = Buffer()
         self.tf_listener = TransformListener(self.tf_buffer, self)
-        self.client_group = MutuallyExclusiveCallbackGroup()
-        self.memory = self.create_client(GetSemanticMemory, "/resq/memory/query", callback_group=self.client_group)
+        self.memory = self.create_client(GetSemanticMemory, "/resq/memory/query")
         self.pub_event = self.create_publisher(MissionEvent, "/resq/events", 20)
         self.create_subscription(OccupancyGrid, "/global_costmap/costmap", self.on_costmap, 1)
-        self.create_service(ResolveClue, "/resq/resolve_clue", self.on_resolve, callback_group=ReentrantCallbackGroup())
+        # Async callback on a single-threaded executor: awaiting the memory query yields to the
+        # executor instead of blocking a thread (a MultiThreadedExecutor here idled at ~55% CPU).
+        self.create_service(ResolveClue, "/resq/resolve_clue", self.on_resolve)
 
     @staticmethod
     def _room(spec):
@@ -65,30 +63,32 @@ class ClueResolverNode(Node):
         v = cm.data[row * cm.info.width + col]
         return 0 <= v < self.free_cost_max
 
-    def fetch_landmarks(self, landmark_type, timeout=3.0):
-        if not self.memory.wait_for_service(timeout_sec=timeout):
+    async def fetch_landmarks(self, landmark_type, timeout=3.0):
+        if not self.memory.service_is_ready():
             raise RuntimeError("semantic memory query service unavailable")
         req = GetSemanticMemory.Request(entity_kind="LANDMARK", type_filter=landmark_type)
-        done = threading.Event()
         future = self.memory.call_async(req)
-        future.add_done_callback(lambda _: done.set())
-        if not done.wait(timeout):
+        timer = self.create_timer(timeout, future.cancel)
+        try:
+            res = await future
+        finally:
+            self.destroy_timer(timer)
+        if res is None:
             raise RuntimeError("semantic memory query timed out")
-        res = future.result()
         views = [LandmarkView(lm.landmark_id, lm.landmark_type, lm.pose.pose.position.x, lm.pose.pose.position.y,
                               lm.confidence, lm.status, lm.first_seen.sec + lm.first_seen.nanosec * 1e-9,
                               lm.last_seen.sec + lm.last_seen.nanosec * 1e-9, lm.created_revision)
                  for lm in res.landmarks]
         return views, res.revision
 
-    def on_resolve(self, req, resp):
+    async def on_resolve(self, req, resp):
         c = req.clue
         clue = {"clue_id": c.clue_id, "source_survivor_id": c.source_survivor_id,
                 "target_entity_type": c.target_entity_type, "landmark_type": c.landmark_type,
                 "spatial_relation": c.spatial_relation, "search_radius_m": float(c.search_radius_m)}
         now = self.get_clock().now().nanoseconds * 1e-9
         try:
-            landmarks, revision = self.fetch_landmarks(c.landmark_type)
+            landmarks, revision = await self.fetch_landmarks(c.landmark_type)
         except RuntimeError as exc:
             resp.resolution_status, resp.reason = "PENDING_LANDMARK", str(exc)
             return resp
@@ -134,10 +134,8 @@ class ClueResolverNode(Node):
 def main():
     rclpy.init()
     node = ClueResolverNode()
-    executor = MultiThreadedExecutor(num_threads=3)
-    executor.add_node(node)
     try:
-        executor.spin()
+        rclpy.spin(node)
     except KeyboardInterrupt:
         pass
     finally:

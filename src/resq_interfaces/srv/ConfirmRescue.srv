@@ -1,5 +1,5 @@
 string survivor_id
-geometry_msgs/Point survivor_position   # map frame, perception-derived
+geometry_msgs/Point survivor_position   # map frame; informational, the adapter uses the semantic-memory pose
 ---
 bool confirmed
 string reason

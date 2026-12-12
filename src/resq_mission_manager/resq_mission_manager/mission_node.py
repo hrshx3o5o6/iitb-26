@@ -51,6 +51,7 @@ class MissionNode(Node):
         self.logic = MissionLogic(self.cfg)
         self.started = False
         self.goal_handle = None
+        self.active_client = None
         self.last_landmark_retry = -1e9
 
         self.tf_buffer = Buffer()
@@ -200,17 +201,24 @@ class MissionNode(Node):
             self.get_logger().error("[NAV] action server not ready")
             self.run(self.logic.on_nav_result(token, False, self.now(), self.xy()))
             return
+        self.active_client = client
         fut = client.send_goal_async(goal)
-        fut.add_done_callback(lambda f: self._on_goal_response(f, token))
+        fut.add_done_callback(lambda f: self._on_goal_response(f, token, client))
 
-    def _on_goal_response(self, fut, token) -> None:
+    def _on_goal_response(self, fut, token, client) -> None:
         handle = fut.result()
         if not handle.accepted:
             self.get_logger().warn("[NAV] goal rejected")
             self.run(self.logic.on_nav_result(token, False, self.now(), self.xy()))
             return
-        if token == self.logic.nav_token:
-            self.goal_handle = handle
+        if token != self.logic.nav_token:
+            # Superseded while in flight. A newer goal on the same server preempts it (cancelling there
+            # races Nav2's preemption and can abort the new goal); a stale goal on the other server
+            # (Spin vs NavigateToPose) would keep driving the base, so cancel that one.
+            if client is not self.active_client:
+                handle.cancel_goal_async()
+            return
+        self.goal_handle = handle
         handle.get_result_async().add_done_callback(lambda f: self._on_result(f, token))
 
     def _on_result(self, fut, token) -> None:

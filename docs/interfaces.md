@@ -30,7 +30,7 @@ detections are in the `map` frame unless stated otherwise.
 | `/resq/memory/update_status` | `UpdateRecordStatus` | memory | mission-driven survivor/clue status. **`RESCUED` is refused here.** |
 | `/resq/memory/save` | `std_srvs/Trigger` | memory | atomic JSON + map save |
 | `/resq/resolve_clue` | `ResolveClue` | resolver | status, candidate IDs, target, costmap-filtered viewpoints, memory revision, landmark first-seen time |
-| `/resq/confirm_rescue` | `ConfirmRescue` | adapter | robot pose from TF; survivor position from perception via memory |
+| `/resq/confirm_rescue` | `ConfirmRescue` | adapter | robot pose from TF; survivor position looked up in semantic memory by id (unknown id rejected; request `survivor_position` is informational only) |
 | `/resq/exploration/enable` | `std_srvs/SetBool` | explorer | mission pauses/resumes exploration |
 | `navigate_to_pose`, `spin` | Nav2 actions | Nav2 | all mission motion goes through Nav2; no direct `cmd_vel` |
 

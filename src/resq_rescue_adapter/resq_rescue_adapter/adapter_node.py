@@ -1,12 +1,15 @@
-"""ConfirmRescue service. Robot pose comes from TF, survivor pose from perception (via the caller)."""
+"""ConfirmRescue service. Robot pose comes from TF, survivor pose from semantic memory (perception-derived).
+
+The request's survivor_position is not trusted: a caller could otherwise pass the robot's own pose.
+"""
 import rclpy
 from rclpy.node import Node
 from tf2_ros import Buffer, TransformException, TransformListener
 
 from resq_interfaces.msg import RescueClue, RescueConfirmation
-from resq_interfaces.srv import ConfirmRescue
+from resq_interfaces.srv import ConfirmRescue, GetSemanticMemory
 
-from .adapter import ClueGate, make_adapter
+from .adapter import ClueGate, confirm_against_memory, make_adapter
 
 
 def parse_clues(entries):
@@ -34,11 +37,27 @@ class RescueAdapterNode(Node):
         self.tf_listener = TransformListener(self.tf_buffer, self)
         self.pub_conf = self.create_publisher(RescueConfirmation, "/resq/rescue_confirmations", 10)
         self.pub_clue = self.create_publisher(RescueClue, "/resq/clues", 10)
+        self.memory = self.create_client(GetSemanticMemory, "/resq/memory/query")
+        self.memory_timeout_sec = p("memory_timeout_sec", 3.0).value
         self.create_service(ConfirmRescue, "/resq/confirm_rescue", self.on_confirm)
         self.get_logger().warn(f"[RESCUE] adapter={self.adapter.name} (SIMULATED stand-in for the organizer "
                                f"interface), assistance radius {radius} m")
 
-    def on_confirm(self, req, resp):
+    async def stored_survivor_xy(self, survivor_id):
+        if not survivor_id or not self.memory.service_is_ready():
+            return None
+        future = self.memory.call_async(GetSemanticMemory.Request(entity_kind="SURVIVOR", id_filter=survivor_id))
+        timer = self.create_timer(self.memory_timeout_sec, future.cancel)
+        try:
+            res = await future
+        finally:
+            self.destroy_timer(timer)
+        if res is None or not res.survivors:
+            return None
+        pos = res.survivors[0].pose.pose.position
+        return pos.x, pos.y
+
+    async def on_confirm(self, req, resp):
         self.get_logger().info(f"[RESCUE] Confirmation requested for {req.survivor_id}")
         try:
             tf = self.tf_buffer.lookup_transform(self.map_frame, self.base_frame, rclpy.time.Time())
@@ -46,8 +65,8 @@ class RescueAdapterNode(Node):
         except TransformException as exc:
             resp.confirmed, resp.reason, resp.confirmation_id = False, f"robot pose unavailable: {exc}", ""
             return resp
-        result = self.adapter.request_confirmation(req.survivor_id, robot,
-                                                   (req.survivor_position.x, req.survivor_position.y))
+        stored = await self.stored_survivor_xy(req.survivor_id)
+        result = confirm_against_memory(self.adapter, req.survivor_id, robot, stored)
         msg = RescueConfirmation(adapter_name=result.adapter_name, survivor_id=result.survivor_id,
                                  confirmed=result.confirmed, confirmation_id=result.confirmation_id,
                                  reason=result.reason, robot_to_survivor_m=float(result.distance_m))

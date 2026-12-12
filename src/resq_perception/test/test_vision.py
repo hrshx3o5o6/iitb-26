@@ -85,3 +85,12 @@ def test_colour_blob_inside_person_box_is_suppressed():
     edge = Detection2D("RED_TANK", 0.9, (160, 60, 80, 80))  # only a quarter inside the person box
     assert suppress_inside_people([shirt, tank, edge], [person]) == [tank, edge]
     assert suppress_inside_people([shirt], []) == [shirt]
+
+
+def test_depth_spread_flags_box_straddling_person_and_wall():
+    d = np.full((100, 100), 2.0, np.float32)
+    d[:, 50:] = 5.0  # person edge in front of a wall 3 m behind
+    _, spread = robust_depth(d, (25, 25, 50, 50))
+    assert spread > 1.0
+    _, spread = robust_depth(np.full((100, 100), 2.0, np.float32), (25, 25, 50, 50))
+    assert spread < 1.0

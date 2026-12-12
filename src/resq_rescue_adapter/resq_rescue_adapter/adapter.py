@@ -69,6 +69,14 @@ class OrganizerRescueAdapter(RescueAdapter):
         raise NotImplementedError("Organizer rescue API not specified; see docs/interfaces.md")
 
 
+def confirm_against_memory(adapter: RescueAdapter, survivor_id: str, robot_xy: Tuple[float, float],
+                           stored_xy: Optional[Tuple[float, float]]) -> RescueConfirmation:
+    """Distance is checked against the semantic-memory position, never a caller-supplied one."""
+    if stored_xy is None:
+        return RescueConfirmation(False, survivor_id, "", "survivor not in semantic memory", math.nan, adapter.name)
+    return adapter.request_confirmation(survivor_id, robot_xy, stored_xy)
+
+
 class ClueGate:
     """Releases configured clues in rescue order, only for confirmed rescues."""
 

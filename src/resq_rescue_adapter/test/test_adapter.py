@@ -3,7 +3,7 @@ import math
 import pytest
 
 from resq_rescue_adapter.adapter import (ClueGate, LocalSimulationRescueAdapter, OrganizerRescueAdapter,
-                                         make_adapter)
+                                         confirm_against_memory, make_adapter)
 
 CLUES = [{"target_entity_type": "SURVIVOR", "landmark_type": "RED_TANK",
           "spatial_relation": "BESIDE", "search_radius_m": 2.0}]
@@ -66,3 +66,18 @@ def test_factory():
         make_adapter("bogus", 1.0)
     with pytest.raises(ValueError):
         LocalSimulationRescueAdapter(0)
+
+
+def test_unknown_survivor_is_rejected_and_releases_no_clue():
+    adapter = LocalSimulationRescueAdapter(1.2)
+    gate = ClueGate([{"target_entity_type": "SURVIVOR", "landmark_type": "RED_TANK",
+                      "spatial_relation": "BESIDE", "search_radius_m": 2.0}])
+    r = confirm_against_memory(adapter, "S-0099", (1.0, 1.0), None)
+    assert not r.confirmed and r.reason == "survivor not in semantic memory"
+    assert gate.on_confirmation(r) is None
+
+
+def test_distance_uses_stored_position():
+    adapter = LocalSimulationRescueAdapter(1.2)
+    assert not confirm_against_memory(adapter, "S-0001", (0.0, 0.0), (3.0, 0.0)).confirmed
+    assert confirm_against_memory(adapter, "S-0001", (2.2, 0.0), (3.0, 0.0)).confirmed
