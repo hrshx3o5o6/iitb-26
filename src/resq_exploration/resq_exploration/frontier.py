@@ -123,11 +123,15 @@ def find_frontiers(grid: np.ndarray, info: GridInfo, robot_xy: Tuple[float, floa
 
     ``direction_penalty(x, y)`` optionally returns (penalty, note) for a goal;
     used to fold in the ML traversability classifier as a soft preference.
-    ``focus`` = (x, y, radius) keeps only frontiers whose goal lies in that circle.
+    ``focus`` = (x, y, radius) clips every frontier to that circle before its goal is chosen,
+    so a long frontier that only partly enters the region still yields a goal inside it.
     """
     radius_cells = max(1, int(math.ceil(cfg.clearance_m / info.resolution)))
     frontiers = []
     for comp in cluster_cells(frontier_mask(grid, cfg)):
+        if focus is not None:
+            comp = [rc for rc in comp
+                    if math.hypot(*(a - b for a, b in zip(cell_to_world(info, *rc), focus[:2]))) <= focus[2]]
         if len(comp) < cfg.min_frontier_size:
             continue
         cr = sum(r for r, _ in comp) / len(comp)
@@ -140,8 +144,6 @@ def find_frontiers(grid: np.ndarray, info: GridInfo, robot_xy: Tuple[float, floa
         gx, gy = cell_to_world(info, *goal)
         dist = math.hypot(gx - robot_xy[0], gy - robot_xy[1])
         if dist < cfg.min_goal_distance_m:
-            continue
-        if focus is not None and math.hypot(gx - focus[0], gy - focus[1]) > focus[2]:
             continue
         if blacklist is not None and blacklist.blocked(gx, gy, now):
             continue

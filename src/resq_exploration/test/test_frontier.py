@@ -88,3 +88,14 @@ def test_focus_keeps_only_frontiers_inside_circle():
     inside = find_frontiers(g, INFO, robot_xy=(-1.5, 0.5), cfg=CFG, focus=(goal[0], goal[1], 0.3))
     assert [f.goal_xy for f in inside] == [goal]
     assert find_frontiers(g, INFO, robot_xy=(-1.5, 0.5), cfg=CFG, focus=(-1.5, 0.5, 0.5)) == []
+
+
+def test_focus_clips_long_frontier_to_region():
+    g = known_left_half()
+    full = find_frontiers(g, INFO, robot_xy=(-1.5, 0.5), cfg=CFG)[0]
+    ys = sorted(cell_to_world(INFO, r, c)[1] for r, c in full.cells)
+    centre = (full.goal_xy[0], ys[0] + 0.3)
+    clipped = find_frontiers(g, INFO, robot_xy=(-1.5, 0.5), cfg=CFG, focus=(centre[0], centre[1], 0.5))
+    assert len(clipped) == 1
+    gx, gy = clipped[0].goal_xy
+    assert abs(full.goal_xy[1] - centre[1]) > 0.5 and abs(gy - centre[1]) <= 0.5
