@@ -1,6 +1,29 @@
 # Troubleshooting
 
-**Status: empty — add entries as real issues are hit and resolved.**
+Every entry below was hit during development.
 
-Format per entry: symptom, root cause, fix, and which spec
-section/milestone it blocked.
+| Symptom | Cause | Fix |
+|---|---|---|
+| `libexec directory '/ws/install/<pkg>/lib/<pkg>' does not exist` | ament_python package without `setup.cfg`, so console scripts land in `bin/` | Each Python package has `setup.cfg` with `script_dir=$base/lib/<pkg>`. Rebuild with `rm -rf build install log && scripts/build.sh` |
+| `SyntaxError: unexpected character after line continuation` importing a `resq_*` package | Scaffold `__init__.py` files contained a literal `\n` | Fixed (files are empty) |
+| Mission immediately says `EXPLORATION_COMPLETE` | Goals sent before Nav2 lifecycle nodes were active were rejected and blacklisted | Mission waits for `/lifecycle_manager_navigation/is_active`; the explorer ignores blacklisted frontiers when deciding completion |
+| First approach goal "fails" in ~20 ms, bt_navigator logs "Client requested to cancel" | Explorer cancelled its goal while the mission's goal was preempting it, and the cancel hit the mission goal | Explorer drops its goal handle without cancelling when paused |
+| Survivor never verified at the approach pose | At 0.75 m the 0.36 m-high camera only sees legs, so YOLO doesn't fire | A detection made during the approach counts (`approach_started` < `last_seen`) |
+| `ParameterAlreadyDeclaredException` at node start | Same parameter declared twice | Declare once and reuse the value |
+| `TF camera_optical_frame->map at image stamp failed: extrapolation into the future` (occasional WARN) | Image stamp slightly newer than the latest `map→odom` | Expected under load; the detection is discarded, never guessed. Raise `perception.tf_timeout_sec` if frequent |
+| SLAM `Message Filter dropping message ... queue is full` | CPU contention in the 4 GB container | Harmless at low rates. Close other containers or give OrbStack more memory |
+| `gz sdf -k` reports `Unable to find uri[https://fuel...]` | The offline checker doesn't fetch Fuel models | Ignore. `gz sim` downloads them into `.cache/gz` (mounted by `scripts/dev.sh`) |
+| Perception logs `person model missing ... DISABLED` | `yolo11n.onnx` not exported | `scripts/fetch_person_model.sh` (host, needs `pip install ultralytics`) |
+| `traversability_rf.joblib` missing | Model artifact is gitignored | `scripts/dev.sh python3 src/resq_ml_navigation/training/train_model.py` (seeded, ~3 s; `launch_demo.sh` does this automatically) |
+| Memory node: `already has a mission record; refusing to reuse stale data` | Same `mission_id` launched twice | Use a new mission id or delete `runs/<id>` |
+| Leftover container after Ctrl-C | Named container still running | `docker rm -f resq_demo` |
+
+## Useful commands
+
+```bash
+docker exec -it resq_demo bash                                 # shell into a running mission
+ros2 topic echo /resq/mission_state                             # current FSM state
+ros2 topic echo /resq/events                                    # structured mission events
+ros2 service call /resq/memory/query resq_interfaces/srv/GetSemanticMemory "{entity_kind: ALL}"
+ros2 run tf2_tools view_frames                                   # TF tree PDF
+```
