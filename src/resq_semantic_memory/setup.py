@@ -1,28 +1,30 @@
 import os
 from glob import glob
+
 from setuptools import find_packages, setup
 
 package_name = "resq_semantic_memory"
 
+data_files = [
+    ("share/ament_index/resource_index/packages", ["resource/" + package_name]),
+    ("share/" + package_name, ["package.xml"]),
+]
+for folder in ['config']:
+    files = [f for f in glob(os.path.join(folder, "*")) if os.path.isfile(f)]
+    if files:
+        data_files.append((os.path.join("share", package_name, folder), files))
+
 setup(
     name=package_name,
-    version="0.0.0",
+    version="0.1.0",
     packages=find_packages(exclude=["test"]),
-    data_files=[
-        ("share/ament_index/resource_index/packages", ["resource/" + package_name]),
-        ("share/" + package_name, ["package.xml"]),
-    ],
+    data_files=data_files,
     install_requires=["setuptools"],
     zip_safe=True,
-    maintainer="TODO: set maintainer",
-    maintainer_email="todo@example.com",
-    description="Persistent semantic memory of landmarks, survivors, routes, and clues (JSON, atomic writes). See spec Section 7.",
-    license="TODO",
+    maintainer="RESQ team",
+    maintainer_email="kayalanubhav14@gmail.com",
+    description="Semantic memory of landmarks, survivors, routes and clues with atomic JSON persistence.",
+    license="Apache-2.0",
     tests_require=["pytest"],
-    entry_points={
-        "console_scripts": [
-            # TODO: not yet implemented -- scaffold only.
-            # "node_name = resq_semantic_memory.module:main",
-        ],
-    },
+    entry_points={"console_scripts": ['memory_node = resq_semantic_memory.memory_node:main']},
 )

@@ -2,18 +2,17 @@
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematron="http://download.ros.org/schema/package_format3.xsd"?>
 <package format="3">
   <name>resq_ml_navigation</name>
-  <version>0.0.0</version>
-  <description>Trained local-traversability classifier (Random Forest on LiDAR features) informing exploration direction. See spec Section 10.</description>
-  <maintainer email="todo@example.com">TODO: set maintainer</maintainer>
-  <license>TODO</license>
+  <version>0.1.0</version>
+  <description>Trained RandomForest LiDAR traversability classifier: data generation, training, runtime node.</description>
+  <maintainer email="kayalanubhav14@gmail.com">RESQ team</maintainer>
+  <license>Apache-2.0</license>
 
-  <!-- TODO: add real dependencies as this package is implemented
-       (e.g. rclpy, sensor_msgs, nav2_msgs, tf2_ros, cv_bridge,
-       resq_interfaces) -->
-
-  <test_depend>ament_copyright</test_depend>
-  <test_depend>ament_flake8</test_depend>
-  <test_depend>ament_pep257</test_depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>resq_interfaces</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>python3-sklearn</exec_depend>
+  <exec_depend>python3-joblib</exec_depend>
   <test_depend>python3-pytest</test_depend>
 
   <export>

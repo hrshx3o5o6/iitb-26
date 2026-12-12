@@ -2,18 +2,21 @@
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematron="http://download.ros.org/schema/package_format3.xsd"?>
 <package format="3">
   <name>resq_perception</name>
-  <version>0.0.0</version>
-  <description>Camera-based person detection (YOLO) and OpenCV landmark detection, with depth/range association. See spec Section 6.</description>
-  <maintainer email="todo@example.com">TODO: set maintainer</maintainer>
-  <license>TODO</license>
+  <version>0.1.0</version>
+  <description>Camera person (YOLO ONNX) and landmark (OpenCV HSV) detection with depth and TF to map.</description>
+  <maintainer email="kayalanubhav14@gmail.com">RESQ team</maintainer>
+  <license>Apache-2.0</license>
 
-  <!-- TODO: add real dependencies as this package is implemented
-       (e.g. rclpy, sensor_msgs, nav2_msgs, tf2_ros, cv_bridge,
-       resq_interfaces) -->
-
-  <test_depend>ament_copyright</test_depend>
-  <test_depend>ament_flake8</test_depend>
-  <test_depend>ament_pep257</test_depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
+  <exec_depend>tf2_geometry_msgs</exec_depend>
+  <exec_depend>cv_bridge</exec_depend>
+  <exec_depend>message_filters</exec_depend>
+  <exec_depend>resq_interfaces</exec_depend>
+  <exec_depend>python3-numpy</exec_depend>
+  <exec_depend>python3-opencv</exec_depend>
   <test_depend>python3-pytest</test_depend>
 
   <export>

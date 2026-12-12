@@ -2,18 +2,19 @@
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematron="http://download.ros.org/schema/package_format3.xsd"?>
 <package format="3">
   <name>resq_mission_manager</name>
-  <version>0.0.0</version>
-  <description>Mission finite-state machine coordinating exploration, rescue, and clue resolution. See spec Section 9.2.</description>
-  <maintainer email="todo@example.com">TODO: set maintainer</maintainer>
-  <license>TODO</license>
+  <version>0.1.0</version>
+  <description>Event-driven mission state machine coordinating exploration, rescue, clues and return.</description>
+  <maintainer email="kayalanubhav14@gmail.com">RESQ team</maintainer>
+  <license>Apache-2.0</license>
 
-  <!-- TODO: add real dependencies as this package is implemented
-       (e.g. rclpy, sensor_msgs, nav2_msgs, tf2_ros, cv_bridge,
-       resq_interfaces) -->
-
-  <test_depend>ament_copyright</test_depend>
-  <test_depend>ament_flake8</test_depend>
-  <test_depend>ament_pep257</test_depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>std_srvs</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>nav2_msgs</exec_depend>
+  <exec_depend>action_msgs</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
+  <exec_depend>resq_interfaces</exec_depend>
   <test_depend>python3-pytest</test_depend>
 
   <export>
