@@ -118,7 +118,7 @@ def resolve(clue: dict, landmarks: Sequence[LandmarkView], now: float, cfg: Reso
     ids = [lm.id for lm in distinct]
     if len(distinct) > 1:
         return Resolution(AMBIGUOUS, f"{len(distinct)} plausible {clue['landmark_type']} landmarks: {ids}; "
-                          "searching candidates in confidence order", ids,
+                          "not choosing one; collecting more observations while exploring", ids,
                           confidence=distinct[0].confidence / len(distinct),
                           memory_reference_revision=max(lm.created_revision for lm in distinct))
 
