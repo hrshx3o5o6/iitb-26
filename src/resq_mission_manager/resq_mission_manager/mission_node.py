@@ -46,7 +46,8 @@ class MissionNode(Node):
             max_local_searches=p("max_local_searches", 1).value,
             max_approach_cycles=p("max_approach_cycles", 2).value,
             clue_focus_margin_m=p("clue_focus_margin_m", 1.5).value,
-            clue_focus_timeout_sec=p("clue_focus_timeout_sec", 180.0).value)
+            clue_focus_timeout_sec=p("clue_focus_timeout_sec", 180.0).value,
+            service_reply_timeout_sec=p("service_reply_timeout_sec", 15.0).value)
         self.landmark_retry_sec = p("landmark_retry_period_sec", 3.0).value
         self.logic = MissionLogic(self.cfg)
         self.started = False

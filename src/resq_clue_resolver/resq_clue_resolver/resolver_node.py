@@ -4,6 +4,7 @@ import math
 import rclpy
 from geometry_msgs.msg import PoseStamped
 from nav_msgs.msg import OccupancyGrid
+from rclpy.callback_groups import MutuallyExclusiveCallbackGroup
 from rclpy.node import Node
 from tf2_ros import Buffer, TransformException, TransformListener
 
@@ -37,7 +38,10 @@ class ClueResolverNode(Node):
         self.costmap = None
         self.tf_buffer = Buffer()
         self.tf_listener = TransformListener(self.tf_buffer, self)
-        self.memory = self.create_client(GetSemanticMemory, "/resq/memory/query")
+        # The service callback holds the default group until it returns, so the memory reply and the
+        # timeout timer it awaits must live in another group or they never run (deadlock).
+        self.io_group = MutuallyExclusiveCallbackGroup()
+        self.memory = self.create_client(GetSemanticMemory, "/resq/memory/query", callback_group=self.io_group)
         self.pub_event = self.create_publisher(MissionEvent, "/resq/events", 20)
         self.create_subscription(OccupancyGrid, "/global_costmap/costmap", self.on_costmap, 1)
         # Async callback on a single-threaded executor: awaiting the memory query yields to the
@@ -68,7 +72,7 @@ class ClueResolverNode(Node):
             raise RuntimeError("semantic memory query service unavailable")
         req = GetSemanticMemory.Request(entity_kind="LANDMARK", type_filter=landmark_type)
         future = self.memory.call_async(req)
-        timer = self.create_timer(timeout, future.cancel)
+        timer = self.create_timer(timeout, future.cancel, callback_group=self.io_group)
         try:
             res = await future
         finally:

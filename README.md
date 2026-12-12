@@ -19,13 +19,24 @@ Status and evidence for each requirement are in [`docs/acceptance_matrix.md`](do
 scripts/setup_environment.sh   # build resq:jazzy (ROS 2 Jazzy, Gazebo Harmonic, Nav2, SLAM Toolbox), ~6 min
 scripts/fetch_person_model.sh  # host: export YOLO11n to ONNX (pip install ultralytics); AGPL-3.0 weights, gitignored
 scripts/build.sh               # colcon build inside the container
-scripts/run_unit_tests.sh      # 75 ROS-free unit tests, inside the container
+scripts/run_unit_tests.sh      # 89 ROS-free unit tests, inside the container
 scripts/launch_demo.sh demo    # full headless mission; trains the ML model first if missing
 scripts/collect_demo_evidence.sh demo   # audit runs/demo/ from its own records
 ```
 
 `scripts/dev.sh` opens a shell in the container (repo mounted at `/ws`). Gazebo
 Fuel models are cached in `.cache/gz`.
+
+Live checks against a running stack (inside the container, e.g. `docker exec resq_demo ...` after sourcing
+`/ws/install/setup.bash`):
+
+```bash
+python3 /ws/scripts/check_rescue_gating.py S-0001   # rescue gating: stored, spoofed and unknown-id requests
+python3 /ws/scripts/obstacle_test.py partial|full    # spawn a box on the route, send a Nav2 goal, report replanning
+python3 /ws/scripts/odom_slip_test.py                # sim-only launch: wheel odometry vs Gazebo ground truth
+```
+
+`docs/acceptance_matrix.md` lists every acceptance item with the run and log lines that show it.
 
 ## Layout
 

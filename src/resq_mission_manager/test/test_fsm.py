@@ -338,3 +338,30 @@ def test_verify_failure_allows_bounded_requeue():
     m.tick(13.0, (2.3, 0))
     assert m.state == State.EXPLORING
     assert m.on_survivor(survivor(last_seen=20.0), 20.0, ROBOT) == []  # cycles exhausted
+
+
+def test_confirmation_without_reply_counts_as_rejection_and_late_reply_is_ignored():
+    m = started(service_reply_timeout_sec=15.0)
+    m.on_survivor(survivor(), 1.0, ROBOT)
+    nav_ok(m, 2.0, robot=(2.3, 0.0))
+    m.on_survivor(survivor(last_seen=3.0), 3.0, (2.3, 0.0))
+    assert m.state == State.REQUESTING_RESCUE_CONFIRMATION
+    assert m.tick(10.0, (2.3, 0.0)) == []
+    acts = m.tick(19.0, (2.3, 0.0))
+    assert "no reply within 15s" in events(acts, "RESCUE_REJECTED")[0].data["detail"]
+    assert m.state == State.APPROACHING_SURVIVOR and m.rescued == []
+    assert events(m.on_confirmation("S-0001", True, "LOCAL-SIM-CONF-0001", "late", 20.0, ROBOT),
+                  "CONFIRMATION_IGNORED")
+    assert m.rescued == []
+
+
+def test_clue_resolution_without_reply_defers_clue():
+    m = started(service_reply_timeout_sec=15.0)
+    rescue(m, "S-0001", 1.0)
+    m.on_clue(clue(), 5.0)
+    assert m.state == State.PROCESSING_CLUE
+    acts = m.tick(21.0, ROBOT)
+    assert m.state == State.WAITING_FOR_LANDMARK
+    assert find(acts, "SET_CLUE_STATUS").data["status"] == "PENDING_LANDMARK"
+    assert "START_EXPLORATION" in kinds(acts)
+    assert m.on_clue_resolution(ready(), 22.0, ROBOT) == []

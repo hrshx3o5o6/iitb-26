@@ -67,6 +67,7 @@ class MissionConfig:
     max_approach_cycles: int = 2
     clue_focus_margin_m: float = 1.5
     clue_focus_timeout_sec: float = 180.0
+    service_reply_timeout_sec: float = 15.0
 
 
 def _d(a: XY, b: XY) -> float:
@@ -101,6 +102,7 @@ class MissionLogic:
         self.resolution: Optional[dict] = None
         self.search_goals: List[Tuple[float, float, float]] = []
         self.clue_focus: Optional[dict] = None
+        self.reply_deadline: Optional[float] = None
         self.exploration_complete = False
         self.return_reason = ""
         self.revisit_evidence: Dict[str, dict] = {}
@@ -153,6 +155,14 @@ class MissionLogic:
         if self.state != State.RETURNING_TO_BASE and now >= self.deadline():
             return self._return_to_base(f"time budget reached at t={now - self.start_time:.0f}s "
                                         f"(reserving {self.cfg.return_buffer_sec:.0f}s to return)", now)
+        if self.reply_deadline is not None and now > self.reply_deadline:
+            self.reply_deadline = None
+            why = f"no reply within {self.cfg.service_reply_timeout_sec:.0f}s"
+            if self.state == State.REQUESTING_RESCUE_CONFIRMATION and self.current:
+                return self.on_confirmation(self.current["id"], False, "", f"rescue adapter: {why}", now, robot_xy)
+            if self.state == State.PROCESSING_CLUE and self.active_clue:
+                return self.on_clue_resolution({"status": "PENDING_LANDMARK",
+                                                "reason": f"clue resolver: {why}; deferred"}, now, robot_xy)
         if self.state == State.VERIFYING_SURVIVOR and self.verify_deadline is not None and now > self.verify_deadline:
             self.verify_deadline = None
             return self._verification_failed(now, robot_xy)
@@ -251,6 +261,7 @@ class MissionLogic:
 
     def _request_confirmation(self, now: float, reason: str) -> List[Action]:
         self.verify_deadline = None
+        self.reply_deadline = now + self.cfg.service_reply_timeout_sec
         sid = self.current["id"]
         return (self._go(State.REQUESTING_RESCUE_CONFIRMATION, reason, now)
                 + [Action("SET_SURVIVOR_STATUS", {"id": sid, "status": "AWAITING_CONFIRMATION"}),
@@ -271,6 +282,7 @@ class MissionLogic:
                         now: float, robot_xy: XY) -> List[Action]:
         if self.state != State.REQUESTING_RESCUE_CONFIRMATION or not self.current or self.current["id"] != sid:
             return [self._event("CONFIRMATION_IGNORED", sid, f"unexpected in state {self.state.value}")]
+        self.reply_deadline = None
         if confirmed and confirmation_id:
             self.rescued.append(sid)
             acts = [self._event("RESCUE_CONFIRMED", sid, {"confirmation_id": confirmation_id, "reason": reason})]
@@ -299,6 +311,7 @@ class MissionLogic:
     def _process_next_clue(self, now: float) -> List[Action]:
         self.active_clue = self.clue_queue.pop(0)
         self.active_clue.setdefault("received_at", now)
+        self.reply_deadline = now + self.cfg.service_reply_timeout_sec
         return self._go(State.PROCESSING_CLUE, f"resolving clue {self.active_clue['clue_id']}", now) + \
             [Action("RESOLVE_CLUE", {"clue": self.active_clue})]
 
@@ -312,6 +325,7 @@ class MissionLogic:
     def on_clue_resolution(self, res: dict, now: float, robot_xy: XY) -> List[Action]:
         if self.state != State.PROCESSING_CLUE or not self.active_clue:
             return []
+        self.reply_deadline = None
         clue = self.active_clue
         cid, status = clue["clue_id"], res["status"]
         if status == "REGION_READY":

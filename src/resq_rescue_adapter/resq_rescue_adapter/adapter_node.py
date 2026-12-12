@@ -3,6 +3,7 @@
 The request's survivor_position is not trusted: a caller could otherwise pass the robot's own pose.
 """
 import rclpy
+from rclpy.callback_groups import MutuallyExclusiveCallbackGroup
 from rclpy.node import Node
 from tf2_ros import Buffer, TransformException, TransformListener
 
@@ -37,7 +38,10 @@ class RescueAdapterNode(Node):
         self.tf_listener = TransformListener(self.tf_buffer, self)
         self.pub_conf = self.create_publisher(RescueConfirmation, "/resq/rescue_confirmations", 10)
         self.pub_clue = self.create_publisher(RescueClue, "/resq/clues", 10)
-        self.memory = self.create_client(GetSemanticMemory, "/resq/memory/query")
+        # The service callback holds the default group until it returns, so the memory reply and the
+        # timeout timer it awaits must live in another group or they never run (deadlock).
+        self.io_group = MutuallyExclusiveCallbackGroup()
+        self.memory = self.create_client(GetSemanticMemory, "/resq/memory/query", callback_group=self.io_group)
         self.memory_timeout_sec = p("memory_timeout_sec", 3.0).value
         self.create_service(ConfirmRescue, "/resq/confirm_rescue", self.on_confirm)
         self.get_logger().warn(f"[RESCUE] adapter={self.adapter.name} (SIMULATED stand-in for the organizer "
@@ -47,7 +51,7 @@ class RescueAdapterNode(Node):
         if not survivor_id or not self.memory.service_is_ready():
             return None
         future = self.memory.call_async(GetSemanticMemory.Request(entity_kind="SURVIVOR", id_filter=survivor_id))
-        timer = self.create_timer(self.memory_timeout_sec, future.cancel)
+        timer = self.create_timer(self.memory_timeout_sec, future.cancel, callback_group=self.io_group)
         try:
             res = await future
         finally:
