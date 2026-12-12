@@ -94,15 +94,16 @@ class MissionNode(Node):
     def on_tick(self) -> None:
         if not self.started:
             self.poll_nav_active()
-            ready = (self.nav_active and self.nav.server_is_ready() and self.robot_xy() is not None
-                     and self.cli_explore.service_is_ready())
-            if ready:
+            missing = [name for name, ok in (("nav2_active", self.nav_active),
+                                             ("navigate_to_pose", self.nav.server_is_ready()),
+                                             ("map->base TF", self.robot_xy() is not None),
+                                             ("explorer", self.cli_explore.service_is_ready())) if not ok]
+            if not missing:
                 self.started = True
                 self.get_logger().info("[MISSION] Exploration started (no prior map)")
                 self.run(self.logic.start(self.now()))
             else:
-                self.get_logger().info("[MISSION] waiting for Nav2, map->base TF and explorer",
-                                       throttle_duration_sec=10.0)
+                self.get_logger().info(f"[MISSION] waiting for: {', '.join(missing)}", throttle_duration_sec=10.0)
             return
         self.run(self.logic.tick(self.now(), self.xy()))
         self.pub_state.publish(String(data=self.logic.state.value))
