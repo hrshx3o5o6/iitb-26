@@ -41,6 +41,8 @@ INTERRUPTIBLE = {State.EXPLORING, State.WAITING_FOR_LANDMARK, State.REVISITING_L
 APPROACH, REVISIT, SEARCH_SPIN, VERIFY_SPIN, RETURN = "APPROACH", "REVISIT", "SEARCH_SPIN", "VERIFY_SPIN", "RETURN"
 
 
+APPROACHABLE = ("LOCATED", "UNVERIFIED")
+
 @dataclass
 class Action:
     kind: str
@@ -108,6 +110,8 @@ class MissionLogic:
         return [Action("EVENT", {"type": "STATE_TRANSITION", "entity": "", "detail": f"{old.value} -> {new.value}: {reason}"})]
 
     def _navigate(self, x: float, y: float, yaw: float, purpose: str, ref: str = "") -> Action:
+        if ref != "retry":
+            self.nav_retries = 0
         self.nav_token += 1
         self.nav_purpose = purpose
         self.nav_goal = (x, y, yaw)
@@ -184,7 +188,8 @@ class MissionLogic:
             return []
         if self.current and sid == self.current["id"]:
             return self._update_current(rec, now, robot_xy)
-        if sid in self.exhausted or rec["status"] != "LOCATED":
+        if sid in self.exhausted or rec["status"] not in APPROACHABLE:
+            self.pending.pop(sid, None)
             return []
         new = sid not in self.pending
         self.pending[sid] = rec
@@ -214,7 +219,9 @@ class MissionLogic:
         self.confirm_attempts = 0
         self.local_searches = 0
         self.nav_retries = 0
-        acts = self._go(State.APPROACHING_SURVIVOR, f"survivor {sid} located by perception", now)
+        why = ("survivor {} located by perception" if self.current["status"] == "LOCATED"
+               else "investigating survivor candidate {} (single sighting)").format(sid)
+        acts = self._go(State.APPROACHING_SURVIVOR, why, now)
         acts.append(Action("SET_SURVIVOR_STATUS", {"id": sid, "status": "APPROACHING"}))
         return acts + self._approach_actions(robot_xy)
 
@@ -410,7 +417,9 @@ class MissionLogic:
         acts = [self._event("ROUTE_BLOCKED", cid,
                             {"x": x, "y": y, "radius_m": 0.5, "reason": "Nav2 failed after retries on current costmap"})]
         if not self.search_goals:
+            reached = (self.revisit_evidence.get(cid) or {}).get("revisit_reached", False)
             self.active_clue, self.resolution = None, None
-            acts.append(Action("SET_CLUE_STATUS", {"id": cid, "status": "UNRESOLVED",
-                                                   "reason": "every viewpoint around the landmark was unreachable"}))
+            reason = ("reached viewpoints showed no survivor; remaining viewpoints unreachable" if reached
+                      else "every viewpoint around the landmark was unreachable")
+            acts.append(Action("SET_CLUE_STATUS", {"id": cid, "status": "UNRESOLVED", "reason": reason}))
         return acts + self._next_task(now, robot_xy)

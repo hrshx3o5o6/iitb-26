@@ -60,10 +60,48 @@ def test_survivor_interrupts_exploration_and_approaches_standoff_pose():
     assert abs(nav["x"] - 2.3) < 1e-9 and abs(nav["y"]) < 1e-9
 
 
-def test_unverified_survivor_ignored():
+def test_single_sighting_candidate_is_investigated_not_rescued():
     m = started()
-    assert m.on_survivor(survivor(status="UNVERIFIED"), 1.0, ROBOT) == []
-    assert m.state == State.EXPLORING
+    acts = m.on_survivor(survivor(status="UNVERIFIED"), 1.0, ROBOT)
+    assert m.state == State.APPROACHING_SURVIVOR
+    assert "investigating survivor candidate" in events(acts, "STATE_TRANSITION")[0].data["detail"]
+    assert "REQUEST_CONFIRMATION" not in kinds(acts)
+    nav_ok(m, 5.0, robot=(2.3, 0.0))
+    assert m.state == State.VERIFYING_SURVIVOR
+
+
+def test_stale_update_drops_queued_survivor():
+    m = started()
+    m.on_survivor(survivor("S-0001"), 1.0, ROBOT)
+    m.on_survivor(survivor("S-0002", x=8.0), 2.0, ROBOT)
+    assert "S-0002" in m.pending
+    m.on_survivor(survivor("S-0002", x=8.0, status="STALE"), 3.0, ROBOT)
+    assert "S-0002" not in m.pending
+
+
+def test_retry_budget_resets_for_each_viewpoint():
+    m = started(max_nav_retries=1)
+    rescue(m, "S-0001", 1.0)
+    m.on_clue(clue(), 5.0)
+    m.on_clue_resolution(ready(), 6.0, ROBOT)
+    assert "CLEAR_COSTMAPS" in kinds(nav_ok(m, 10.0, ok=False))
+    nav_ok(m, 12.0)
+    acts = nav_ok(m, 14.0)
+    assert find(acts, "NAVIGATE").data["x"] == 7.0
+    acts = nav_ok(m, 16.0, ok=False)
+    assert "CLEAR_COSTMAPS" in kinds(acts) and not events(acts, "ROUTE_BLOCKED")
+
+
+def test_unresolved_reason_distinguishes_reached_viewpoints():
+    m = started(max_nav_retries=0)
+    rescue(m, "S-0001", 1.0)
+    m.on_clue(clue(), 5.0)
+    m.on_clue_resolution(ready(), 6.0, ROBOT)
+    nav_ok(m, 10.0)
+    nav_ok(m, 12.0)
+    acts = nav_ok(m, 14.0, ok=False)
+    status = find(acts, "SET_CLUE_STATUS").data
+    assert status["status"] == "UNRESOLVED" and status["reason"].startswith("reached viewpoints")
 
 
 def test_full_rescue_then_clue_led_revisit_and_second_rescue():

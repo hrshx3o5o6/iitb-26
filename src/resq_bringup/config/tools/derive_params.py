@@ -58,6 +58,9 @@ s = slam["slam_toolbox"]["ros__parameters"]
 s.update({"use_sim_time": True, "base_frame": "base_footprint", "odom_frame": "odom", "map_frame": "map",
           "scan_topic": "/scan", "mode": "mapping", "max_laser_range": 10.0, "map_update_interval": 2.0,
           "minimum_travel_distance": 0.2, "minimum_travel_heading": 0.2, "resolution": 0.05,
-          "enable_interactive_mode": False, "transform_timeout": 0.2})
+          "enable_interactive_mode": False, "transform_timeout": 0.2,
+          # The corridor is featureless along x and simulated odometry is near-perfect: a wrong loop
+          # closure shifted the map ~0.7 m mid-mission (demo_002) and blocked the corridor in the costmap.
+          "do_loop_closing": False})
 yaml.safe_dump(slam, open(os.path.join(OUT, "slam_params.yaml"), "w"), sort_keys=False)
 print("wrote nav2_params.yaml and slam_params.yaml")
