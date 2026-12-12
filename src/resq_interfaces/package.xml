@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematron="http://download.ros.org/schema/package_format3.xsd"?>
+<package format="3">
+  <name>resq_interfaces</name>
+  <version>0.0.0</version>
+  <description>Custom message/service/action definitions for the RESQ mission (SemanticDetection, SurvivorRecord, LandmarkRecord, RescueClue, MissionEvent, and related services). See docs/interfaces.md and spec Section 2.3.</description>
+  <maintainer email="todo@example.com">TODO: set maintainer</maintainer>
+  <license>TODO</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <!-- TODO: add real dependencies as this package is implemented -->
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

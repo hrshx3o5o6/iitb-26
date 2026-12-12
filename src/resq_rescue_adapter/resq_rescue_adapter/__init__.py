@@ -1,0 +1,1 @@
+"""Rescue confirmation adapter interface (local simulation + organizer placeholder). See spec Section 9.1.\n\nNot yet implemented -- scaffold only.\n"""\n

@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematron="http://download.ros.org/schema/package_format3.xsd"?>
+<package format="3">
+  <name>resq_exploration</name>
+  <version>0.0.0</version>
+  <description>Frontier-based exploration: selects Nav2 goals from the occupancy grid. See spec Section 5.2.</description>
+  <maintainer email="todo@example.com">TODO: set maintainer</maintainer>
+  <license>TODO</license>
+
+  <!-- TODO: add real dependencies as this package is implemented
+       (e.g. rclpy, sensor_msgs, nav2_msgs, tf2_ros, cv_bridge,
+       resq_interfaces) -->
+
+  <test_depend>ament_copyright</test_depend>
+  <test_depend>ament_flake8</test_depend>
+  <test_depend>ament_pep257</test_depend>
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

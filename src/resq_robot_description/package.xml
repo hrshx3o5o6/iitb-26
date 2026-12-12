@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematron="http://download.ros.org/schema/package_format3.xsd"?>
+<package format="3">
+  <name>resq_robot_description</name>
+  <version>0.0.0</version>
+  <description>URDF/Xacro robot model (differential drive, LiDAR, camera) and robot_state_publisher config. See spec Section 4.1.</description>
+  <maintainer email="todo@example.com">TODO: set maintainer</maintainer>
+  <license>TODO</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <!-- TODO: add real dependencies as this package is implemented -->
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

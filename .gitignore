@@ -1,0 +1,23 @@
+# Build/runtime artifacts
+build/
+install/
+log/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+
+# Mission run outputs (large, regenerable, not source)
+runs/*
+!runs/.gitkeep
+
+# ML artifacts (regenerate via training scripts, don't commit large binaries by default)
+src/resq_ml_navigation/data/*
+src/resq_ml_navigation/models/*
+!src/resq_ml_navigation/data/.gitkeep
+!src/resq_ml_navigation/models/.gitkeep
+
+# OS/editor cruft
+.DS_Store
+.vscode/
+*.swp

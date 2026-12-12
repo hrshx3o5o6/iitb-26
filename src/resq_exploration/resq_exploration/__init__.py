@@ -1,0 +1,1 @@
+"""Frontier-based exploration: selects Nav2 goals from the occupancy grid. See spec Section 5.2.\n\nNot yet implemented -- scaffold only.\n"""\n

@@ -1,0 +1,1 @@
+"""Mission finite-state machine coordinating exploration, rescue, and clue resolution. See spec Section 9.2.\n\nNot yet implemented -- scaffold only.\n"""\n
