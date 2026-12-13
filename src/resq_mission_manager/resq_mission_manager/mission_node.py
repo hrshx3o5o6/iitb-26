@@ -53,6 +53,7 @@ class MissionNode(Node):
         self.started = False
         self.goal_handle = None
         self.active_client = None
+        self.cancelled_upto = 0  # goals with token <= this were cancelled by the mission (e.g. abort)
         self.last_landmark_retry = -1e9
 
         self.tf_buffer = Buffer()
@@ -176,6 +177,11 @@ class MissionNode(Node):
         self.cli_explore.call_async(SetBool.Request(data=False))
 
     def do_cancel_navigation(self, _) -> None:
+        # Also covers a goal whose acceptance is still in flight: it is cancelled when it arrives.
+        self.cancelled_upto = self.logic.nav_token
+        self._cancel_handle()
+
+    def _cancel_handle(self) -> None:
         if self.goal_handle is not None:
             self.goal_handle.cancel_goal_async()
             self.goal_handle = None
@@ -186,7 +192,12 @@ class MissionNode(Node):
                 c.call_async(ClearEntireCostmap.Request())
 
     def do_navigate(self, d) -> None:
-        self.do_cancel_navigation(None)
+        if not all(math.isfinite(v) for v in (d["x"], d["y"], d["yaw"])):
+            self.get_logger().error(f"[NAV] {d['purpose']} goal not finite ({d['x']}, {d['y']}): robot pose "
+                                    "unavailable; reporting failure instead of sending it")
+            self.run(self.logic.on_nav_result(d["token"], False, self.now(), self.xy()))
+            return
+        self._cancel_handle()
         goal = NavigateToPose.Goal()
         goal.pose = PoseStamped()
         goal.pose.header.frame_id = self.map_frame
@@ -197,7 +208,7 @@ class MissionNode(Node):
         self._send(self.nav, goal, d["token"])
 
     def do_spin(self, d) -> None:
-        self.do_cancel_navigation(None)
+        self._cancel_handle()
         goal = Spin.Goal(target_yaw=float(d["angle"]), time_allowance=Duration(sec=60))
         self.get_logger().info(f"[NAV] {d['purpose']}: rotating in place to look for survivors")
         self._send(self.spin_client, goal, d["token"])
@@ -217,11 +228,13 @@ class MissionNode(Node):
             self.get_logger().warn("[NAV] goal rejected")
             self.run(self.logic.on_nav_result(token, False, self.now(), self.xy()))
             return
-        if token != self.logic.nav_token:
+        dead = token <= self.cancelled_upto
+        if token != self.logic.nav_token or dead:
             # Superseded while in flight. A newer goal on the same server preempts it (cancelling there
             # races Nav2's preemption and can abort the new goal); a stale goal on the other server
-            # (Spin vs NavigateToPose) would keep driving the base, so cancel that one.
-            if client is not self.active_client:
+            # (Spin vs NavigateToPose), or the current goal after the mission cancelled navigation,
+            # would keep driving the base, so cancel those.
+            if client is not self.active_client or (dead and token == self.logic.nav_token):
                 handle.cancel_goal_async()
             return
         self.goal_handle = handle

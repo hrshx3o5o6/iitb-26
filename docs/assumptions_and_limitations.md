@@ -14,9 +14,15 @@
 
 ## Engineering approximations
 
-- **Survivor position** is the depth-camera point at the centre of the YOLO box
-  (IQR-filtered median over the inner 50 % of the box). That is the person's
-  front surface, not their centre, which biases it ~0.1–0.2 m toward the robot.
+- **Survivor position** is the depth-camera point at the centre of the YOLO box:
+  the median of the nearest depth cluster (within 0.35 m of the 10th percentile)
+  in the inner 50 % of the box. That is the person's front surface, not their
+  centre, which biases it ~0.1–0.2 m toward the robot.
+- **Partly hidden people are discarded, not located.** If the nearest cluster
+  covers under 30 % of the sampled pixels, depth cannot tell a person's edge in
+  front of a wall from an object in front of a person, so no position is
+  published. A survivor mostly behind rubble is found only once more of them is
+  visible.
 - **Landmark position** is likewise a surface point, not the object centre.
 - **Landmark detection** is HSV colour segmentation with area, aspect and fill
   filters. It assumes the fixed baseline lighting and distinct red/blue

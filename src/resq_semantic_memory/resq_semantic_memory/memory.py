@@ -346,19 +346,7 @@ class SemanticMemory:
         }
 
     def save_atomic(self, path: str) -> None:
-        directory = os.path.dirname(os.path.abspath(path))
-        os.makedirs(directory, exist_ok=True)
-        fd, tmp = tempfile.mkstemp(prefix=".semantic_memory.", suffix=".tmp", dir=directory)
-        try:
-            with os.fdopen(fd, "w") as fh:
-                json.dump(self.to_dict(), fh, indent=2)
-                fh.flush()
-                os.fsync(fh.fileno())
-            os.replace(tmp, path)
-        except BaseException:
-            if os.path.exists(tmp):
-                os.unlink(tmp)
-            raise
+        write_atomic(path, json.dumps(self.to_dict(), indent=2).encode())
 
     @classmethod
     def load(cls, path: str, config: Optional[MemoryConfig] = None) -> "SemanticMemory":
@@ -378,3 +366,20 @@ class SemanticMemory:
             setattr(mem, key, data[key])
         mem.artifacts = data.get("artifacts", {})
         return mem
+
+
+def write_atomic(path: str, data: bytes) -> None:
+    """Write via a temp file in the same directory, fsync, then rename: readers see old or new, never partial."""
+    directory = os.path.dirname(os.path.abspath(path))
+    os.makedirs(directory, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(prefix=f".{os.path.basename(path)}.", suffix=".tmp", dir=directory)
+    try:
+        with os.fdopen(fd, "wb") as fh:
+            fh.write(data)
+            fh.flush()
+            os.fsync(fh.fileno())
+        os.replace(tmp, path)
+    except BaseException:
+        if os.path.exists(tmp):
+            os.unlink(tmp)
+        raise

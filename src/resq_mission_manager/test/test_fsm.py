@@ -382,3 +382,25 @@ def test_survivor_seen_while_returning_on_time_budget_is_ignored():
     assert m.state == State.RETURNING_TO_BASE
     assert m.on_survivor(survivor("S-0002"), 82.0, ROBOT) == []
     assert m.state == State.RETURNING_TO_BASE
+
+
+def test_confirmation_arriving_after_time_budget_return_is_recorded():
+    m = started(mission_timeout_sec=100.0, return_buffer_sec=20.0)
+    m.on_survivor(survivor(), 70.0, ROBOT)
+    nav_ok(m, 72.0, robot=(2.3, 0.0))
+    m.on_survivor(survivor(last_seen=73.0), 73.0, (2.3, 0.0))
+    assert m.state == State.REQUESTING_RESCUE_CONFIRMATION
+    m.tick(81.0, (2.3, 0.0))
+    assert m.state == State.RETURNING_TO_BASE
+    acts = m.on_confirmation("S-0001", True, "LOCAL-SIM-CONF-0001", "ok", 82.0, (2.3, 0.0))
+    assert events(acts, "RESCUE_CONFIRMED") and m.rescued == ["S-0001"]
+    assert m.state == State.RETURNING_TO_BASE
+    assert events(m.on_confirmation("S-0001", True, "LOCAL-SIM-CONF-0001", "dup", 83.0, ROBOT), "CONFIRMATION_IGNORED")
+    assert m.rescued == ["S-0001"]
+
+
+def test_unrequested_confirmation_while_returning_is_ignored():
+    m = started(mission_timeout_sec=100.0, return_buffer_sec=20.0)
+    m.tick(81.0, ROBOT)
+    assert events(m.on_confirmation("S-0009", True, "X", "ok", 82.0, ROBOT), "CONFIRMATION_IGNORED")
+    assert m.rescued == []

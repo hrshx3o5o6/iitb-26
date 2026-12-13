@@ -19,7 +19,7 @@ from resq_interfaces.msg import (LandmarkRecord as LandmarkMsg, MissionEvent, Re
                                  SemanticDetection, SurvivorRecord as SurvivorMsg)
 from resq_interfaces.srv import GetSemanticMemory, UpdateRecordStatus
 
-from .memory import RESCUED, MemoryConfig, Observation, Pose2D, SemanticMemory, StatusTransitionError
+from .memory import RESCUED, MemoryConfig, Observation, Pose2D, SemanticMemory, StatusTransitionError, write_atomic
 
 EVENT_SOURCE = "semantic_memory"  # MissionEvent.header.frame_id carries the publishing node name
 LANDMARK_COLORS = {"RED_TANK": (0.0, 0.8, 1.0), "BLUE_CONTAINER": (0.0, 0.4, 1.0)}
@@ -278,16 +278,11 @@ def save_map(msg: OccupancyGrid, pgm_path: str, yaml_path: str) -> None:
     img[(grid >= 0) & (grid <= 25)] = 254
     img[grid >= 65] = 0
     img = np.flipud(img)
-    tmp = pgm_path + ".tmp"
-    with open(tmp, "wb") as fh:
-        fh.write(f"P5\n{info.width} {info.height}\n255\n".encode())
-        fh.write(img.tobytes())
-    os.replace(tmp, pgm_path)
+    write_atomic(pgm_path, f"P5\n{info.width} {info.height}\n255\n".encode() + img.tobytes())
     o = info.origin.position
-    with open(yaml_path + ".tmp", "w") as fh:
-        fh.write(f"image: {os.path.basename(pgm_path)}\nmode: trinary\nresolution: {info.resolution}\n"
-                 f"origin: [{o.x}, {o.y}, 0.0]\nnegate: 0\noccupied_thresh: 0.65\nfree_thresh: 0.25\n")
-    os.replace(yaml_path + ".tmp", yaml_path)
+    write_atomic(yaml_path, (f"image: {os.path.basename(pgm_path)}\nmode: trinary\nresolution: {info.resolution}\n"
+                             f"origin: [{o.x}, {o.y}, 0.0]\nnegate: 0\noccupied_thresh: 0.65\n"
+                             f"free_thresh: 0.25\n").encode())
 
 
 def main():

@@ -5,7 +5,7 @@ import pytest
 
 from resq_semantic_memory.memory import (CONFIRMED, LOCATED, RESCUED, STALE, TENTATIVE, UNVERIFIED,
                                          MemoryConfig, Observation, Pose2D, SemanticMemory,
-                                         StatusTransitionError)
+                                         StatusTransitionError, write_atomic)
 
 
 def person(x, y, t, conf=0.9):
@@ -143,3 +143,11 @@ def test_stale_survivor_seen_again_becomes_unverified(mem):
     mem.mark_stale(200.0)
     r = mem.associate_survivor(person(1.1, 1.0, 210.0))
     assert r.record.status == UNVERIFIED and r.record.observation_count == 2
+
+
+def test_write_atomic_replaces_and_leaves_no_temp(tmp_path):
+    target = tmp_path / "map.yaml"
+    target.write_text("old")
+    write_atomic(str(target), b"new")
+    assert target.read_bytes() == b"new"
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["map.yaml"]

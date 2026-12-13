@@ -103,6 +103,7 @@ class MissionLogic:
         self.search_goals: List[Tuple[float, float, float]] = []
         self.clue_focus: Optional[dict] = None
         self.reply_deadline: Optional[float] = None
+        self.awaiting_confirmation: Optional[str] = None
         self.exploration_complete = False
         self.return_reason = ""
         self.return_interruptible = False
@@ -160,6 +161,7 @@ class MissionLogic:
             self.reply_deadline = None
             why = f"no reply within {self.cfg.service_reply_timeout_sec:.0f}s"
             if self.state == State.REQUESTING_RESCUE_CONFIRMATION and self.current:
+                self.awaiting_confirmation = None  # a late reply is superseded by the retry
                 return self.on_confirmation(self.current["id"], False, "", f"rescue adapter: {why}", now, robot_xy)
             if self.state == State.PROCESSING_CLUE and self.active_clue:
                 return self.on_clue_resolution({"status": "PENDING_LANDMARK",
@@ -267,6 +269,7 @@ class MissionLogic:
         self.verify_deadline = None
         self.reply_deadline = now + self.cfg.service_reply_timeout_sec
         sid = self.current["id"]
+        self.awaiting_confirmation = sid
         return (self._go(State.REQUESTING_RESCUE_CONFIRMATION, reason, now)
                 + [Action("SET_SURVIVOR_STATUS", {"id": sid, "status": "AWAITING_CONFIRMATION"}),
                    Action("REQUEST_CONFIRMATION", {"id": sid, "x": self.current["x"], "y": self.current["y"]})])
@@ -284,9 +287,18 @@ class MissionLogic:
 
     def on_confirmation(self, sid: str, confirmed: bool, confirmation_id: str, reason: str,
                         now: float, robot_xy: XY) -> List[Action]:
+        if (self.state == State.RETURNING_TO_BASE and confirmed and confirmation_id
+                and sid == self.awaiting_confirmation):
+            # Requested before the time budget forced the return: the adapter did confirm it.
+            self.awaiting_confirmation = None
+            self.rescued.append(sid)
+            self.current = None
+            return [self._event("RESCUE_CONFIRMED", sid, {"confirmation_id": confirmation_id, "reason": reason,
+                                                          "note": "reply arrived after return to base began"})]
         if self.state != State.REQUESTING_RESCUE_CONFIRMATION or not self.current or self.current["id"] != sid:
             return [self._event("CONFIRMATION_IGNORED", sid, f"unexpected in state {self.state.value}")]
         self.reply_deadline = None
+        self.awaiting_confirmation = None
         if confirmed and confirmation_id:
             self.rescued.append(sid)
             acts = [self._event("RESCUE_CONFIRMED", sid, {"confirmation_id": confirmation_id, "reason": reason})]

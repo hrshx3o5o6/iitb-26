@@ -68,13 +68,13 @@ class RescueAdapterNode(Node):
 
     async def on_confirm(self, req, resp):
         self.get_logger().info(f"[RESCUE] Confirmation requested for {req.survivor_id}")
-        try:
+        stored, why = await self.stored_survivor_xy(req.survivor_id)
+        try:  # after the memory query, so the distance uses the robot's pose at decision time
             tf = self.tf_buffer.lookup_transform(self.map_frame, self.base_frame, rclpy.time.Time())
             robot = (tf.transform.translation.x, tf.transform.translation.y)
         except TransformException as exc:
             resp.confirmed, resp.reason, resp.confirmation_id = False, f"robot pose unavailable: {exc}", ""
             return resp
-        stored, why = await self.stored_survivor_xy(req.survivor_id)
         result = confirm_against_memory(self.adapter, req.survivor_id, robot, stored, why)
         msg = RescueConfirmation(adapter_name=result.adapter_name, survivor_id=result.survivor_id,
                                  confirmed=result.confirmed, confirmation_id=result.confirmation_id,
