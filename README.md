@@ -38,6 +38,22 @@ python3 /ws/scripts/odom_slip_test.py                # sim-only launch: wheel od
 
 `docs/acceptance_matrix.md` lists every acceptance item with the run and log lines that show it.
 
+## Mission replay viewer (React + TypeScript)
+
+`viewer/` replays a finished mission on the map the robot built: the path, detections, clue region and rescues
+over time, the state timeline, the event log, and checks computed from the run's own records. Hollow dashed
+markers are the true positions from the world file, for comparison only; the robot never reads them.
+
+```bash
+python3 scripts/export_replay.py runs/<id>        # host, needs numpy + Pillow; writes viewer/public/runs/<id>.json
+cd viewer && npm install && npm run dev           # open the printed URL, pick the run (or #<id> in the URL)
+npm test                                          # viewer unit tests (vitest)
+npm run build                                     # static site in viewer/dist/, works from any path
+```
+
+The committed evidence runs (`docs/evidence/`) are already exported. "Open replay.json" loads an exported file
+without rebuilding.
+
 ## Layout
 
 | Path | What |
@@ -54,6 +70,7 @@ python3 /ws/scripts/odom_slip_test.py                # sim-only launch: wheel od
 | `src/resq_rescue_adapter` | confirmation boundary + clue gate |
 | `src/resq_mission_manager` | event-driven mission FSM |
 | `src/resq_ml_navigation` | LiDAR traversability RandomForest: data generation, training, runtime node |
+| `viewer/` | React + TypeScript mission replay viewer; data from `scripts/export_replay.py` |
 | `docs/` | environment report, architecture, interfaces, assumptions, acceptance matrix, demo script, troubleshooting |
 | `runs/` | per-mission outputs (gitignored) |
 
