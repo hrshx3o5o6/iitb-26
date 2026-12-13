@@ -48,18 +48,23 @@ class RescueAdapterNode(Node):
                                f"interface), assistance radius {radius} m")
 
     async def stored_survivor_xy(self, survivor_id):
-        if not survivor_id or not self.memory.service_is_ready():
-            return None
+        """(x, y) from semantic memory, or (None, reason)."""
+        if not survivor_id:
+            return None, "empty survivor_id"  # an empty id_filter would match every record
+        if not self.memory.service_is_ready():
+            return None, "semantic memory query service unavailable"
         future = self.memory.call_async(GetSemanticMemory.Request(entity_kind="SURVIVOR", id_filter=survivor_id))
         timer = self.create_timer(self.memory_timeout_sec, future.cancel, callback_group=self.io_group)
         try:
             res = await future
         finally:
             self.destroy_timer(timer)
-        if res is None or not res.survivors:
-            return None
+        if res is None:
+            return None, f"semantic memory query timed out after {self.memory_timeout_sec:.0f}s"
+        if not res.survivors:
+            return None, "survivor not in semantic memory"
         pos = res.survivors[0].pose.pose.position
-        return pos.x, pos.y
+        return (pos.x, pos.y), ""
 
     async def on_confirm(self, req, resp):
         self.get_logger().info(f"[RESCUE] Confirmation requested for {req.survivor_id}")
@@ -69,8 +74,8 @@ class RescueAdapterNode(Node):
         except TransformException as exc:
             resp.confirmed, resp.reason, resp.confirmation_id = False, f"robot pose unavailable: {exc}", ""
             return resp
-        stored = await self.stored_survivor_xy(req.survivor_id)
-        result = confirm_against_memory(self.adapter, req.survivor_id, robot, stored)
+        stored, why = await self.stored_survivor_xy(req.survivor_id)
+        result = confirm_against_memory(self.adapter, req.survivor_id, robot, stored, why)
         msg = RescueConfirmation(adapter_name=result.adapter_name, survivor_id=result.survivor_id,
                                  confirmed=result.confirmed, confirmation_id=result.confirmation_id,
                                  reason=result.reason, robot_to_survivor_m=float(result.distance_m))

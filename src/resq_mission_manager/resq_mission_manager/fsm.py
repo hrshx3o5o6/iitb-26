@@ -105,6 +105,7 @@ class MissionLogic:
         self.reply_deadline: Optional[float] = None
         self.exploration_complete = False
         self.return_reason = ""
+        self.return_interruptible = False
         self.revisit_evidence: Dict[str, dict] = {}
 
     # ---------------- helpers ----------------
@@ -168,8 +169,9 @@ class MissionLogic:
             return self._verification_failed(now, robot_xy)
         return []
 
-    def _return_to_base(self, reason: str, now: float) -> List[Action]:
+    def _return_to_base(self, reason: str, now: float, interruptible: bool = False) -> List[Action]:
         self.return_reason = reason
+        self.return_interruptible = interruptible
         self.nav_retries = 0
         acts = self._go(State.RETURNING_TO_BASE, reason, now) + [Action("STOP_EXPLORATION")]
         for clue in self.clue_queue + self.deferred_clues + ([self.active_clue] if self.active_clue else []):
@@ -203,12 +205,14 @@ class MissionLogic:
         if not self.exploration_complete:
             nxt = State.WAITING_FOR_LANDMARK if self.deferred_clues else State.EXPLORING
             return acts + self._go(nxt, "resuming frontier exploration", now) + [Action("START_EXPLORATION")]
-        return acts + self._return_to_base("no reachable frontiers and no remaining tasks", now)
+        # Not final: a survivor seen on the way home is a new task (the time budget still applies).
+        return acts + self._return_to_base("no reachable frontiers and no remaining tasks", now, interruptible=True)
 
     # ---------------- survivors ----------------
     def on_survivor(self, rec: dict, now: float, robot_xy: XY) -> List[Action]:
         sid = rec["id"]
-        if rec["status"] == "RESCUED" or self.state in TERMINAL or self.state == State.RETURNING_TO_BASE:
+        returning = self.state == State.RETURNING_TO_BASE
+        if rec["status"] == "RESCUED" or self.state in TERMINAL or (returning and not self.return_interruptible):
             return []
         if self.current and sid == self.current["id"]:
             return self._update_current(rec, now, robot_xy)
@@ -218,7 +222,7 @@ class MissionLogic:
         new = sid not in self.pending
         self.pending[sid] = rec
         acts = [self._event("SURVIVOR_QUEUED", sid, {"x": rec["x"], "y": rec["y"]})] if new else []
-        if self.state in INTERRUPTIBLE:
+        if self.state in INTERRUPTIBLE or returning:
             acts += [Action("STOP_EXPLORATION")] + self._approach_nearest(now, robot_xy)
         return acts
 

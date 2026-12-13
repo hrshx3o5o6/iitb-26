@@ -12,6 +12,7 @@ from geometry_msgs.msg import PointStamped
 from message_filters import ApproximateTimeSynchronizer, Subscriber
 from rclpy.duration import Duration
 from rclpy.node import Node
+from rclpy.parameter import Parameter
 from rclpy.qos import qos_profile_sensor_data
 from sensor_msgs.msg import CameraInfo, Image
 from tf2_ros import Buffer, TransformException, TransformListener
@@ -51,7 +52,13 @@ class PerceptionNode(Node):
         self.last = 0.0
         self.count = 0
         self.tf_buffer = Buffer()
-        self.tf_listener = TransformListener(self.tf_buffer, self, spin_thread=True)
+        # The listener needs its own node: a node belongs to one executor, so with `self` rclpy.spin()
+        # would take it back and /tf would only be served by the thread blocked in lookup_transform(timeout)
+        # below, so the wait could never succeed (measured: 25% of frames had TF vs 96% with this).
+        self.tf_node = rclpy.create_node(
+            "perception_tf_listener",
+            parameter_overrides=[Parameter("use_sim_time", value=self.get_parameter("use_sim_time").value)])
+        self.tf_listener = TransformListener(self.tf_buffer, self.tf_node, spin_thread=True)
         self.pub = self.create_publisher(SemanticDetection, "/resq/detections", 20)
         self.pub_debug = self.create_publisher(Image, "/resq/perception/debug_image", 1)
         self.create_subscription(CameraInfo, "/camera/camera_info", self.on_info, qos_profile_sensor_data)
@@ -165,5 +172,6 @@ def main():
     except KeyboardInterrupt:
         pass
     finally:
+        node.tf_node.destroy_node()
         node.destroy_node()
         rclpy.try_shutdown()

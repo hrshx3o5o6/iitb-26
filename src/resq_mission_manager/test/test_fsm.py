@@ -365,3 +365,20 @@ def test_clue_resolution_without_reply_defers_clue():
     assert find(acts, "SET_CLUE_STATUS").data["status"] == "PENDING_LANDMARK"
     assert "START_EXPLORATION" in kinds(acts)
     assert m.on_clue_resolution(ready(), 22.0, ROBOT) == []
+
+
+def test_survivor_seen_while_returning_with_no_tasks_is_approached():
+    m = started()
+    m.on_exploration_complete(10.0, ROBOT)
+    assert m.state == State.RETURNING_TO_BASE
+    acts = m.on_survivor(survivor("S-0002", status="LOCATED"), 12.0, ROBOT)
+    assert m.state == State.APPROACHING_SURVIVOR
+    assert find(acts, "NAVIGATE").data["purpose"] == "APPROACH"
+
+
+def test_survivor_seen_while_returning_on_time_budget_is_ignored():
+    m = started(mission_timeout_sec=100.0, return_buffer_sec=20.0)
+    m.tick(81.0, ROBOT)
+    assert m.state == State.RETURNING_TO_BASE
+    assert m.on_survivor(survivor("S-0002"), 82.0, ROBOT) == []
+    assert m.state == State.RETURNING_TO_BASE

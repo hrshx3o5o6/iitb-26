@@ -70,10 +70,11 @@ class OrganizerRescueAdapter(RescueAdapter):
 
 
 def confirm_against_memory(adapter: RescueAdapter, survivor_id: str, robot_xy: Tuple[float, float],
-                           stored_xy: Optional[Tuple[float, float]]) -> RescueConfirmation:
+                           stored_xy: Optional[Tuple[float, float]],
+                           missing_reason: str = "survivor not in semantic memory") -> RescueConfirmation:
     """Distance is checked against the semantic-memory position, never a caller-supplied one."""
     if stored_xy is None:
-        return RescueConfirmation(False, survivor_id, "", "survivor not in semantic memory", math.nan, adapter.name)
+        return RescueConfirmation(False, survivor_id, "", missing_reason, math.nan, adapter.name)
     return adapter.request_confirmation(survivor_id, robot_xy, stored_xy)
 
 

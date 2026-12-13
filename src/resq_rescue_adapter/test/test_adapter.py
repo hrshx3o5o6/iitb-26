@@ -81,3 +81,9 @@ def test_distance_uses_stored_position():
     adapter = LocalSimulationRescueAdapter(1.2)
     assert not confirm_against_memory(adapter, "S-0001", (0.0, 0.0), (3.0, 0.0)).confirmed
     assert confirm_against_memory(adapter, "S-0001", (2.2, 0.0), (3.0, 0.0)).confirmed
+
+
+def test_memory_unavailable_reason_is_reported():
+    r = confirm_against_memory(LocalSimulationRescueAdapter(1.2), "S-0001", (0.0, 0.0), None,
+                               "semantic memory query service unavailable")
+    assert not r.confirmed and r.reason == "semantic memory query service unavailable"
