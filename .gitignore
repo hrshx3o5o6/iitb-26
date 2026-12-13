@@ -29,3 +29,6 @@ src/resq_perception/models/*.onnx
 
 # Gazebo Fuel model cache mounted into the container
 .cache/
+
+# Browser automation screenshots
+.playwright-mcp/
