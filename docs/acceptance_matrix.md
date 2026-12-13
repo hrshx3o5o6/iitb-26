@@ -18,6 +18,7 @@ Command for every mission run:
 | `demo_008` | MISSION_COMPLETE, **1 rescue** | Review-cycle regression: survivor 2 seen once at 1.24 m, not re-detected at the approach pose, STALE. Root cause found later (see demo_010). Live spoofed-rescue check passed here (A11/A14). |
 | `demo_009` | MISSION_COMPLETE, **1 rescue** | Survivor 2 first seen 15 s after a "no frontiers left" return and ignored. Fixed in 703e3fa (such returns are now interruptible). |
 | `demo_010` | **MISSION_COMPLETE in 224 s**: 2 rescues, returned to base (0.24 m) | After the perception TF fix (703e3fa: 25% → 96% of frames get TF at the image stamp): 0 skipped-frame windows, S-0001 fused from 20 observations, clue-led rescue of S-0002, C-0001 **RESOLVED**, no false records. |
+| `demo_011` | **MISSION_COMPLETE in 214 s**: 2 rescues, returned to base (0.24 m) | Repeat with all review findings closed (ae6a18f): same clue-led sequence, C-0001 RESOLVED, no false records. |
 | `evidence_odom_slip` (demo_003) | rejected | Live A11/A13/A14 check. The run also exposed the odometry fault. |
 | `evidence_slam_loop_closure` (demo_002) | SAFE_STOP | Mission-level ROUTE_BLOCKED, timeout return. |
 | `evidence_ambiguous_phantom` (demo_001) | stopped | Live AMBIGUOUS clue handling. |
@@ -49,15 +50,16 @@ Status key: **PASS** = shown in a live run. **PASS (unit)** = covered by ROS-fre
 | A20 | Survivor verification | Actual camera detection required | Confirmation is requested only after a fresh detection: `camera re-detected survivor during approach` or `fresh camera detection at approach pose`. Without one: `VERIFY_FAILED S-0002 survivor not re-detected after local search` (demo_003) → STALE, no rescue. `demo_007`: single-sighting S-0003 approached, `VERIFYING_SURVIVOR` timed out, record STALE with 1 observation, rescues stayed at 2. The clue search itself never confirms anything. Unit: `test_verify_timeout_does_local_search_then_stale` | PASS |
 | A21 | Return to base | Robot navigates to base | `demo_004`: `RESOLVING_NEXT_TASK -> RETURNING_TO_BASE: all objectives complete (2 rescues)` → `RETURNING_TO_BASE -> MISSION_COMPLETE: returned to base`; summary `"returned_to_base": true, "final_distance_to_base_m": 0.24` | PASS |
 | A22 | Timeout | Return-to-base on timeout | demo_002 and demo_003: `EXPLORING -> RETURNING_TO_BASE: time budget reached at t=780s (reserving 120s to return)` (timeout 900 s, buffer 120 s); open clues marked `UNRESOLVED: mission returning: time budget reached` | PASS |
-| A23 | Reproducibility | Documented commands recreate the demo | demo_004 to demo_010 were each launched in a fresh container with the command above. All reached MISSION_COMPLETE within 0.24 m of base; demo_004–007 and demo_010 rescued both survivors, demo_008 and demo_009 only one (bugs found and fixed in review, see run table). World layout and ML seed are fixed; Nav2/SLAM timing is not deterministic, so paths and timings differ between runs | PARTIAL |
+| A23 | Reproducibility | Documented commands recreate the demo | demo_004 to demo_011 were each launched in a fresh container with the command above. All reached MISSION_COMPLETE within 0.24 m of base; demo_004–007, demo_010 and demo_011 rescued both survivors, demo_008 and demo_009 only one (bugs found and fixed in review, see run table). With all fixes, demo_010 and demo_011 gave the same result (2/2, clue-led, 224 s and 214 s). World layout and ML seed are fixed; Nav2/SLAM timing is not deterministic, so paths and timings differ between runs | PARTIAL |
 
 ## Known gaps
 
 - In demo_004 and demo_005 ordinary exploration found the second survivor before the clue search did: the viewpoints
   around the tank are in the corridor and cannot see into room C. With the clue-region focus (b087082, 12c53cb),
   demo_006 and demo_007 found it through the clue.
-- The clothing filter (c9a1b52) is unit-tested; no blue blob was in view in demo_007–010, so it has not fired live yet.
-- Only one full run (demo_010) has all review fixes; its 2/2 result has not yet been repeated.
+- The clothing filter (c9a1b52) is unit-tested; no blue blob was in view in demo_007–011, so it has not fired live yet.
+- The final code has two full runs (demo_010 at 703e3fa, demo_011 at ae6a18f), both 2/2. Two runs show the result
+  repeats on this machine, not a success rate.
 - A16 is covered only by unit tests.
 - The rescue adapter is the local simulation (`LOCAL-SIM-CONF-*`, reasons prefixed `SIMULATED`). The organizer API is
   not implemented (`OrganizerRescueAdapter` raises `NotImplementedError`).

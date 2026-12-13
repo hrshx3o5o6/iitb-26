@@ -18,6 +18,7 @@ Trimmed copies of the runs cited in `docs/acceptance_matrix.md` (the full `runs/
 | `demo_008` | Live spoofed-rescue and unknown-id check (rejected); 1 rescue (survivor 2 lost to dropped frames) |
 | `demo_009` | 1 rescue: survivor 2 seen during a no-tasks return and ignored (fixed) |
 | `demo_010` | All review fixes: 2 rescues in 224 s, clue-led, C-0001 RESOLVED, no skipped-frame windows |
+| `demo_011` | Repeat with all review findings closed: 2 rescues in 214 s, clue-led, C-0001 RESOLVED |
 | `evidence_ambiguous_phantom` | Two candidate RED_TANK records: clue deferred as AMBIGUOUS, not silently resolved |
 | `evidence_slam_loop_closure` | Loop closure on a drifted map: planner failures, ROUTE_BLOCKED, timeout return, SAFE_STOP |
 | `evidence_odom_slip` | Odometry fault (13% rotation under-report): misplaced records; live A11/A13/A14 gating check |
