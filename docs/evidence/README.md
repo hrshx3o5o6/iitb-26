@@ -19,6 +19,9 @@ Trimmed copies of the runs cited in `docs/acceptance_matrix.md` (the full `runs/
 | `demo_009` | 1 rescue: survivor 2 seen during a no-tasks return and ignored (fixed) |
 | `demo_010` | All review fixes: 2 rescues in 224 s, clue-led, C-0001 RESOLVED, no skipped-frame windows |
 | `demo_011` | Repeat with all review findings closed: 2 rescues in 214 s, clue-led, C-0001 RESOLVED |
+| `demo_012` | Live view connected: 2 rescues, then `SAFE_STOP` when Nav2 goal acknowledgements timed out under CPU load (17 timeouts, vs 0 in demo_007-011) |
+| `demo_013` | Live view connected throughout, 100 ms acknowledge timeout: 2 rescues, back at base; the landmark revisit failed on 9 acknowledge timeouts (load average 14-19 on 8 cores) |
+| `demo_014` | Baseline under the same machine load, no rosbridge and no browser: 2 rescues, back at base, revisit reached; still 5 acknowledge timeouts, so the timeouts come from machine load, not the live view |
 | `evidence_ambiguous_phantom` | Two candidate RED_TANK records: clue deferred as AMBIGUOUS, not silently resolved |
 | `evidence_slam_loop_closure` | Loop closure on a drifted map: planner failures, ROUTE_BLOCKED, timeout return, SAFE_STOP |
 | `evidence_odom_slip` | Odometry fault (13% rotation under-report): misplaced records; live A11/A13/A14 gating check |

@@ -1,0 +1,177 @@
+{
+  "final_state": "MISSION_COMPLETE",
+  "elapsed_sec": 334.5,
+  "confirmed_rescues": [
+    "S-0001",
+    "S-0002"
+  ],
+  "survivors_handled": [
+    "S-0001",
+    "S-0002"
+  ],
+  "navigation": {
+    "succeeded": 3,
+    "failed": 6
+  },
+  "return_reason": "all objectives complete (2 rescues)",
+  "returned_to_base": true,
+  "final_distance_to_base_m": 0.23868797643830184,
+  "revisit_evidence": {
+    "C-0001": {
+      "landmark_id": "L-0001",
+      "landmark_first_seen": 0.8,
+      "memory_reference_revision": 2,
+      "clue_received_at": 49.82,
+      "landmark_predates_clue": true,
+      "revisit_goal_sent": true,
+      "revisit_reached": false
+    }
+  },
+  "revisit_requirement_satisfied": false,
+  "state_history": [
+    {
+      "t": 5.0,
+      "from": "INITIALIZING",
+      "to": "EXPLORING",
+      "reason": "mission started without a map"
+    },
+    {
+      "t": 40.476,
+      "from": "EXPLORING",
+      "to": "APPROACHING_SURVIVOR",
+      "reason": "investigating survivor candidate S-0001 (single sighting)"
+    },
+    {
+      "t": 49.79600000000001,
+      "from": "APPROACHING_SURVIVOR",
+      "to": "REQUESTING_RESCUE_CONFIRMATION",
+      "reason": "camera re-detected survivor during approach"
+    },
+    {
+      "t": 50.132000000000005,
+      "from": "REQUESTING_RESCUE_CONFIRMATION",
+      "to": "RESOLVING_NEXT_TASK",
+      "reason": "selecting next task"
+    },
+    {
+      "t": 50.132000000000005,
+      "from": "RESOLVING_NEXT_TASK",
+      "to": "PROCESSING_CLUE",
+      "reason": "resolving clue C-0001"
+    },
+    {
+      "t": 51.456,
+      "from": "PROCESSING_CLUE",
+      "to": "REVISITING_LANDMARK",
+      "reason": "revisiting remembered RED_TANK"
+    },
+    {
+      "t": 58.184000000000005,
+      "from": "REVISITING_LANDMARK",
+      "to": "RECOVERING_NAVIGATION",
+      "reason": "REVISIT failed; retry 1"
+    },
+    {
+      "t": 58.184000000000005,
+      "from": "RECOVERING_NAVIGATION",
+      "to": "REVISITING_LANDMARK",
+      "reason": "replanning on current costmap"
+    },
+    {
+      "t": 58.400000000000006,
+      "from": "REVISITING_LANDMARK",
+      "to": "RECOVERING_NAVIGATION",
+      "reason": "REVISIT failed; retry 2"
+    },
+    {
+      "t": 58.400000000000006,
+      "from": "RECOVERING_NAVIGATION",
+      "to": "REVISITING_LANDMARK",
+      "reason": "replanning on current costmap"
+    },
+    {
+      "t": 58.524,
+      "from": "REVISITING_LANDMARK",
+      "to": "RESOLVING_NEXT_TASK",
+      "reason": "selecting next task"
+    },
+    {
+      "t": 58.524,
+      "from": "RESOLVING_NEXT_TASK",
+      "to": "REVISITING_LANDMARK",
+      "reason": "continuing clue search"
+    },
+    {
+      "t": 58.660000000000004,
+      "from": "REVISITING_LANDMARK",
+      "to": "RECOVERING_NAVIGATION",
+      "reason": "REVISIT failed; retry 1"
+    },
+    {
+      "t": 58.660000000000004,
+      "from": "RECOVERING_NAVIGATION",
+      "to": "REVISITING_LANDMARK",
+      "reason": "replanning on current costmap"
+    },
+    {
+      "t": 58.800000000000004,
+      "from": "REVISITING_LANDMARK",
+      "to": "RECOVERING_NAVIGATION",
+      "reason": "REVISIT failed; retry 2"
+    },
+    {
+      "t": 58.800000000000004,
+      "from": "RECOVERING_NAVIGATION",
+      "to": "REVISITING_LANDMARK",
+      "reason": "replanning on current costmap"
+    },
+    {
+      "t": 58.92,
+      "from": "REVISITING_LANDMARK",
+      "to": "SEARCHING_CLUE_REGION",
+      "reason": "viewpoints searched; exploring unmapped part of clue region (r=4.0 m)"
+    },
+    {
+      "t": 124.036,
+      "from": "SEARCHING_CLUE_REGION",
+      "to": "RESOLVING_NEXT_TASK",
+      "reason": "selecting next task"
+    },
+    {
+      "t": 124.036,
+      "from": "RESOLVING_NEXT_TASK",
+      "to": "EXPLORING",
+      "reason": "resuming frontier exploration"
+    },
+    {
+      "t": 221.60000000000002,
+      "from": "EXPLORING",
+      "to": "APPROACHING_SURVIVOR",
+      "reason": "investigating survivor candidate S-0002 (single sighting)"
+    },
+    {
+      "t": 266.408,
+      "from": "APPROACHING_SURVIVOR",
+      "to": "REQUESTING_RESCUE_CONFIRMATION",
+      "reason": "camera re-detected survivor during approach"
+    },
+    {
+      "t": 266.60400000000004,
+      "from": "REQUESTING_RESCUE_CONFIRMATION",
+      "to": "RESOLVING_NEXT_TASK",
+      "reason": "selecting next task"
+    },
+    {
+      "t": 266.60400000000004,
+      "from": "RESOLVING_NEXT_TASK",
+      "to": "RETURNING_TO_BASE",
+      "reason": "all objectives complete (2 rescues)"
+    },
+    {
+      "t": 339.476,
+      "from": "RETURNING_TO_BASE",
+      "to": "MISSION_COMPLETE",
+      "reason": "returned to base"
+    }
+  ]
+}

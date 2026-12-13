@@ -1,0 +1,528 @@
+[INFO] [gazebo-1]: process started with pid [46]
+[INFO] [robot_state_publisher-2]: process started with pid [47]
+[INFO] [create-3]: process started with pid [49]
+[INFO] [parameter_bridge-4]: process started with pid [50]
+[INFO] [async_slam_toolbox_node-5]: process started with pid [51]
+[INFO] [memory_node-6]: process started with pid [52]
+[INFO] [perception_node-7]: process started with pid [53]
+[INFO] [traversability_node-8]: process started with pid [54]
+[INFO] [adapter_node-9]: process started with pid [55]
+[INFO] [resolver_node-10]: process started with pid [56]
+[INFO] [explorer_node-11]: process started with pid [59]
+[INFO] [mission_node-12]: process started with pid [60]
+[INFO] [rosbridge_websocket-13]: process started with pid [61]
+[adapter_node-9] [WARN] [1797167883.193869022] [rescue_adapter]: [RESCUE] adapter=LOCAL_SIMULATION (SIMULATED stand-in for the organizer interface), assistance radius 1.2 m
+[memory_node-6] [INFO] [1797167883.436062096] [semantic_memory]: [MEMORY] new mission record demo_012 -> /ws/runs/demo_012/semantic_memory.json
+[traversability_node-8] [INFO] [1797167884.969454177] [traversability_classifier]: [ML] loaded rf-v1-seed42 from /ws/install/resq_ml_navigation/share/resq_ml_navigation/models/traversability_rf.joblib
+[INFO] [create-3]: process has finished cleanly [pid 49]
+[perception_node-7] [INFO] [1797167885.680578790] [perception]: [PERCEPTION] person detector /ws/install/resq_perception/share/resq_perception/models/yolo11n.onnx
+[perception_node-7] [WARN] [1797167885.681646209] [rcl.logging_rosout]: Publisher already registered for node name: 'perception'. If this is due to multiple nodes with the same name then all logs for the logger named 'perception' will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+[INFO] [controller_server-14]: process started with pid [306]
+[INFO] [smoother_server-15]: process started with pid [307]
+[INFO] [planner_server-16]: process started with pid [308]
+[INFO] [route_server-17]: process started with pid [309]
+[INFO] [behavior_server-18]: process started with pid [310]
+[INFO] [bt_navigator-19]: process started with pid [311]
+[INFO] [waypoint_follower-20]: process started with pid [312]
+[INFO] [velocity_smoother-21]: process started with pid [313]
+[INFO] [collision_monitor-22]: process started with pid [314]
+[INFO] [opennav_docking-23]: process started with pid [315]
+[INFO] [lifecycle_manager-24]: process started with pid [316]
+[traversability_node-8] [INFO] [1797167890.111096955] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=BLOCKED(0.52) TURN_RIGHT=RESTRICTED(0.16)
+[mission_node-12] [INFO] [1797167891.442856946] [mission_manager]: [MISSION] waiting for: nav2_active, navigate_to_pose
+[opennav_docking-23] [WARN] [1797167893.319017103] [docking_server]: Dock database filepath nor dock parameters set. Docking actions can only be executed specifying the dock pose via the action request. Or update the dock database via the reload_database service.
+[traversability_node-8] [INFO] [1797167895.659887959] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.30) TURN_RIGHT=RESTRICTED(0.10)
+[mission_node-12] [INFO] [1797167896.767917616] [mission_manager]: [MISSION] Exploration started (no prior map)
+[mission_node-12] [INFO] [1797167896.775864379] [mission_manager]: [MISSION] STATE_TRANSITION  INITIALIZING -> EXPLORING: mission started without a map
+[explorer_node-11] [INFO] [1797167896.886542315] [frontier_explorer]: [EXPLORE] enabled
+[explorer_node-11] [INFO] [1797167897.874004477] [frontier_explorer]: [EXPLORE] 2 frontiers; chose (-0.67, 0.03) utility=11.26 [size=11.60m dist=0.67m]
+[explorer_node-11] [INFO] [1797167897.878493526] [frontier_explorer]: [EXPLORE] EXPLORATION_DECISION chosen=(-0.67,0.03); (0.8,-0.1) ML FORWARD=SAFE p_blocked=0.01
+[controller_server-14] [WARN] [1797167897.963940504] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+[controller_server-14] [WARN] [1797167897.964128712] [controller_server]: No progress checker was specified in parameter 'current_progress_checker'. Server will use only plugin loaded progress_checker . This warning will appear once.
+[traversability_node-8] [INFO] [1797167901.084497880] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(0.97)
+[perception_node-7] [INFO] [1797167901.357263381] [perception]: [PERCEPTION] frame skipped: robot yaw rate 0.60 rad/s at image stamp (image/TF timing unreliable while turning)
+[explorer_node-11] [INFO] [1797167905.237128119] [frontier_explorer]: [EXPLORE] goal area now mapped; selecting next frontier
+[bt_navigator-19] [ERROR] [1797167905.265360916] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[explorer_node-11] [INFO] [1797167906.250594449] [frontier_explorer]: [EXPLORE] 4 frontiers; chose (1.67, -0.12) utility=16.42 [size=17.40m dist=1.96m]
+[explorer_node-11] [INFO] [1797167906.251985577] [frontier_explorer]: [EXPLORE] EXPLORATION_DECISION chosen=(1.67,-0.12); (-0.8,-0.5) ML TURN_LEFT=BLOCKED p_blocked=0.75 | (-1.0,0.5) ML TURN_RIGHT=BLOCKED p_blocked=0.99
+[traversability_node-8] [INFO] [1797167906.556538922] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.95) TURN_LEFT=BLOCKED(0.72) TURN_RIGHT=BLOCKED(0.99)
+[perception_node-7] [INFO] [1797167911.637261098] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.97 map=(4.27, -0.65) range=3.73 m
+[traversability_node-8] [INFO] [1797167911.644351943] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.24) TURN_LEFT=RESTRICTED(0.20) TURN_RIGHT=BLOCKED(0.99)
+[perception_node-7] [INFO] [1797167912.670245753] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[memory_node-6] [INFO] [1797167914.067682021] [semantic_memory]: [MEMORY] LANDMARK_CONFIRMED L-0001 RED_TANK at (4.26, -0.56)
+[perception_node-7] [INFO] [1797167914.068735356] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.25, -0.52) range=3.55 m
+[perception_node-7] [INFO] [1797167916.342603975] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.26, -0.55) range=3.38 m
+[traversability_node-8] [INFO] [1797167916.773850326] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.05) TURN_LEFT=SAFE(0.02) TURN_RIGHT=BLOCKED(1.00)
+[explorer_node-11] [INFO] [1797167917.418304493] [frontier_explorer]: [EXPLORE] goal area now mapped; selecting next frontier
+[explorer_node-11] [INFO] [1797167918.492809802] [frontier_explorer]: [EXPLORE] 6 frontiers; chose (4.26, 0.31) utility=21.19 [size=22.95m dist=3.37m; ML FORWARD=RESTRICTED p_blocked=0.03]
+[explorer_node-11] [INFO] [1797167918.498661687] [frontier_explorer]: [EXPLORE] EXPLORATION_DECISION chosen=(4.26,0.31); (4.3,0.3) ML FORWARD=RESTRICTED p_blocked=0.03 | (3.7,1.4) ML TURN_LEFT=SAFE p_blocked=0.02 | (2.9,-0.6) ML FORWARD=RESTRICTED p_blocked=0.03 | (3.2,0.8) ML TURN_LEFT=SAFE p_blocked=0.02
+[perception_node-7] [INFO] [1797167918.526466817] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.26, -0.55) range=3.10 m
+[perception_node-7] [INFO] [1797167920.697138303] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.25, -0.55) range=2.77 m
+[traversability_node-8] [INFO] [1797167922.184828765] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.03) TURN_LEFT=SAFE(0.02) TURN_RIGHT=BLOCKED(0.99)
+[perception_node-7] [INFO] [1797167924.161793342] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.25, -0.55) range=1.92 m
+[perception_node-7] [INFO] [1797167926.893301397] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797167927.215711357] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=RESTRICTED(0.07) TURN_RIGHT=RESTRICTED(0.04)
+[perception_node-7] [INFO] [1797167927.630277763] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.97 map=(4.32, -0.34) range=1.26 m
+[traversability_node-8] [INFO] [1797167932.416065442] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.04) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(0.96)
+[explorer_node-11] [INFO] [1797167935.091891195] [frontier_explorer]: [EXPLORE] 30 frontiers; chose (3.41, 3.21) utility=64.23 [size=65.75m dist=3.03m]
+[explorer_node-11] [INFO] [1797167935.098476373] [frontier_explorer]: [EXPLORE] EXPLORATION_DECISION chosen=(3.41,3.21); (7.7,-0.1) ML TURN_RIGHT=BLOCKED p_blocked=1.00 | (6.7,0.6) ML FORWARD=RESTRICTED p_blocked=0.10
+[traversability_node-8] [INFO] [1797167937.950802589] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=BLOCKED(0.98) TURN_RIGHT=BLOCKED(1.00)
+[perception_node-7] [INFO] [1797167938.320750087] [perception]: [PERCEPTION] frame skipped: robot yaw rate 0.60 rad/s at image stamp (image/TF timing unreliable while turning)
+[perception_node-7] [INFO] [1797167939.470864898] [perception]: [PERCEPTION] PERSON candidate confidence=0.83 map=(0.81, 3.77) range=4.55 m
+[memory_node-6] [INFO] [1797167939.471384815] [semantic_memory]: [MEMORY] SURVIVOR_CANDIDATE S-0001 (0.81, 3.77)
+[mission_node-12] [INFO] [1797167939.475298238] [mission_manager]: [MISSION] SURVIVOR_QUEUED S-0001 {"x": 0.8134104862629252, "y": 3.774637379070402}
+[mission_node-12] [INFO] [1797167939.480817123] [mission_manager]: [MISSION] STATE_TRANSITION  EXPLORING -> APPROACHING_SURVIVOR: investigating survivor candidate S-0001 (single sighting)
+[explorer_node-11] [INFO] [1797167939.482397417] [frontier_explorer]: [EXPLORE] paused by mission manager
+[mission_node-12] [INFO] [1797167939.484662504] [mission_manager]: [NAV] APPROACH goal (1.32, 3.22) ref=S-0001
+[memory_node-6] [INFO] [1797167939.488710803] [semantic_memory]: [MEMORY] SURVIVOR_STATUS S-0001 UNVERIFIED -> APPROACHING
+[controller_server-14] [WARN] [1797167940.557814227] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[controller_server-14] [WARN] [1797167940.739922742] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[perception_node-7] [INFO] [1797167941.709260873] [perception]: [PERCEPTION] PERSON candidate confidence=0.87 map=(0.81, 3.77) range=4.09 m
+[traversability_node-8] [INFO] [1797167943.423925175] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.92) TURN_LEFT=SAFE(0.00) TURN_RIGHT=RESTRICTED(0.35)
+[perception_node-7] [INFO] [1797167945.286666268] [perception]: [PERCEPTION] PERSON candidate confidence=0.87 map=(0.82, 3.77) range=3.67 m
+[traversability_node-8] [INFO] [1797167948.524853260] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.07) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=RESTRICTED(0.09)
+[bt_navigator-19] [WARN] [1797167949.080402986] [bt_navigator_navigate_to_pose_rclcpp_node]: Timed out while waiting for action server to acknowledge goal request for compute_path_to_pose
+[bt_navigator-19] [ERROR] [1797167949.114946711] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[bt_navigator-19] [WARN] [1797167949.115790421] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-19] [ERROR] [1797167949.116110380] [bt_navigator]: Goal failed
+[mission_node-12] [INFO] [1797167949.165726546] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "APPROACH", "succeeded": false, "goal": [1.3178605429288377, 3.219632748162012, 2.3085131151817695], "robot": [3.003315755952888, 0.9685440193733348]}
+[mission_node-12] [INFO] [1797167949.171216556] [mission_manager]: [MISSION] STATE_TRANSITION  APPROACHING_SURVIVOR -> RECOVERING_NAVIGATION: APPROACH failed; retry 1
+[mission_node-12] [INFO] [1797167949.237380250] [mission_manager]: [MISSION] STATE_TRANSITION  RECOVERING_NAVIGATION -> APPROACHING_SURVIVOR: replanning on current costmap
+[mission_node-12] [INFO] [1797167949.242582967] [mission_manager]: [NAV] APPROACH goal (1.32, 3.22) ref=retry
+[perception_node-7] [INFO] [1797167949.242735093] [perception]: [PERCEPTION] PERSON candidate confidence=0.85 map=(0.82, 3.77) range=3.39 m
+[planner_server-16] [WARN] [1797167949.826134575] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 2.1368 Hz
+[traversability_node-8] [INFO] [1797167953.950833891] [traversability_classifier]: [ML] FORWARD=SAFE(0.04) TURN_LEFT=BLOCKED(0.50) TURN_RIGHT=SAFE(0.02)
+[perception_node-7] [INFO] [1797167958.333798434] [perception]: [PERCEPTION] PERSON candidate confidence=0.94 map=(0.83, 3.76) range=1.84 m
+[traversability_node-8] [INFO] [1797167959.148535180] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.04) TURN_RIGHT=SAFE(0.02)
+[controller_server-14] [WARN] [1797167962.867726314] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 250.0000 Hz.
+[perception_node-7] [INFO] [1797167963.116460608] [perception]: [PERCEPTION] PERSON candidate confidence=0.87 map=(0.84, 3.75) range=1.03 m
+[collision_monitor-22] [ERROR] [1797167963.246081784] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 64.444000 but the latest data is at time 64.440000, when looking up transform from frame [odom] to frame [base_footprint]
+[collision_monitor-22] [WARN] [1797167963.324089707] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[traversability_node-8] [INFO] [1797167964.809574082] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.80) TURN_LEFT=SAFE(0.01) TURN_RIGHT=SAFE(0.01)
+[mission_node-12] [INFO] [1797167964.878795032] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "APPROACH", "succeeded": true, "goal": [1.3178605429288377, 3.219632748162012, 2.3085131151817695], "robot": [1.5015932204468843, 3.0585227857387727]}
+[mission_node-12] [INFO] [1797167964.899311858] [mission_manager]: [MISSION] STATE_TRANSITION  APPROACHING_SURVIVOR -> REQUESTING_RESCUE_CONFIRMATION: camera re-detected survivor during approach
+[memory_node-6] [INFO] [1797167964.911558462] [semantic_memory]: [MEMORY] SURVIVOR_STATUS S-0001 APPROACHING -> AWAITING_CONFIRMATION
+[mission_node-12] [INFO] [1797167964.914799092] [mission_manager]: [RESCUE] Confirmation requested for S-0001
+[adapter_node-9] [INFO] [1797167965.352125703] [rescue_adapter]: [RESCUE] Confirmation requested for S-0001
+[adapter_node-9] [INFO] [1797167966.018822659] [rescue_adapter]: [RESCUE] Confirmed: LOCAL-SIM-CONF-0001 (SIMULATED: robot within assistance radius (0.98 m))
+[adapter_node-9] [INFO] [1797167966.019860744] [rescue_adapter]: [CLUE] Released C-0001: BESIDE RED_TANK (radius 2.5 m) after LOCAL-SIM-CONF-0001
+[mission_node-12] [INFO] [1797167966.043611784] [mission_manager]: [CLUE] Received: BESIDE RED_TANK
+[memory_node-6] [INFO] [1797167966.047681082] [semantic_memory]: [MEMORY] SURVIVOR_STATUS S-0001 AWAITING_CONFIRMATION -> RESCUED
+[mission_node-12] [INFO] [1797167966.050397378] [mission_manager]: [MISSION] CLUE_RECEIVED C-0001 BESIDE RED_TANK from S-0001
+[mission_node-12] [INFO] [1797167966.066146947] [mission_manager]: [MISSION] RESCUE_CONFIRMED S-0001 {"confirmation_id": "LOCAL-SIM-CONF-0001", "reason": "SIMULATED: robot within assistance radius (0.98 m)"}
+[mission_node-12] [INFO] [1797167966.067320949] [mission_manager]: [MISSION] STATE_TRANSITION  REQUESTING_RESCUE_CONFIRMATION -> RESOLVING_NEXT_TASK: selecting next task
+[mission_node-12] [INFO] [1797167966.069119952] [mission_manager]: [MISSION] STATE_TRANSITION  RESOLVING_NEXT_TASK -> PROCESSING_CLUE: resolving clue C-0001
+[resolver_node-10] [INFO] [1797167968.172096199] [clue_resolver]: [CLUE] C-0001 REGION_READY: BESIDE RED_TANK L-0001 stored at (4.26, -0.53), first seen t=19.0s, created at memory revision 2; 2/8 viewpoints free on current costmap
+[mission_node-12] [INFO] [1797167968.282508635] [mission_manager]: [MEMORY] Landmark L-0001 retrieved; first seen t=19.0s (revision 2)
+[mission_node-12] [INFO] [1797167968.321164450] [mission_manager]: [MISSION] CLUE_RESOLVED_TO_LANDMARK C-0001 {"landmark_id": "L-0001", "landmark_first_seen": 19.0, "memory_reference_revision": 2, "clue_received_at": 66.092, "landmark_predates_clue": true, "revisit_goal_sent": true, "revisit_reached": false, "reason": "BESIDE RED_TANK L-0001 stored at (4.26, -0.53), first seen t=19.0s, created at memory revision 2; 2/8 viewpoints free on current costmap"}
+[mission_node-12] [INFO] [1797167968.330923883] [mission_manager]: [MISSION] STATE_TRANSITION  PROCESSING_CLUE -> REVISITING_LANDMARK: revisiting remembered RED_TANK
+[mission_node-12] [INFO] [1797167968.331928801] [mission_manager]: [NAV] REVISIT goal (3.34, 0.39) ref=C-0001
+[memory_node-6] [INFO] [1797167968.339755648] [semantic_memory]: [MEMORY] CLUE_STATUS C-0001 SEARCHING: BESIDE RED_TANK L-0001 stored at (4.26, -0.53), first seen t=19.0s, created at memory revision 2; 2/8 viewpoints free on current costmap
+[traversability_node-8] [INFO] [1797167970.133979084] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.02) TURN_RIGHT=BLOCKED(0.99)
+[controller_server-14] [WARN] [1797167970.249862987] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[collision_monitor-22] [ERROR] [1797167970.543574190] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 70.600000 but the latest data is at time 70.596000, when looking up transform from frame [odom] to frame [base_footprint]
+[collision_monitor-22] [WARN] [1797167970.543955857] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[perception_node-7] [INFO] [1797167973.320667989] [perception]: [PERCEPTION] frame skipped: robot yaw rate 0.60 rad/s at image stamp (image/TF timing unreliable while turning)
+[controller_server-14] [WARN] [1797167973.702781798] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 250.0000 Hz.
+[controller_server-14] [WARN] [1797167974.820359221] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[controller_server-14] [WARN] [1797167975.164531425] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[controller_server-14] [WARN] [1797167976.920107046] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[controller_server-14] [WARN] [1797167977.078287937] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 25.0000 Hz.
+[traversability_node-8] [INFO] [1797167977.219841676] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.02) TURN_RIGHT=SAFE(0.01)
+[controller_server-14] [WARN] [1797167979.048592253] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 8.9286 Hz.
+[controller_server-14] [WARN] [1797167979.649420848] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[controller_server-14] [WARN] [1797167980.404541868] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[bt_navigator-19] [WARN] [1797167980.416390472] [bt_navigator_navigate_to_pose_rclcpp_node]: Timed out while waiting for action server to acknowledge goal request for compute_path_to_pose
+[bt_navigator-19] [ERROR] [1797167980.484328169] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to cancel action server for follow_path
+[bt_navigator-19] [ERROR] [1797167980.601920659] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[bt_navigator-19] [WARN] [1797167980.602784035] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-19] [ERROR] [1797167980.602964619] [bt_navigator]: Goal failed
+[mission_node-12] [INFO] [1797167980.709161964] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "REVISIT", "succeeded": false, "goal": [3.3411401169828325, 0.3879487264631697, -0.7853981633974484], "robot": [1.6156958150454555, 2.731721379340324]}
+[mission_node-12] [INFO] [1797167980.711483760] [mission_manager]: [MISSION] STATE_TRANSITION  REVISITING_LANDMARK -> RECOVERING_NAVIGATION: REVISIT failed; retry 1
+[controller_server-14] [WARN] [1797167980.803810165] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 5.3191 Hz.
+[mission_node-12] [INFO] [1797167980.830764502] [mission_manager]: [MISSION] STATE_TRANSITION  RECOVERING_NAVIGATION -> REVISITING_LANDMARK: replanning on current costmap
+[mission_node-12] [INFO] [1797167980.831448295] [mission_manager]: [NAV] REVISIT goal (3.34, 0.39) ref=retry
+[planner_server-16] [WARN] [1797167981.868432957] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 1.7007 Hz
+[controller_server-14] [WARN] [1797167982.125477098] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 83.3333 Hz.
+[controller_server-14] [WARN] [1797167982.330986486] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[controller_server-14] [WARN] [1797167982.525205729] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[controller_server-14] [WARN] [1797167982.752572737] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[perception_node-7] [INFO] [1797167983.728530921] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.36, -0.32) range=3.80 m
+[traversability_node-8] [INFO] [1797167984.945482927] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=SAFE(0.02) TURN_RIGHT=SAFE(0.02)
+[controller_server-14] [WARN] [1797167989.606855938] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 8.9286 Hz.
+[traversability_node-8] [INFO] [1797167990.098747183] [traversability_classifier]: [ML] FORWARD=SAFE(0.03) TURN_LEFT=SAFE(0.02) TURN_RIGHT=BLOCKED(0.92)
+[perception_node-7] [INFO] [1797167993.700766995] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.39, -0.30) range=2.85 m
+[controller_server-14] [WARN] [1797167995.314132377] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 35.7143 Hz.
+[traversability_node-8] [INFO] [1797167996.182623922] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.58) TURN_LEFT=SAFE(0.01) TURN_RIGHT=BLOCKED(0.99)
+[perception_node-7] [INFO] [1797167996.516247691] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.39, -0.30) range=2.50 m
+[bt_navigator-19] [WARN] [1797168000.730951368] [bt_navigator_navigate_to_pose_rclcpp_node]: Timed out while waiting for action server to acknowledge goal request for compute_path_to_pose
+[bt_navigator-19] [ERROR] [1797168000.806841495] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[bt_navigator-19] [WARN] [1797168000.816311220] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-19] [ERROR] [1797168000.816662262] [bt_navigator]: Goal failed
+[mission_node-12] [INFO] [1797168000.979996995] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "REVISIT", "succeeded": false, "goal": [3.3411401169828325, 0.3879487264631697, -0.7853981633974484], "robot": [2.968332374976923, 1.134789714915544]}
+[mission_node-12] [INFO] [1797168000.986431214] [mission_manager]: [MISSION] STATE_TRANSITION  REVISITING_LANDMARK -> RECOVERING_NAVIGATION: REVISIT failed; retry 2
+[mission_node-12] [INFO] [1797168001.025365530] [mission_manager]: [MISSION] STATE_TRANSITION  RECOVERING_NAVIGATION -> REVISITING_LANDMARK: replanning on current costmap
+[mission_node-12] [INFO] [1797168001.026235948] [mission_manager]: [NAV] REVISIT goal (3.34, 0.39) ref=retry
+[traversability_node-8] [INFO] [1797168001.317198646] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.09) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=RESTRICTED(0.03)
+[planner_server-16] [WARN] [1797168001.830931802] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 2.5510 Hz
+[perception_node-7] [INFO] [1797168003.520661839] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.97 map=(4.35, -0.33) range=1.67 m
+[traversability_node-8] [INFO] [1797168006.873820855] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.18) TURN_RIGHT=SAFE(0.02)
+[collision_monitor-22] [ERROR] [1797168007.487031231] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 90.120000 but the latest data is at time 90.108000, when looking up transform from frame [odom] to frame [base_footprint]
+[collision_monitor-22] [WARN] [1797168007.498641590] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[mission_node-12] [INFO] [1797168007.734914466] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "REVISIT", "succeeded": true, "goal": [3.3411401169828325, 0.3879487264631697, -0.7853981633974484], "robot": [3.199503433815848, 0.5780317208032615]}
+[mission_node-12] [INFO] [1797168007.741274780] [mission_manager]: [MISSION] STATE_TRANSITION  REVISITING_LANDMARK -> SEARCHING_CLUE_REGION: at clue search viewpoint
+[mission_node-12] [INFO] [1797168007.807511545] [mission_manager]: [NAV] SEARCH_SPIN: rotating in place to look for survivors
+[perception_node-7] [INFO] [1797168008.128270613] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.34, -0.33) range=1.20 m
+[perception_node-7] [INFO] [1797168010.516786341] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.33, -0.35) range=1.27 m
+[traversability_node-8] [INFO] [1797168012.279297898] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.05) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=RESTRICTED(0.26)
+[traversability_node-8] [INFO] [1797168017.810850740] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.98) TURN_LEFT=RESTRICTED(0.24) TURN_RIGHT=RESTRICTED(0.31)
+[traversability_node-8] [INFO] [1797168023.344663702] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.24) TURN_LEFT=RESTRICTED(0.42) TURN_RIGHT=BLOCKED(0.99)
+[perception_node-7] [INFO] [1797168024.248863278] [perception]: [PERCEPTION] PERSON candidate confidence=0.89 map=(0.82, 3.76) range=3.26 m
+[perception_node-7] [INFO] [1797168026.677030955] [perception]: [PERCEPTION] PERSON candidate confidence=0.86 map=(0.82, 3.77) range=3.78 m
+[traversability_node-8] [INFO] [1797168028.867135602] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.92) TURN_LEFT=RESTRICTED(0.22) TURN_RIGHT=RESTRICTED(0.09)
+[perception_node-7] [INFO] [1797168029.042637012] [perception]: [PERCEPTION] PERSON candidate confidence=0.89 map=(0.81, 3.76) range=3.70 m
+[behavior_server-18] [ERROR] [1797168030.271497054] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the future.  Requested time 109.728000 but the latest data is at time 109.656000, when looking up transform from frame [base_link] to frame [odom]
+[behavior_server-18] [ERROR] [1797168030.288362167] [behavior_server]: Current footprint not available.
+[behavior_server-18] [WARN] [1797168030.294152304] [behavior_server]: Collision Ahead - Exiting Spin
+[behavior_server-18] [WARN] [1797168030.294175346] [behavior_server]: spin failed
+[behavior_server-18] [WARN] [1797168030.294226306] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[mission_node-12] [INFO] [1797168030.387754898] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "SEARCH_SPIN", "succeeded": false, "goal": [3.3411401169828325, 0.3879487264631697, -0.7853981633974484], "robot": [3.197139073098292, 0.5662760563780502]}
+[mission_node-12] [INFO] [1797168030.390774990] [mission_manager]: [MISSION] STATE_TRANSITION  SEARCHING_CLUE_REGION -> REVISITING_LANDMARK: next viewpoint around landmark
+[mission_node-12] [INFO] [1797168030.396738464] [mission_manager]: [NAV] REVISIT goal (5.18, 0.39) ref=C-0001
+[perception_node-7] [INFO] [1797168032.169848071] [perception]: [PERCEPTION] frame skipped: robot yaw rate 0.60 rad/s at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797168034.100855380] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=RESTRICTED(0.23) TURN_RIGHT=BLOCKED(0.99)
+[controller_server-14] [WARN] [1797168037.102503024] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-14] [WARN] [1797168037.115528157] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-14] [WARN] [1797168037.166704172] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[bt_navigator-19] [WARN] [1797168038.837977425] [bt_navigator_navigate_to_pose_rclcpp_node]: Timed out while waiting for action server to acknowledge goal request for compute_path_to_pose
+[bt_navigator-19] [ERROR] [1797168038.862519707] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[bt_navigator-19] [WARN] [1797168038.863267719] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-19] [ERROR] [1797168038.863481014] [bt_navigator]: Goal failed
+[mission_node-12] [INFO] [1797168038.869205443] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "REVISIT", "succeeded": false, "goal": [5.179617748067856, 0.3879487264631696, -2.356194490192345], "robot": [3.4843288509713903, 0.596119704572805]}
+[mission_node-12] [INFO] [1797168038.870167042] [mission_manager]: [MISSION] STATE_TRANSITION  REVISITING_LANDMARK -> RECOVERING_NAVIGATION: REVISIT failed; retry 1
+[mission_node-12] [INFO] [1797168038.881201141] [mission_manager]: [MISSION] STATE_TRANSITION  RECOVERING_NAVIGATION -> REVISITING_LANDMARK: replanning on current costmap
+[mission_node-12] [INFO] [1797168038.882036447] [mission_manager]: [NAV] REVISIT goal (5.18, 0.39) ref=retry
+[traversability_node-8] [INFO] [1797168039.423524592] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.28) TURN_LEFT=RESTRICTED(0.46) TURN_RIGHT=SAFE(0.02)
+[planner_server-16] [WARN] [1797168039.861137598] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 1.5432 Hz
+[perception_node-7] [INFO] [1797168040.966811639] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.99 map=(4.35, -0.32) range=1.06 m
+[controller_server-14] [WARN] [1797168041.755741845] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-14] [WARN] [1797168041.803675473] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[traversability_node-8] [INFO] [1797168044.433681664] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.96) TURN_LEFT=BLOCKED(0.73) TURN_RIGHT=BLOCKED(0.99)
+[controller_server-14] [WARN] [1797168045.204428276] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[controller_server-14] [WARN] [1797168045.403295074] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 25.0000 Hz.
+[bt_navigator-19] [WARN] [1797168046.091763239] [bt_navigator_navigate_to_pose_rclcpp_node]: Timed out while waiting for action server to acknowledge goal request for compute_path_to_pose
+[bt_navigator-19] [ERROR] [1797168046.135569507] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[bt_navigator-19] [WARN] [1797168046.136278810] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-19] [ERROR] [1797168046.136611399] [bt_navigator]: Goal failed
+[mission_node-12] [INFO] [1797168046.152208866] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "REVISIT", "succeeded": false, "goal": [5.179617748067856, 0.3879487264631696, -2.356194490192345], "robot": [4.200535152224802, 0.2520318590059785]}
+[mission_node-12] [INFO] [1797168046.155108539] [mission_manager]: [MISSION] STATE_TRANSITION  REVISITING_LANDMARK -> RECOVERING_NAVIGATION: REVISIT failed; retry 2
+[mission_node-12] [INFO] [1797168046.166085763] [mission_manager]: [MISSION] STATE_TRANSITION  RECOVERING_NAVIGATION -> REVISITING_LANDMARK: replanning on current costmap
+[mission_node-12] [INFO] [1797168046.167741124] [mission_manager]: [NAV] REVISIT goal (5.18, 0.39) ref=retry
+[planner_server-16] [WARN] [1797168046.827282601] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 1.9841 Hz
+[controller_server-14] [WARN] [1797168048.029904000] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[controller_server-14] [WARN] [1797168049.380357766] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 250.0000 Hz.
+[traversability_node-8] [INFO] [1797168049.653292083] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.12) TURN_LEFT=BLOCKED(0.99) TURN_RIGHT=BLOCKED(1.00)
+[controller_server-14] [WARN] [1797168050.663920298] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 13.1579 Hz.
+[collision_monitor-22] [ERROR] [1797168050.792945688] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 124.032000 but the latest data is at time 124.020000, when looking up transform from frame [odom] to frame [base_footprint]
+[collision_monitor-22] [WARN] [1797168050.826289990] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[controller_server-14] [WARN] [1797168052.487724080] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 25.0000 Hz.
+[controller_server-14] [WARN] [1797168052.689185045] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[traversability_node-8] [INFO] [1797168054.947078066] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.93) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(0.59)
+[perception_node-7] [INFO] [1797168056.229677165] [perception]: [PERCEPTION] frame skipped: robot yaw rate 0.60 rad/s at image stamp (image/TF timing unreliable while turning)
+[collision_monitor-22] [ERROR] [1797168056.720351551] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 128.308000 but the latest data is at time 128.304000, when looking up transform from frame [odom] to frame [base_footprint]
+[collision_monitor-22] [WARN] [1797168056.720579805] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[traversability_node-8] [INFO] [1797168060.174844620] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=BLOCKED(0.83) TURN_RIGHT=BLOCKED(0.99)
+[mission_node-12] [INFO] [1797168060.411318458] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "REVISIT", "succeeded": true, "goal": [5.179617748067856, 0.3879487264631696, -2.356194490192345], "robot": [4.9790709324889155, 0.25643118226413597]}
+[mission_node-12] [INFO] [1797168060.421250498] [mission_manager]: [MISSION] STATE_TRANSITION  REVISITING_LANDMARK -> SEARCHING_CLUE_REGION: at clue search viewpoint
+[mission_node-12] [INFO] [1797168060.426972134] [mission_manager]: [NAV] SEARCH_SPIN: rotating in place to look for survivors
+[traversability_node-8] [INFO] [1797168066.295661858] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=RESTRICTED(0.13) TURN_RIGHT=BLOCKED(1.00)
+[traversability_node-8] [INFO] [1797168071.581287163] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.11) TURN_LEFT=BLOCKED(0.52) TURN_RIGHT=BLOCKED(1.00)
+[traversability_node-8] [INFO] [1797168077.003313231] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=BLOCKED(0.98) TURN_RIGHT=RESTRICTED(0.06)
+[collision_monitor-22] [ERROR] [1797168077.538085473] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 142.968000 but the latest data is at time 142.956000, when looking up transform from frame [odom] to frame [base_footprint]
+[collision_monitor-22] [WARN] [1797168077.546746283] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[collision_monitor-22] [ERROR] [1797168081.682715402] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 145.240000 but the latest data is at time 145.224000, when looking up transform from frame [odom] to frame [base_footprint]
+[collision_monitor-22] [WARN] [1797168081.741041244] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[traversability_node-8] [INFO] [1797168082.975780466] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.95) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(0.60)
+[traversability_node-8] [INFO] [1797168088.029588095] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(0.99)
+[collision_monitor-22] [ERROR] [1797168088.087796269] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 149.268000 but the latest data is at time 149.256000, when looking up transform from frame [odom] to frame [base_footprint]
+[collision_monitor-22] [WARN] [1797168088.088114066] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[traversability_node-8] [INFO] [1797168093.072284579] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(1.00)
+[traversability_node-8] [INFO] [1797168098.952104260] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.96) TURN_LEFT=RESTRICTED(0.09) TURN_RIGHT=BLOCKED(1.00)
+[collision_monitor-22] [ERROR] [1797168103.216366885] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 158.684000 but the latest data is at time 158.652000, when looking up transform from frame [odom] to frame [base_footprint]
+[collision_monitor-22] [WARN] [1797168103.216946719] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[traversability_node-8] [INFO] [1797168103.969263361] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.06) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(1.00)
+[traversability_node-8] [INFO] [1797168109.556549119] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(0.63)
+[mission_node-12] [INFO] [1797168110.684639414] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "SEARCH_SPIN", "succeeded": true, "goal": [5.179617748067856, 0.3879487264631696, -2.356194490192345], "robot": [4.979070932488803, 0.2564311822640413]}
+[mission_node-12] [INFO] [1797168110.696318268] [mission_manager]: [MISSION] STATE_TRANSITION  SEARCHING_CLUE_REGION -> SEARCHING_CLUE_REGION: viewpoints searched; exploring unmapped part of clue region (r=4.0 m)
+[explorer_node-11] [INFO] [1797168110.974152626] [frontier_explorer]: [EXPLORE] focus (4.26, -0.53) r=4.0 m
+[explorer_node-11] [INFO] [1797168111.002503509] [frontier_explorer]: [EXPLORE] enabled
+[perception_node-7] [INFO] [1797168111.077038680] [perception]: [PERCEPTION] RED_TANK candidate confidence=1.00 map=(4.72, -0.23) range=0.37 m
+[explorer_node-11] [INFO] [1797168111.759170825] [frontier_explorer]: [EXPLORE] 1 frontiers; chose (7.36, -1.54) utility=5.16 [size=6.65m dist=2.98m]
+[planner_server-16] [WARN] [1797168111.959835674] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 14.7059 Hz
+[traversability_node-8] [INFO] [1797168114.637059580] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.85) TURN_LEFT=BLOCKED(0.48) TURN_RIGHT=BLOCKED(1.00)
+[perception_node-7] [INFO] [1797168114.675491772] [perception]: [PERCEPTION] frame skipped: robot yaw rate 0.60 rad/s at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797168120.135444725] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=RESTRICTED(0.04) TURN_RIGHT=BLOCKED(0.99)
+[controller_server-14] [WARN] [1797168120.282554898] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[controller_server-14] [WARN] [1797168121.364008070] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[explorer_node-11] [INFO] [1797168124.137781602] [frontier_explorer]: [EXPLORE] goal area now mapped; selecting next frontier
+[traversability_node-8] [INFO] [1797168125.594752053] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.93) TURN_LEFT=RESTRICTED(0.02) TURN_RIGHT=RESTRICTED(0.14)
+[explorer_node-11] [INFO] [1797168126.483172431] [frontier_explorer]: [EXPLORE] 3 frontiers; chose (7.06, -2.04) utility=10.79 [size=12.10m dist=1.81m; ML TURN_RIGHT=RESTRICTED p_blocked=0.14]
+[explorer_node-11] [INFO] [1797168126.487870606] [frontier_explorer]: [EXPLORE] EXPLORATION_DECISION chosen=(7.06,-2.04); (7.1,-2.0) ML TURN_RIGHT=RESTRICTED p_blocked=0.14 | (6.3,-2.1) ML TURN_RIGHT=RESTRICTED p_blocked=0.14 | (6.9,-2.7) ML TURN_RIGHT=RESTRICTED p_blocked=0.14
+[controller_server-14] [WARN] [1797168130.184755452] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[traversability_node-8] [INFO] [1797168131.097946106] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.05) TURN_LEFT=BLOCKED(0.85) TURN_RIGHT=RESTRICTED(0.08)
+[controller_server-14] [WARN] [1797168131.866611460] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 5.5556 Hz.
+[collision_monitor-22] [ERROR] [1797168132.134005527] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 179.800000 but the latest data is at time 179.784000, when looking up transform from frame [odom] to frame [base_footprint]
+[collision_monitor-22] [WARN] [1797168132.153066118] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[explorer_node-11] [INFO] [1797168132.157823036] [frontier_explorer]: [EXPLORE] goal area now mapped; selecting next frontier
+[bt_navigator-19] [ERROR] [1797168132.186536590] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[explorer_node-11] [INFO] [1797168133.782706279] [frontier_explorer]: [EXPLORE] 5 frontiers; chose (5.21, -3.84) utility=14.19 [size=16.35m dist=3.00m; ML TURN_RIGHT=RESTRICTED p_blocked=0.22]
+[explorer_node-11] [INFO] [1797168133.786545072] [frontier_explorer]: [EXPLORE] EXPLORATION_DECISION chosen=(5.21,-3.84); (5.2,-3.8) ML TURN_RIGHT=RESTRICTED p_blocked=0.22 | (5.8,-3.3) ML TURN_RIGHT=RESTRICTED p_blocked=0.22
+[bt_navigator-19] [WARN] [1797168134.889360686] [bt_navigator_navigate_to_pose_rclcpp_node]: Timed out while waiting for action server to acknowledge goal request for compute_path_to_pose
+[bt_navigator-19] [WARN] [1797168134.920019115] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-19] [ERROR] [1797168134.920978033] [bt_navigator]: Goal failed
+[explorer_node-11] [WARN] [1797168134.976978972] [frontier_explorer]: [EXPLORE] frontier (5.21, -3.84) failed (status 6); blacklisted
+[traversability_node-8] [INFO] [1797168136.208247013] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.06) TURN_RIGHT=SAFE(0.01)
+[explorer_node-11] [INFO] [1797168136.780114412] [frontier_explorer]: [EXPLORE] 3 frontiers; chose (5.06, -1.84) utility=7.12 [size=7.90m dist=1.57m]
+[explorer_node-11] [INFO] [1797168136.790155291] [frontier_explorer]: [EXPLORE] EXPLORATION_DECISION chosen=(5.06,-1.84); (6.4,-3.8) ML FORWARD=SAFE p_blocked=0.01
+[bt_navigator-19] [WARN] [1797168137.977490023] [bt_navigator_navigate_to_pose_rclcpp_node]: Timed out while waiting for action server to acknowledge goal request for follow_path
+[bt_navigator-19] [WARN] [1797168137.982139025] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-19] [ERROR] [1797168137.989462819] [bt_navigator]: Goal failed
+[explorer_node-11] [WARN] [1797168138.002455241] [frontier_explorer]: [EXPLORE] frontier (5.06, -1.84) failed (status 6); blacklisted
+[explorer_node-11] [INFO] [1797168138.512641615] [frontier_explorer]: [EXPLORE] 2 frontiers; chose (7.61, -1.34) utility=1.42 [size=1.95m dist=1.07m]
+[explorer_node-11] [INFO] [1797168138.524736537] [frontier_explorer]: [EXPLORE] EXPLORATION_DECISION chosen=(7.61,-1.34); (6.4,-3.8) ML FORWARD=SAFE p_blocked=0.01
+[controller_server-14] [WARN] [1797168140.750984815] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[controller_server-14] [WARN] [1797168141.757470015] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[explorer_node-11] [INFO] [1797168142.178177519] [frontier_explorer]: [EXPLORE] goal area now mapped; selecting next frontier
+[bt_navigator-19] [ERROR] [1797168142.221517953] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[traversability_node-8] [INFO] [1797168142.332663123] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.25) TURN_RIGHT=SAFE(0.03)
+[explorer_node-11] [INFO] [1797168144.167855827] [frontier_explorer]: [EXPLORE] 2 frontiers; chose (4.21, -1.99) utility=21.03 [size=22.30m dist=2.34m; ML TURN_RIGHT=SAFE p_blocked=0.03]
+[explorer_node-11] [INFO] [1797168144.186239792] [frontier_explorer]: [EXPLORE] EXPLORATION_DECISION chosen=(4.21,-1.99); (4.2,-2.0) ML TURN_RIGHT=SAFE p_blocked=0.03 | (3.6,-3.0) ML TURN_RIGHT=SAFE p_blocked=0.03
+[perception_node-7] [INFO] [1797168144.754856148] [perception]: [PERCEPTION] PERSON candidate confidence=0.77 map=(5.15, -2.71) range=1.44 m
+[memory_node-6] [INFO] [1797168144.797829207] [semantic_memory]: [MEMORY] SURVIVOR_CANDIDATE S-0002 (5.15, -2.71)
+[mission_node-12] [INFO] [1797168145.178761862] [mission_manager]: [MISSION] SURVIVOR_QUEUED S-0002 {"x": 5.147274764869696, "y": -2.7121280748075467}
+[mission_node-12] [INFO] [1797168145.235078593] [mission_manager]: [MISSION] STATE_TRANSITION  SEARCHING_CLUE_REGION -> APPROACHING_SURVIVOR: investigating survivor candidate S-0002 (single sighting)
+[explorer_node-11] [INFO] [1797168145.274635901] [frontier_explorer]: [EXPLORE] paused by mission manager
+[mission_node-12] [INFO] [1797168145.359373102] [mission_manager]: [NAV] APPROACH goal (5.70, -2.20) ref=S-0002
+[memory_node-6] [INFO] [1797168145.386038571] [semantic_memory]: [MEMORY] SURVIVOR_STATUS S-0002 UNVERIFIED -> APPROACHING
+[controller_server-14] [WARN] [1797168145.486020111] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[controller_server-14] [WARN] [1797168145.891829068] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[traversability_node-8] [INFO] [1797168147.507091515] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.02) TURN_RIGHT=SAFE(0.02)
+[mission_node-12] [INFO] [1797168152.211917591] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "APPROACH", "succeeded": true, "goal": [5.695456328444865, -2.200271675652195, -2.390448882059377], "robot": [5.897078972244499, -2.0533662929407455]}
+[mission_node-12] [INFO] [1797168152.260854819] [mission_manager]: [MISSION] STATE_TRANSITION  APPROACHING_SURVIVOR -> VERIFYING_SURVIVOR: at approach pose; awaiting fresh detection
+[traversability_node-8] [INFO] [1797168153.008362247] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=SAFE(0.01) TURN_RIGHT=SAFE(0.04)
+[traversability_node-8] [INFO] [1797168158.228082240] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=SAFE(0.01) TURN_RIGHT=SAFE(0.04)
+[traversability_node-8] [INFO] [1797168163.901125293] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=SAFE(0.01) TURN_RIGHT=SAFE(0.04)
+[mission_node-12] [INFO] [1797168167.070050787] [mission_manager]: [MISSION] VERIFY_LOCAL_SEARCH S-0002 no fresh detection; bounded local search
+[mission_node-12] [INFO] [1797168167.094418005] [mission_manager]: [NAV] VERIFY_SPIN: rotating in place to look for survivors
+[traversability_node-8] [INFO] [1797168170.896778423] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.97) TURN_LEFT=SAFE(0.01) TURN_RIGHT=BLOCKED(0.99)
+[traversability_node-8] [INFO] [1797168176.382186149] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.02) TURN_RIGHT=SAFE(0.01)
+[traversability_node-8] [INFO] [1797168181.772205420] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.24) TURN_RIGHT=SAFE(0.01)
+[traversability_node-8] [INFO] [1797168187.109798919] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.02) TURN_RIGHT=SAFE(0.02)
+[traversability_node-8] [INFO] [1797168192.209345613] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.07) TURN_LEFT=BLOCKED(0.95) TURN_RIGHT=SAFE(0.01)
+[collision_monitor-22] [ERROR] [1797168193.185610343] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 217.524000 but the latest data is at time 217.512000, when looking up transform from frame [odom] to frame [base_footprint]
+[collision_monitor-22] [WARN] [1797168193.194494180] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[behavior_server-18] [ERROR] [1797168196.444303707] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the future.  Requested time 220.248000 but the latest data is at time 220.212000, when looking up transform from frame [base_link] to frame [odom]
+[behavior_server-18] [ERROR] [1797168196.456477587] [behavior_server]: Current footprint not available.
+[behavior_server-18] [WARN] [1797168196.459530171] [behavior_server]: Collision Ahead - Exiting Spin
+[behavior_server-18] [WARN] [1797168196.459548505] [behavior_server]: spin failed
+[behavior_server-18] [WARN] [1797168196.471566384] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[mission_node-12] [INFO] [1797168196.494492769] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "VERIFY_SPIN", "succeeded": false, "goal": [5.695456328444865, -2.200271675652195, -2.390448882059377], "robot": [5.889661255337678, -2.0591259097499517]}
+[traversability_node-8] [INFO] [1797168197.213713394] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.96) TURN_LEFT=BLOCKED(0.99) TURN_RIGHT=RESTRICTED(0.13)
+[traversability_node-8] [INFO] [1797168203.372672060] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.96) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=RESTRICTED(0.12)
+[traversability_node-8] [INFO] [1797168208.727513941] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.96) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=RESTRICTED(0.12)
+[mission_node-12] [INFO] [1797168210.158405105] [mission_manager]: [MISSION] VERIFY_FAILED S-0002 survivor not re-detected after local search
+[mission_node-12] [INFO] [1797168210.202346998] [mission_manager]: [MISSION] STATE_TRANSITION  VERIFYING_SURVIVOR -> RESOLVING_NEXT_TASK: selecting next task
+[mission_node-12] [INFO] [1797168210.206196375] [mission_manager]: [MISSION] STATE_TRANSITION  RESOLVING_NEXT_TASK -> SEARCHING_CLUE_REGION: resuming clue region exploration
+[memory_node-6] [INFO] [1797168210.345024348] [semantic_memory]: [MEMORY] SURVIVOR_STATUS S-0002 APPROACHING -> STALE
+[explorer_node-11] [INFO] [1797168210.529265797] [frontier_explorer]: [EXPLORE] enabled
+[explorer_node-11] [INFO] [1797168211.820746655] [frontier_explorer]: [EXPLORE] 4 frontiers; chose (4.41, -3.89) utility=4.92 [size=6.10m dist=2.35m]
+[bt_navigator-19] [WARN] [1797168212.055540500] [bt_navigator_navigate_to_pose_rclcpp_node]: Timed out while waiting for action server to acknowledge goal request for compute_path_to_pose
+[bt_navigator-19] [WARN] [1797168212.113036898] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-19] [ERROR] [1797168212.115565024] [bt_navigator]: Goal failed
+[explorer_node-11] [WARN] [1797168212.127067946] [frontier_explorer]: [EXPLORE] frontier (4.41, -3.89) failed (status 6); blacklisted
+[explorer_node-11] [INFO] [1797168212.644159281] [frontier_explorer]: [EXPLORE] 2 frontiers; chose (3.86, -2.94) utility=2.19 [size=3.30m dist=2.21m]
+[bt_navigator-19] [WARN] [1797168212.754007950] [bt_navigator_navigate_to_pose_rclcpp_node]: Timed out while waiting for action server to acknowledge goal request for follow_path
+[bt_navigator-19] [WARN] [1797168212.765139871] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-19] [ERROR] [1797168212.766120538] [bt_navigator]: Goal failed
+[explorer_node-11] [WARN] [1797168212.769051915] [frontier_explorer]: [EXPLORE] frontier (3.86, -2.94) failed (status 6); blacklisted
+[explorer_node-11] [INFO] [1797168213.748133645] [frontier_explorer]: [EXPLORE] all frontiers on failed-goal cooldown; waiting
+[traversability_node-8] [INFO] [1797168214.174650735] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.98) TURN_LEFT=RESTRICTED(0.33) TURN_RIGHT=SAFE(0.01)
+[traversability_node-8] [INFO] [1797168219.190412312] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.02) TURN_RIGHT=BLOCKED(1.00)
+[controller_server-14] [WARN] [1797168222.355049305] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 6.0976 Hz.
+[traversability_node-8] [INFO] [1797168224.369818955] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.06) TURN_RIGHT=RESTRICTED(0.01)
+[explorer_node-11] [INFO] [1797168224.502655176] [frontier_explorer]: [EXPLORE] all frontiers on failed-goal cooldown; waiting
+[controller_server-14] [WARN] [1797168224.565617243] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 9.6154 Hz.
+[explorer_node-11] [INFO] [1797168225.499369122] [frontier_explorer]: [EXPLORE] 1 frontiers; chose (3.61, -4.14) utility=3.11 [size=4.15m dist=1.94m; ML FORWARD=SAFE p_blocked=0.02]
+[explorer_node-11] [INFO] [1797168225.501711790] [frontier_explorer]: [EXPLORE] EXPLORATION_DECISION chosen=(3.61,-4.14); (3.6,-4.1) ML FORWARD=SAFE p_blocked=0.02
+[controller_server-14] [WARN] [1797168225.912337165] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 6.2500 Hz.
+[traversability_node-8] [INFO] [1797168229.444370348] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=RESTRICTED(0.19) TURN_RIGHT=BLOCKED(1.00)
+[explorer_node-11] [INFO] [1797168231.537549656] [frontier_explorer]: [EXPLORE] goal area now mapped; selecting next frontier
+[bt_navigator-19] [ERROR] [1797168231.592518886] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[traversability_node-8] [INFO] [1797168234.845343081] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=RESTRICTED(0.07) TURN_RIGHT=BLOCKED(0.99)
+[traversability_node-8] [INFO] [1797168240.357660318] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=RESTRICTED(0.07) TURN_RIGHT=BLOCKED(0.99)
+[explorer_node-11] [INFO] [1797168242.475419761] [frontier_explorer]: [EXPLORE] EXPLORATION_FOCUS_EXHAUSTED no reachable frontiers in focus region
+[explorer_node-11] [INFO] [1797168242.511517859] [frontier_explorer]: [EXPLORE] paused by mission manager
+[mission_node-12] [INFO] [1797168242.536178994] [mission_manager]: [MISSION] STATE_TRANSITION  SEARCHING_CLUE_REGION -> RESOLVING_NEXT_TASK: selecting next task
+[mission_node-12] [INFO] [1797168242.642393329] [mission_manager]: [MISSION] STATE_TRANSITION  RESOLVING_NEXT_TASK -> EXPLORING: resuming frontier exploration
+[memory_node-6] [INFO] [1797168242.667016255] [semantic_memory]: [MEMORY] CLUE_STATUS C-0001 UNRESOLVED: clue region explored; viewpoints reached, no survivor detected
+[explorer_node-11] [INFO] [1797168242.711869107] [frontier_explorer]: [EXPLORE] focus cleared
+[explorer_node-11] [INFO] [1797168242.716034817] [frontier_explorer]: [EXPLORE] enabled
+[explorer_node-11] [INFO] [1797168243.818259556] [frontier_explorer]: [EXPLORE] 14 frontiers; chose (11.56, -3.67) utility=10.73 [size=14.55m dist=7.64m]
+[bt_navigator-19] [WARN] [1797168244.061712238] [bt_navigator_navigate_to_pose_rclcpp_node]: Timed out while waiting for action server to acknowledge goal request for follow_path
+[bt_navigator-19] [WARN] [1797168244.080589037] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-19] [ERROR] [1797168244.082011788] [bt_navigator]: Goal failed
+[explorer_node-11] [WARN] [1797168244.107523548] [frontier_explorer]: [EXPLORE] frontier (11.56, -3.67) failed (status 6); blacklisted
+[controller_server-14] [WARN] [1797168245.413465078] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 31.2500 Hz.
+[controller_server-14] [WARN] [1797168245.783948770] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[controller_server-14] [WARN] [1797168245.963111510] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[explorer_node-11] [INFO] [1797168246.480225053] [frontier_explorer]: [EXPLORE] 11 frontiers; chose (11.36, 0.58) utility=8.04 [size=12.25m dist=8.43m]
+[traversability_node-8] [INFO] [1797168246.527074905] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=RESTRICTED(0.08) TURN_RIGHT=BLOCKED(0.99)
+[perception_node-7] [INFO] [1797168246.863961792] [perception]: [PERCEPTION] frame skipped: robot yaw rate 0.54 rad/s at image stamp (image/TF timing unreliable while turning)
+[controller_server-14] [WARN] [1797168251.873958200] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[controller_server-14] [WARN] [1797168252.291305453] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 83.3333 Hz.
+[traversability_node-8] [INFO] [1797168252.390670910] [traversability_classifier]: [ML] FORWARD=SAFE(0.04) TURN_LEFT=RESTRICTED(0.11) TURN_RIGHT=SAFE(0.01)
+[bt_navigator-19] [WARN] [1797168252.862504893] [bt_navigator_navigate_to_pose_rclcpp_node]: Timed out while waiting for action server to acknowledge goal request for compute_path_to_pose
+[bt_navigator-19] [WARN] [1797168252.905573535] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-19] [ERROR] [1797168252.921887500] [bt_navigator]: Goal failed
+[explorer_node-11] [WARN] [1797168252.929855045] [frontier_explorer]: [EXPLORE] frontier (11.36, 0.58) failed (status 6); blacklisted
+[explorer_node-11] [INFO] [1797168253.837274955] [frontier_explorer]: [EXPLORE] 9 frontiers; chose (8.86, 0.83) utility=-1.58 [size=1.95m dist=6.37m; ML TURN_LEFT=RESTRICTED p_blocked=0.11]
+[explorer_node-11] [INFO] [1797168253.845032333] [frontier_explorer]: [EXPLORE] EXPLORATION_DECISION chosen=(8.86,0.83); (8.9,0.8) ML TURN_LEFT=RESTRICTED p_blocked=0.11 | (9.0,1.0) ML TURN_LEFT=RESTRICTED p_blocked=0.11
+[controller_server-14] [WARN] [1797168254.342101618] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[controller_server-14] [WARN] [1797168254.446137785] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 15.6250 Hz.
+[controller_server-14] [WARN] [1797168255.125758186] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[perception_node-7] [INFO] [1797168257.104170072] [perception]: [PERCEPTION] frame skipped: robot yaw rate 0.60 rad/s at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797168257.779714013] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.92) TURN_LEFT=RESTRICTED(0.07) TURN_RIGHT=SAFE(0.01)
+[perception_node-7] [INFO] [1797168259.229073696] [perception]: [PERCEPTION] PERSON candidate confidence=0.89 map=(4.97, -2.73) range=0.76 m
+[bt_navigator-19] [WARN] [1797168259.287959182] [bt_navigator_navigate_to_pose_rclcpp_node]: Timed out while waiting for action server to acknowledge goal request for compute_path_to_pose
+[memory_node-6] [INFO] [1797168259.328012104] [semantic_memory]: [MEMORY] SURVIVOR_LOCATED S-0002 (5.08, -2.72) conf=0.81
+[bt_navigator-19] [ERROR] [1797168259.365665232] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[bt_navigator-19] [WARN] [1797168259.366427899] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-19] [ERROR] [1797168259.366725191] [bt_navigator]: Goal failed
+[explorer_node-11] [WARN] [1797168259.380498458] [frontier_explorer]: [EXPLORE] frontier (8.86, 0.83) failed (status 6); blacklisted
+[mission_node-12] [INFO] [1797168259.472363732] [mission_manager]: [MISSION] SURVIVOR_QUEUED S-0002 {"x": 5.081839737009237, "y": -2.7192704387969555}
+[mission_node-12] [INFO] [1797168259.486512874] [mission_manager]: [MISSION] STATE_TRANSITION  EXPLORING -> APPROACHING_SURVIVOR: survivor S-0002 located by perception
+[explorer_node-11] [INFO] [1797168259.487306291] [frontier_explorer]: [EXPLORE] paused by mission manager
+[mission_node-12] [INFO] [1797168259.498179596] [mission_manager]: [NAV] APPROACH goal (4.54, -3.24) ref=S-0002
+[memory_node-6] [INFO] [1797168259.519767204] [semantic_memory]: [MEMORY] SURVIVOR_STATUS S-0002 LOCATED -> APPROACHING
+[bt_navigator-19] [WARN] [1797168259.902140778] [bt_navigator_navigate_to_pose_rclcpp_node]: Timed out while waiting for action server to acknowledge goal request for follow_path
+[bt_navigator-19] [WARN] [1797168259.913003625] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-19] [ERROR] [1797168259.917840297] [bt_navigator]: Goal failed
+[mission_node-12] [INFO] [1797168259.950045126] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "APPROACH", "succeeded": false, "goal": [4.540411500596798, -3.2382651062216956, 0.7642460144636817], "robot": [4.4045874143712505, -3.3845724336809484]}
+[mission_node-12] [INFO] [1797168259.955339674] [mission_manager]: [MISSION] STATE_TRANSITION  APPROACHING_SURVIVOR -> RECOVERING_NAVIGATION: APPROACH failed; retry 1
+[mission_node-12] [INFO] [1797168260.074327647] [mission_manager]: [MISSION] STATE_TRANSITION  RECOVERING_NAVIGATION -> APPROACHING_SURVIVOR: replanning on current costmap
+[mission_node-12] [INFO] [1797168260.078699402] [mission_manager]: [NAV] APPROACH goal (4.54, -3.24) ref=retry
+[bt_navigator-19] [WARN] [1797168260.155809785] [bt_navigator_navigate_to_pose_rclcpp_node]: Timed out while waiting for action server to acknowledge goal request for compute_path_to_pose
+[bt_navigator-19] [WARN] [1797168260.156688702] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-19] [ERROR] [1797168260.156842161] [bt_navigator]: Goal failed
+[mission_node-12] [INFO] [1797168260.162516042] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "APPROACH", "succeeded": false, "goal": [4.540411500596798, -3.2382651062216956, 0.7642460144636817], "robot": [4.404587414373019, -3.3845724336803658]}
+[mission_node-12] [INFO] [1797168260.163061293] [mission_manager]: [MISSION] STATE_TRANSITION  APPROACHING_SURVIVOR -> RECOVERING_NAVIGATION: APPROACH failed; retry 2
+[mission_node-12] [INFO] [1797168260.164274128] [mission_manager]: [MISSION] STATE_TRANSITION  RECOVERING_NAVIGATION -> APPROACHING_SURVIVOR: replanning on current costmap
+[mission_node-12] [INFO] [1797168260.164686753] [mission_manager]: [NAV] APPROACH goal (4.54, -3.24) ref=retry
+[controller_server-14] [WARN] [1797168260.287653064] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 19.2308 Hz.
+[planner_server-16] [WARN] [1797168260.885157808] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 4.0984 Hz
+[mission_node-12] [INFO] [1797168261.143180360] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "APPROACH", "succeeded": true, "goal": [4.540411500596798, -3.2382651062216956, 0.7642460144636817], "robot": [4.414587414373046, -3.3845724336803507]}
+[mission_node-12] [INFO] [1797168261.146642989] [mission_manager]: [MISSION] STATE_TRANSITION  APPROACHING_SURVIVOR -> VERIFYING_SURVIVOR: at approach pose; awaiting fresh detection
+[traversability_node-8] [INFO] [1797168262.817055159] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.91) TURN_LEFT=RESTRICTED(0.21) TURN_RIGHT=SAFE(0.03)
+[perception_node-7] [INFO] [1797168266.313142138] [perception]: [PERCEPTION] PERSON candidate confidence=0.75 map=(4.98, -2.75) range=0.65 m
+[mission_node-12] [INFO] [1797168266.323383817] [mission_manager]: [MISSION] STATE_TRANSITION  VERIFYING_SURVIVOR -> REQUESTING_RESCUE_CONFIRMATION: fresh camera detection at approach pose
+[mission_node-12] [INFO] [1797168266.340030795] [mission_manager]: [RESCUE] Confirmation requested for S-0002
+[memory_node-6] [INFO] [1797168266.352786601] [semantic_memory]: [MEMORY] SURVIVOR_STATUS S-0002 APPROACHING -> AWAITING_CONFIRMATION
+[adapter_node-9] [INFO] [1797168266.442012623] [rescue_adapter]: [RESCUE] Confirmation requested for S-0002
+[adapter_node-9] [INFO] [1797168266.579306492] [rescue_adapter]: [RESCUE] Confirmed: LOCAL-SIM-CONF-0002 (SIMULATED: robot within assistance radius (0.92 m))
+[memory_node-6] [INFO] [1797168266.589823296] [semantic_memory]: [MEMORY] SURVIVOR_STATUS S-0002 AWAITING_CONFIRMATION -> RESCUED
+[mission_node-12] [INFO] [1797168266.596540054] [mission_manager]: [MISSION] RESCUE_CONFIRMED S-0002 {"confirmation_id": "LOCAL-SIM-CONF-0002", "reason": "SIMULATED: robot within assistance radius (0.92 m)"}
+[mission_node-12] [INFO] [1797168266.600975726] [mission_manager]: [MISSION] STATE_TRANSITION  REQUESTING_RESCUE_CONFIRMATION -> RESOLVING_NEXT_TASK: selecting next task
+[mission_node-12] [INFO] [1797168266.607499317] [mission_manager]: [MISSION] STATE_TRANSITION  RESOLVING_NEXT_TASK -> RETURNING_TO_BASE: all objectives complete (2 rescues)
+[mission_node-12] [INFO] [1797168266.612049822] [mission_manager]: [NAV] RETURN goal (0.00, 0.00) ref=
+[bt_navigator-19] [WARN] [1797168266.705625349] [bt_navigator_navigate_to_pose_rclcpp_node]: Timed out while waiting for action server to acknowledge goal request for follow_path
+[bt_navigator-19] [WARN] [1797168266.706460058] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-19] [ERROR] [1797168266.707605935] [bt_navigator]: Goal failed
+[mission_node-12] [INFO] [1797168266.714216901] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "RETURN", "succeeded": false, "goal": [0.0, 0.0, 0.0], "robot": [4.414587414373057, -3.384572433680345]}
+[mission_node-12] [INFO] [1797168266.714952235] [mission_manager]: [MISSION] STATE_TRANSITION  RETURNING_TO_BASE -> RECOVERING_NAVIGATION: RETURN failed; retry 1
+[mission_node-12] [INFO] [1797168266.716508987] [mission_manager]: [MISSION] STATE_TRANSITION  RECOVERING_NAVIGATION -> RETURNING_TO_BASE: replanning on current costmap
+[mission_node-12] [INFO] [1797168266.717112654] [mission_manager]: [NAV] RETURN goal (0.00, 0.00) ref=retry
+[controller_server-14] [WARN] [1797168266.814269935] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 16.6667 Hz.
+[planner_server-16] [WARN] [1797168266.839398548] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 11.9048 Hz
+[traversability_node-8] [INFO] [1797168267.892974243] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.96) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=RESTRICTED(0.06)
+[bt_navigator-19] [WARN] [1797168268.926838457] [bt_navigator_navigate_to_pose_rclcpp_node]: Timed out while waiting for action server to acknowledge goal request for compute_path_to_pose
+[bt_navigator-19] [ERROR] [1797168268.958225243] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[bt_navigator-19] [WARN] [1797168268.959841912] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-19] [ERROR] [1797168268.963721125] [bt_navigator]: Goal failed
+[mission_node-12] [INFO] [1797168269.043069135] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "RETURN", "succeeded": false, "goal": [0.0, 0.0, 0.0], "robot": [4.611250408260052, -3.291775423426533]}
+[mission_node-12] [INFO] [1797168269.048737475] [mission_manager]: [MISSION] STATE_TRANSITION  RETURNING_TO_BASE -> RECOVERING_NAVIGATION: RETURN failed; retry 2
+[mission_node-12] [INFO] [1797168269.068604831] [mission_manager]: [MISSION] STATE_TRANSITION  RECOVERING_NAVIGATION -> RETURNING_TO_BASE: replanning on current costmap
+[mission_node-12] [INFO] [1797168269.074463172] [mission_manager]: [NAV] RETURN goal (0.00, 0.00) ref=retry
+[planner_server-16] [WARN] [1797168269.827498597] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 2.2523 Hz
+[controller_server-14] [WARN] [1797168272.112994364] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[bt_navigator-19] [WARN] [1797168272.126945547] [bt_navigator_navigate_to_pose_rclcpp_node]: Timed out while waiting for action server to acknowledge goal request for follow_path
+[bt_navigator-19] [WARN] [1797168272.139775145] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-19] [ERROR] [1797168272.140183896] [bt_navigator]: Goal failed
+[mission_node-12] [INFO] [1797168272.174809728] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "RETURN", "succeeded": false, "goal": [0.0, 0.0, 0.0], "robot": [4.892839461562538, -3.2335719196203137]}
+[mission_node-12] [INFO] [1797168272.177669106] [mission_manager]: [MISSION] STATE_TRANSITION  RETURNING_TO_BASE -> SAFE_STOP: cannot reach base
+[controller_server-14] [WARN] [1797168272.621492211] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[collision_monitor-22] [ERROR] [1797168272.627600385] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 272.272000 but the latest data is at time 272.268000, when looking up transform from frame [odom] to frame [base_footprint]
+[collision_monitor-22] [WARN] [1797168272.664970887] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[mission_node-12] [INFO] [1797168272.700137428] [mission_manager]: [MISSION] MISSION_SUMMARY  {"final_state": "SAFE_STOP", "elapsed_sec": 267.2, "confirmed_rescues": ["S-0001", "S-0002"], "survivors_handled": ["S-0001", "S-0002"], "navigation": {"succeeded": 6, "failed": 12}, "return_reason": "all objectives complete (2 rescues)", "returned_to_base": false, "final_distance_to_base_m": 5.864798833377031, "revisit_evidence": {"C-0001": {"landmark_id": "L-0001", "landmark_first_seen": 19.0, "memory_reference_revision": 2, "clue_received_at": 66.092, "landmark_predates_clue": true, "revisit_goal_sent": true, "revisit_reached": true}}, "revisit_requirement_satisfied": true, "state_history": [{"t": 5.0, "from": "INITIALIZING", "to": "EXPLORING", "reason": "mission started without a map"}, {"t": 46.352000000000004, "from": "EXPLORING", "to": "APPROACHING_SURVIVOR", "reason": "investigating survivor candidate S-0001 (single sighting)"}, {"t": 52.776, "from": "APPROACHING_SURVIVOR", "to": "RECOVERING_NAVIGATION", "reason": "APPROACH failed; retry 1"}, {"t": 52.776, "from": "RECOVERING_NAVIGATION", "to": "APPROACHING_SURVIVOR", "reason": "replanning on current costmap"}, {"t": 66.036, "from": "APPROACHING_SURVIVOR", "to": "REQUESTING_RESCUE_CONFIRMATION", "reason": "camera re-detected survivor during approach"}, {"t": 67.048, "from": "REQUESTING_RESCUE_CONFIRMATION", "to": "RESOLVING_NEXT_TASK", "reason": "selecting next task"}, {"t": 67.048, "from": "RESOLVING_NEXT_TASK", "to": "PROCESSING_CLUE", "reason": "resolving clue C-0001"}, {"t": 68.82000000000001, "from": "PROCESSING_CLUE", "to": "REVISITING_LANDMARK", "reason": "revisiting remembered RED_TANK"}, {"t": 76.212, "from": "REVISITING_LANDMARK", "to": "RECOVERING_NAVIGATION", "reason": "REVISIT failed; retry 1"}, {"t": 76.212, "from": "RECOVERING_NAVIGATION", "to": "REVISITING_LANDMARK", "reason": "replanning on current costmap"}, {"t": 86.33200000000001, "from": "REVISITING_LANDMARK", "to": "RECOVERING_NAVIGATION", "reason": "REVISIT failed; retry 2"}, {"t": 86.33200000000001, "from": "RECOVERING_NAVIGATION", "to": "REVISITING_LANDMARK", "reason": "replanning on current costmap"}, {"t": 90.528, "from": "REVISITING_LANDMARK", "to": "SEARCHING_CLUE_REGION", "reason": "at clue search viewpoint"}, {"t": 109.94000000000001, "from": "SEARCHING_CLUE_REGION", "to": "REVISITING_LANDMARK", "reason": "next viewpoint around landmark"}, {"t": 117.188, "from": "REVISITING_LANDMARK", "to": "RECOVERING_NAVIGATION", "reason": "REVISIT failed; retry 1"}, {"t": 117.188, "from": "RECOVERING_NAVIGATION", "to": "REVISITING_LANDMARK", "reason": "replanning on current costmap"}, {"t": 121.652, "from": "REVISITING_LANDMARK", "to": "RECOVERING_NAVIGATION", "reason": "REVISIT failed; retry 2"}, {"t": 121.652, "from": "RECOVERING_NAVIGATION", "to": "REVISITING_LANDMARK", "reason": "replanning on current costmap"}, {"t": 131.648, "from": "REVISITING_LANDMARK", "to": "SEARCHING_CLUE_REGION", "reason": "at clue search viewpoint"}, {"t": 164.60000000000002, "from": "SEARCHING_CLUE_REGION", "to": "SEARCHING_CLUE_REGION", "reason": "viewpoints searched; exploring unmapped part of clue region (r=4.0 m)"}, {"t": 187.32000000000002, "from": "SEARCHING_CLUE_REGION", "to": "APPROACHING_SURVIVOR", "reason": "investigating survivor candidate S-0002 (single sighting)"}, {"t": 192.4, "from": "APPROACHING_SURVIVOR", "to": "VERIFYING_SURVIVOR", "reason": "at approach pose; awaiting fresh detection"}, {"t": 229.00000000000003, "from": "VERIFYING_SURVIVOR", "to": "RESOLVING_NEXT_TASK", "reason": "selecting next task"}, {"t": 229.00000000000003, "from": "RESOLVING_NEXT_TASK", "to": "SEARCHING_CLUE_REGION", "reason": "resuming clue region exploration"}, {"t": 255.02400000000003, "from": "SEARCHING_CLUE_REGION", "to": "RESOLVING_NEXT_TASK", "reason": "selecting next task"}, {"t": 255.02400000000003, "from": "RESOLVING_NEXT_TASK", "to": "EXPLORING", "reason": "resuming frontier exploration"}, {"t": 264.084, "from": "EXPLORING", "to": "APPROACHING_SURVIVOR", "reason": "survivor S-0002 located by perception"}, {"t": 264.29200000000003, "from": "APPROACHING_SURVIVOR", "to": "RECOVERING_NAVIGATION", "reason": "APPROACH failed; retry 1"}, {"t": 264.29200000000003, "from": "RECOVERING_NAVIGATION", "to": "APPROACHING_SURVIVOR", "reason": "replanning on current costmap"}, {"t": 264.396, "from": "APPROACHING_SURVIVOR", "to": "RECOVERING_NAVIGATION", "reason": "APPROACH failed; retry 2"}, {"t": 264.396, "from": "RECOVERING_NAVIGATION", "to": "APPROACHING_SURVIVOR", "reason": "replanning on current costmap"}, {"t": 265.10400000000004, "from": "APPROACHING_SURVIVOR", "to": "VERIFYING_SURVIVOR", "reason": "at approach pose; awaiting fresh detection"}, {"t": 268.48400000000004, "from": "VERIFYING_SURVIVOR", "to": "REQUESTING_RESCUE_CONFIRMATION", "reason": "fresh camera detection at approach pose"}, {"t": 268.68, "from": "REQUESTING_RESCUE_CONFIRMATION", "to": "RESOLVING_NEXT_TASK", "reason": "selecting next task"}, {"t": 268.68, "from": "RESOLVING_NEXT_TASK", "to": "RETURNING_TO_BASE", "reason": "all objectives complete (2 rescues)"}, {"t": 268.76800000000003, "from": "RETURNING_TO_BASE", "to": "RECOVERING_NAVIGATION", "reason": "RETURN failed; retry 1"}, {"t": 268.76800000000003, "from": "RECOVERING_NAVIGATION", "to": "RETURNING_TO_BASE", "reason": "replanning on current costmap"}, {"t": 270.32800000000003, "from": "RETURNING_TO_BASE", "to": "RECOVERING_NAVIGATION", "reason": "RETURN failed; retry 2"}, {"t": 270.32800000000003, "from": "RECOVERING_NAVIGATION", "to": "RETURNING_TO_BASE", "reason": "replanning on current costmap"}, {"t": 272.228, "from": "RETURNING_TO_BASE", "to": "SAFE_STOP", "reason": "cannot reach base"}]}
+[mission_node-12] [INFO] [1797168272.790173450] [mission_manager]: [MISSION] Complete
+[traversability_node-8] [INFO] [1797168273.585714384] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=RESTRICTED(0.09) TURN_RIGHT=SAFE(0.02)
+[collision_monitor-22] [ERROR] [1797168276.747384013] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 275.300000 but the latest data is at time 275.292000, when looking up transform from frame [odom] to frame [base_footprint]
+[collision_monitor-22] [WARN] [1797168276.747854263] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[traversability_node-8] [INFO] [1797168279.039055537] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=BLOCKED(0.50) TURN_RIGHT=SAFE(0.02)
+[traversability_node-8] [INFO] [1797168284.404974669] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.31) TURN_LEFT=BLOCKED(0.99) TURN_RIGHT=SAFE(0.02)
+[collision_monitor-22] [ERROR] [1797168284.909362553] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 281.704000 but the latest data is at time 281.700000, when looking up transform from frame [odom] to frame [base_footprint]
+[collision_monitor-22] [WARN] [1797168284.909633345] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[collision_monitor-22] [ERROR] [1797168285.818625287] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 282.264000 but the latest data is at time 282.240000, when looking up transform from frame [odom] to frame [base_footprint]
+[collision_monitor-22] [WARN] [1797168285.819779914] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[controller_server-14] [WARN] [1797168285.982166229] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 5.3191 Hz.
+[controller_server-14] [WARN] [1797168286.913759823] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[collision_monitor-22] [ERROR] [1797168288.027253464] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 283.368000 but the latest data is at time 283.356000, when looking up transform from frame [odom] to frame [base_footprint]
+[collision_monitor-22] [WARN] [1797168288.027469214] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[traversability_node-8] [INFO] [1797168289.616346121] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.09) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(0.99)
+[controller_server-14] [WARN] [1797168292.505733471] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 62.5000 Hz.
+[controller_server-14] [WARN] [1797168292.631836369] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 83.3333 Hz.
+[controller_server-14] [WARN] [1797168294.849985640] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 250.0000 Hz.
+[traversability_node-8] [INFO] [1797168295.561757142] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.03) TURN_RIGHT=SAFE(0.01)
+[rosbridge_websocket-13] [WARN] [1797168297.876050318] [rosbridge_websocket]: [Client be4194dd-4791-4b62-b251-e40ebb8b8b8b] No match found for topic, cancelling advertisement of: /cmd_vel
+[rosbridge_websocket-13] [WARN] [1797168297.880881823] [rosbridge_websocket]: [Client be4194dd-4791-4b62-b251-e40ebb8b8b8b] No match found for topic, cancelling publish to: /cmd_vel
+[rosbridge_websocket-13] [WARN] [1797168297.897362593] [rosbridge_websocket]: [Client be4194dd-4791-4b62-b251-e40ebb8b8b8b] No match found for topic, cancelling subscription to: /camera/image_raw
+[rosbridge_websocket-13] [WARN] [1797168298.074345050] [rosbridge_websocket]: [Client be4194dd-4791-4b62-b251-e40ebb8b8b8b] No match found for service, cancelling service call for: /resq/rescue/confirm
+[traversability_node-8] [INFO] [1797168301.582126335] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=BLOCKED(0.81) TURN_RIGHT=BLOCKED(0.84)
+[traversability_node-8] [INFO] [1797168306.961167900] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.13) TURN_LEFT=BLOCKED(0.98) TURN_RIGHT=BLOCKED(1.00)
+[traversability_node-8] [INFO] [1797168312.263335708] [traversability_classifier]: [ML] FORWARD=SAFE(0.05) TURN_LEFT=SAFE(0.01) TURN_RIGHT=BLOCKED(0.99)
+[controller_server-14] [WARN] [1797168314.829445804] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[controller_server-14] [WARN] [1797168314.952666865] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[controller_server-14] [WARN] [1797168315.234607655] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[controller_server-14] [WARN] [1797168315.749059217] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[collision_monitor-22] [ERROR] [1797168318.041514491] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 300.948000 but the latest data is at time 300.924000, when looking up transform from frame [odom] to frame [base_footprint]
+[collision_monitor-22] [WARN] [1797168318.050882336] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[traversability_node-8] [INFO] [1797168318.592581722] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=RESTRICTED(0.23) TURN_RIGHT=RESTRICTED(0.06)
+[controller_server-14] [WARN] [1797168318.620419088] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 50.0000 Hz.
+[collision_monitor-22] [ERROR] [1797168320.385064743] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 301.912000 but the latest data is at time 301.860000, when looking up transform from frame [odom] to frame [base_footprint]
+[collision_monitor-22] [WARN] [1797168320.386518953] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[controller_server-14] [WARN] [1797168320.724199683] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 5.1020 Hz.
+[controller_server-14] [ERROR] [1797168321.401323561] [RPPPathHandler]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 302.328000 but the latest data is at time 302.300000, when looking up transform from frame [odom] to frame [map]
+[controller_server-14] [ERROR] [1797168321.444698362] [controller_server]: Unable to transform robot pose into global plan's frame
+[controller_server-14] [WARN] [1797168321.454571623] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797168324.201550307] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.11) TURN_RIGHT=RESTRICTED(0.25)
+[traversability_node-8] [INFO] [1797168329.859561574] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.19) TURN_RIGHT=RESTRICTED(0.23)
+[traversability_node-8] [INFO] [1797168335.696085259] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.13) TURN_RIGHT=RESTRICTED(0.27)
+[traversability_node-8] [INFO] [1797168340.914885969] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.18) TURN_RIGHT=RESTRICTED(0.23)
+[traversability_node-8] [INFO] [1797168346.064996182] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.18) TURN_RIGHT=RESTRICTED(0.22)
+[traversability_node-8] [INFO] [1797168351.554615710] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.19) TURN_RIGHT=RESTRICTED(0.20)
+[traversability_node-8] [INFO] [1797168356.579887152] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.18) TURN_RIGHT=RESTRICTED(0.33)
+[traversability_node-8] [INFO] [1797168361.658304572] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.19) TURN_RIGHT=RESTRICTED(0.26)
+[traversability_node-8] [INFO] [1797168367.295661982] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.12) TURN_RIGHT=RESTRICTED(0.34)
+[rosbridge_websocket-13] [WARN] [1797168368.425750850] [rosbridge_websocket]: WebSocketClosedError: Tried to write to a closed websocket
+[traversability_node-8] [INFO] [1797168372.569451465] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.18) TURN_RIGHT=RESTRICTED(0.23)
+[traversability_node-8] [INFO] [1797168378.104113879] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.19) TURN_RIGHT=RESTRICTED(0.23)
+[traversability_node-8] [INFO] [1797168383.599300664] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.18) TURN_RIGHT=RESTRICTED(0.28)
+[traversability_node-8] [INFO] [1797168389.226136446] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.18) TURN_RIGHT=RESTRICTED(0.23)
+[traversability_node-8] [INFO] [1797168394.530587812] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.11) TURN_RIGHT=RESTRICTED(0.25)
+[traversability_node-8] [INFO] [1797168399.970386435] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.18) TURN_RIGHT=RESTRICTED(0.24)
+[traversability_node-8] [INFO] [1797168405.544577856] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.16) TURN_RIGHT=RESTRICTED(0.21)
+[traversability_node-8] [INFO] [1797168410.992881079] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.18) TURN_RIGHT=RESTRICTED(0.24)
+[traversability_node-8] [INFO] [1797168416.145564113] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.18) TURN_RIGHT=RESTRICTED(0.34)
+[traversability_node-8] [INFO] [1797168421.455188363] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.19) TURN_RIGHT=RESTRICTED(0.33)
+[traversability_node-8] [INFO] [1797168426.832253659] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.19) TURN_RIGHT=RESTRICTED(0.24)
+[traversability_node-8] [INFO] [1797168431.995781714] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.18) TURN_RIGHT=RESTRICTED(0.34)
+[traversability_node-8] [INFO] [1797168437.246541976] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.19) TURN_RIGHT=RESTRICTED(0.24)

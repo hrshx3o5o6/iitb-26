@@ -1,0 +1,7 @@
+image: map.png
+mode: trinary
+resolution: 0.05000000074505806
+origin: [-1.4706281830324126, -8.620190483971667, 0.0]
+negate: 0
+occupied_thresh: 0.65
+free_thresh: 0.25

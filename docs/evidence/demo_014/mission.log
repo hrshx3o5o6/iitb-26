@@ -1,0 +1,794 @@
+[INFO] [gazebo-1]: process started with pid [46]
+[INFO] [robot_state_publisher-2]: process started with pid [47]
+[INFO] [create-3]: process started with pid [48]
+[INFO] [parameter_bridge-4]: process started with pid [49]
+[INFO] [async_slam_toolbox_node-5]: process started with pid [51]
+[INFO] [memory_node-6]: process started with pid [52]
+[INFO] [perception_node-7]: process started with pid [53]
+[INFO] [traversability_node-8]: process started with pid [54]
+[INFO] [adapter_node-9]: process started with pid [55]
+[INFO] [resolver_node-10]: process started with pid [56]
+[INFO] [explorer_node-11]: process started with pid [57]
+[INFO] [mission_node-12]: process started with pid [58]
+[INFO] [controller_server-13]: process started with pid [216]
+[INFO] [smoother_server-14]: process started with pid [217]
+[INFO] [planner_server-15]: process started with pid [218]
+[INFO] [route_server-16]: process started with pid [219]
+[INFO] [behavior_server-17]: process started with pid [220]
+[INFO] [bt_navigator-18]: process started with pid [221]
+[INFO] [waypoint_follower-19]: process started with pid [222]
+[INFO] [velocity_smoother-20]: process started with pid [223]
+[INFO] [collision_monitor-21]: process started with pid [224]
+[INFO] [opennav_docking-22]: process started with pid [225]
+[INFO] [lifecycle_manager-23]: process started with pid [226]
+[adapter_node-9] [WARN] [1797169439.471839474] [rescue_adapter]: [RESCUE] adapter=LOCAL_SIMULATION (SIMULATED stand-in for the organizer interface), assistance radius 1.2 m
+[memory_node-6] [INFO] [1797169439.794641552] [semantic_memory]: [MEMORY] new mission record demo_014 -> /ws/runs/demo_014/semantic_memory.json
+[opennav_docking-22] [WARN] [1797169445.149444793] [docking_server]: Dock database filepath nor dock parameters set. Docking actions can only be executed specifying the dock pose via the action request. Or update the dock database via the reload_database service.
+[INFO] [create-3]: process has finished cleanly [pid 48]
+[traversability_node-8] [INFO] [1797169447.501840079] [traversability_classifier]: [ML] loaded rf-v1-seed42 from /ws/install/resq_ml_navigation/share/resq_ml_navigation/models/traversability_rf.joblib
+[perception_node-7] [INFO] [1797169448.201197665] [perception]: [PERCEPTION] person detector /ws/install/resq_perception/share/resq_perception/models/yolo11n.onnx
+[perception_node-7] [WARN] [1797169448.207283889] [rcl.logging_rosout]: Publisher already registered for node name: 'perception'. If this is due to multiple nodes with the same name then all logs for the logger named 'perception' will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+[traversability_node-8] [INFO] [1797169485.300792364] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.27) TURN_RIGHT=RESTRICTED(0.13)
+[mission_node-12] [INFO] [1797169486.314520340] [mission_manager]: [MISSION] waiting for: nav2_active
+[perception_node-7] [INFO] [1797169489.407602527] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.26, -0.51) range=4.08 m
+[traversability_node-8] [INFO] [1797169490.578053613] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.47) TURN_RIGHT=RESTRICTED(0.15)
+[perception_node-7] [INFO] [1797169493.738576182] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.26, -0.51) range=4.08 m
+[traversability_node-8] [INFO] [1797169495.833340932] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.44) TURN_RIGHT=RESTRICTED(0.23)
+[memory_node-6] [INFO] [1797169496.807901057] [semantic_memory]: [MEMORY] LANDMARK_CONFIRMED L-0001 RED_TANK at (4.26, -0.51)
+[mission_node-12] [INFO] [1797169498.215409544] [mission_manager]: [MISSION] waiting for: nav2_active
+[traversability_node-8] [INFO] [1797169501.353467555] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.28) TURN_RIGHT=RESTRICTED(0.12)
+[mission_node-12] [INFO] [1797169501.505717362] [mission_manager]: [MISSION] Exploration started (no prior map)
+[mission_node-12] [INFO] [1797169501.523930618] [mission_manager]: [MISSION] STATE_TRANSITION  INITIALIZING -> EXPLORING: mission started without a map
+[perception_node-7] [INFO] [1797169502.340400838] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.26, -0.51) range=4.08 m
+[explorer_node-11] [INFO] [1797169502.535745089] [frontier_explorer]: [EXPLORE] enabled
+[explorer_node-11] [INFO] [1797169502.658039403] [frontier_explorer]: [EXPLORE] 2 frontiers; chose (0.78, -0.08) utility=11.46 [size=11.90m dist=0.79m; ML FORWARD=SAFE p_blocked=0.01]
+[explorer_node-11] [INFO] [1797169502.660856410] [frontier_explorer]: [EXPLORE] EXPLORATION_DECISION chosen=(0.78,-0.08); (0.8,-0.1) ML FORWARD=SAFE p_blocked=0.01
+[controller_server-13] [WARN] [1797169502.964620398] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+[controller_server-13] [WARN] [1797169502.964722856] [controller_server]: No progress checker was specified in parameter 'current_progress_checker'. Server will use only plugin loaded progress_checker . This warning will appear once.
+[perception_node-7] [INFO] [1797169505.250916098] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.26, -0.51) range=3.87 m
+[controller_server-13] [WARN] [1797169505.612391734] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[collision_monitor-21] [ERROR] [1797169505.667403708] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 13.548000 but the latest data is at time 13.536000, when looking up transform from frame [odom] to frame [base_footprint]
+[collision_monitor-21] [WARN] [1797169505.667805001] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[controller_server-13] [ERROR] [1797169506.300534041] [RPPPathHandler]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 14.040000 but the latest data is at time 14.000000, when looking up transform from frame [odom] to frame [map]
+[controller_server-13] [ERROR] [1797169506.401674717] [controller_server]: Unable to transform robot pose into global plan's frame
+[controller_server-13] [WARN] [1797169506.707495460] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797169506.739380292] [traversability_classifier]: [ML] FORWARD=SAFE(0.03) TURN_LEFT=RESTRICTED(0.03) TURN_RIGHT=BLOCKED(0.99)
+[controller_server-13] [ERROR] [1797169506.956957392] [RPPPathHandler]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 14.400000 but the latest data is at time 14.000000, when looking up transform from frame [odom] to frame [map]
+[controller_server-13] [ERROR] [1797169506.957066392] [controller_server]: Unable to transform robot pose into global plan's frame
+[controller_server-13] [WARN] [1797169506.957156601] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-13] [ERROR] [1797169506.957377935] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-13] [ERROR] [1797169506.957386560] [tf_help]: Data time: 14s 548000000ns, Transform time: 14s 0ns
+[controller_server-13] [ERROR] [1797169506.957431768] [controller_server]: Failed to transform end pose to global frame
+[controller_server-13] [WARN] [1797169506.957507894] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[bt_navigator-18] [WARN] [1797169507.192517413] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-18] [ERROR] [1797169507.197430759] [bt_navigator]: Goal failed
+[explorer_node-11] [WARN] [1797169507.292024294] [frontier_explorer]: [EXPLORE] frontier (0.78, -0.08) failed (status 6); blacklisted
+[explorer_node-11] [INFO] [1797169507.466022907] [frontier_explorer]: [EXPLORE] 1 frontiers; chose (-0.72, -0.03) utility=11.15 [size=11.70m dist=1.10m]
+[controller_server-13] [ERROR] [1797169507.572746097] [tf_help]: Transform data too old when converting from map to odom
+[controller_server-13] [ERROR] [1797169507.573045140] [tf_help]: Data time: 15s 24000000ns, Transform time: 14s 0ns
+[controller_server-13] [ERROR] [1797169507.573217265] [controller_server]: Failed to transform end pose to global frame
+[controller_server-13] [WARN] [1797169507.573429349] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[bt_navigator-18] [WARN] [1797169507.596828992] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[explorer_node-11] [WARN] [1797169507.597829495] [frontier_explorer]: [EXPLORE] frontier (-0.72, -0.03) failed (status 6); blacklisted
+[bt_navigator-18] [ERROR] [1797169507.598854248] [bt_navigator]: Goal failed
+[perception_node-7] [INFO] [1797169508.235000588] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.26, -0.52) range=3.65 m
+[explorer_node-11] [INFO] [1797169508.690551757] [frontier_explorer]: [EXPLORE] 2 frontiers; chose (1.92, 0.22) utility=16.42 [size=17.25m dist=1.49m; ML FORWARD=SAFE p_blocked=0.03]
+[explorer_node-11] [INFO] [1797169508.691401676] [frontier_explorer]: [EXPLORE] EXPLORATION_DECISION chosen=(1.92,0.22); (1.9,0.2) ML FORWARD=SAFE p_blocked=0.03 | (2.8,0.5) ML FORWARD=SAFE p_blocked=0.03
+[perception_node-7] [INFO] [1797169511.560066745] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.24, -0.53) range=3.02 m
+[traversability_node-8] [INFO] [1797169511.942163309] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=BLOCKED(0.98) TURN_RIGHT=RESTRICTED(0.03)
+[controller_server-13] [WARN] [1797169513.049323484] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.8696 Hz.
+[controller_server-13] [WARN] [1797169514.097671674] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[perception_node-7] [INFO] [1797169514.647371209] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.97 map=(4.27, -0.43) range=2.26 m
+[controller_server-13] [ERROR] [1797169515.202907135] [RPPPathHandler]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 22.104000 but the latest data is at time 22.100000, when looking up transform from frame [odom] to frame [map]
+[controller_server-13] [ERROR] [1797169515.203087594] [controller_server]: Unable to transform robot pose into global plan's frame
+[controller_server-13] [WARN] [1797169515.203188552] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[bt_navigator-18] [WARN] [1797169515.235037926] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-18] [ERROR] [1797169515.236522346] [bt_navigator]: Goal failed
+[explorer_node-11] [WARN] [1797169515.237590224] [frontier_explorer]: [EXPLORE] frontier (1.92, 0.22) failed (status 6); blacklisted
+[perception_node-7] [INFO] [1797169515.387137399] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[explorer_node-11] [INFO] [1797169515.993671622] [frontier_explorer]: [EXPLORE] 4 frontiers; chose (3.96, 0.26) utility=20.33 [size=21.60m dist=2.29m; ML FORWARD=SAFE p_blocked=0.04]
+[explorer_node-11] [INFO] [1797169516.004706901] [frontier_explorer]: [EXPLORE] EXPLORATION_DECISION chosen=(3.96,0.26); (4.0,0.3) ML FORWARD=SAFE p_blocked=0.04 | (4.2,1.6) ML FORWARD=SAFE p_blocked=0.04 | (6.7,0.5) ML FORWARD=SAFE p_blocked=0.04 | (7.3,0.5) ML FORWARD=SAFE p_blocked=0.04
+[traversability_node-8] [INFO] [1797169517.033110039] [traversability_classifier]: [ML] FORWARD=SAFE(0.03) TURN_LEFT=BLOCKED(0.99) TURN_RIGHT=RESTRICTED(0.26)
+[perception_node-7] [INFO] [1797169518.102846076] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.97 map=(4.26, -0.45) range=1.95 m
+[collision_monitor-21] [ERROR] [1797169520.953210598] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 27.628000 but the latest data is at time 27.612000, when looking up transform from frame [odom] to frame [base_footprint]
+[collision_monitor-21] [WARN] [1797169520.961153911] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[controller_server-13] [WARN] [1797169523.944485941] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 125.0000 Hz.
+[traversability_node-8] [INFO] [1797169524.165481050] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=RESTRICTED(0.05) TURN_RIGHT=SAFE(0.02)
+[controller_server-13] [WARN] [1797169525.637454535] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 50.0000 Hz.
+[controller_server-13] [WARN] [1797169525.853805674] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 250.0000 Hz.
+[controller_server-13] [WARN] [1797169527.450089978] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 250.0000 Hz.
+[controller_server-13] [WARN] [1797169528.551256720] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[controller_server-13] [WARN] [1797169528.899599031] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[traversability_node-8] [INFO] [1797169529.981960350] [traversability_classifier]: [ML] FORWARD=SAFE(0.05) TURN_LEFT=BLOCKED(0.96) TURN_RIGHT=RESTRICTED(0.28)
+[controller_server-13] [WARN] [1797169531.471847673] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[explorer_node-11] [INFO] [1797169533.762904468] [frontier_explorer]: [EXPLORE] goal area now mapped; selecting next frontier
+[perception_node-7] [INFO] [1797169534.399497935] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.96 map=(4.31, -0.37) range=1.29 m
+[bt_navigator-18] [ERROR] [1797169534.476377341] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[traversability_node-8] [INFO] [1797169535.271433589] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(0.97)
+[explorer_node-11] [INFO] [1797169535.306161303] [frontier_explorer]: [EXPLORE] 13 frontiers; chose (3.76, 2.97) utility=61.95 [size=63.30m dist=2.70m]
+[explorer_node-11] [INFO] [1797169535.326993149] [frontier_explorer]: [EXPLORE] EXPLORATION_DECISION chosen=(3.76,2.97); (7.0,-0.2) ML FORWARD=SAFE p_blocked=0.04 | (7.3,0.5) ML FORWARD=SAFE p_blocked=0.04
+[perception_node-7] [INFO] [1797169536.126137199] [perception]: [PERCEPTION] frame skipped: robot yaw rate 0.37 rad/s at image stamp (image/TF timing unreliable while turning)
+[planner_server-15] [ERROR] [1797169540.527243493] [planner_server]: Failed to create a plan from potential when a legal potential was found. This shouldn't happen.
+[planner_server-15] [WARN] [1797169540.539659566] [planner_server]: GridBased plugin failed to plan from (3.55, 0.40) to (3.76, 2.97): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797169540.539734108] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797169540.731146974] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.46) TURN_LEFT=RESTRICTED(0.20) TURN_RIGHT=BLOCKED(0.99)
+[planner_server-15] [WARN] [1797169541.390397529] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 1.3587 Hz
+[perception_node-7] [INFO] [1797169541.880789157] [perception]: [PERCEPTION] PERSON candidate confidence=0.87 map=(0.82, 3.77) range=3.89 m
+[memory_node-6] [INFO] [1797169541.949957868] [semantic_memory]: [MEMORY] SURVIVOR_CANDIDATE S-0001 (0.82, 3.77)
+[mission_node-12] [INFO] [1797169542.114729429] [mission_manager]: [MISSION] SURVIVOR_QUEUED S-0001 {"x": 0.8244773256739331, "y": 3.7680360344121246}
+[mission_node-12] [INFO] [1797169542.137721638] [mission_manager]: [MISSION] STATE_TRANSITION  EXPLORING -> APPROACHING_SURVIVOR: investigating survivor candidate S-0001 (single sighting)
+[explorer_node-11] [INFO] [1797169542.176921448] [frontier_explorer]: [EXPLORE] paused by mission manager
+[mission_node-12] [INFO] [1797169542.194013677] [mission_manager]: [NAV] APPROACH goal (1.29, 3.18) ref=S-0001
+[memory_node-6] [INFO] [1797169542.216354884] [semantic_memory]: [MEMORY] SURVIVOR_STATUS S-0001 UNVERIFIED -> APPROACHING
+[collision_monitor-21] [ERROR] [1797169546.110149128] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 42.576000 but the latest data is at time 42.552000, when looking up transform from frame [odom] to frame [base_footprint]
+[collision_monitor-21] [WARN] [1797169546.168528425] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[controller_server-13] [WARN] [1797169546.180240009] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[traversability_node-8] [INFO] [1797169546.186522157] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.04) TURN_RIGHT=RESTRICTED(0.21)
+[collision_monitor-21] [ERROR] [1797169547.546144506] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 42.888000 but the latest data is at time 42.876000, when looking up transform from frame [odom] to frame [base_footprint]
+[collision_monitor-21] [WARN] [1797169547.546284673] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[controller_server-13] [WARN] [1797169547.903275270] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[collision_monitor-21] [ERROR] [1797169548.024527131] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 43.528000 but the latest data is at time 43.524000, when looking up transform from frame [odom] to frame [base_footprint]
+[collision_monitor-21] [WARN] [1797169548.024651631] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[bt_navigator-18] [WARN] [1797169549.716277652] [bt_navigator_navigate_to_pose_rclcpp_node]: Timed out while waiting for action server to acknowledge goal request for follow_path
+[bt_navigator-18] [WARN] [1797169549.777075916] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-18] [ERROR] [1797169549.790398882] [bt_navigator]: Goal failed
+[mission_node-12] [INFO] [1797169549.934403158] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "APPROACH", "succeeded": false, "goal": [1.2893676006798547, 3.1794979878892864, 2.2393525797311966], "robot": [2.8776537213381035, 1.5063876889704058]}
+[mission_node-12] [INFO] [1797169549.963705391] [mission_manager]: [MISSION] STATE_TRANSITION  APPROACHING_SURVIVOR -> RECOVERING_NAVIGATION: APPROACH failed; retry 1
+[controller_server-13] [WARN] [1797169550.413771329] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[mission_node-12] [INFO] [1797169550.449319167] [mission_manager]: [MISSION] STATE_TRANSITION  RECOVERING_NAVIGATION -> APPROACHING_SURVIVOR: replanning on current costmap
+[mission_node-12] [INFO] [1797169550.449822586] [mission_manager]: [NAV] APPROACH goal (1.29, 3.18) ref=retry
+[controller_server-13] [WARN] [1797169550.674417574] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[controller_server-13] [WARN] [1797169551.391520864] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[collision_monitor-21] [ERROR] [1797169551.557373012] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 45.448000 but the latest data is at time 45.432000, when looking up transform from frame [odom] to frame [base_footprint]
+[collision_monitor-21] [WARN] [1797169551.710041820] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[controller_server-13] [WARN] [1797169552.370731529] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 62.5000 Hz.
+[traversability_node-8] [INFO] [1797169552.798058634] [traversability_classifier]: [ML] FORWARD=SAFE(0.03) TURN_LEFT=BLOCKED(0.49) TURN_RIGHT=SAFE(0.02)
+[perception_node-7] [INFO] [1797169553.355994049] [perception]: [PERCEPTION] PERSON candidate confidence=0.87 map=(0.83, 3.76) range=3.08 m
+[controller_server-13] [WARN] [1797169553.897539655] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-13] [WARN] [1797169554.562098295] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[collision_monitor-21] [ERROR] [1797169555.453631764] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 48.608000 but the latest data is at time 48.600000, when looking up transform from frame [odom] to frame [base_footprint]
+[collision_monitor-21] [WARN] [1797169555.453798931] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[controller_server-13] [WARN] [1797169556.018791582] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[perception_node-7] [INFO] [1797169557.149116466] [perception]: [PERCEPTION] PERSON candidate confidence=0.93 map=(0.85, 3.78) range=2.06 m
+[traversability_node-8] [INFO] [1797169558.400923962] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.03) TURN_RIGHT=SAFE(0.02)
+[perception_node-7] [INFO] [1797169560.004980121] [perception]: [PERCEPTION] PERSON candidate confidence=0.93 map=(0.84, 3.79) range=1.54 m
+[perception_node-7] [INFO] [1797169562.098600071] [perception]: [PERCEPTION] PERSON candidate confidence=0.92 map=(0.84, 3.79) range=1.12 m
+[traversability_node-8] [INFO] [1797169563.893384261] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.96) TURN_LEFT=SAFE(0.01) TURN_RIGHT=RESTRICTED(0.40)
+[perception_node-7] [INFO] [1797169565.191675885] [perception]: [PERCEPTION] frame skipped: robot yaw rate 0.47 rad/s at image stamp (image/TF timing unreliable while turning)
+[mission_node-12] [INFO] [1797169565.219908697] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "APPROACH", "succeeded": true, "goal": [1.2893676006798547, 3.1794979878892864, 2.2393525797311966], "robot": [1.5012103702562882, 3.065476960823085]}
+[mission_node-12] [INFO] [1797169565.230398360] [mission_manager]: [MISSION] STATE_TRANSITION  APPROACHING_SURVIVOR -> REQUESTING_RESCUE_CONFIRMATION: camera re-detected survivor during approach
+[mission_node-12] [INFO] [1797169565.245732792] [mission_manager]: [RESCUE] Confirmation requested for S-0001
+[memory_node-6] [INFO] [1797169565.295316765] [semantic_memory]: [MEMORY] SURVIVOR_STATUS S-0001 APPROACHING -> AWAITING_CONFIRMATION
+[adapter_node-9] [INFO] [1797169565.546501392] [rescue_adapter]: [RESCUE] Confirmation requested for S-0001
+[adapter_node-9] [INFO] [1797169566.502958682] [rescue_adapter]: [RESCUE] Confirmed: LOCAL-SIM-CONF-0001 (SIMULATED: robot within assistance radius (0.97 m))
+[memory_node-6] [INFO] [1797169566.517087817] [semantic_memory]: [MEMORY] SURVIVOR_STATUS S-0001 AWAITING_CONFIRMATION -> RESCUED
+[adapter_node-9] [INFO] [1797169566.519318784] [rescue_adapter]: [CLUE] Released C-0001: BESIDE RED_TANK (radius 2.5 m) after LOCAL-SIM-CONF-0001
+[mission_node-12] [INFO] [1797169566.537540100] [mission_manager]: [CLUE] Received: BESIDE RED_TANK
+[mission_node-12] [INFO] [1797169566.543749665] [mission_manager]: [MISSION] CLUE_RECEIVED C-0001 BESIDE RED_TANK from S-0001
+[mission_node-12] [INFO] [1797169566.553061990] [mission_manager]: [MISSION] RESCUE_CONFIRMED S-0001 {"confirmation_id": "LOCAL-SIM-CONF-0001", "reason": "SIMULATED: robot within assistance radius (0.97 m)"}
+[mission_node-12] [INFO] [1797169566.554981331] [mission_manager]: [MISSION] STATE_TRANSITION  REQUESTING_RESCUE_CONFIRMATION -> RESOLVING_NEXT_TASK: selecting next task
+[mission_node-12] [INFO] [1797169566.558754136] [mission_manager]: [MISSION] STATE_TRANSITION  RESOLVING_NEXT_TASK -> PROCESSING_CLUE: resolving clue C-0001
+[traversability_node-8] [INFO] [1797169569.428212716] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.87) TURN_LEFT=SAFE(0.01) TURN_RIGHT=SAFE(0.01)
+[resolver_node-10] [INFO] [1797169569.663066492] [clue_resolver]: [CLUE] C-0001 REGION_READY: BESIDE RED_TANK L-0001 stored at (4.26, -0.49), first seen t=1.3s, created at memory revision 2; 3/8 viewpoints free on current costmap
+[mission_node-12] [INFO] [1797169569.779951211] [mission_manager]: [MEMORY] Landmark L-0001 retrieved; first seen t=1.3s (revision 2)
+[mission_node-12] [INFO] [1797169569.815687258] [mission_manager]: [MISSION] CLUE_RESOLVED_TO_LANDMARK C-0001 {"landmark_id": "L-0001", "landmark_first_seen": 1.3, "memory_reference_revision": 2, "clue_received_at": 57.624, "landmark_predates_clue": true, "revisit_goal_sent": true, "revisit_reached": false, "reason": "BESIDE RED_TANK L-0001 stored at (4.26, -0.49), first seen t=1.3s, created at memory revision 2; 3/8 viewpoints free on current costmap"}
+[mission_node-12] [INFO] [1797169569.830016852] [mission_manager]: [MISSION] STATE_TRANSITION  PROCESSING_CLUE -> REVISITING_LANDMARK: revisiting remembered RED_TANK
+[mission_node-12] [INFO] [1797169569.830742938] [mission_manager]: [NAV] REVISIT goal (3.34, 0.43) ref=C-0001
+[memory_node-6] [INFO] [1797169569.874823141] [semantic_memory]: [MEMORY] CLUE_STATUS C-0001 SEARCHING: BESIDE RED_TANK L-0001 stored at (4.26, -0.49), first seen t=1.3s, created at memory revision 2; 3/8 viewpoints free on current costmap
+[controller_server-13] [WARN] [1797169571.679000866] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 6.2500 Hz.
+[traversability_node-8] [INFO] [1797169574.948548326] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.02) TURN_RIGHT=SAFE(0.01)
+[controller_server-13] [WARN] [1797169577.370538518] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 41.6667 Hz.
+[controller_server-13] [WARN] [1797169577.493652636] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[controller_server-13] [WARN] [1797169577.660614621] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[controller_server-13] [WARN] [1797169578.091126904] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[controller_server-13] [WARN] [1797169578.524497990] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[controller_server-13] [WARN] [1797169578.676749755] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[collision_monitor-21] [ERROR] [1797169578.965541395] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 68.528000 but the latest data is at time 68.508000, when looking up transform from frame [odom] to frame [base_footprint]
+[collision_monitor-21] [WARN] [1797169578.969013032] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[controller_server-13] [WARN] [1797169579.146116263] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 5.4348 Hz.
+[controller_server-13] [WARN] [1797169580.745252071] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[controller_server-13] [WARN] [1797169580.937111606] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[controller_server-13] [WARN] [1797169581.104018008] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[controller_server-13] [WARN] [1797169581.506367022] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[controller_server-13] [WARN] [1797169581.894836943] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[controller_server-13] [WARN] [1797169582.659525782] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[traversability_node-8] [INFO] [1797169582.688979015] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=SAFE(0.02) TURN_RIGHT=SAFE(0.02)
+[controller_server-13] [WARN] [1797169582.931311276] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[controller_server-13] [WARN] [1797169586.489914335] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[bt_navigator-18] [WARN] [1797169586.525673799] [bt_navigator_navigate_to_pose_rclcpp_node]: Timed out while waiting for action server to acknowledge goal request for follow_path
+[controller_server-13] [WARN] [1797169589.680357464] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[traversability_node-8] [INFO] [1797169589.686263194] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=SAFE(0.02) TURN_RIGHT=RESTRICTED(0.06)
+[bt_navigator-18] [WARN] [1797169589.855240895] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-18] [ERROR] [1797169589.867363856] [bt_navigator]: Goal failed
+[mission_node-12] [INFO] [1797169590.015143272] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "REVISIT", "succeeded": false, "goal": [3.3431869763657946, 0.4298698171914499, -0.7853981633974484], "robot": [1.8945602561417838, 2.3691958376691726]}
+[mission_node-12] [INFO] [1797169590.018720743] [mission_manager]: [MISSION] STATE_TRANSITION  REVISITING_LANDMARK -> RECOVERING_NAVIGATION: REVISIT failed; retry 1
+[mission_node-12] [INFO] [1797169590.125923385] [mission_manager]: [MISSION] STATE_TRANSITION  RECOVERING_NAVIGATION -> REVISITING_LANDMARK: replanning on current costmap
+[mission_node-12] [INFO] [1797169590.137445011] [mission_manager]: [NAV] REVISIT goal (3.34, 0.43) ref=retry
+[controller_server-13] [WARN] [1797169590.297667180] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 17.8571 Hz.
+[planner_server-15] [WARN] [1797169590.690338408] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 4.5455 Hz
+[perception_node-7] [INFO] [1797169591.219235843] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.35, -0.32) range=3.85 m
+[collision_monitor-21] [ERROR] [1797169594.277295988] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 74.176000 but the latest data is at time 74.160000, when looking up transform from frame [odom] to frame [base_footprint]
+[collision_monitor-21] [WARN] [1797169594.278616159] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[controller_server-13] [ERROR] [1797169594.406921587] [RPPPathHandler]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 74.304000 but the latest data is at time 74.300000, when looking up transform from frame [odom] to frame [map]
+[controller_server-13] [ERROR] [1797169594.413553403] [controller_server]: Unable to transform robot pose into global plan's frame
+[controller_server-13] [WARN] [1797169594.414796782] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[bt_navigator-18] [WARN] [1797169594.439454414] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-18] [ERROR] [1797169594.440685002] [bt_navigator]: Goal failed
+[mission_node-12] [INFO] [1797169594.444701433] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "REVISIT", "succeeded": false, "goal": [3.3431869763657946, 0.4298698171914499, -0.7853981633974484], "robot": [2.4749035634342778, 1.8239346079716983]}
+[mission_node-12] [INFO] [1797169594.445364644] [mission_manager]: [MISSION] STATE_TRANSITION  REVISITING_LANDMARK -> RECOVERING_NAVIGATION: REVISIT failed; retry 2
+[mission_node-12] [INFO] [1797169594.451618084] [mission_manager]: [MISSION] STATE_TRANSITION  RECOVERING_NAVIGATION -> REVISITING_LANDMARK: replanning on current costmap
+[mission_node-12] [INFO] [1797169594.452045918] [mission_manager]: [NAV] REVISIT goal (3.34, 0.43) ref=retry
+[planner_server-15] [WARN] [1797169594.716970179] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 3.8462 Hz
+[traversability_node-8] [INFO] [1797169594.877789351] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.15) TURN_LEFT=SAFE(0.01) TURN_RIGHT=BLOCKED(0.99)
+[controller_server-13] [WARN] [1797169596.020513656] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[controller_server-13] [WARN] [1797169596.642917974] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[controller_server-13] [WARN] [1797169597.107412132] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[controller_server-13] [WARN] [1797169597.267283925] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[controller_server-13] [WARN] [1797169597.933063985] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[controller_server-13] [WARN] [1797169598.441033260] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[bt_navigator-18] [WARN] [1797169598.602404017] [bt_navigator_navigate_to_pose_rclcpp_node]: Timed out while waiting for action server to acknowledge goal request for compute_path_to_pose
+[bt_navigator-18] [WARN] [1797169598.627329566] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-18] [ERROR] [1797169599.127333645] [bt_navigator]: Goal failed
+[mission_node-12] [INFO] [1797169599.160292224] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "REVISIT", "succeeded": false, "goal": [3.3431869763657946, 0.4298698171914499, -0.7853981633974484], "robot": [2.5567300986943073, 1.7461800132995366]}
+[mission_node-12] [INFO] [1797169599.161566187] [mission_manager]: [MISSION] ROUTE_BLOCKED C-0001 {"x": 3.3431869763657946, "y": 0.4298698171914499, "radius_m": 0.5, "reason": "Nav2 failed after retries on current costmap"}
+[mission_node-12] [INFO] [1797169599.161862647] [mission_manager]: [MISSION] STATE_TRANSITION  REVISITING_LANDMARK -> RESOLVING_NEXT_TASK: selecting next task
+[mission_node-12] [INFO] [1797169599.162557274] [mission_manager]: [MISSION] STATE_TRANSITION  RESOLVING_NEXT_TASK -> REVISITING_LANDMARK: continuing clue search
+[mission_node-12] [INFO] [1797169599.163043234] [mission_manager]: [NAV] REVISIT goal (5.18, 0.43) ref=C-0001
+[traversability_node-8] [INFO] [1797169600.156481327] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.94) TURN_LEFT=RESTRICTED(0.34) TURN_RIGHT=RESTRICTED(0.03)
+[controller_server-13] [WARN] [1797169600.968913382] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 27.7778 Hz.
+[controller_server-13] [WARN] [1797169601.217586333] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 17.8571 Hz.
+[perception_node-7] [INFO] [1797169602.951676468] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.36, -0.32) range=2.37 m
+[controller_server-13] [WARN] [1797169604.849505910] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[controller_server-13] [WARN] [1797169604.968965055] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 41.6667 Hz.
+[controller_server-13] [WARN] [1797169605.123459162] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[controller_server-13] [WARN] [1797169605.215672416] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[traversability_node-8] [INFO] [1797169605.424690806] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.04) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(0.68)
+[controller_server-13] [WARN] [1797169605.999538284] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[controller_server-13] [WARN] [1797169607.323275084] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[controller_server-13] [WARN] [1797169608.460352368] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[controller_server-13] [WARN] [1797169609.214839670] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[controller_server-13] [WARN] [1797169609.494409568] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 13.8889 Hz.
+[controller_server-13] [WARN] [1797169610.666949940] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[controller_server-13] [WARN] [1797169612.497620720] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 125.0000 Hz.
+[controller_server-13] [WARN] [1797169612.737352138] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[bt_navigator-18] [WARN] [1797169612.757198003] [bt_navigator_navigate_to_pose_rclcpp_node]: Timed out while waiting for action server to acknowledge goal request for follow_path
+[controller_server-13] [WARN] [1797169612.963031589] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[bt_navigator-18] [WARN] [1797169613.113994100] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797169613.115585647] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.08) TURN_RIGHT=RESTRICTED(0.06)
+[bt_navigator-18] [ERROR] [1797169613.163639906] [bt_navigator]: Goal failed
+[controller_server-13] [WARN] [1797169613.250510807] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 20.8333 Hz.
+[controller_server-13] [WARN] [1797169613.771241920] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[controller_server-13] [WARN] [1797169614.049701731] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[mission_node-12] [INFO] [1797169614.153799611] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "REVISIT", "succeeded": false, "goal": [5.181664607450818, 0.4298698171914498, -2.356194490192345], "robot": [3.024025326670662, 0.9534365793541401]}
+[controller_server-13] [WARN] [1797169614.293207121] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[mission_node-12] [INFO] [1797169614.319087799] [mission_manager]: [MISSION] STATE_TRANSITION  REVISITING_LANDMARK -> RECOVERING_NAVIGATION: REVISIT failed; retry 1
+[mission_node-12] [INFO] [1797169614.503238848] [mission_manager]: [MISSION] STATE_TRANSITION  RECOVERING_NAVIGATION -> REVISITING_LANDMARK: replanning on current costmap
+[mission_node-12] [INFO] [1797169614.505095896] [mission_manager]: [NAV] REVISIT goal (5.18, 0.43) ref=retry
+[planner_server-15] [WARN] [1797169614.657827288] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 14.7059 Hz
+[controller_server-13] [WARN] [1797169614.687704106] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 7.3529 Hz.
+[controller_server-13] [WARN] [1797169616.275157163] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[controller_server-13] [WARN] [1797169616.807112025] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 9.2593 Hz.
+[bt_navigator-18] [WARN] [1797169617.904006913] [bt_navigator_navigate_to_pose_rclcpp_node]: Timed out while waiting for action server to acknowledge goal request for compute_path_to_pose
+[bt_navigator-18] [WARN] [1797169617.944319685] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-18] [ERROR] [1797169617.944641936] [bt_navigator]: Goal failed
+[mission_node-12] [INFO] [1797169617.963207004] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "REVISIT", "succeeded": false, "goal": [5.181664607450818, 0.4298698171914498, -2.356194490192345], "robot": [3.289654846564481, 0.49956788669332025]}
+[mission_node-12] [INFO] [1797169617.986182547] [mission_manager]: [MISSION] STATE_TRANSITION  REVISITING_LANDMARK -> RECOVERING_NAVIGATION: REVISIT failed; retry 2
+[mission_node-12] [INFO] [1797169618.000006056] [mission_manager]: [MISSION] STATE_TRANSITION  RECOVERING_NAVIGATION -> REVISITING_LANDMARK: replanning on current costmap
+[mission_node-12] [INFO] [1797169618.000510433] [mission_manager]: [NAV] REVISIT goal (5.18, 0.43) ref=retry
+[traversability_node-8] [INFO] [1797169618.732303818] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.10) TURN_LEFT=RESTRICTED(0.16) TURN_RIGHT=RESTRICTED(0.01)
+[planner_server-15] [WARN] [1797169618.871453827] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 1.7606 Hz
+[perception_node-7] [INFO] [1797169619.928000942] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.97 map=(4.33, -0.34) range=1.34 m
+[controller_server-13] [WARN] [1797169620.875448449] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[controller_server-13] [WARN] [1797169620.986578564] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[controller_server-13] [WARN] [1797169621.296780698] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[controller_server-13] [WARN] [1797169621.413291375] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[controller_server-13] [WARN] [1797169621.744158502] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[controller_server-13] [WARN] [1797169621.977388646] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[controller_server-13] [WARN] [1797169622.446828114] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[controller_server-13] [WARN] [1797169623.464523795] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[traversability_node-8] [INFO] [1797169623.756990073] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(0.99)
+[traversability_node-8] [INFO] [1797169628.842175716] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.29) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(0.53)
+[controller_server-13] [WARN] [1797169630.744432674] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[controller_server-13] [WARN] [1797169631.150773286] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[controller_server-13] [WARN] [1797169631.331501363] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[perception_node-7] [INFO] [1797169631.488800522] [perception]: [PERCEPTION] frame skipped: robot yaw rate 0.60 rad/s at image stamp (image/TF timing unreliable while turning)
+[controller_server-13] [WARN] [1797169631.888832319] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 4.8077 Hz.
+[traversability_node-8] [INFO] [1797169633.977581709] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.98) TURN_LEFT=RESTRICTED(0.13) TURN_RIGHT=BLOCKED(1.00)
+[mission_node-12] [INFO] [1797169634.804098608] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "REVISIT", "succeeded": true, "goal": [5.181664607450818, 0.4298698171914498, -2.356194490192345], "robot": [4.95533798555754, 0.34884209871139354]}
+[mission_node-12] [INFO] [1797169634.804907777] [mission_manager]: [MISSION] STATE_TRANSITION  REVISITING_LANDMARK -> SEARCHING_CLUE_REGION: at clue search viewpoint
+[mission_node-12] [INFO] [1797169634.874802366] [mission_manager]: [NAV] SEARCH_SPIN: rotating in place to look for survivors
+[perception_node-7] [INFO] [1797169635.667613558] [perception]: [PERCEPTION] RED_TANK candidate confidence=1.00 map=(4.64, -0.23) range=0.46 m
+[collision_monitor-21] [ERROR] [1797169639.120897815] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 100.412000 but the latest data is at time 100.404000, when looking up transform from frame [odom] to frame [base_footprint]
+[perception_node-7] [INFO] [1797169639.123732784] [perception]: [PERCEPTION] RED_TANK candidate confidence=1.00 map=(4.72, -0.26) range=0.47 m
+[collision_monitor-21] [WARN] [1797169639.182584290] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[traversability_node-8] [INFO] [1797169639.235538943] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.97) TURN_LEFT=RESTRICTED(0.05) TURN_RIGHT=BLOCKED(0.96)
+[perception_node-7] [INFO] [1797169641.755776745] [perception]: [PERCEPTION] RED_TANK candidate confidence=1.00 map=(4.79, -0.29) range=0.46 m
+[perception_node-7] [INFO] [1797169644.343518627] [perception]: [PERCEPTION] RED_TANK candidate confidence=1.00 map=(4.88, -0.39) range=0.51 m
+[traversability_node-8] [INFO] [1797169644.457706837] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.12) TURN_LEFT=BLOCKED(0.49) TURN_RIGHT=BLOCKED(1.00)
+[traversability_node-8] [INFO] [1797169649.553308684] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.11) TURN_LEFT=BLOCKED(0.76) TURN_RIGHT=RESTRICTED(0.10)
+[lifecycle_manager-23] [ERROR] [1797169649.815300184] [lifecycle_manager_navigation]: CRITICAL FAILURE: SERVER collision_monitor IS DOWN after not receiving a heartbeat for 4000 ms. Shutting down related nodes.
+[traversability_node-8] [INFO] [1797169654.709855422] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.90) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(0.53)
+[collision_monitor-21] [ERROR] [1797169656.005373286] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 112.536000 but the latest data is at time 112.500000, when looking up transform from frame [odom] to frame [base_footprint]
+[collision_monitor-21] [WARN] [1797169656.009322634] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[behavior_server-17] [WARN] [1797169658.339957867] [behavior_server]: [spin] [ActionServer] Requested to deactivate server but goal is still executing. Should check if action server is running before deactivating.
+[behavior_server-17] [WARN] [1797169658.421407665] [LifecyclePublisher]: Trying to publish message on the topic '/cmd_vel_nav', but the publisher is not activated
+[behavior_server-17] [WARN] [1797169658.856299673] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[behavior_server-17] [ERROR] [1797169658.941641860] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169658.941801319] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169658.943808451] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[mission_node-12] [INFO] [1797169659.005847803] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "SEARCH_SPIN", "succeeded": false, "goal": [5.181664607450818, 0.4298698171914498, -2.356194490192345], "robot": [4.9553379855575335, 0.3488420987113866]}
+[mission_node-12] [INFO] [1797169659.022130779] [mission_manager]: [MISSION] STATE_TRANSITION  SEARCHING_CLUE_REGION -> REVISITING_LANDMARK: next viewpoint around landmark
+[behavior_server-17] [ERROR] [1797169659.043837234] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169659.043921067] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169659.044574403] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[mission_node-12] [INFO] [1797169659.045811824] [mission_manager]: [NAV] REVISIT goal (5.56, -0.49) ref=C-0001
+[mission_node-12] [WARN] [1797169659.104547414] [mission_manager]: [NAV] goal rejected
+[mission_node-12] [INFO] [1797169659.112880570] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "REVISIT", "succeeded": false, "goal": [5.562425791908306, -0.48936899835106196, 3.141592653589793], "robot": [4.9553379855575335, 0.3488420987113866]}
+[mission_node-12] [INFO] [1797169659.113487780] [mission_manager]: [MISSION] STATE_TRANSITION  REVISITING_LANDMARK -> RECOVERING_NAVIGATION: REVISIT failed; retry 1
+[mission_node-12] [INFO] [1797169659.127729040] [mission_manager]: [MISSION] STATE_TRANSITION  RECOVERING_NAVIGATION -> REVISITING_LANDMARK: replanning on current costmap
+[mission_node-12] [INFO] [1797169659.128854211] [mission_manager]: [NAV] REVISIT goal (5.56, -0.49) ref=retry
+[mission_node-12] [WARN] [1797169659.142735095] [mission_manager]: [NAV] goal rejected
+[mission_node-12] [INFO] [1797169659.143485515] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "REVISIT", "succeeded": false, "goal": [5.562425791908306, -0.48936899835106196, 3.141592653589793], "robot": [4.9553379855575335, 0.3488420987113866]}
+[behavior_server-17] [ERROR] [1797169659.144153934] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169659.144221351] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169659.145444855] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[mission_node-12] [INFO] [1797169659.146404567] [mission_manager]: [MISSION] STATE_TRANSITION  REVISITING_LANDMARK -> RECOVERING_NAVIGATION: REVISIT failed; retry 2
+[mission_node-12] [INFO] [1797169659.147504404] [mission_manager]: [MISSION] STATE_TRANSITION  RECOVERING_NAVIGATION -> REVISITING_LANDMARK: replanning on current costmap
+[mission_node-12] [INFO] [1797169659.148030156] [mission_manager]: [NAV] REVISIT goal (5.56, -0.49) ref=retry
+[mission_node-12] [WARN] [1797169659.152312505] [mission_manager]: [NAV] goal rejected
+[mission_node-12] [INFO] [1797169659.155579892] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "REVISIT", "succeeded": false, "goal": [5.562425791908306, -0.48936899835106196, 3.141592653589793], "robot": [4.9553379855575335, 0.3488420987113866]}
+[mission_node-12] [INFO] [1797169659.156003727] [mission_manager]: [MISSION] ROUTE_BLOCKED C-0001 {"x": 5.562425791908306, "y": -0.48936899835106196, "radius_m": 0.5, "reason": "Nav2 failed after retries on current costmap"}
+[mission_node-12] [INFO] [1797169659.163608588] [mission_manager]: [MISSION] STATE_TRANSITION  REVISITING_LANDMARK -> SEARCHING_CLUE_REGION: viewpoints searched; exploring unmapped part of clue region (r=4.0 m)
+[behavior_server-17] [ERROR] [1797169659.246611434] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169659.246767059] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169659.246832351] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169659.356226043] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169659.356297210] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169659.356339252] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169659.467813784] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169659.467892576] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169659.472643677] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[explorer_node-11] [INFO] [1797169659.502985121] [frontier_explorer]: [EXPLORE] focus (4.26, -0.49) r=4.0 m
+[explorer_node-11] [INFO] [1797169659.528124005] [frontier_explorer]: [EXPLORE] enabled
+[behavior_server-17] [ERROR] [1797169659.562604756] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169659.563171217] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169659.586312051] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169659.663103707] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169659.663182041] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169659.688517508] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169659.765712833] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169659.766423043] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169659.791722094] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169659.863199272] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169659.863352856] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169659.891891169] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169659.963291264] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169659.964045558] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169659.992266495] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[traversability_node-8] [INFO] [1797169660.042900888] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(1.00)
+[behavior_server-17] [ERROR] [1797169660.062435876] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169660.063061087] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169660.093796283] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169660.162640659] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169660.163361162] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169660.195057820] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169660.262396941] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169660.262466858] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169660.295382478] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169660.365295484] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169660.365365401] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169660.396919266] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169660.462718924] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169660.462811591] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169660.497914469] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169660.564691088] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169660.564756047] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169660.598869339] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169660.662416196] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169660.662545030] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169660.700847045] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169660.762637063] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169660.763084064] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169660.802594834] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169660.864301143] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169660.864545935] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169660.903803579] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169660.964457467] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169660.964554426] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169661.003956904] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169661.062547493] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169661.062834036] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169661.107696783] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169661.164975159] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169661.165118118] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169661.213389753] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169661.262535474] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169661.262659392] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169661.313926371] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169661.363066926] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169661.363154843] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169661.431653176] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169661.465918677] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169661.465993510] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169661.533122131] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169661.562673697] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169661.562960448] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169661.635101546] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169661.662559813] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169661.662685230] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169661.735886081] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169661.762406428] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169661.762608012] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169661.836411907] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169661.863970258] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169661.864055966] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169661.937445693] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169661.963082537] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169661.963186454] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169662.037855977] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[explorer_node-11] [INFO] [1797169662.054594872] [frontier_explorer]: [EXPLORE] 1 frontiers; chose (7.30, -1.60) utility=4.93 [size=6.45m dist=3.05m]
+[behavior_server-17] [ERROR] [1797169662.062502026] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169662.062594401] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169662.138080927] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169662.162739226] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169662.162817434] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169662.238653253] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169662.262380007] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169662.262541132] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169662.341156587] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169662.362419456] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169662.362492623] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169662.442803792] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169662.462994699] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169662.463179908] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169662.546699214] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169662.562575688] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169662.562636605] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[explorer_node-11] [INFO] [1797169662.582275427] [frontier_explorer]: [EXPLORE] all frontiers on failed-goal cooldown; waiting
+[behavior_server-17] [ERROR] [1797169662.648858546] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169662.663921601] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169662.664183685] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169662.766648185] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169662.766873644] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169662.785158878] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169662.864583168] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169662.864898003] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169662.885902704] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169662.963790531] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169662.963888365] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169662.986204030] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169663.062396142] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169663.062480892] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169663.086341979] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169663.163995930] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169663.164121972] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169663.186559637] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169663.265249509] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169663.265390593] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169663.286835838] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169663.363453743] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169663.364616747] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169663.388455751] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169663.463249983] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169663.467350331] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169663.511301742] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169663.562526221] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169663.562800514] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169663.612104694] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169663.664897346] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169663.665003888] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169663.712432103] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169663.764850003] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169663.764914670] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169663.812598344] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169663.862597027] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169663.862694861] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169663.913264171] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169663.963280520] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169663.963367896] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169664.013574621] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169664.062580759] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169664.062667384] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169664.117318167] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169664.163101376] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169664.163204585] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169664.219249998] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169664.262419115] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169664.262559698] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169664.321971416] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169664.362406189] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169664.362542481] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169664.422560159] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169664.464474645] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169664.464544896] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169664.525348576] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169664.562450295] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169664.562520421] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169664.625608610] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169664.663183372] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169664.663255539] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169664.725838393] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169664.763287738] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169664.763689032] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169664.827430973] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169664.862520101] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169664.862609393] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169664.929879931] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169664.962606843] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169664.962751843] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169665.032362931] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169665.062686417] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169665.063845421] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[traversability_node-8] [INFO] [1797169665.104913821] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=BLOCKED(0.96) TURN_RIGHT=BLOCKED(1.00)
+[behavior_server-17] [ERROR] [1797169665.133466843] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169665.162399532] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169665.162479949] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169665.234867213] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169665.265788868] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169665.266096203] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169665.339451804] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169665.368325368] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169665.368479702] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169665.439707296] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169665.462409629] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169665.462559130] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169665.539845829] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169665.562398537] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169665.562471412] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169665.640008779] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169665.665665373] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169665.665950832] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169665.740126520] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169665.762486518] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169665.762578102] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169665.840435929] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169665.863728347] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169665.864149599] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169665.941731632] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169665.963256794] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169665.963326670] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169666.042315792] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169666.065711586] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169666.066040254] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169666.142725826] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169666.162452398] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169666.162541982] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169666.244471657] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169666.262688973] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169666.262775973] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169666.353762931] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169666.367601149] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169666.367736024] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169666.453941256] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169666.462411787] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169666.462532079] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169666.554218581] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169666.565087454] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169666.570568933] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169666.670723299] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169666.714766793] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169666.714868544] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169666.771248125] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169666.771333209] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169666.789822776] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169666.870756156] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169666.870832906] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169666.892440693] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169666.967743386] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169666.968102762] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169666.992678477] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169667.113876212] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169667.121573240] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169667.124324417] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169667.163805019] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169667.163883895] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169667.313349275] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169667.313435608] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169667.313710651] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169667.362422663] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169667.362492621] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169667.435407346] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169667.463248365] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169667.463746575] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169667.562881021] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169667.573789977] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169667.575638276] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169667.663094846] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169667.663199013] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169667.677026647] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169667.765363928] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169667.765851972] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169667.781039694] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169667.862461867] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169667.862686868] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169667.890115593] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169667.962745192] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169667.963319944] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169667.990860670] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169668.066247487] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169668.066369696] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169668.138097250] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169668.162416131] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169668.162943424] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169668.238894785] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169668.264477254] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169668.264967131] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169668.342327789] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169668.362562196] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169668.363020323] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169668.442503405] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169668.492199212] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169668.492347337] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169668.543681775] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169668.562454219] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169668.562547511] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169668.643861308] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169668.670306113] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169668.670446697] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169668.744079592] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169668.762529201] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169668.762828535] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169668.844220916] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169668.885282608] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169668.885387567] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169668.945056540] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169668.962662797] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169668.962734297] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169669.045660777] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169669.090892361] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169669.091263862] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169669.145794054] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169669.178257936] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169669.178326936] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169669.245965790] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169669.262661045] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169669.262960171] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169669.346387694] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169669.363454949] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169669.363520575] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169669.448869770] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169669.462948975] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169669.463022059] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169669.549001839] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169669.564278298] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169669.575400662] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169669.662962488] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169669.663040947] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169669.676568776] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169669.762622431] [behavior_server]: [spin] [ActionServer] Checking for cancel but current goal is not available
+[behavior_server-17] [ERROR] [1797169669.762719556] [behavior_server]: [spin] [ActionServer] Trying to publish feedback when the current goal handle is not active
+[behavior_server-17] [ERROR] [1797169669.777874598] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169669.878817670] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169669.956388968] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the past.  Requested time 114.696000 but the earliest data is at time 114.900000, when looking up transform from frame [base_link] to frame [odom]
+[behavior_server-17] [ERROR] [1797169669.983063750] [behavior_server]: [spin] [ActionServer] Action callback is still running and missed deadline to stop
+[behavior_server-17] [ERROR] [1797169670.032799638] [behavior_server]: Current footprint not available.
+[behavior_server-17] [WARN] [1797169670.032866263] [behavior_server]: Collision Ahead - Exiting Spin
+[behavior_server-17] [WARN] [1797169670.032871430] [behavior_server]: spin failed
+[behavior_server-17] [WARN] [1797169670.035406229] [behavior_server]: [spin] [ActionServer] Stopping the thread per request.
+[traversability_node-8] [INFO] [1797169670.154187766] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.19) TURN_LEFT=SAFE(0.07) TURN_RIGHT=BLOCKED(1.00)
+[explorer_node-11] [INFO] [1797169673.646966949] [frontier_explorer]: [EXPLORE] all frontiers on failed-goal cooldown; waiting
+[perception_node-7] [INFO] [1797169675.283106610] [perception]: [PERCEPTION] RED_TANK candidate confidence=1.00 map=(4.56, -0.23) range=0.49 m
+[traversability_node-8] [INFO] [1797169675.302699081] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.98) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(0.65)
+[perception_node-7] [INFO] [1797169680.127260913] [perception]: [PERCEPTION] RED_TANK candidate confidence=1.00 map=(4.72, -0.26) range=0.47 m
+[traversability_node-8] [INFO] [1797169680.446994841] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.98) TURN_LEFT=RESTRICTED(0.05) TURN_RIGHT=BLOCKED(1.00)
+[perception_node-7] [INFO] [1797169682.735470977] [perception]: [PERCEPTION] RED_TANK candidate confidence=1.00 map=(4.80, -0.30) range=0.47 m
+[traversability_node-8] [INFO] [1797169685.963134508] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.08) TURN_LEFT=BLOCKED(0.68) TURN_RIGHT=BLOCKED(1.00)
+[explorer_node-11] [INFO] [1797169687.349364684] [frontier_explorer]: [EXPLORE] all frontiers on failed-goal cooldown; waiting
+[opennav_docking-22] [WARN] [1797169687.403509709] [docking_server]: Dock database filepath nor dock parameters set. Docking actions can only be executed specifying the dock pose via the action request. Or update the dock database via the reload_database service.
+[traversability_node-8] [INFO] [1797169692.292410262] [traversability_classifier]: [ML] FORWARD=SAFE(0.05) TURN_LEFT=BLOCKED(0.99) TURN_RIGHT=RESTRICTED(0.09)
+[traversability_node-8] [INFO] [1797169698.983704270] [traversability_classifier]: [ML] FORWARD=SAFE(0.05) TURN_LEFT=BLOCKED(0.99) TURN_RIGHT=RESTRICTED(0.07)
+[explorer_node-11] [INFO] [1797169699.358520600] [frontier_explorer]: [EXPLORE] all frontiers on failed-goal cooldown; waiting
+[traversability_node-8] [INFO] [1797169704.428895239] [traversability_classifier]: [ML] FORWARD=SAFE(0.06) TURN_LEFT=BLOCKED(0.99) TURN_RIGHT=RESTRICTED(0.10)
+[explorer_node-11] [INFO] [1797169704.664972936] [frontier_explorer]: [EXPLORE] 1 frontiers; chose (7.30, -1.60) utility=4.63 [size=6.45m dist=3.05m; ML TURN_RIGHT=RESTRICTED p_blocked=0.10]
+[explorer_node-11] [INFO] [1797169704.830146643] [frontier_explorer]: [EXPLORE] EXPLORATION_DECISION chosen=(7.30,-1.60); (7.3,-1.6) ML TURN_RIGHT=RESTRICTED p_blocked=0.10
+[planner_server-15] [WARN] [1797169705.305857379] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 5.1020 Hz
+[traversability_node-8] [INFO] [1797169709.539148489] [traversability_classifier]: [ML] FORWARD=SAFE(0.03) TURN_LEFT=RESTRICTED(0.12) TURN_RIGHT=BLOCKED(0.95)
+[traversability_node-8] [INFO] [1797169714.928312387] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.16) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(0.84)
+[explorer_node-11] [INFO] [1797169715.465725419] [frontier_explorer]: [EXPLORE] goal area now mapped; selecting next frontier
+[bt_navigator-18] [ERROR] [1797169715.525191958] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[explorer_node-11] [INFO] [1797169716.446258762] [frontier_explorer]: [EXPLORE] 1 frontiers; chose (6.40, -2.85) utility=21.60 [size=22.60m dist=1.91m; ML FORWARD=SAFE p_blocked=0.02]
+[explorer_node-11] [INFO] [1797169716.449879813] [frontier_explorer]: [EXPLORE] EXPLORATION_DECISION chosen=(6.40,-2.85); (6.4,-2.8) ML FORWARD=SAFE p_blocked=0.02
+[explorer_node-11] [INFO] [1797169719.509236961] [frontier_explorer]: [EXPLORE] goal area now mapped; selecting next frontier
+[bt_navigator-18] [ERROR] [1797169719.544719851] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[traversability_node-8] [INFO] [1797169720.106826659] [traversability_classifier]: [ML] FORWARD=SAFE(0.04) TURN_LEFT=BLOCKED(0.50) TURN_RIGHT=SAFE(0.01)
+[explorer_node-11] [INFO] [1797169720.597116852] [frontier_explorer]: [EXPLORE] 2 frontiers; chose (5.70, -3.00) utility=29.75 [size=30.60m dist=1.62m; ML TURN_RIGHT=SAFE p_blocked=0.01]
+[explorer_node-11] [INFO] [1797169720.598149480] [frontier_explorer]: [EXPLORE] EXPLORATION_DECISION chosen=(5.70,-3.00); (5.7,-3.0) ML TURN_RIGHT=SAFE p_blocked=0.01 | (4.6,-4.0) ML TURN_RIGHT=SAFE p_blocked=0.01
+[collision_monitor-21] [ERROR] [1797169720.823006936] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 164.036000 but the latest data is at time 164.016000, when looking up transform from frame [odom] to frame [base_footprint]
+[collision_monitor-21] [WARN] [1797169720.830073956] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[explorer_node-11] [INFO] [1797169721.602662431] [frontier_explorer]: [EXPLORE] goal area now mapped; selecting next frontier
+[bt_navigator-18] [ERROR] [1797169721.637269069] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[explorer_node-11] [INFO] [1797169722.647577078] [frontier_explorer]: [EXPLORE] 7 frontiers; chose (4.35, -1.85) utility=15.83 [size=16.90m dist=2.15m]
+[explorer_node-11] [INFO] [1797169722.649258874] [frontier_explorer]: [EXPLORE] EXPLORATION_DECISION chosen=(4.35,-1.85); (5.1,-3.8) ML TURN_RIGHT=SAFE p_blocked=0.02 | (6.9,-3.4) ML TURN_LEFT=RESTRICTED p_blocked=0.30 | (5.4,-3.2) ML TURN_RIGHT=SAFE p_blocked=0.02
+[perception_node-7] [INFO] [1797169724.376634496] [perception]: [PERCEPTION] frame skipped: robot yaw rate 0.59 rad/s at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797169725.603118396] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.02) TURN_RIGHT=SAFE(0.03)
+[perception_node-7] [INFO] [1797169726.243687797] [perception]: [PERCEPTION] PERSON candidate confidence=0.89 map=(5.05, -2.62) range=1.46 m
+[memory_node-6] [INFO] [1797169726.355129897] [semantic_memory]: [MEMORY] SURVIVOR_CANDIDATE S-0002 (5.05, -2.62)
+[mission_node-12] [INFO] [1797169726.606334510] [mission_manager]: [MISSION] SURVIVOR_QUEUED S-0002 {"x": 5.052699988356871, "y": -2.6203733847164434}
+[mission_node-12] [INFO] [1797169726.656402191] [mission_manager]: [MISSION] STATE_TRANSITION  SEARCHING_CLUE_REGION -> APPROACHING_SURVIVOR: investigating survivor candidate S-0002 (single sighting)
+[explorer_node-11] [INFO] [1797169726.683700600] [frontier_explorer]: [EXPLORE] paused by mission manager
+[mission_node-12] [INFO] [1797169726.701252815] [mission_manager]: [NAV] APPROACH goal (5.66, -2.18) ref=S-0002
+[memory_node-6] [INFO] [1797169726.712545055] [semantic_memory]: [MEMORY] SURVIVOR_STATUS S-0002 UNVERIFIED -> APPROACHING
+[perception_node-7] [INFO] [1797169730.140279682] [perception]: [PERCEPTION] PERSON candidate confidence=0.85 map=(5.09, -2.52) range=0.82 m
+[traversability_node-8] [INFO] [1797169730.739177801] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.97) TURN_LEFT=RESTRICTED(0.37) TURN_RIGHT=RESTRICTED(0.02)
+[perception_node-7] [INFO] [1797169732.688258787] [perception]: [PERCEPTION] PERSON candidate confidence=0.47 map=(5.02, -2.67) range=0.91 m
+[mission_node-12] [INFO] [1797169734.934467847] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "APPROACH", "succeeded": true, "goal": [5.657669825117731, -2.1770772121528426, -2.50921839306576], "robot": [5.723149214086931, -1.9427100882630346]}
+[mission_node-12] [INFO] [1797169734.935000390] [mission_manager]: [MISSION] STATE_TRANSITION  APPROACHING_SURVIVOR -> REQUESTING_RESCUE_CONFIRMATION: camera re-detected survivor during approach
+[memory_node-6] [INFO] [1797169734.940962865] [semantic_memory]: [MEMORY] SURVIVOR_STATUS S-0002 APPROACHING -> AWAITING_CONFIRMATION
+[mission_node-12] [INFO] [1797169734.948938971] [mission_manager]: [RESCUE] Confirmation requested for S-0002
+[adapter_node-9] [INFO] [1797169735.162432938] [rescue_adapter]: [RESCUE] Confirmation requested for S-0002
+[adapter_node-9] [INFO] [1797169735.682003003] [rescue_adapter]: [RESCUE] Confirmed: LOCAL-SIM-CONF-0002 (SIMULATED: robot within assistance radius (0.94 m))
+[memory_node-6] [INFO] [1797169735.691708446] [semantic_memory]: [MEMORY] SURVIVOR_STATUS S-0002 AWAITING_CONFIRMATION -> RESCUED
+[mission_node-12] [INFO] [1797169735.705310526] [mission_manager]: [MISSION] RESCUE_CONFIRMED S-0002 {"confirmation_id": "LOCAL-SIM-CONF-0002", "reason": "SIMULATED: robot within assistance radius (0.94 m)"}
+[mission_node-12] [INFO] [1797169735.737900199] [mission_manager]: [MISSION] STATE_TRANSITION  REQUESTING_RESCUE_CONFIRMATION -> RESOLVING_NEXT_TASK: selecting next task
+[mission_node-12] [INFO] [1797169735.739069828] [mission_manager]: [MISSION] STATE_TRANSITION  RESOLVING_NEXT_TASK -> RETURNING_TO_BASE: all objectives complete (2 rescues)
+[memory_node-6] [INFO] [1797169735.738727118] [semantic_memory]: [MEMORY] CLUE_STATUS C-0001 RESOLVED: survivor S-0002 rescued within 2.5 m of landmark
+[mission_node-12] [INFO] [1797169735.742026794] [mission_manager]: [NAV] RETURN goal (0.00, 0.00) ref=
+[explorer_node-11] [INFO] [1797169735.798015116] [frontier_explorer]: [EXPLORE] focus cleared
+[traversability_node-8] [INFO] [1797169735.892923171] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=SAFE(0.02) TURN_RIGHT=SAFE(0.03)
+[perception_node-7] [INFO] [1797169736.572045470] [perception]: [PERCEPTION] frame skipped: robot yaw rate 0.44 rad/s at image stamp (image/TF timing unreliable while turning)
+[controller_server-13] [WARN] [1797169736.826358384] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[controller_server-13] [WARN] [1797169737.963838453] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[controller_server-13] [WARN] [1797169740.104561680] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[traversability_node-8] [INFO] [1797169741.679260045] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.06) TURN_RIGHT=SAFE(0.03)
+[traversability_node-8] [INFO] [1797169747.036251187] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.09) TURN_LEFT=RESTRICTED(0.04) TURN_RIGHT=BLOCKED(0.99)
+[controller_server-13] [WARN] [1797169748.572966989] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 9.6154 Hz.
+[controller_server-13] [WARN] [1797169749.379244140] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 250.0000 Hz.
+[controller_server-13] [WARN] [1797169751.240610342] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 11.9048 Hz.
+[traversability_node-8] [INFO] [1797169752.908093215] [traversability_classifier]: [ML] FORWARD=SAFE(0.00) TURN_LEFT=RESTRICTED(0.07) TURN_RIGHT=SAFE(0.02)
+[collision_monitor-21] [ERROR] [1797169756.943173442] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 194.256000 but the latest data is at time 194.220000, when looking up transform from frame [odom] to frame [base_footprint]
+[collision_monitor-21] [WARN] [1797169757.028533387] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[traversability_node-8] [INFO] [1797169758.187607850] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.05) TURN_LEFT=BLOCKED(0.98) TURN_RIGHT=BLOCKED(1.00)
+[controller_server-13] [WARN] [1797169758.340904900] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[traversability_node-8] [INFO] [1797169763.569400436] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.03) TURN_LEFT=RESTRICTED(0.06) TURN_RIGHT=BLOCKED(0.99)
+[traversability_node-8] [INFO] [1797169768.860268811] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.09) TURN_RIGHT=RESTRICTED(0.39)
+[collision_monitor-21] [ERROR] [1797169770.924502200] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 206.856000 but the latest data is at time 206.820000, when looking up transform from frame [odom] to frame [base_footprint]
+[collision_monitor-21] [WARN] [1797169770.925264828] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[controller_server-13] [WARN] [1797169773.613415738] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[controller_server-13] [WARN] [1797169773.716447398] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[controller_server-13] [WARN] [1797169773.832569512] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[traversability_node-8] [INFO] [1797169775.456538556] [traversability_classifier]: [ML] FORWARD=SAFE(0.04) TURN_LEFT=SAFE(0.02) TURN_RIGHT=BLOCKED(1.00)
+[traversability_node-8] [INFO] [1797169780.974334602] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=SAFE(0.02) TURN_RIGHT=BLOCKED(1.00)
+[traversability_node-8] [INFO] [1797169786.031934372] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.07) TURN_RIGHT=BLOCKED(0.99)
+[controller_server-13] [WARN] [1797169791.434098014] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[traversability_node-8] [INFO] [1797169791.704525722] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.10) TURN_LEFT=BLOCKED(0.99) TURN_RIGHT=RESTRICTED(0.13)
+[perception_node-7] [INFO] [1797169793.660783021] [perception]: [PERCEPTION] frame skipped: robot yaw rate 0.60 rad/s at image stamp (image/TF timing unreliable while turning)
+[collision_monitor-21] [ERROR] [1797169794.498784760] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 224.148000 but the latest data is at time 224.100000, when looking up transform from frame [odom] to frame [base_footprint]
+[collision_monitor-21] [WARN] [1797169794.523518412] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[traversability_node-8] [INFO] [1797169796.931415796] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=RESTRICTED(0.14) TURN_RIGHT=BLOCKED(0.98)
+[controller_server-13] [ERROR] [1797169797.658496821] [controller_server]: [follow_path] [ActionServer] Forgot to handle a preemption. Terminating the pending goal.
+[controller_server-13] [WARN] [1797169797.701917144] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[mission_node-12] [INFO] [1797169798.190073312] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "RETURN", "succeeded": true, "goal": [0.0, 0.0, 0.0], "robot": [0.22056102422931656, 0.08748908691035436]}
+[mission_node-12] [INFO] [1797169798.226186074] [mission_manager]: [MISSION] STATE_TRANSITION  RETURNING_TO_BASE -> MISSION_COMPLETE: returned to base
+[mission_node-12] [INFO] [1797169798.432668121] [mission_manager]: [MISSION] MISSION_SUMMARY  {"final_state": "MISSION_COMPLETE", "elapsed_sec": 216.7, "confirmed_rescues": ["S-0001", "S-0002"], "survivors_handled": ["S-0001", "S-0002"], "navigation": {"succeeded": 4, "failed": 10}, "return_reason": "all objectives complete (2 rescues)", "returned_to_base": true, "final_distance_to_base_m": 0.23727938329634268, "revisit_evidence": {"C-0001": {"landmark_id": "L-0001", "landmark_first_seen": 1.3, "memory_reference_revision": 2, "clue_received_at": 57.624, "landmark_predates_clue": true, "revisit_goal_sent": true, "revisit_reached": true}}, "revisit_requirement_satisfied": true, "state_history": [{"t": 10.0, "from": "INITIALIZING", "to": "EXPLORING", "reason": "mission started without a map"}, {"t": 39.864000000000004, "from": "EXPLORING", "to": "APPROACHING_SURVIVOR", "reason": "investigating survivor candidate S-0001 (single sighting)"}, {"t": 45.2, "from": "APPROACHING_SURVIVOR", "to": "RECOVERING_NAVIGATION", "reason": "APPROACH failed; retry 1"}, {"t": 45.2, "from": "RECOVERING_NAVIGATION", "to": "APPROACHING_SURVIVOR", "reason": "replanning on current costmap"}, {"t": 57.508, "from": "APPROACHING_SURVIVOR", "to": "REQUESTING_RESCUE_CONFIRMATION", "reason": "camera re-detected survivor during approach"}, {"t": 58.772000000000006, "from": "REQUESTING_RESCUE_CONFIRMATION", "to": "RESOLVING_NEXT_TASK", "reason": "selecting next task"}, {"t": 58.772000000000006, "from": "RESOLVING_NEXT_TASK", "to": "PROCESSING_CLUE", "reason": "resolving clue C-0001"}, {"t": 61.46, "from": "PROCESSING_CLUE", "to": "REVISITING_LANDMARK", "reason": "revisiting remembered RED_TANK"}, {"t": 70.85600000000001, "from": "REVISITING_LANDMARK", "to": "RECOVERING_NAVIGATION", "reason": "REVISIT failed; retry 1"}, {"t": 70.85600000000001, "from": "RECOVERING_NAVIGATION", "to": "REVISITING_LANDMARK", "reason": "replanning on current costmap"}, {"t": 74.548, "from": "REVISITING_LANDMARK", "to": "RECOVERING_NAVIGATION", "reason": "REVISIT failed; retry 2"}, {"t": 74.548, "from": "RECOVERING_NAVIGATION", "to": "REVISITING_LANDMARK", "reason": "replanning on current costmap"}, {"t": 75.524, "from": "REVISITING_LANDMARK", "to": "RESOLVING_NEXT_TASK", "reason": "selecting next task"}, {"t": 75.524, "from": "RESOLVING_NEXT_TASK", "to": "REVISITING_LANDMARK", "reason": "continuing clue search"}, {"t": 79.94000000000001, "from": "REVISITING_LANDMARK", "to": "RECOVERING_NAVIGATION", "reason": "REVISIT failed; retry 1"}, {"t": 79.94000000000001, "from": "RECOVERING_NAVIGATION", "to": "REVISITING_LANDMARK", "reason": "replanning on current costmap"}, {"t": 82.724, "from": "REVISITING_LANDMARK", "to": "RECOVERING_NAVIGATION", "reason": "REVISIT failed; retry 2"}, {"t": 82.724, "from": "RECOVERING_NAVIGATION", "to": "REVISITING_LANDMARK", "reason": "replanning on current costmap"}, {"t": 96.468, "from": "REVISITING_LANDMARK", "to": "SEARCHING_CLUE_REGION", "reason": "at clue search viewpoint"}, {"t": 115.432, "from": "SEARCHING_CLUE_REGION", "to": "REVISITING_LANDMARK", "reason": "next viewpoint around landmark"}, {"t": 115.596, "from": "REVISITING_LANDMARK", "to": "RECOVERING_NAVIGATION", "reason": "REVISIT failed; retry 1"}, {"t": 115.596, "from": "RECOVERING_NAVIGATION", "to": "REVISITING_LANDMARK", "reason": "replanning on current costmap"}, {"t": 115.63600000000001, "from": "REVISITING_LANDMARK", "to": "RECOVERING_NAVIGATION", "reason": "REVISIT failed; retry 2"}, {"t": 115.63600000000001, "from": "RECOVERING_NAVIGATION", "to": "REVISITING_LANDMARK", "reason": "replanning on current costmap"}, {"t": 115.644, "from": "REVISITING_LANDMARK", "to": "SEARCHING_CLUE_REGION", "reason": "viewpoints searched; exploring unmapped part of clue region (r=4.0 m)"}, {"t": 169.24, "from": "SEARCHING_CLUE_REGION", "to": "APPROACHING_SURVIVOR", "reason": "investigating survivor candidate S-0002 (single sighting)"}, {"t": 177.07600000000002, "from": "APPROACHING_SURVIVOR", "to": "REQUESTING_RESCUE_CONFIRMATION", "reason": "camera re-detected survivor during approach"}, {"t": 177.788, "from": "REQUESTING_RESCUE_CONFIRMATION", "to": "RESOLVING_NEXT_TASK", "reason": "selecting next task"}, {"t": 177.788, "from": "RESOLVING_NEXT_TASK", "to": "RETURNING_TO_BASE", "reason": "all objectives complete (2 rescues)"}, {"t": 226.70000000000002, "from": "RETURNING_TO_BASE", "to": "MISSION_COMPLETE", "reason": "returned to base"}]}
+[mission_node-12] [INFO] [1797169798.458931649] [mission_manager]: [MISSION] Complete
+[traversability_node-8] [INFO] [1797169802.067930584] [traversability_classifier]: [ML] FORWARD=SAFE(0.04) TURN_LEFT=RESTRICTED(0.19) TURN_RIGHT=BLOCKED(0.56)
+[traversability_node-8] [INFO] [1797169807.691031355] [traversability_classifier]: [ML] FORWARD=SAFE(0.04) TURN_LEFT=RESTRICTED(0.20) TURN_RIGHT=BLOCKED(0.62)
+[perception_node-7] [INFO] [1797169807.894890978] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.27, -0.52) range=3.91 m
+[traversability_node-8] [INFO] [1797169812.717442794] [traversability_classifier]: [ML] FORWARD=SAFE(0.04) TURN_LEFT=RESTRICTED(0.19) TURN_RIGHT=BLOCKED(0.76)
+[perception_node-7] [INFO] [1797169814.229330466] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.27, -0.52) range=3.91 m
+[perception_node-7] [INFO] [1797169818.157537580] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.27, -0.52) range=3.91 m
+[traversability_node-8] [INFO] [1797169818.166462228] [traversability_classifier]: [ML] FORWARD=SAFE(0.04) TURN_LEFT=RESTRICTED(0.26) TURN_RIGHT=BLOCKED(0.51)
+[perception_node-7] [INFO] [1797169823.543263929] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.27, -0.52) range=3.91 m
+[traversability_node-8] [INFO] [1797169823.849077406] [traversability_classifier]: [ML] FORWARD=SAFE(0.03) TURN_LEFT=RESTRICTED(0.06) TURN_RIGHT=BLOCKED(0.53)
+[perception_node-7] [INFO] [1797169825.756917835] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.27, -0.52) range=3.91 m
+[perception_node-7] [INFO] [1797169828.742901286] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.27, -0.52) range=3.91 m
+[traversability_node-8] [INFO] [1797169829.613256508] [traversability_classifier]: [ML] FORWARD=SAFE(0.04) TURN_LEFT=RESTRICTED(0.10) TURN_RIGHT=BLOCKED(0.66)
+[perception_node-7] [INFO] [1797169832.373689696] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.27, -0.52) range=3.91 m
+[traversability_node-8] [INFO] [1797169835.282840110] [traversability_classifier]: [ML] FORWARD=SAFE(0.04) TURN_LEFT=RESTRICTED(0.09) TURN_RIGHT=BLOCKED(0.62)
+[perception_node-7] [INFO] [1797169836.227734113] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.27, -0.52) range=3.91 m
+[traversability_node-8] [INFO] [1797169841.784922333] [traversability_classifier]: [ML] FORWARD=SAFE(0.04) TURN_LEFT=RESTRICTED(0.15) TURN_RIGHT=BLOCKED(0.54)
+[perception_node-7] [INFO] [1797169844.802378035] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.27, -0.52) range=3.91 m
+[traversability_node-8] [INFO] [1797169847.110328482] [traversability_classifier]: [ML] FORWARD=SAFE(0.04) TURN_LEFT=RESTRICTED(0.33) TURN_RIGHT=BLOCKED(0.51)
+[traversability_node-8] [INFO] [1797169852.552414440] [traversability_classifier]: [ML] FORWARD=SAFE(0.04) TURN_LEFT=RESTRICTED(0.16) TURN_RIGHT=RESTRICTED(0.47)
+[perception_node-7] [INFO] [1797169853.350256345] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.27, -0.52) range=3.91 m
+[perception_node-7] [INFO] [1797169855.596334961] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.27, -0.52) range=3.91 m
+[traversability_node-8] [INFO] [1797169858.166631520] [traversability_classifier]: [ML] FORWARD=SAFE(0.04) TURN_LEFT=RESTRICTED(0.11) TURN_RIGHT=BLOCKED(0.53)
+[perception_node-7] [INFO] [1797169858.979397964] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.27, -0.52) range=3.91 m
+[perception_node-7] [INFO] [1797169862.325132327] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.27, -0.52) range=3.91 m
+[traversability_node-8] [INFO] [1797169863.614852660] [traversability_classifier]: [ML] FORWARD=SAFE(0.04) TURN_LEFT=RESTRICTED(0.13) TURN_RIGHT=RESTRICTED(0.49)
+[perception_node-7] [INFO] [1797169865.397999383] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.27, -0.52) range=3.91 m
+[perception_node-7] [INFO] [1797169867.859029861] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.27, -0.52) range=3.91 m
+[traversability_node-8] [INFO] [1797169869.887174900] [traversability_classifier]: [ML] FORWARD=SAFE(0.04) TURN_LEFT=RESTRICTED(0.12) TURN_RIGHT=BLOCKED(0.62)
+[perception_node-7] [INFO] [1797169870.819888204] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.27, -0.52) range=3.91 m
+[perception_node-7] [INFO] [1797169873.457159482] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.27, -0.52) range=3.91 m
+[traversability_node-8] [INFO] [1797169875.997752045] [traversability_classifier]: [ML] FORWARD=SAFE(0.04) TURN_LEFT=RESTRICTED(0.14) TURN_RIGHT=BLOCKED(0.51)
