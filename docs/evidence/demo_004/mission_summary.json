@@ -1,0 +1,129 @@
+{
+  "final_state": "MISSION_COMPLETE",
+  "elapsed_sec": 269.0,
+  "confirmed_rescues": [
+    "S-0001",
+    "S-0002"
+  ],
+  "survivors_handled": [
+    "S-0001",
+    "S-0002"
+  ],
+  "navigation": {
+    "succeeded": 7,
+    "failed": 0
+  },
+  "return_reason": "all objectives complete (2 rescues)",
+  "returned_to_base": true,
+  "final_distance_to_base_m": 0.2379443880559737,
+  "revisit_evidence": {
+    "C-0001": {
+      "landmark_id": "L-0001",
+      "landmark_first_seen": 0.7000000000000001,
+      "memory_reference_revision": 1,
+      "clue_received_at": 61.212,
+      "landmark_predates_clue": true,
+      "revisit_goal_sent": true,
+      "revisit_reached": true
+    }
+  },
+  "revisit_requirement_satisfied": true,
+  "state_history": [
+    {
+      "t": 7.0,
+      "from": "INITIALIZING",
+      "to": "EXPLORING",
+      "reason": "mission started without a map"
+    },
+    {
+      "t": 44.468,
+      "from": "EXPLORING",
+      "to": "APPROACHING_SURVIVOR",
+      "reason": "investigating survivor candidate S-0001 (single sighting)"
+    },
+    {
+      "t": 61.204,
+      "from": "APPROACHING_SURVIVOR",
+      "to": "REQUESTING_RESCUE_CONFIRMATION",
+      "reason": "camera re-detected survivor during approach"
+    },
+    {
+      "t": 61.216,
+      "from": "REQUESTING_RESCUE_CONFIRMATION",
+      "to": "RESOLVING_NEXT_TASK",
+      "reason": "selecting next task"
+    },
+    {
+      "t": 61.216,
+      "from": "RESOLVING_NEXT_TASK",
+      "to": "PROCESSING_CLUE",
+      "reason": "resolving clue C-0001"
+    },
+    {
+      "t": 61.248000000000005,
+      "from": "PROCESSING_CLUE",
+      "to": "REVISITING_LANDMARK",
+      "reason": "revisiting remembered RED_TANK"
+    },
+    {
+      "t": 80.924,
+      "from": "REVISITING_LANDMARK",
+      "to": "SEARCHING_CLUE_REGION",
+      "reason": "at clue search viewpoint"
+    },
+    {
+      "t": 112.48,
+      "from": "SEARCHING_CLUE_REGION",
+      "to": "REVISITING_LANDMARK",
+      "reason": "next viewpoint around landmark"
+    },
+    {
+      "t": 126.64000000000001,
+      "from": "REVISITING_LANDMARK",
+      "to": "SEARCHING_CLUE_REGION",
+      "reason": "at clue search viewpoint"
+    },
+    {
+      "t": 159.45600000000002,
+      "from": "SEARCHING_CLUE_REGION",
+      "to": "RESOLVING_NEXT_TASK",
+      "reason": "selecting next task"
+    },
+    {
+      "t": 159.45600000000002,
+      "from": "RESOLVING_NEXT_TASK",
+      "to": "EXPLORING",
+      "reason": "resuming frontier exploration"
+    },
+    {
+      "t": 220.70800000000003,
+      "from": "EXPLORING",
+      "to": "APPROACHING_SURVIVOR",
+      "reason": "investigating survivor candidate S-0002 (single sighting)"
+    },
+    {
+      "t": 228.116,
+      "from": "APPROACHING_SURVIVOR",
+      "to": "REQUESTING_RESCUE_CONFIRMATION",
+      "reason": "camera re-detected survivor during approach"
+    },
+    {
+      "t": 228.12400000000002,
+      "from": "REQUESTING_RESCUE_CONFIRMATION",
+      "to": "RESOLVING_NEXT_TASK",
+      "reason": "selecting next task"
+    },
+    {
+      "t": 228.12400000000002,
+      "from": "RESOLVING_NEXT_TASK",
+      "to": "RETURNING_TO_BASE",
+      "reason": "all objectives complete (2 rescues)"
+    },
+    {
+      "t": 275.97200000000004,
+      "from": "RETURNING_TO_BASE",
+      "to": "MISSION_COMPLETE",
+      "reason": "returned to base"
+    }
+  ]
+}

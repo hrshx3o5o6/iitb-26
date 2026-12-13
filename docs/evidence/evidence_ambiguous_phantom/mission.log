@@ -1,0 +1,124 @@
+[memory_node-6] [INFO] [1797110539.515335749] [semantic_memory]: [MEMORY] new mission record demo_001 -> /ws/runs/demo_001/semantic_memory.json
+[adapter_node-9] [WARN] [1797110539.590149440] [rescue_adapter]: [RESCUE] adapter=LOCAL_SIMULATION (SIMULATED stand-in for the organizer interface), assistance radius 1.2 m
+[traversability_node-8] [INFO] [1797110540.123482176] [traversability_classifier]: [ML] loaded rf-v1-seed42 from /ws/install/resq_ml_navigation/share/resq_ml_navigation/models/traversability_rf.joblib
+[perception_node-7] [INFO] [1797110540.951184394] [perception]: [PERCEPTION] person detector /ws/install/resq_perception/share/resq_perception/models/yolo11n.onnx
+[traversability_node-8] [INFO] [1797110544.434447065] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.45) TURN_RIGHT=RESTRICTED(0.41)
+[mission_node-12] [INFO] [1797110544.814626926] [mission_manager]: [MISSION] waiting for: nav2_active, navigate_to_pose
+[perception_node-7] [INFO] [1797110545.093218813] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.26, -0.51) range=4.08 m
+[perception_node-7] [WARN] [1797110545.811185031] [perception]: [PERCEPTION] TF camera_optical_frame->map at image stamp failed: Lookup would require extrapolation into the future.  Requested time 1.600000 but the latest data is at time 1.584000, when looking up transform from frame [camera_optical_frame] to frame [map]; detection discarded
+[opennav_docking-22] [WARN] [1797110546.650143520] [docking_server]: Dock database filepath nor dock parameters set. Docking actions can only be executed specifying the dock pose via the action request. Or update the dock database via the reload_database service.
+[perception_node-7] [INFO] [1797110548.066862577] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.26, -0.51) range=4.08 m
+[memory_node-6] [INFO] [1797110548.669615098] [semantic_memory]: [MEMORY] LANDMARK_CONFIRMED L-0001 RED_TANK at (4.26, -0.51)
+[mission_node-12] [INFO] [1797110549.823969654] [mission_manager]: [MISSION] Exploration started (no prior map)
+[mission_node-12] [INFO] [1797110549.825381693] [mission_manager]: [MISSION] STATE_TRANSITION  INITIALIZING -> EXPLORING: mission started without a map
+[explorer_node-11] [INFO] [1797110549.848783440] [frontier_explorer]: [EXPLORE] enabled
+[traversability_node-8] [INFO] [1797110549.871707146] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.33) TURN_RIGHT=RESTRICTED(0.23)
+[perception_node-7] [INFO] [1797110550.404686550] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.26, -0.51) range=4.08 m
+[explorer_node-11] [INFO] [1797110550.827460538] [frontier_explorer]: [EXPLORE] 2 frontiers; chose (-0.72, -0.03) utility=11.99 [size=12.35m dist=0.72m]
+[explorer_node-11] [INFO] [1797110550.828219370] [frontier_explorer]: [EXPLORE] EXPLORATION_DECISION chosen=(-0.72,-0.03); (0.8,-0.1) ML FORWARD=SAFE p_blocked=0.01
+[controller_server-13] [WARN] [1797110550.853635530] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+[controller_server-13] [WARN] [1797110550.853640488] [controller_server]: No progress checker was specified in parameter 'current_progress_checker'. Server will use only plugin loaded progress_checker . This warning will appear once.
+[traversability_node-8] [INFO] [1797110554.883524870] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.91) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=RESTRICTED(0.27)
+[explorer_node-11] [INFO] [1797110559.893918846] [frontier_explorer]: [EXPLORE] 3 frontiers; chose (1.58, -0.13) utility=17.22 [size=18.25m dist=2.06m]
+[traversability_node-8] [INFO] [1797110560.123332618] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=BLOCKED(0.99) TURN_RIGHT=BLOCKED(1.00)
+[perception_node-7] [INFO] [1797110564.838095573] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(3.86, -2.02) range=4.47 m
+[traversability_node-8] [INFO] [1797110565.579813913] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=RESTRICTED(0.08) TURN_RIGHT=BLOCKED(0.96)
+[memory_node-6] [INFO] [1797110566.728679188] [semantic_memory]: [MEMORY] LANDMARK_CONFIRMED L-0002 RED_TANK at (3.81, -2.12)
+[perception_node-7] [INFO] [1797110567.643782949] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.27, -0.48) range=4.12 m
+[perception_node-7] [WARN] [1797110569.877298078] [perception]: [PERCEPTION] TF camera_optical_frame->map at image stamp failed: Lookup would require extrapolation into the future.  Requested time 25.500000 but the latest data is at time 25.488000, when looking up transform from frame [camera_optical_frame] to frame [map]; detection discarded
+[perception_node-7] [INFO] [1797110570.312099502] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.26, -0.51) range=3.57 m
+[traversability_node-8] [INFO] [1797110570.606986941] [traversability_classifier]: [ML] FORWARD=SAFE(0.03) TURN_LEFT=RESTRICTED(0.03) TURN_RIGHT=BLOCKED(0.99)
+[perception_node-7] [INFO] [1797110573.005114841] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.27, -0.53) range=2.99 m
+[explorer_node-11] [INFO] [1797110573.967889386] [frontier_explorer]: [EXPLORE] goal area now mapped; selecting next frontier
+[bt_navigator-18] [ERROR] [1797110574.002958694] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[explorer_node-11] [INFO] [1797110574.967742111] [frontier_explorer]: [EXPLORE] 7 frontiers; chose (4.52, 0.30) utility=26.67 [size=28.35m dist=3.25m; ML FORWARD=SAFE p_blocked=0.02]
+[explorer_node-11] [INFO] [1797110574.968169068] [frontier_explorer]: [EXPLORE] EXPLORATION_DECISION chosen=(4.52,0.30); (4.5,0.3) ML FORWARD=SAFE p_blocked=0.02 | (4.0,1.4) ML TURN_LEFT=RESTRICTED p_blocked=0.02 | (3.0,-0.2) ML FORWARD=SAFE p_blocked=0.02 | (5.4,1.7) ML TURN_LEFT=RESTRICTED p_blocked=0.02
+[perception_node-7] [INFO] [1797110575.235335935] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.27, -0.55) range=2.80 m
+[traversability_node-8] [INFO] [1797110576.026948681] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.03) TURN_RIGHT=BLOCKED(0.96)
+[perception_node-7] [WARN] [1797110577.015406135] [perception]: [PERCEPTION] TF camera_optical_frame->map at image stamp failed: Lookup would require extrapolation into the future.  Requested time 32.700000 but the latest data is at time 32.688000, when looking up transform from frame [camera_optical_frame] to frame [map]; detection discarded
+[perception_node-7] [INFO] [1797110580.186416441] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.97 map=(4.27, -0.47) range=1.62 m
+[traversability_node-8] [INFO] [1797110581.047178346] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.08) TURN_RIGHT=RESTRICTED(0.04)
+[perception_node-7] [INFO] [1797110583.363897526] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.97 map=(4.38, -0.32) range=1.07 m
+[perception_node-7] [WARN] [1797110584.405309880] [perception]: [PERCEPTION] TF camera_optical_frame->map at image stamp failed: Lookup would require extrapolation into the future.  Requested time 40.000000 but the latest data is at time 39.996000, when looking up transform from frame [camera_optical_frame] to frame [map]; detection discarded
+[traversability_node-8] [INFO] [1797110586.399194298] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.01) TURN_LEFT=BLOCKED(0.99) TURN_RIGHT=BLOCKED(0.99)
+[explorer_node-11] [INFO] [1797110590.057785219] [frontier_explorer]: [EXPLORE] 26 frontiers; chose (3.62, 2.91) utility=61.89 [size=63.25m dist=2.72m]
+[explorer_node-11] [INFO] [1797110590.058878342] [frontier_explorer]: [EXPLORE] EXPLORATION_DECISION chosen=(3.62,2.91); (8.5,-0.2) ML FORWARD=RESTRICTED p_blocked=0.04 | (6.9,0.6) ML FORWARD=RESTRICTED p_blocked=0.04 | (5.0,0.4) ML FORWARD=RESTRICTED p_blocked=0.04
+[traversability_node-8] [INFO] [1797110591.782627232] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(0.83)
+[planner_server-15] [ERROR] [1797110595.170576167] [planner_server]: Failed to create a plan from potential when a legal potential was found. This shouldn't happen.
+[planner_server-15] [WARN] [1797110595.172716705] [planner_server]: GridBased plugin failed to plan from (4.28, 0.27) to (3.62, 2.91): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797110595.172942121] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797110596.078905816] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 1.1364 Hz
+[traversability_node-8] [INFO] [1797110597.197113149] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.48) TURN_RIGHT=RESTRICTED(0.10)
+[perception_node-7] [WARN] [1797110598.847653803] [perception]: [PERCEPTION] TF camera_optical_frame->map at image stamp failed: Lookup would require extrapolation into the future.  Requested time 54.400000 but the latest data is at time 54.396000, when looking up transform from frame [camera_optical_frame] to frame [map]; detection discarded
+[perception_node-7] [INFO] [1797110600.139792680] [perception]: [PERCEPTION] PERSON candidate confidence=0.89 map=(0.83, 3.75) range=3.66 m
+[memory_node-6] [INFO] [1797110600.142290092] [semantic_memory]: [MEMORY] SURVIVOR_CANDIDATE S-0001 (0.83, 3.75)
+[traversability_node-8] [INFO] [1797110602.542898237] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.95) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=RESTRICTED(0.10)
+[explorer_node-11] [INFO] [1797110604.077589320] [frontier_explorer]: [EXPLORE] goal area now mapped; selecting next frontier
+[perception_node-7] [WARN] [1797110604.124969397] [perception]: [PERCEPTION] TF camera_optical_frame->map at image stamp failed: Lookup would require extrapolation into the future.  Requested time 59.700000 but the latest data is at time 59.688000, when looking up transform from frame [camera_optical_frame] to frame [map]; detection discarded
+[explorer_node-11] [INFO] [1797110605.085683196] [frontier_explorer]: [EXPLORE] 20 frontiers; chose (0.42, 3.61) utility=41.87 [size=46.75m dist=3.77m; ML TURN_LEFT=BLOCKED p_blocked=1.00]
+[explorer_node-11] [INFO] [1797110605.086848735] [frontier_explorer]: [EXPLORE] EXPLORATION_DECISION chosen=(0.42,3.61); (0.4,3.6) ML TURN_LEFT=BLOCKED p_blocked=1.00 | (4.7,3.4) ML TURN_RIGHT=RESTRICTED p_blocked=0.08 | (2.3,4.6) ML FORWARD=RESTRICTED p_blocked=0.10
+[perception_node-7] [INFO] [1797110607.267528798] [perception]: [PERCEPTION] PERSON candidate confidence=0.87 map=(0.87, 3.79) range=2.95 m
+[traversability_node-8] [INFO] [1797110607.919828517] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.02) TURN_RIGHT=SAFE(0.02)
+[memory_node-6] [INFO] [1797110608.235540792] [semantic_memory]: [MEMORY] SURVIVOR_LOCATED S-0001 (0.86, 3.78) conf=0.87
+[mission_node-12] [INFO] [1797110608.239767534] [mission_manager]: [MISSION] SURVIVOR_QUEUED S-0001 {"x": 0.8600647120988542, "y": 3.7756563321557457}
+[mission_node-12] [INFO] [1797110608.241129156] [mission_manager]: [MISSION] STATE_TRANSITION  EXPLORING -> APPROACHING_SURVIVOR: survivor S-0001 located by perception
+[explorer_node-11] [INFO] [1797110608.241405281] [frontier_explorer]: [EXPLORE] paused by mission manager
+[mission_node-12] [INFO] [1797110608.242416737] [mission_manager]: [NAV] APPROACH goal (1.34, 3.20) ref=S-0001
+[memory_node-6] [INFO] [1797110608.243238777] [semantic_memory]: [MEMORY] SURVIVOR_STATUS S-0001 LOCATED -> APPROACHING
+[perception_node-7] [WARN] [1797110611.737258427] [perception]: [PERCEPTION] TF camera_optical_frame->map at image stamp failed: Lookup would require extrapolation into the future.  Requested time 67.300000 but the latest data is at time 67.284000, when looking up transform from frame [camera_optical_frame] to frame [map]; detection discarded
+[perception_node-7] [INFO] [1797110612.371251806] [perception]: [PERCEPTION] PERSON candidate confidence=0.92 map=(0.85, 3.75) range=1.94 m
+[traversability_node-8] [INFO] [1797110613.363040420] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.06) TURN_RIGHT=SAFE(0.02)
+[perception_node-7] [INFO] [1797110614.539021852] [perception]: [PERCEPTION] PERSON candidate confidence=0.91 map=(0.85, 3.75) range=1.46 m
+[perception_node-7] [WARN] [1797110616.768736155] [perception]: [PERCEPTION] TF camera_optical_frame->map at image stamp failed: Lookup would require extrapolation into the future.  Requested time 72.300000 but the latest data is at time 72.288000, when looking up transform from frame [camera_optical_frame] to frame [map]; detection discarded
+[perception_node-7] [INFO] [1797110617.229971278] [perception]: [PERCEPTION] PERSON candidate confidence=0.81 map=(0.86, 3.74) range=0.91 m
+[mission_node-12] [INFO] [1797110618.147513701] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "APPROACH", "succeeded": true, "goal": [1.3380674284541505, 3.197717405315757, 2.261833759193922], "robot": [1.4971811456451385, 3.0098350656512984]}
+[mission_node-12] [INFO] [1797110618.149501656] [mission_manager]: [MISSION] STATE_TRANSITION  APPROACHING_SURVIVOR -> REQUESTING_RESCUE_CONFIRMATION: camera re-detected survivor during approach
+[mission_node-12] [INFO] [1797110618.150123988] [mission_manager]: [RESCUE] Confirmation requested for S-0001
+[memory_node-6] [INFO] [1797110618.150840528] [semantic_memory]: [MEMORY] SURVIVOR_STATUS S-0001 APPROACHING -> AWAITING_CONFIRMATION
+[adapter_node-9] [INFO] [1797110618.152733983] [rescue_adapter]: [RESCUE] Confirmation requested for S-0001
+[adapter_node-9] [INFO] [1797110618.153438731] [rescue_adapter]: [RESCUE] Confirmed: LOCAL-SIM-CONF-0001 (SIMULATED: robot within assistance radius (0.99 m))
+[adapter_node-9] [INFO] [1797110618.153952772] [rescue_adapter]: [CLUE] Released C-0001: BESIDE RED_TANK (radius 2.5 m) after LOCAL-SIM-CONF-0001
+[mission_node-12] [INFO] [1797110618.155962810] [mission_manager]: [CLUE] Received: BESIDE RED_TANK
+[mission_node-12] [INFO] [1797110618.156422392] [mission_manager]: [MISSION] CLUE_RECEIVED C-0001 BESIDE RED_TANK from S-0001
+[mission_node-12] [INFO] [1797110618.157052016] [mission_manager]: [MISSION] RESCUE_CONFIRMED S-0001 {"confirmation_id": "LOCAL-SIM-CONF-0001", "reason": "SIMULATED: robot within assistance radius (0.99 m)"}
+[mission_node-12] [INFO] [1797110618.160737593] [mission_manager]: [MISSION] STATE_TRANSITION  REQUESTING_RESCUE_CONFIRMATION -> RESOLVING_NEXT_TASK: selecting next task
+[memory_node-6] [INFO] [1797110618.162443173] [semantic_memory]: [MEMORY] SURVIVOR_STATUS S-0001 AWAITING_CONFIRMATION -> RESCUED
+[mission_node-12] [INFO] [1797110618.164035795] [mission_manager]: [MISSION] STATE_TRANSITION  RESOLVING_NEXT_TASK -> PROCESSING_CLUE: resolving clue C-0001
+[resolver_node-10] [INFO] [1797110618.242752228] [clue_resolver]: [CLUE] C-0001 AMBIGUOUS: 2 plausible RED_TANK landmarks: ['L-0001', 'L-0002']; searching candidates in confidence order
+[mission_node-12] [INFO] [1797110618.245127974] [mission_manager]: [MISSION] STATE_TRANSITION  PROCESSING_CLUE -> CLUE_AMBIGUOUS: 2 plausible RED_TANK landmarks: ['L-0001', 'L-0002']; searching candidates in confidence order
+[explorer_node-11] [INFO] [1797110618.245661598] [frontier_explorer]: [EXPLORE] enabled
+[memory_node-6] [INFO] [1797110618.246091222] [semantic_memory]: [MEMORY] CLUE_STATUS C-0001 AMBIGUOUS: 2 plausible RED_TANK landmarks: ['L-0001', 'L-0002']; searching candidates in confidence order
+[traversability_node-8] [INFO] [1797110618.827594283] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.66) TURN_LEFT=SAFE(0.00) TURN_RIGHT=SAFE(0.01)
+[explorer_node-11] [INFO] [1797110619.100640389] [frontier_explorer]: [EXPLORE] 11 frontiers; chose (11.07, -0.19) utility=25.40 [size=30.45m dist=10.10m]
+[explorer_node-11] [INFO] [1797110619.101463429] [frontier_explorer]: [EXPLORE] EXPLORATION_DECISION chosen=(11.07,-0.19); (-0.8,2.7) ML TURN_LEFT=SAFE p_blocked=0.00
+[perception_node-7] [INFO] [1797110619.909677018] [perception]: [PERCEPTION] PERSON candidate confidence=0.65 map=(0.86, 3.73) range=0.76 m
+[traversability_node-8] [INFO] [1797110624.332113820] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.02) TURN_RIGHT=SAFE(0.02)
+[perception_node-7] [WARN] [1797110624.515529555] [perception]: [PERCEPTION] TF camera_optical_frame->map at image stamp failed: Lookup would require extrapolation into the future.  Requested time 80.000000 but the latest data is at time 79.992000, when looking up transform from frame [camera_optical_frame] to frame [map]; detection discarded
+[controller_server-13] [WARN] [1797110626.084214115] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 22.7273 Hz.
+[perception_node-7] [INFO] [1797110628.099427034] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.37, -0.33) range=3.34 m
+[explorer_node-11] [INFO] [1797110628.102601862] [frontier_explorer]: [EXPLORE] paused by mission manager
+[mission_node-12] [INFO] [1797110628.102898236] [mission_manager]: [MISSION] STATE_TRANSITION  CLUE_AMBIGUOUS -> PROCESSING_CLUE: resolving clue C-0001
+[resolver_node-10] [INFO] [1797110628.109211182] [clue_resolver]: [CLUE] C-0001 AMBIGUOUS: 2 plausible RED_TANK landmarks: ['L-0001', 'L-0002']; searching candidates in confidence order
+[memory_node-6] [INFO] [1797110628.111681136] [semantic_memory]: [MEMORY] CLUE_STATUS C-0001 AMBIGUOUS: 2 plausible RED_TANK landmarks: ['L-0001', 'L-0002']; searching candidates in confidence order
+[mission_node-12] [INFO] [1797110628.112840134] [mission_manager]: [MISSION] STATE_TRANSITION  PROCESSING_CLUE -> CLUE_AMBIGUOUS: 2 plausible RED_TANK landmarks: ['L-0001', 'L-0002']; searching candidates in confidence order
+[explorer_node-11] [INFO] [1797110628.114553089] [frontier_explorer]: [EXPLORE] enabled
+[explorer_node-11] [INFO] [1797110628.175650514] [frontier_explorer]: [EXPLORE] 11 frontiers; chose (11.07, -0.19) utility=25.79 [size=30.45m dist=9.22m; ML TURN_LEFT=SAFE p_blocked=0.02]
+[explorer_node-11] [INFO] [1797110628.176321888] [frontier_explorer]: [EXPLORE] EXPLORATION_DECISION chosen=(11.07,-0.19); (11.1,-0.2) ML TURN_LEFT=SAFE p_blocked=0.02 | (6.4,-0.9) ML FORWARD=SAFE p_blocked=0.01
+[explorer_node-11] [WARN] [1797110628.186641994] [frontier_explorer]: [EXPLORE] frontier (11.07, -0.19) failed (status 6); blacklisted
+[explorer_node-11] [INFO] [1797110629.175351809] [frontier_explorer]: [EXPLORE] 9 frontiers; chose (6.42, -0.94) utility=2.44 [size=5.05m dist=5.13m; ML FORWARD=SAFE p_blocked=0.02]
+[explorer_node-11] [INFO] [1797110629.175941977] [frontier_explorer]: [EXPLORE] EXPLORATION_DECISION chosen=(6.42,-0.94); (6.4,-0.9) ML FORWARD=SAFE p_blocked=0.02
+[traversability_node-8] [INFO] [1797110629.816470411] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=SAFE(0.01) TURN_RIGHT=BLOCKED(0.99)
+[perception_node-7] [WARN] [1797110631.347084265] [perception]: [PERCEPTION] TF camera_optical_frame->map at image stamp failed: Lookup would require extrapolation into the future.  Requested time 86.800000 but the latest data is at time 86.796000, when looking up transform from frame [camera_optical_frame] to frame [map]; detection discarded
+[perception_node-7] [INFO] [1797110632.033433046] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.37, -0.32) range=2.50 m
+[mission_node-12] [INFO] [1797110632.039979393] [mission_manager]: [MISSION] STATE_TRANSITION  CLUE_AMBIGUOUS -> PROCESSING_CLUE: resolving clue C-0001
+[explorer_node-11] [INFO] [1797110632.042637690] [frontier_explorer]: [EXPLORE] paused by mission manager
+[resolver_node-10] [INFO] [1797110632.091258418] [clue_resolver]: [CLUE] C-0001 AMBIGUOUS: 2 plausible RED_TANK landmarks: ['L-0001', 'L-0002']; searching candidates in confidence order
+[mission_node-12] [INFO] [1797110632.094441758] [mission_manager]: [MISSION] STATE_TRANSITION  PROCESSING_CLUE -> CLUE_AMBIGUOUS: 2 plausible RED_TANK landmarks: ['L-0001', 'L-0002']; searching candidates in confidence order
+[explorer_node-11] [INFO] [1797110632.142849777] [frontier_explorer]: [EXPLORE] enabled
+[memory_node-6] [INFO] [1797110632.149934833] [semantic_memory]: [MEMORY] CLUE_STATUS C-0001 AMBIGUOUS: 2 plausible RED_TANK landmarks: ['L-0001', 'L-0002']; searching candidates in confidence order
+[explorer_node-11] [INFO] [1797110632.459463444] [frontier_explorer]: [EXPLORE] 9 frontiers; chose (6.42, -0.94) utility=0.06 [size=5.05m dist=4.51m; ML FORWARD=BLOCKED p_blocked=0.91]
+[explorer_node-11] [INFO] [1797110632.461172031] [frontier_explorer]: [EXPLORE] EXPLORATION_DECISION chosen=(6.42,-0.94); (6.4,-0.9) ML FORWARD=BLOCKED p_blocked=0.91
+[explorer_node-11] [WARN] [1797110632.472409263] [frontier_explorer]: [EXPLORE] frontier (6.42, -0.94) failed (status 6); blacklisted
+[explorer_node-11] [INFO] [1797110633.482542977] [frontier_explorer]: [EXPLORE] 8 frontiers; chose (-0.63, 2.51) utility=-0.06 [size=1.75m dist=3.63m]
+[explorer_node-11] [INFO] [1797110633.496872758] [frontier_explorer]: [EXPLORE] EXPLORATION_DECISION chosen=(-0.63,2.51); 
+[traversability_node-8] [INFO] [1797110635.023402144] [traversability_classifier]: [ML] FORWARD=SAFE(0.04) TURN_LEFT=BLOCKED(0.61) TURN_RIGHT=RESTRICTED(0.02)

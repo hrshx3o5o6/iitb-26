@@ -1,0 +1,5 @@
+[memory_node-6] [INFO] [1797114518.433572133] [semantic_memory]: [MEMORY] SURVIVOR_CANDIDATE S-0001 (0.87, 3.99)
+service /resq/confirm_rescue timed out
+survivor S-0001 status=APPROACHING at (0.87, 3.99); robot at (3.30, 0.28); distance 4.43 m
+
+[exited with code 0]

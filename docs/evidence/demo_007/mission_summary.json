@@ -1,0 +1,154 @@
+{
+  "final_state": "MISSION_COMPLETE",
+  "elapsed_sec": 302.0,
+  "confirmed_rescues": [
+    "S-0001",
+    "S-0002"
+  ],
+  "survivors_handled": [
+    "S-0001",
+    "S-0002",
+    "S-0003"
+  ],
+  "navigation": {
+    "succeeded": 10,
+    "failed": 1
+  },
+  "return_reason": "all objectives complete (2 rescues)",
+  "returned_to_base": true,
+  "final_distance_to_base_m": 0.24025459999206236,
+  "revisit_evidence": {
+    "C-0001": {
+      "landmark_id": "L-0001",
+      "landmark_first_seen": 2.7,
+      "memory_reference_revision": 2,
+      "clue_received_at": 52.62,
+      "landmark_predates_clue": true,
+      "revisit_goal_sent": true,
+      "revisit_reached": true
+    }
+  },
+  "revisit_requirement_satisfied": true,
+  "state_history": [
+    {
+      "t": 5.0,
+      "from": "INITIALIZING",
+      "to": "EXPLORING",
+      "reason": "mission started without a map"
+    },
+    {
+      "t": 34.572,
+      "from": "EXPLORING",
+      "to": "APPROACHING_SURVIVOR",
+      "reason": "investigating survivor candidate S-0001 (single sighting)"
+    },
+    {
+      "t": 52.612,
+      "from": "APPROACHING_SURVIVOR",
+      "to": "REQUESTING_RESCUE_CONFIRMATION",
+      "reason": "camera re-detected survivor during approach"
+    },
+    {
+      "t": 52.624,
+      "from": "REQUESTING_RESCUE_CONFIRMATION",
+      "to": "RESOLVING_NEXT_TASK",
+      "reason": "selecting next task"
+    },
+    {
+      "t": 52.624,
+      "from": "RESOLVING_NEXT_TASK",
+      "to": "PROCESSING_CLUE",
+      "reason": "resolving clue C-0001"
+    },
+    {
+      "t": 52.724000000000004,
+      "from": "PROCESSING_CLUE",
+      "to": "REVISITING_LANDMARK",
+      "reason": "revisiting remembered RED_TANK"
+    },
+    {
+      "t": 72.384,
+      "from": "REVISITING_LANDMARK",
+      "to": "SEARCHING_CLUE_REGION",
+      "reason": "at clue search viewpoint"
+    },
+    {
+      "t": 103.912,
+      "from": "SEARCHING_CLUE_REGION",
+      "to": "REVISITING_LANDMARK",
+      "reason": "next viewpoint around landmark"
+    },
+    {
+      "t": 117.88000000000001,
+      "from": "REVISITING_LANDMARK",
+      "to": "SEARCHING_CLUE_REGION",
+      "reason": "at clue search viewpoint"
+    },
+    {
+      "t": 121.56400000000001,
+      "from": "SEARCHING_CLUE_REGION",
+      "to": "REVISITING_LANDMARK",
+      "reason": "next viewpoint around landmark"
+    },
+    {
+      "t": 131.08,
+      "from": "REVISITING_LANDMARK",
+      "to": "SEARCHING_CLUE_REGION",
+      "reason": "at clue search viewpoint"
+    },
+    {
+      "t": 163.936,
+      "from": "SEARCHING_CLUE_REGION",
+      "to": "SEARCHING_CLUE_REGION",
+      "reason": "viewpoints searched; exploring unmapped part of clue region (r=4.0 m)"
+    },
+    {
+      "t": 183.952,
+      "from": "SEARCHING_CLUE_REGION",
+      "to": "APPROACHING_SURVIVOR",
+      "reason": "investigating survivor candidate S-0002 (single sighting)"
+    },
+    {
+      "t": 188.316,
+      "from": "APPROACHING_SURVIVOR",
+      "to": "REQUESTING_RESCUE_CONFIRMATION",
+      "reason": "camera re-detected survivor during approach"
+    },
+    {
+      "t": 188.328,
+      "from": "REQUESTING_RESCUE_CONFIRMATION",
+      "to": "RESOLVING_NEXT_TASK",
+      "reason": "selecting next task"
+    },
+    {
+      "t": 188.328,
+      "from": "RESOLVING_NEXT_TASK",
+      "to": "APPROACHING_SURVIVOR",
+      "reason": "investigating survivor candidate S-0003 (single sighting)"
+    },
+    {
+      "t": 202.312,
+      "from": "APPROACHING_SURVIVOR",
+      "to": "VERIFYING_SURVIVOR",
+      "reason": "at approach pose; awaiting fresh detection"
+    },
+    {
+      "t": 251.00000000000003,
+      "from": "VERIFYING_SURVIVOR",
+      "to": "RESOLVING_NEXT_TASK",
+      "reason": "selecting next task"
+    },
+    {
+      "t": 251.00000000000003,
+      "from": "RESOLVING_NEXT_TASK",
+      "to": "RETURNING_TO_BASE",
+      "reason": "all objectives complete (2 rescues)"
+    },
+    {
+      "t": 306.976,
+      "from": "RETURNING_TO_BASE",
+      "to": "MISSION_COMPLETE",
+      "reason": "returned to base"
+    }
+  ]
+}

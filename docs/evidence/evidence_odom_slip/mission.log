@@ -1,0 +1,1085 @@
+[adapter_node-9] [WARN] [1797111690.004648823] [rescue_adapter]: [RESCUE] adapter=LOCAL_SIMULATION (SIMULATED stand-in for the organizer interface), assistance radius 1.2 m
+[memory_node-6] [INFO] [1797111690.353279325] [semantic_memory]: [MEMORY] new mission record demo_003 -> /ws/runs/demo_003/semantic_memory.json
+[traversability_node-8] [INFO] [1797111691.126883109] [traversability_classifier]: [ML] loaded rf-v1-seed42 from /ws/install/resq_ml_navigation/share/resq_ml_navigation/models/traversability_rf.joblib
+[perception_node-7] [INFO] [1797111691.657354606] [perception]: [PERCEPTION] person detector /ws/install/resq_perception/share/resq_perception/models/yolo11n.onnx
+[opennav_docking-22] [WARN] [1797111695.259208066] [docking_server]: Dock database filepath nor dock parameters set. Docking actions can only be executed specifying the dock pose via the action request. Or update the dock database via the reload_database service.
+[traversability_node-8] [INFO] [1797111696.047253796] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.49) TURN_RIGHT=RESTRICTED(0.16)
+[mission_node-12] [INFO] [1797111696.696428993] [mission_manager]: [MISSION] waiting for: nav2_active, navigate_to_pose
+[perception_node-7] [INFO] [1797111698.920929439] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.26, -0.51) range=4.08 m
+[mission_node-12] [INFO] [1797111700.900977930] [mission_manager]: [MISSION] Exploration started (no prior map)
+[mission_node-12] [INFO] [1797111700.905294647] [mission_manager]: [MISSION] STATE_TRANSITION  INITIALIZING -> EXPLORING: mission started without a map
+[explorer_node-11] [INFO] [1797111700.953327287] [frontier_explorer]: [EXPLORE] enabled
+[perception_node-7] [INFO] [1797111701.332661101] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.26, -0.51) range=4.08 m
+[memory_node-6] [INFO] [1797111701.333993062] [semantic_memory]: [MEMORY] LANDMARK_CONFIRMED L-0001 RED_TANK at (4.26, -0.51)
+[traversability_node-8] [INFO] [1797111701.465125495] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.47) TURN_RIGHT=RESTRICTED(0.17)
+[explorer_node-11] [INFO] [1797111701.919532629] [frontier_explorer]: [EXPLORE] 2 frontiers; chose (0.78, 0.13) utility=10.61 [size=11.05m dist=0.79m; ML FORWARD=SAFE p_blocked=0.01]
+[explorer_node-11] [INFO] [1797111701.920320297] [frontier_explorer]: [EXPLORE] EXPLORATION_DECISION chosen=(0.78,0.13); (0.8,0.1) ML FORWARD=SAFE p_blocked=0.01
+[perception_node-7] [INFO] [1797111701.944510263] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[controller_server-13] [WARN] [1797111701.952360071] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+[controller_server-13] [WARN] [1797111701.952369696] [controller_server]: No progress checker was specified in parameter 'current_progress_checker'. Server will use only plugin loaded progress_checker . This warning will appear once.
+[explorer_node-11] [INFO] [1797111705.915434100] [frontier_explorer]: [EXPLORE] 3 frontiers; chose (1.83, -0.19) utility=16.59 [size=17.55m dist=1.30m; ML TURN_RIGHT=RESTRICTED p_blocked=0.10]
+[explorer_node-11] [INFO] [1797111705.916445227] [frontier_explorer]: [EXPLORE] EXPLORATION_DECISION chosen=(1.83,-0.19); (1.8,-0.2) ML TURN_RIGHT=RESTRICTED p_blocked=0.10
+[perception_node-7] [INFO] [1797111706.098019347] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.25, -0.55) range=3.25 m
+[traversability_node-8] [INFO] [1797111706.879165188] [traversability_classifier]: [ML] FORWARD=SAFE(0.03) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=RESTRICTED(0.18)
+[explorer_node-11] [INFO] [1797111707.943061729] [frontier_explorer]: [EXPLORE] goal area now mapped; selecting next frontier
+[bt_navigator-18] [ERROR] [1797111707.971143286] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[explorer_node-11] [INFO] [1797111708.943508766] [frontier_explorer]: [EXPLORE] 3 frontiers; chose (2.92, -0.14) utility=18.71 [size=19.75m dist=1.95m; ML FORWARD=SAFE p_blocked=0.02]
+[explorer_node-11] [INFO] [1797111708.943868726] [frontier_explorer]: [EXPLORE] EXPLORATION_DECISION chosen=(2.92,-0.14); (2.9,-0.1) ML FORWARD=SAFE p_blocked=0.02 | (2.2,-0.5) ML TURN_RIGHT=RESTRICTED p_blocked=0.13 | (4.0,1.4) ML TURN_LEFT=BLOCKED p_blocked=0.80
+[perception_node-7] [INFO] [1797111709.630079665] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.27, -0.42) range=3.08 m
+[perception_node-7] [INFO] [1797111711.760526920] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.25, -0.50) range=2.62 m
+[traversability_node-8] [INFO] [1797111712.301040979] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=RESTRICTED(0.05) TURN_RIGHT=BLOCKED(0.97)
+[perception_node-7] [INFO] [1797111715.093864083] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.23, -0.53) range=1.85 m
+[perception_node-7] [INFO] [1797111716.802016978] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797111717.752786248] [traversability_classifier]: [ML] FORWARD=SAFE(0.03) TURN_LEFT=RESTRICTED(0.05) TURN_RIGHT=BLOCKED(0.99)
+[explorer_node-11] [INFO] [1797111717.975626035] [frontier_explorer]: [EXPLORE] 5 frontiers; chose (5.66, 0.45) utility=17.25 [size=18.85m dist=3.03m; ML FORWARD=SAFE p_blocked=0.03]
+[explorer_node-11] [INFO] [1797111717.976440203] [frontier_explorer]: [EXPLORE] EXPLORATION_DECISION chosen=(5.66,0.45); (5.7,0.4) ML FORWARD=SAFE p_blocked=0.03 | (4.9,2.9) ML TURN_LEFT=RESTRICTED p_blocked=0.05 | (4.9,0.5) ML FORWARD=SAFE p_blocked=0.03
+[perception_node-7] [INFO] [1797111718.219482032] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.27, -0.47) range=1.43 m
+[controller_server-13] [WARN] [1797111721.432171324] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 125.0000 Hz.
+[controller_server-13] [WARN] [1797111722.953835631] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[traversability_node-8] [INFO] [1797111723.096782214] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.04) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(1.00)
+[collision_monitor-21] [ERROR] [1797111724.160878964] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 27.580000 but the latest data is at time 27.576000, when looking up transform from frame [odom] to frame [base_footprint]
+[collision_monitor-21] [WARN] [1797111724.161423965] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[explorer_node-11] [INFO] [1797111724.365366964] [frontier_explorer]: [EXPLORE] goal area now mapped; selecting next frontier
+[bt_navigator-18] [ERROR] [1797111724.395426359] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[explorer_node-11] [INFO] [1797111725.381174866] [frontier_explorer]: [EXPLORE] 15 frontiers; chose (3.46, 3.10) utility=50.43 [size=51.90m dist=2.93m]
+[explorer_node-11] [INFO] [1797111725.381945034] [frontier_explorer]: [EXPLORE] EXPLORATION_DECISION chosen=(3.46,3.10); (6.9,0.3) ML FORWARD=RESTRICTED p_blocked=0.05 | (7.2,0.1) ML FORWARD=RESTRICTED p_blocked=0.05
+[perception_node-7] [INFO] [1797111727.992172933] [perception]: [PERCEPTION] frame skipped: robot yaw rate 0.60 rad/s at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797111728.441573932] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.93) TURN_LEFT=RESTRICTED(0.08) TURN_RIGHT=BLOCKED(1.00)
+[perception_node-7] [INFO] [1797111730.044695030] [perception]: [PERCEPTION] PERSON candidate confidence=0.87 map=(1.89, 4.47) range=4.17 m
+[memory_node-6] [INFO] [1797111730.045926324] [semantic_memory]: [MEMORY] SURVIVOR_CANDIDATE S-0001 (1.89, 4.47)
+[mission_node-12] [INFO] [1797111730.052398670] [mission_manager]: [MISSION] SURVIVOR_QUEUED S-0001 {"x": 1.8928742997034813, "y": 4.473138610954778}
+[explorer_node-11] [INFO] [1797111730.054986717] [frontier_explorer]: [EXPLORE] paused by mission manager
+[mission_node-12] [INFO] [1797111730.055313343] [mission_manager]: [MISSION] STATE_TRANSITION  EXPLORING -> APPROACHING_SURVIVOR: investigating survivor candidate S-0001 (single sighting)
+[mission_node-12] [INFO] [1797111730.056600096] [mission_manager]: [NAV] APPROACH goal (2.21, 3.79) ref=S-0001
+[memory_node-6] [INFO] [1797111730.056869263] [semantic_memory]: [MEMORY] SURVIVOR_STATUS S-0001 UNVERIFIED -> APPROACHING
+[perception_node-7] [INFO] [1797111733.971424943] [perception]: [PERCEPTION] PERSON candidate confidence=0.83 map=(0.78, 3.72) range=3.70 m
+[memory_node-6] [INFO] [1797111733.972403237] [semantic_memory]: [MEMORY] SURVIVOR_CANDIDATE S-0002 (0.78, 3.72)
+[mission_node-12] [INFO] [1797111733.975948411] [mission_manager]: [MISSION] SURVIVOR_QUEUED S-0002 {"x": 0.7752455020448323, "y": 3.717274297044708}
+[traversability_node-8] [INFO] [1797111733.985551388] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.03) TURN_LEFT=BLOCKED(0.99) TURN_RIGHT=RESTRICTED(0.27)
+[perception_node-7] [INFO] [1797111738.213066873] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[adapter_node-9] [INFO] [1797111738.969797872] [rescue_adapter]: [RESCUE] Confirmation requested for S-0001
+[adapter_node-9] [WARN] [1797111738.971037708] [rescue_adapter]: [RESCUE] Rejected S-0001: robot 2.93 m from survivor > assistance radius 1.20 m
+[memory_node-6] [INFO] [1797111738.971895793] [semantic_memory]: [MEMORY] RESCUE_NOT_CONFIRMED_RECORDED S-0001 robot 2.93 m from survivor > assistance radius 1.20 m
+[traversability_node-8] [INFO] [1797111739.436572781] [traversability_classifier]: [ML] FORWARD=SAFE(0.00) TURN_LEFT=RESTRICTED(0.11) TURN_RIGHT=SAFE(0.02)
+[traversability_node-8] [INFO] [1797111744.750738061] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.02) TURN_RIGHT=SAFE(0.01)
+[mission_node-12] [INFO] [1797111748.687068036] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "APPROACH", "succeeded": true, "goal": [2.2079339060398913, 3.792523121522495, 2.00432922219806], "robot": [2.330927645072221, 3.5852767721411425]}
+[mission_node-12] [INFO] [1797111748.687857246] [mission_manager]: [MISSION] STATE_TRANSITION  APPROACHING_SURVIVOR -> VERIFYING_SURVIVOR: at approach pose; awaiting fresh detection
+[perception_node-7] [INFO] [1797111749.633095171] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797111750.161800956] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.03) TURN_LEFT=SAFE(0.01) TURN_RIGHT=RESTRICTED(0.03)
+[traversability_node-8] [INFO] [1797111755.620009238] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.04) TURN_LEFT=SAFE(0.01) TURN_RIGHT=RESTRICTED(0.04)
+[mission_node-12] [INFO] [1797111757.581305482] [mission_manager]: [MISSION] VERIFY_LOCAL_SEARCH S-0001 no fresh detection; bounded local search
+[mission_node-12] [INFO] [1797111757.581789983] [mission_manager]: [NAV] VERIFY_SPIN: rotating in place to look for survivors
+[collision_monitor-21] [ERROR] [1797111757.800840804] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 60.900000 but the latest data is at time 60.876000, when looking up transform from frame [laser_frame] to frame [odom]
+[collision_monitor-21] [WARN] [1797111757.801073721] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[perception_node-7] [INFO] [1797111760.848408135] [perception]: [PERCEPTION] PERSON candidate confidence=0.94 map=(0.80, 3.99) range=1.36 m
+[traversability_node-8] [INFO] [1797111760.888783009] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=SAFE(0.02) TURN_RIGHT=RESTRICTED(0.02)
+[perception_node-7] [INFO] [1797111762.015690720] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[memory_node-6] [INFO] [1797111762.593039938] [semantic_memory]: [MEMORY] SURVIVOR_LOCATED S-0002 (0.81, 3.93) conf=0.90
+[perception_node-7] [INFO] [1797111764.353445273] [perception]: [PERCEPTION] PERSON candidate confidence=0.83 map=(0.87, 3.97) range=1.16 m
+[traversability_node-8] [INFO] [1797111765.952135529] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.02) TURN_RIGHT=SAFE(0.03)
+[traversability_node-8] [INFO] [1797111771.284630305] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.03) TURN_RIGHT=SAFE(0.02)
+[perception_node-7] [INFO] [1797111772.858531343] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797111776.403631979] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.02) TURN_RIGHT=SAFE(0.02)
+[traversability_node-8] [INFO] [1797111781.729775016] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.10) TURN_LEFT=RESTRICTED(0.04) TURN_RIGHT=SAFE(0.01)
+[perception_node-7] [INFO] [1797111784.460636934] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797111786.806850433] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=SAFE(0.02) TURN_RIGHT=RESTRICTED(0.03)
+[perception_node-7] [INFO] [1797111787.932326437] [perception]: [PERCEPTION] PERSON candidate confidence=0.77 map=(1.44, 4.94) range=1.30 m
+[mission_node-12] [INFO] [1797111787.938972490] [mission_manager]: [MISSION] STATE_TRANSITION  VERIFYING_SURVIVOR -> REQUESTING_RESCUE_CONFIRMATION: fresh camera detection at approach pose
+[mission_node-12] [INFO] [1797111787.940846243] [mission_manager]: [RESCUE] Confirmation requested for S-0001
+[memory_node-6] [INFO] [1797111787.942783830] [semantic_memory]: [MEMORY] SURVIVOR_STATUS S-0001 APPROACHING -> AWAITING_CONFIRMATION
+[adapter_node-9] [INFO] [1797111787.948497047] [rescue_adapter]: [RESCUE] Confirmation requested for S-0001
+[adapter_node-9] [WARN] [1797111787.952996013] [rescue_adapter]: [RESCUE] Rejected S-0001: robot 1.28 m from survivor > assistance radius 1.20 m
+[mission_node-12] [INFO] [1797111787.956189851] [mission_manager]: [MISSION] RESCUE_REJECTED S-0001 {"attempt": 1, "reason": "robot 1.28 m from survivor > assistance radius 1.20 m"}
+[mission_node-12] [INFO] [1797111787.959421190] [mission_manager]: [MISSION] STATE_TRANSITION  REQUESTING_RESCUE_CONFIRMATION -> APPROACHING_SURVIVOR: moving closer after rejection
+[mission_node-12] [INFO] [1797111787.964395031] [mission_manager]: [NAV] APPROACH goal (1.87, 4.37) ref=S-0001
+[memory_node-6] [INFO] [1797111787.965069991] [semantic_memory]: [MEMORY] RESCUE_NOT_CONFIRMED_RECORDED S-0001 robot 1.28 m from survivor > assistance radius 1.20 m
+[perception_node-7] [INFO] [1797111790.219823382] [perception]: [PERCEPTION] BLUE_CONTAINER candidate confidence=0.52 map=(1.18, 4.38) range=0.84 m
+[traversability_node-8] [INFO] [1797111792.147965114] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.05) TURN_LEFT=BLOCKED(0.98) TURN_RIGHT=BLOCKED(1.00)
+[mission_node-12] [INFO] [1797111792.376543404] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "APPROACH", "succeeded": true, "goal": [1.8710372050255721, 4.3689456375756786, 2.1014645141312136], "robot": [2.004457629139546, 4.161854234766966]}
+[mission_node-12] [INFO] [1797111792.379877035] [mission_manager]: [MISSION] STATE_TRANSITION  APPROACHING_SURVIVOR -> REQUESTING_RESCUE_CONFIRMATION: camera re-detected survivor during approach
+[mission_node-12] [INFO] [1797111792.380667286] [mission_manager]: [RESCUE] Confirmation requested for S-0001
+[adapter_node-9] [INFO] [1797111792.382756914] [rescue_adapter]: [RESCUE] Confirmation requested for S-0001
+[adapter_node-9] [INFO] [1797111792.387993798] [rescue_adapter]: [RESCUE] Confirmed: LOCAL-SIM-CONF-0001 (SIMULATED: robot within assistance radius (0.62 m))
+[mission_node-12] [INFO] [1797111792.392183096] [mission_manager]: [CLUE] Received: BESIDE RED_TANK
+[adapter_node-9] [INFO] [1797111792.393556390] [rescue_adapter]: [CLUE] Released C-0001: BESIDE RED_TANK (radius 2.5 m) after LOCAL-SIM-CONF-0001
+[memory_node-6] [INFO] [1797111792.398483273] [semantic_memory]: [MEMORY] SURVIVOR_STATUS S-0001 AWAITING_CONFIRMATION -> RESCUED
+[mission_node-12] [INFO] [1797111792.400595027] [mission_manager]: [MISSION] CLUE_RECEIVED C-0001 BESIDE RED_TANK from S-0001
+[mission_node-12] [INFO] [1797111792.401818779] [mission_manager]: [MISSION] RESCUE_CONFIRMED S-0001 {"confirmation_id": "LOCAL-SIM-CONF-0001", "reason": "SIMULATED: robot within assistance radius (0.62 m)"}
+[mission_node-12] [INFO] [1797111792.402724780] [mission_manager]: [MISSION] STATE_TRANSITION  REQUESTING_RESCUE_CONFIRMATION -> RESOLVING_NEXT_TASK: selecting next task
+[mission_node-12] [INFO] [1797111792.404290950] [mission_manager]: [MISSION] STATE_TRANSITION  RESOLVING_NEXT_TASK -> APPROACHING_SURVIVOR: survivor S-0002 located by perception
+[mission_node-12] [INFO] [1797111792.404699284] [mission_manager]: [NAV] APPROACH goal (1.56, 4.08) ref=S-0002
+[memory_node-6] [INFO] [1797111792.410350043] [semantic_memory]: [MEMORY] SURVIVOR_STATUS S-0002 LOCATED -> APPROACHING
+[perception_node-7] [INFO] [1797111795.050057396] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797111797.514335879] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.05) TURN_LEFT=SAFE(0.02) TURN_RIGHT=BLOCKED(0.99)
+[mission_node-12] [INFO] [1797111797.660203492] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "APPROACH", "succeeded": true, "goal": [1.559011616565975, 4.08068176902162, -2.9578076261066966], "robot": [1.7813432690021092, 4.189261064899739]}
+[mission_node-12] [INFO] [1797111797.660708784] [mission_manager]: [MISSION] STATE_TRANSITION  APPROACHING_SURVIVOR -> VERIFYING_SURVIVOR: at approach pose; awaiting fresh detection
+[traversability_node-8] [INFO] [1797111802.657760737] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.05) TURN_LEFT=SAFE(0.02) TURN_RIGHT=BLOCKED(1.00)
+[mission_node-12] [INFO] [1797111805.916304684] [mission_manager]: [MISSION] VERIFY_LOCAL_SEARCH S-0002 no fresh detection; bounded local search
+[mission_node-12] [INFO] [1797111805.916567060] [mission_manager]: [NAV] VERIFY_SPIN: rotating in place to look for survivors
+[perception_node-7] [INFO] [1797111806.239791588] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797111808.055149386] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.08) TURN_LEFT=SAFE(0.02) TURN_RIGHT=BLOCKED(1.00)
+[perception_node-7] [INFO] [1797111810.502626258] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.83 map=(1.73, -0.93) range=4.28 m
+[traversability_node-8] [INFO] [1797111813.413690638] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.09) TURN_RIGHT=SAFE(0.03)
+[perception_node-7] [INFO] [1797111817.188885512] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797111818.905829399] [traversability_classifier]: [ML] FORWARD=SAFE(0.00) TURN_LEFT=BLOCKED(0.98) TURN_RIGHT=RESTRICTED(0.18)
+[traversability_node-8] [INFO] [1797111824.038056323] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=RESTRICTED(0.46) TURN_RIGHT=BLOCKED(0.68)
+[perception_node-7] [INFO] [1797111827.560649118] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797111829.489169517] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.98) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(0.82)
+[perception_node-7] [INFO] [1797111832.854778014] [perception]: [PERCEPTION] BLUE_CONTAINER candidate confidence=0.80 map=(1.48, 4.71) range=0.41 m
+[collision_monitor-21] [ERROR] [1797111834.294460491] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 137.016000 but the latest data is at time 136.980000, when looking up transform from frame [odom] to frame [base_footprint]
+[collision_monitor-21] [WARN] [1797111834.295920035] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[traversability_node-8] [INFO] [1797111834.809788582] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.06) TURN_LEFT=SAFE(0.02) TURN_RIGHT=BLOCKED(1.00)
+[mission_node-12] [INFO] [1797111837.822404919] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "VERIFY_SPIN", "succeeded": true, "goal": [1.559011616565975, 4.08068176902162, -2.9578076261066966], "robot": [1.778985750452029, 4.188811516681831]}
+[traversability_node-8] [INFO] [1797111839.905086946] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.02) TURN_RIGHT=SAFE(0.04)
+[perception_node-7] [INFO] [1797111842.147473983] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797111845.269719249] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.02) TURN_RIGHT=RESTRICTED(0.05)
+[mission_node-12] [INFO] [1797111846.143672385] [mission_manager]: [MISSION] VERIFY_FAILED S-0002 survivor not re-detected after local search
+[mission_node-12] [INFO] [1797111846.144093802] [mission_manager]: [MISSION] STATE_TRANSITION  VERIFYING_SURVIVOR -> RESOLVING_NEXT_TASK: selecting next task
+[mission_node-12] [INFO] [1797111846.144264969] [mission_manager]: [MISSION] STATE_TRANSITION  RESOLVING_NEXT_TASK -> PROCESSING_CLUE: resolving clue C-0001
+[memory_node-6] [INFO] [1797111846.147526474] [semantic_memory]: [MEMORY] SURVIVOR_STATUS S-0002 APPROACHING -> STALE
+[resolver_node-10] [INFO] [1797111846.224951517] [clue_resolver]: [CLUE] C-0001 REGION_READY: BESIDE RED_TANK L-0001 stored at (4.26, -0.49), first seen t=3.0s, created at memory revision 2; 2/8 viewpoints free on current costmap
+[mission_node-12] [INFO] [1797111846.228474273] [mission_manager]: [MEMORY] Landmark L-0001 retrieved; first seen t=3.0s (revision 2)
+[mission_node-12] [INFO] [1797111846.228919982] [mission_manager]: [MISSION] CLUE_RESOLVED_TO_LANDMARK C-0001 {"landmark_id": "L-0001", "landmark_first_seen": 3.0, "memory_reference_revision": 2, "clue_received_at": 95.56, "landmark_predates_clue": true, "revisit_goal_sent": true, "revisit_reached": false, "reason": "BESIDE RED_TANK L-0001 stored at (4.26, -0.49), first seen t=3.0s, created at memory revision 2; 2/8 viewpoints free on current costmap"}
+[mission_node-12] [INFO] [1797111846.229166316] [mission_manager]: [MISSION] STATE_TRANSITION  PROCESSING_CLUE -> REVISITING_LANDMARK: revisiting remembered RED_TANK
+[mission_node-12] [INFO] [1797111846.229448483] [mission_manager]: [NAV] REVISIT goal (3.34, 0.43) ref=C-0001
+[memory_node-6] [INFO] [1797111846.231264903] [semantic_memory]: [MEMORY] CLUE_STATUS C-0001 SEARCHING: BESIDE RED_TANK L-0001 stored at (4.26, -0.49), first seen t=3.0s, created at memory revision 2; 2/8 viewpoints free on current costmap
+[traversability_node-8] [INFO] [1797111850.577762085] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.05) TURN_RIGHT=SAFE(0.02)
+[perception_node-7] [INFO] [1797111852.760928151] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797111855.786785217] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.01) TURN_RIGHT=SAFE(0.02)
+[collision_monitor-21] [ERROR] [1797111856.753335504] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 159.400000 but the latest data is at time 159.372000, when looking up transform from frame [odom] to frame [base_footprint]
+[collision_monitor-21] [WARN] [1797111856.753413796] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[traversability_node-8] [INFO] [1797111861.176858479] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.02) TURN_RIGHT=SAFE(0.01)
+[perception_node-7] [INFO] [1797111864.230868759] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797111866.457117394] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=BLOCKED(0.99) TURN_RIGHT=BLOCKED(1.00)
+[collision_monitor-21] [ERROR] [1797111867.652920514] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 170.216000 but the latest data is at time 170.208000, when looking up transform from frame [odom] to frame [base_footprint]
+[collision_monitor-21] [WARN] [1797111867.653021556] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[mission_node-12] [INFO] [1797111868.036822766] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "REVISIT", "succeeded": true, "goal": [3.339220637656978, 0.42877477060147456, -0.7853981633974484], "robot": [3.1910576246729727, 0.6125812866137039]}
+[mission_node-12] [INFO] [1797111868.037966976] [mission_manager]: [MISSION] STATE_TRANSITION  REVISITING_LANDMARK -> SEARCHING_CLUE_REGION: at clue search viewpoint
+[mission_node-12] [INFO] [1797111868.038266644] [mission_manager]: [NAV] SEARCH_SPIN: rotating in place to look for survivors
+[traversability_node-8] [INFO] [1797111872.014161054] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.98) TURN_LEFT=RESTRICTED(0.03) TURN_RIGHT=BLOCKED(1.00)
+[perception_node-7] [INFO] [1797111874.606222454] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797111877.064308468] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.02) TURN_RIGHT=RESTRICTED(0.05)
+[perception_node-7] [INFO] [1797111880.298061042] [perception]: [PERCEPTION] PERSON candidate confidence=0.90 map=(3.06, 5.13) range=4.23 m
+[memory_node-6] [INFO] [1797111880.305188053] [semantic_memory]: [MEMORY] SURVIVOR_CANDIDATE S-0003 (3.06, 5.13)
+[mission_node-12] [INFO] [1797111880.312810982] [mission_manager]: [MISSION] SURVIVOR_QUEUED S-0003 {"x": 3.0610099244283377, "y": 5.130064705867642}
+[mission_node-12] [INFO] [1797111880.321545497] [mission_manager]: [MISSION] STATE_TRANSITION  SEARCHING_CLUE_REGION -> APPROACHING_SURVIVOR: investigating survivor candidate S-0003 (single sighting)
+[mission_node-12] [INFO] [1797111880.322725415] [mission_manager]: [NAV] APPROACH goal (3.09, 4.38) ref=S-0003
+[memory_node-6] [INFO] [1797111880.328078799] [semantic_memory]: [MEMORY] SURVIVOR_STATUS S-0003 UNVERIFIED -> APPROACHING
+[traversability_node-8] [INFO] [1797111882.439657039] [traversability_classifier]: [ML] FORWARD=SAFE(0.03) TURN_LEFT=RESTRICTED(0.05) TURN_RIGHT=SAFE(0.01)
+[perception_node-7] [INFO] [1797111882.979747296] [perception]: [PERCEPTION] PERSON candidate confidence=0.91 map=(1.60, 4.84) range=3.91 m
+[perception_node-7] [INFO] [1797111885.807041664] [perception]: [PERCEPTION] PERSON candidate confidence=0.92 map=(1.60, 4.83) range=3.20 m
+[controller_server-13] [ERROR] [1797111886.516468156] [RPPPathHandler]: Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 188.568000 but the latest data is at time 188.500000, when looking up transform from frame [odom] to frame [map]
+[controller_server-13] [ERROR] [1797111886.517111782] [controller_server]: Unable to transform robot pose into global plan's frame
+[controller_server-13] [WARN] [1797111886.517189407] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797111887.985127013] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=SAFE(0.02) TURN_RIGHT=BLOCKED(0.79)
+[perception_node-7] [INFO] [1797111888.446431975] [perception]: [PERCEPTION] PERSON candidate confidence=0.94 map=(1.65, 4.85) range=2.65 m
+[perception_node-7] [INFO] [1797111889.073988291] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[perception_node-7] [INFO] [1797111890.637385095] [perception]: [PERCEPTION] PERSON candidate confidence=0.92 map=(1.64, 4.86) range=2.17 m
+[traversability_node-8] [INFO] [1797111893.003519334] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.02) TURN_LEFT=SAFE(0.01) TURN_RIGHT=BLOCKED(1.00)
+[perception_node-7] [INFO] [1797111893.336288419] [perception]: [PERCEPTION] PERSON candidate confidence=0.95 map=(1.65, 4.90) range=1.69 m
+[perception_node-7] [INFO] [1797111895.757918291] [perception]: [PERCEPTION] PERSON candidate confidence=0.66 map=(0.49, 6.79) range=3.08 m
+[memory_node-6] [INFO] [1797111895.759409127] [semantic_memory]: [MEMORY] SURVIVOR_CANDIDATE S-0004 (0.49, 6.79)
+[mission_node-12] [INFO] [1797111895.761731922] [mission_manager]: [MISSION] SURVIVOR_QUEUED S-0004 {"x": 0.49140062783089844, "y": 6.786153604276754}
+[mission_node-12] [INFO] [1797111898.001605789] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "APPROACH", "succeeded": true, "goal": [3.0856628122515963, 4.380469991957535, 1.6036727660452816], "robot": [2.7012117542274448, 3.9575207828232206]}
+[mission_node-12] [INFO] [1797111898.002094123] [mission_manager]: [MISSION] STATE_TRANSITION  APPROACHING_SURVIVOR -> VERIFYING_SURVIVOR: at approach pose; awaiting fresh detection
+[traversability_node-8] [INFO] [1797111898.682608776] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.98) TURN_LEFT=RESTRICTED(0.07) TURN_RIGHT=BLOCKED(1.00)
+[perception_node-7] [INFO] [1797111899.913941120] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797111903.937396525] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.98) TURN_LEFT=RESTRICTED(0.07) TURN_RIGHT=BLOCKED(1.00)
+[mission_node-12] [INFO] [1797111906.804089749] [mission_manager]: [MISSION] VERIFY_LOCAL_SEARCH S-0003 no fresh detection; bounded local search
+[mission_node-12] [INFO] [1797111906.804575624] [mission_manager]: [NAV] VERIFY_SPIN: rotating in place to look for survivors
+[traversability_node-8] [INFO] [1797111909.256154211] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.24) TURN_LEFT=RESTRICTED(0.11) TURN_RIGHT=BLOCKED(1.00)
+[perception_node-7] [INFO] [1797111909.461626327] [perception]: [PERCEPTION] PERSON candidate confidence=0.92 map=(1.81, 4.96) range=1.04 m
+[perception_node-7] [INFO] [1797111912.645172074] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[perception_node-7] [INFO] [1797111914.102734331] [perception]: [PERCEPTION] PERSON candidate confidence=0.64 map=(1.72, 5.00) range=1.11 m
+[traversability_node-8] [INFO] [1797111914.764776610] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=SAFE(0.02) TURN_RIGHT=RESTRICTED(0.12)
+[traversability_node-8] [INFO] [1797111920.079094155] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.03) TURN_LEFT=BLOCKED(0.87) TURN_RIGHT=SAFE(0.02)
+[perception_node-7] [INFO] [1797111923.312882586] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797111925.528052942] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.98) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(0.78)
+[traversability_node-8] [INFO] [1797111930.980149025] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(1.00)
+[perception_node-7] [INFO] [1797111934.968437010] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797111936.209533845] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.95) TURN_LEFT=RESTRICTED(0.07) TURN_RIGHT=BLOCKED(1.00)
+[mission_node-12] [INFO] [1797111938.820299834] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "VERIFY_SPIN", "succeeded": true, "goal": [3.0856628122515963, 4.380469991957535, 1.6036727660452816], "robot": [2.701211754227446, 3.9575207828230723]}
+[traversability_node-8] [INFO] [1797111941.842712849] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.10) TURN_LEFT=SAFE(0.01) TURN_RIGHT=BLOCKED(0.99)
+[traversability_node-8] [INFO] [1797111947.319459086] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.09) TURN_LEFT=SAFE(0.01) TURN_RIGHT=BLOCKED(0.98)
+[mission_node-12] [INFO] [1797111947.477787314] [mission_manager]: [MISSION] VERIFY_FAILED S-0003 survivor not re-detected after local search
+[mission_node-12] [INFO] [1797111947.479249441] [mission_manager]: [MISSION] STATE_TRANSITION  VERIFYING_SURVIVOR -> RESOLVING_NEXT_TASK: selecting next task
+[mission_node-12] [INFO] [1797111947.479962316] [mission_manager]: [MISSION] STATE_TRANSITION  RESOLVING_NEXT_TASK -> APPROACHING_SURVIVOR: investigating survivor candidate S-0004 (single sighting)
+[mission_node-12] [INFO] [1797111947.480572025] [mission_manager]: [NAV] APPROACH goal (0.95, 6.20) ref=S-0004
+[memory_node-6] [INFO] [1797111947.483318904] [semantic_memory]: [MEMORY] SURVIVOR_STATUS S-0003 APPROACHING -> STALE
+[memory_node-6] [INFO] [1797111947.518344320] [semantic_memory]: [MEMORY] SURVIVOR_STATUS S-0004 UNVERIFIED -> APPROACHING
+[planner_server-15] [WARN] [1797111947.563490623] [planner_server]: GridBased plugin failed to plan from (2.70, 3.96) to (0.95, 6.20): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797111947.563682623] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797111948.734283917] [planner_server]: GridBased plugin failed to plan from (2.70, 3.96) to (0.95, 6.20): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797111948.734795501] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[perception_node-7] [INFO] [1797111949.595530931] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[planner_server-15] [WARN] [1797111949.735294804] [planner_server]: GridBased plugin failed to plan from (2.70, 3.96) to (0.95, 6.20): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797111949.735324220] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797111950.735408939] [planner_server]: GridBased plugin failed to plan from (2.70, 3.96) to (0.95, 6.20): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797111950.735495022] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797111952.427003471] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.06) TURN_LEFT=SAFE(0.01) TURN_RIGHT=RESTRICTED(0.16)
+[perception_node-7] [INFO] [1797111952.676951640] [perception]: [PERCEPTION] PERSON candidate confidence=0.93 map=(2.77, 5.43) range=1.26 m
+[memory_node-6] [INFO] [1797111954.447369140] [semantic_memory]: [MEMORY] SURVIVOR_LOCATED S-0003 (2.85, 5.31) conf=0.82
+[mission_node-12] [INFO] [1797111954.449813685] [mission_manager]: [MISSION] SURVIVOR_QUEUED S-0003 {"x": 2.849922232471317, "y": 5.308774115321454}
+[traversability_node-8] [INFO] [1797111957.950506930] [traversability_classifier]: [ML] FORWARD=SAFE(0.03) TURN_LEFT=BLOCKED(0.49) TURN_RIGHT=SAFE(0.01)
+[planner_server-15] [WARN] [1797111958.975771719] [planner_server]: GridBased plugin failed to plan from (2.70, 3.96) to (0.95, 6.20): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797111958.975832636] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797111959.740983453] [planner_server]: GridBased plugin failed to plan from (2.70, 3.96) to (0.95, 6.20): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797111959.741077578] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797111963.029276781] [traversability_classifier]: [ML] FORWARD=SAFE(0.04) TURN_LEFT=BLOCKED(0.69) TURN_RIGHT=SAFE(0.02)
+[perception_node-7] [INFO] [1797111964.936834651] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[planner_server-15] [WARN] [1797111964.990326214] [planner_server]: GridBased plugin failed to plan from (2.70, 3.96) to (0.95, 6.20): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797111964.990389881] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797111965.735582674] [planner_server]: GridBased plugin failed to plan from (2.70, 3.96) to (0.95, 6.20): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797111965.735617966] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[behavior_server-17] [WARN] [1797111965.766340085] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[behavior_server-17] [WARN] [1797111965.766363044] [behavior_server]: backup failed
+[behavior_server-17] [WARN] [1797111965.766371877] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797111966.737540228] [planner_server]: GridBased plugin failed to plan from (2.70, 3.96) to (0.95, 6.20): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797111966.737573228] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797111967.735591444] [planner_server]: GridBased plugin failed to plan from (2.70, 3.96) to (0.95, 6.20): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797111967.735630444] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797111968.396100263] [traversability_classifier]: [ML] FORWARD=SAFE(0.04) TURN_LEFT=BLOCKED(0.83) TURN_RIGHT=SAFE(0.02)
+[traversability_node-8] [INFO] [1797111973.683665861] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.93) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(0.68)
+[planner_server-15] [WARN] [1797111975.860815173] [planner_server]: GridBased plugin failed to plan from (2.70, 3.96) to (0.95, 6.20): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797111975.860844464] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[perception_node-7] [INFO] [1797111976.074179049] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[planner_server-15] [WARN] [1797111976.734865701] [planner_server]: GridBased plugin failed to plan from (2.70, 3.96) to (0.95, 6.20): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797111976.735189493] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797111978.825861287] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(0.69)
+[planner_server-15] [WARN] [1797111981.975408618] [planner_server]: GridBased plugin failed to plan from (2.70, 3.96) to (0.95, 6.20): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797111981.975492910] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797111982.736240930] [planner_server]: GridBased plugin failed to plan from (2.70, 3.96) to (0.95, 6.20): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797111982.736279639] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-18] [WARN] [1797111982.766983800] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-18] [ERROR] [1797111982.770671929] [bt_navigator]: Goal failed
+[mission_node-12] [INFO] [1797111982.773303932] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "APPROACH", "succeeded": false, "goal": [0.9531260993307105, 6.195129417827268, 2.2339865281171996], "robot": [2.70121175422729, 3.9575207828230528]}
+[mission_node-12] [INFO] [1797111982.774079891] [mission_manager]: [MISSION] STATE_TRANSITION  APPROACHING_SURVIVOR -> RECOVERING_NAVIGATION: APPROACH failed; retry 1
+[mission_node-12] [INFO] [1797111982.798453295] [mission_manager]: [MISSION] STATE_TRANSITION  RECOVERING_NAVIGATION -> APPROACHING_SURVIVOR: replanning on current costmap
+[mission_node-12] [INFO] [1797111982.799215129] [mission_manager]: [NAV] APPROACH goal (0.95, 6.20) ref=retry
+[planner_server-15] [WARN] [1797111983.732246352] [planner_server]: GridBased plugin failed to plan from (2.70, 3.96) to (0.95, 6.20): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797111983.732358144] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797111983.865711468] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(0.70)
+[planner_server-15] [WARN] [1797111984.733556781] [planner_server]: GridBased plugin failed to plan from (2.70, 3.96) to (0.95, 6.20): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797111984.733601614] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797111985.740419007] [planner_server]: GridBased plugin failed to plan from (2.70, 3.96) to (0.95, 6.20): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797111985.740470257] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797111986.734979177] [planner_server]: GridBased plugin failed to plan from (2.70, 3.96) to (0.95, 6.20): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797111986.735529095] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[perception_node-7] [INFO] [1797111988.386328079] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797111989.314016212] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(1.00)
+[traversability_node-8] [INFO] [1797111994.466459692] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=RESTRICTED(0.19) TURN_RIGHT=BLOCKED(1.00)
+[planner_server-15] [WARN] [1797111995.177302445] [planner_server]: GridBased plugin failed to plan from (2.70, 3.96) to (0.95, 6.20): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797111995.177943696] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797111995.733899559] [planner_server]: GridBased plugin failed to plan from (2.70, 3.96) to (0.95, 6.20): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797111995.733939351] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797111999.865405254] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.98) TURN_LEFT=RESTRICTED(0.07) TURN_RIGHT=BLOCKED(1.00)
+[perception_node-7] [INFO] [1797112000.154080094] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[planner_server-15] [WARN] [1797112000.874072149] [planner_server]: GridBased plugin failed to plan from (2.70, 3.96) to (0.95, 6.20): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112000.874101941] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112001.735799705] [planner_server]: GridBased plugin failed to plan from (2.70, 3.96) to (0.95, 6.20): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112001.736645998] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112003.974968257] [planner_server]: GridBased plugin failed to plan from (2.65, 4.27) to (0.95, 6.20): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112003.975005590] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112004.735168693] [planner_server]: GridBased plugin failed to plan from (2.63, 4.27) to (0.95, 6.20): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112004.735234776] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797112005.508432103] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=SAFE(0.03) TURN_RIGHT=BLOCKED(1.00)
+[planner_server-15] [WARN] [1797112005.744904131] [planner_server]: GridBased plugin failed to plan from (2.63, 4.27) to (0.95, 6.20): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112005.745818424] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112006.738386550] [planner_server]: GridBased plugin failed to plan from (2.63, 4.27) to (0.95, 6.20): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112006.738640426] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[perception_node-7] [INFO] [1797112010.590069583] [perception]: [PERCEPTION] PERSON candidate confidence=0.93 map=(4.01, 5.11) range=1.43 m
+[memory_node-6] [INFO] [1797112010.591634085] [semantic_memory]: [MEMORY] SURVIVOR_CANDIDATE S-0005 (4.01, 5.11)
+[mission_node-12] [INFO] [1797112010.596153423] [mission_manager]: [MISSION] SURVIVOR_QUEUED S-0005 {"x": 4.010043099581559, "y": 5.112021249929153}
+[traversability_node-8] [INFO] [1797112010.657693912] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=SAFE(0.02) TURN_RIGHT=BLOCKED(0.96)
+[perception_node-7] [INFO] [1797112013.632705080] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[planner_server-15] [WARN] [1797112014.977354037] [planner_server]: GridBased plugin failed to plan from (2.63, 4.27) to (0.95, 6.20): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112014.977401412] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112015.738889392] [planner_server]: GridBased plugin failed to plan from (2.63, 4.27) to (0.95, 6.20): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112015.738918225] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797112015.743864773] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.02) TURN_RIGHT=SAFE(0.02)
+[bt_navigator-18] [WARN] [1797112015.767043758] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-18] [ERROR] [1797112015.767303342] [bt_navigator]: Goal failed
+[mission_node-12] [INFO] [1797112015.770506429] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "APPROACH", "succeeded": false, "goal": [0.9531260993307105, 6.195129417827268, 2.2339865281171996], "robot": [2.631990471684742, 4.269339254894424]}
+[mission_node-12] [INFO] [1797112015.770924346] [mission_manager]: [MISSION] STATE_TRANSITION  APPROACHING_SURVIVOR -> RECOVERING_NAVIGATION: APPROACH failed; retry 2
+[mission_node-12] [INFO] [1797112015.772120973] [mission_manager]: [MISSION] STATE_TRANSITION  RECOVERING_NAVIGATION -> APPROACHING_SURVIVOR: replanning on current costmap
+[mission_node-12] [INFO] [1797112015.772424890] [mission_manager]: [NAV] APPROACH goal (0.95, 6.20) ref=retry
+[planner_server-15] [WARN] [1797112016.744605950] [planner_server]: GridBased plugin failed to plan from (2.63, 4.27) to (0.95, 6.20): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112016.744652534] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112017.740094580] [planner_server]: GridBased plugin failed to plan from (2.63, 4.27) to (0.95, 6.20): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112017.740156830] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112018.736547794] [planner_server]: GridBased plugin failed to plan from (2.63, 4.27) to (0.95, 6.20): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112018.736626003] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112019.735767262] [planner_server]: GridBased plugin failed to plan from (2.63, 4.27) to (0.95, 6.20): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112019.735801637] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797112021.054842981] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.11) TURN_RIGHT=SAFE(0.01)
+[traversability_node-8] [INFO] [1797112026.524843584] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.03) TURN_LEFT=BLOCKED(0.56) TURN_RIGHT=SAFE(0.02)
+[planner_server-15] [WARN] [1797112027.874522464] [planner_server]: GridBased plugin failed to plan from (2.63, 4.27) to (0.95, 6.20): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112027.874559339] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112028.738336648] [planner_server]: GridBased plugin failed to plan from (2.63, 4.27) to (0.95, 6.20): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112028.738388898] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[perception_node-7] [INFO] [1797112029.817959126] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797112031.938939122] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=RESTRICTED(0.26)
+[planner_server-15] [WARN] [1797112033.876966486] [planner_server]: GridBased plugin failed to plan from (2.63, 4.27) to (0.95, 6.20): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112033.876998736] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112034.738982834] [planner_server]: GridBased plugin failed to plan from (2.63, 4.27) to (0.95, 6.20): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112034.739032501] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112036.974416798] [planner_server]: GridBased plugin failed to plan from (2.94, 4.22) to (0.95, 6.20): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112036.974449840] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797112037.341140480] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.01) TURN_LEFT=BLOCKED(0.99) TURN_RIGHT=RESTRICTED(0.28)
+[planner_server-15] [WARN] [1797112037.736716506] [planner_server]: GridBased plugin failed to plan from (2.91, 4.34) to (0.95, 6.20): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112037.736753506] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112038.737836007] [planner_server]: GridBased plugin failed to plan from (2.91, 4.34) to (0.95, 6.20): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112038.737858799] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112039.737429593] [planner_server]: GridBased plugin failed to plan from (2.91, 4.34) to (0.95, 6.20): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112039.737458260] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797112042.756245794] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.97) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(0.58)
+[perception_node-7] [INFO] [1797112045.145312591] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[planner_server-15] [WARN] [1797112047.774937250] [planner_server]: GridBased plugin failed to plan from (2.91, 4.34) to (0.95, 6.20): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112047.775200875] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797112048.156214965] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(1.00)
+[planner_server-15] [WARN] [1797112048.735305657] [planner_server]: GridBased plugin failed to plan from (2.91, 4.34) to (0.95, 6.20): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112048.735339616] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-18] [WARN] [1797112048.766522342] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-18] [ERROR] [1797112048.766723300] [bt_navigator]: Goal failed
+[mission_node-12] [INFO] [1797112048.769195340] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "APPROACH", "succeeded": false, "goal": [0.9531260993307105, 6.195129417827268, 2.2339865281171996], "robot": [2.911047415874602, 4.343639412613323]}
+[mission_node-12] [INFO] [1797112048.770031256] [mission_manager]: [MISSION] STATE_TRANSITION  APPROACHING_SURVIVOR -> RESOLVING_NEXT_TASK: selecting next task
+[mission_node-12] [INFO] [1797112048.770513464] [mission_manager]: [MISSION] STATE_TRANSITION  RESOLVING_NEXT_TASK -> APPROACHING_SURVIVOR: survivor S-0003 located by perception
+[memory_node-6] [INFO] [1797112048.770656381] [semantic_memory]: [MEMORY] SURVIVOR_STATUS S-0004 APPROACHING -> UNREACHABLE
+[mission_node-12] [INFO] [1797112048.770959631] [mission_manager]: [NAV] APPROACH goal (2.90, 4.56) ref=S-0003
+[memory_node-6] [INFO] [1797112048.776351585] [semantic_memory]: [MEMORY] SURVIVOR_STATUS S-0003 LOCATED -> APPROACHING
+[collision_monitor-21] [ERROR] [1797112052.345092708] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 352.204000 but the latest data is at time 352.188000, when looking up transform from frame [odom] to frame [base_footprint]
+[collision_monitor-21] [WARN] [1797112052.350101996] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[traversability_node-8] [INFO] [1797112053.580898910] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=SAFE(0.02) TURN_RIGHT=RESTRICTED(0.16)
+[mission_node-12] [INFO] [1797112054.224462970] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "APPROACH", "succeeded": true, "goal": [2.8973272430632595, 4.560273771319678, 1.634045169431367], "robot": [2.911047415874884, 4.343639412613371]}
+[mission_node-12] [INFO] [1797112054.224702512] [mission_manager]: [MISSION] STATE_TRANSITION  APPROACHING_SURVIVOR -> VERIFYING_SURVIVOR: at approach pose; awaiting fresh detection
+[perception_node-7] [INFO] [1797112058.814106623] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797112058.923563874] [traversability_classifier]: [ML] FORWARD=SAFE(0.03) TURN_LEFT=RESTRICTED(0.46) TURN_RIGHT=SAFE(0.01)
+[mission_node-12] [INFO] [1797112062.980379508] [mission_manager]: [MISSION] VERIFY_LOCAL_SEARCH S-0003 no fresh detection; bounded local search
+[mission_node-12] [INFO] [1797112062.980707591] [mission_manager]: [NAV] VERIFY_SPIN: rotating in place to look for survivors
+[traversability_node-8] [INFO] [1797112064.041445090] [traversability_classifier]: [ML] FORWARD=SAFE(0.04) TURN_LEFT=BLOCKED(0.47) TURN_RIGHT=SAFE(0.01)
+[traversability_node-8] [INFO] [1797112069.138995987] [traversability_classifier]: [ML] FORWARD=SAFE(0.04) TURN_LEFT=BLOCKED(0.99) TURN_RIGHT=RESTRICTED(0.36)
+[perception_node-7] [INFO] [1797112070.018050497] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797112074.548511860] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(1.00)
+[traversability_node-8] [INFO] [1797112079.861166805] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.98) TURN_LEFT=RESTRICTED(0.22) TURN_RIGHT=BLOCKED(1.00)
+[perception_node-7] [INFO] [1797112080.239803397] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[perception_node-7] [INFO] [1797112081.482424510] [perception]: [PERCEPTION] PERSON candidate confidence=0.48 map=(5.98, 2.59) range=2.86 m
+[memory_node-6] [INFO] [1797112081.484057509] [semantic_memory]: [MEMORY] SURVIVOR_CANDIDATE S-0006 (5.98, 2.59)
+[mission_node-12] [INFO] [1797112081.486139632] [mission_manager]: [MISSION] SURVIVOR_QUEUED S-0006 {"x": 5.977007989742854, "y": 2.5900265514745104}
+[memory_node-6] [INFO] [1797112082.431274134] [semantic_memory]: [MEMORY] SURVIVOR_CANDIDATE S-0007 (4.03, 3.76)
+[mission_node-12] [INFO] [1797112082.435670964] [mission_manager]: [MISSION] SURVIVOR_QUEUED S-0007 {"x": 4.033201310783264, "y": 3.7571565280474317}
+[perception_node-7] [INFO] [1797112084.196381190] [perception]: [PERCEPTION] PERSON candidate confidence=0.79 map=(4.09, 3.72) range=1.16 m
+[memory_node-6] [INFO] [1797112084.197215897] [semantic_memory]: [MEMORY] SURVIVOR_LOCATED S-0007 (4.07, 3.74) conf=0.77
+[traversability_node-8] [INFO] [1797112085.217687384] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.47) TURN_LEFT=SAFE(0.01) TURN_RIGHT=RESTRICTED(0.05)
+[perception_node-7] [INFO] [1797112090.290120759] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797112090.511007136] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=BLOCKED(0.43) TURN_RIGHT=SAFE(0.01)
+[mission_node-12] [INFO] [1797112094.796298724] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "VERIFY_SPIN", "succeeded": true, "goal": [2.8973272430632595, 4.560273771319678, 1.634045169431367], "robot": [2.9110474158749944, 4.3436394126132685]}
+[traversability_node-8] [INFO] [1797112095.528922468] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.03) TURN_LEFT=BLOCKED(0.59) TURN_RIGHT=SAFE(0.02)
+[traversability_node-8] [INFO] [1797112100.708267554] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.03) TURN_LEFT=BLOCKED(0.58) TURN_RIGHT=SAFE(0.02)
+[perception_node-7] [INFO] [1797112103.524843907] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[mission_node-12] [INFO] [1797112103.591176233] [mission_manager]: [MISSION] VERIFY_FAILED S-0003 survivor not re-detected after local search
+[mission_node-12] [INFO] [1797112103.591625066] [mission_manager]: [MISSION] STATE_TRANSITION  VERIFYING_SURVIVOR -> RESOLVING_NEXT_TASK: selecting next task
+[mission_node-12] [INFO] [1797112103.591785232] [mission_manager]: [MISSION] STATE_TRANSITION  RESOLVING_NEXT_TASK -> APPROACHING_SURVIVOR: survivor S-0007 located by perception
+[mission_node-12] [INFO] [1797112103.592110523] [mission_manager]: [NAV] APPROACH goal (3.41, 4.09) ref=S-0007
+[memory_node-6] [INFO] [1797112103.597990186] [semantic_memory]: [MEMORY] SURVIVOR_STATUS S-0003 APPROACHING -> STALE
+[memory_node-6] [INFO] [1797112103.611077801] [semantic_memory]: [MEMORY] SURVIVOR_STATUS S-0007 LOCATED -> APPROACHING
+[traversability_node-8] [INFO] [1797112106.071468087] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=RESTRICTED(0.06) TURN_RIGHT=RESTRICTED(0.10)
+[mission_node-12] [INFO] [1797112107.206979696] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "APPROACH", "succeeded": true, "goal": [3.4077792433538527, 4.086823188109917, -0.4771642563902725], "robot": [2.911047415875201, 4.343639412613452]}
+[mission_node-12] [INFO] [1797112107.208138279] [mission_manager]: [MISSION] STATE_TRANSITION  APPROACHING_SURVIVOR -> VERIFYING_SURVIVOR: at approach pose; awaiting fresh detection
+[traversability_node-8] [INFO] [1797112111.167006236] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.49) TURN_LEFT=SAFE(0.01) TURN_RIGHT=RESTRICTED(0.20)
+[perception_node-7] [INFO] [1797112111.428471499] [perception]: [PERCEPTION] PERSON candidate confidence=0.74 map=(4.09, 3.68) range=1.16 m
+[mission_node-12] [INFO] [1797112111.432508746] [mission_manager]: [MISSION] STATE_TRANSITION  VERIFYING_SURVIVOR -> REQUESTING_RESCUE_CONFIRMATION: fresh camera detection at approach pose
+[memory_node-6] [INFO] [1797112111.435693660] [semantic_memory]: [MEMORY] SURVIVOR_STATUS S-0007 APPROACHING -> AWAITING_CONFIRMATION
+[mission_node-12] [INFO] [1797112111.439301157] [mission_manager]: [RESCUE] Confirmation requested for S-0007
+[adapter_node-9] [INFO] [1797112111.446641068] [rescue_adapter]: [RESCUE] Confirmation requested for S-0007
+[adapter_node-9] [WARN] [1797112111.448174567] [rescue_adapter]: [RESCUE] Rejected S-0007: robot 1.32 m from survivor > assistance radius 1.20 m
+[mission_node-12] [INFO] [1797112111.450103399] [mission_manager]: [MISSION] RESCUE_REJECTED S-0007 {"attempt": 1, "reason": "robot 1.32 m from survivor > assistance radius 1.20 m"}
+[memory_node-6] [INFO] [1797112111.450590232] [semantic_memory]: [MEMORY] RESCUE_NOT_CONFIRMED_RECORDED S-0007 robot 1.32 m from survivor > assistance radius 1.20 m
+[mission_node-12] [INFO] [1797112111.451486565] [mission_manager]: [MISSION] STATE_TRANSITION  REQUESTING_RESCUE_CONFIRMATION -> APPROACHING_SURVIVOR: moving closer after rejection
+[mission_node-12] [INFO] [1797112111.451901356] [mission_manager]: [NAV] APPROACH goal (3.75, 3.90) ref=S-0007
+[planner_server-15] [WARN] [1797112111.458131727] [planner_server]: GridBased plugin failed to plan from (2.91, 4.34) to (3.75, 3.90): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112111.458855893] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112111.735898894] [planner_server]: GridBased plugin failed to plan from (2.91, 4.34) to (3.75, 3.90): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112111.735934102] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112112.738991144] [planner_server]: GridBased plugin failed to plan from (2.91, 4.34) to (3.75, 3.90): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112112.739024769] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[perception_node-7] [INFO] [1797112113.739889521] [perception]: [PERCEPTION] PERSON candidate confidence=0.74 map=(4.09, 3.68) range=1.16 m
+[planner_server-15] [WARN] [1797112113.741682519] [planner_server]: GridBased plugin failed to plan from (2.91, 4.34) to (3.75, 3.90): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112113.741741019] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797112116.506668869] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.02) TURN_RIGHT=RESTRICTED(0.14)
+[perception_node-7] [INFO] [1797112119.293965327] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797112121.812236486] [traversability_classifier]: [ML] FORWARD=SAFE(0.04) TURN_LEFT=BLOCKED(0.47) TURN_RIGHT=SAFE(0.02)
+[planner_server-15] [WARN] [1797112121.879024228] [planner_server]: GridBased plugin failed to plan from (2.91, 4.34) to (3.75, 3.90): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112121.879064728] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112122.737234753] [planner_server]: GridBased plugin failed to plan from (2.91, 4.34) to (3.75, 3.90): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112122.737264253] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797112127.110121192] [traversability_classifier]: [ML] FORWARD=SAFE(0.04) TURN_LEFT=BLOCKED(0.49) TURN_RIGHT=SAFE(0.02)
+[planner_server-15] [WARN] [1797112127.879224701] [planner_server]: GridBased plugin failed to plan from (2.91, 4.34) to (3.75, 3.90): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112127.879264242] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112128.736388060] [planner_server]: GridBased plugin failed to plan from (2.91, 4.34) to (3.75, 3.90): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112128.736425227] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[perception_node-7] [INFO] [1797112129.798295141] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[planner_server-15] [WARN] [1797112130.987793960] [planner_server]: GridBased plugin failed to plan from (2.92, 3.92) to (3.75, 3.90): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112130.987826377] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112131.737034650] [planner_server]: GridBased plugin failed to plan from (2.92, 3.91) to (3.75, 3.90): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112131.737062692] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797112132.119575031] [traversability_classifier]: [ML] FORWARD=SAFE(0.06) TURN_LEFT=BLOCKED(0.85) TURN_RIGHT=SAFE(0.02)
+[planner_server-15] [WARN] [1797112132.736325987] [planner_server]: GridBased plugin failed to plan from (2.92, 3.91) to (3.75, 3.90): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112132.736353487] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112133.739657153] [planner_server]: GridBased plugin failed to plan from (2.92, 3.91) to (3.75, 3.90): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112133.739688528] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797112137.618645087] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.09) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(0.58)
+[perception_node-7] [INFO] [1797112140.912020291] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[planner_server-15] [WARN] [1797112141.774919063] [planner_server]: GridBased plugin failed to plan from (2.92, 3.91) to (3.75, 3.90): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112141.775184105] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797112142.626300177] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(0.99)
+[planner_server-15] [WARN] [1797112142.736896302] [planner_server]: GridBased plugin failed to plan from (2.92, 3.91) to (3.75, 3.90): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112142.736923802] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-18] [WARN] [1797112142.764562990] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-18] [ERROR] [1797112142.765261823] [bt_navigator]: Goal failed
+[mission_node-12] [INFO] [1797112142.766787405] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "APPROACH", "succeeded": false, "goal": [3.7459378433989294, 3.9018970323589195, -0.4866574228430757], "robot": [2.9151474621162787, 3.909261265083325]}
+[mission_node-12] [INFO] [1797112142.767025988] [mission_manager]: [MISSION] STATE_TRANSITION  APPROACHING_SURVIVOR -> RECOVERING_NAVIGATION: APPROACH failed; retry 1
+[mission_node-12] [INFO] [1797112142.775501065] [mission_manager]: [MISSION] STATE_TRANSITION  RECOVERING_NAVIGATION -> APPROACHING_SURVIVOR: replanning on current costmap
+[mission_node-12] [INFO] [1797112142.775779482] [mission_manager]: [NAV] APPROACH goal (3.75, 3.90) ref=retry
+[planner_server-15] [WARN] [1797112143.739104428] [planner_server]: GridBased plugin failed to plan from (2.92, 3.91) to (3.75, 3.90): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112143.739129345] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112144.730956145] [planner_server]: GridBased plugin failed to plan from (2.92, 3.91) to (3.75, 3.90): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112144.730980687] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112145.739219975] [planner_server]: GridBased plugin failed to plan from (2.92, 3.91) to (3.75, 3.90): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112145.739285474] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112146.740157601] [planner_server]: GridBased plugin failed to plan from (2.92, 3.91) to (3.75, 3.90): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112146.740182893] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797112147.631334935] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(1.00)
+[perception_node-7] [INFO] [1797112151.791211284] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797112152.927716892] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.98) TURN_LEFT=BLOCKED(0.96) TURN_RIGHT=BLOCKED(1.00)
+[planner_server-15] [WARN] [1797112155.077730827] [planner_server]: GridBased plugin failed to plan from (2.92, 3.91) to (3.75, 3.90): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112155.077813035] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112155.740133457] [planner_server]: GridBased plugin failed to plan from (2.92, 3.91) to (3.75, 3.90): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112155.740258457] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797112158.278721934] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.98) TURN_LEFT=RESTRICTED(0.43) TURN_RIGHT=BLOCKED(1.00)
+[planner_server-15] [WARN] [1797112160.880741280] [planner_server]: GridBased plugin failed to plan from (2.92, 3.91) to (3.75, 3.90): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112160.880780905] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112161.741354429] [planner_server]: GridBased plugin failed to plan from (2.92, 3.91) to (3.75, 3.90): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112161.741407470] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[behavior_server-17] [WARN] [1797112161.760572706] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[behavior_server-17] [WARN] [1797112161.760586956] [behavior_server]: backup failed
+[behavior_server-17] [WARN] [1797112161.760590498] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[perception_node-7] [INFO] [1797112162.664905030] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[planner_server-15] [WARN] [1797112162.731841522] [planner_server]: GridBased plugin failed to plan from (2.92, 3.91) to (3.75, 3.90): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112162.733051396] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797112163.619608733] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=RESTRICTED(0.34) TURN_RIGHT=BLOCKED(1.00)
+[planner_server-15] [WARN] [1797112163.750854218] [planner_server]: GridBased plugin failed to plan from (2.92, 3.91) to (3.75, 3.90): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112163.750923301] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[perception_node-7] [INFO] [1797112167.442489551] [perception]: [PERCEPTION] PERSON candidate confidence=0.67 map=(4.02, 3.23) range=1.06 m
+[traversability_node-8] [INFO] [1797112169.119379501] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.84) TURN_LEFT=SAFE(0.02) TURN_RIGHT=RESTRICTED(0.21)
+[perception_node-7] [INFO] [1797112170.577042879] [perception]: [PERCEPTION] PERSON candidate confidence=0.59 map=(3.95, 3.11) range=1.01 m
+[planner_server-15] [WARN] [1797112171.924784463] [planner_server]: GridBased plugin failed to plan from (2.92, 3.91) to (3.75, 3.90): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112171.924821753] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112172.737271890] [planner_server]: GridBased plugin failed to plan from (2.92, 3.91) to (3.75, 3.90): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112172.737407759] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[perception_node-7] [INFO] [1797112173.156903681] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797112174.588256506] [traversability_classifier]: [ML] FORWARD=SAFE(0.03) TURN_LEFT=BLOCKED(0.48) TURN_RIGHT=BLOCKED(0.53)
+[planner_server-15] [WARN] [1797112177.880532536] [planner_server]: GridBased plugin failed to plan from (2.92, 3.91) to (3.75, 3.90): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112177.881509783] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112178.739930912] [planner_server]: GridBased plugin failed to plan from (2.92, 3.91) to (3.75, 3.90): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112178.739960827] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-18] [WARN] [1797112178.768359869] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-18] [ERROR] [1797112178.769000632] [bt_navigator]: Goal failed
+[mission_node-12] [INFO] [1797112178.770771301] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "APPROACH", "succeeded": false, "goal": [3.7459378433989294, 3.9018970323589195, -0.4866574228430757], "robot": [2.915147462116292, 3.909261265083172]}
+[mission_node-12] [INFO] [1797112178.771152034] [mission_manager]: [MISSION] STATE_TRANSITION  APPROACHING_SURVIVOR -> RECOVERING_NAVIGATION: APPROACH failed; retry 2
+[mission_node-12] [INFO] [1797112178.772846249] [mission_manager]: [MISSION] STATE_TRANSITION  RECOVERING_NAVIGATION -> APPROACHING_SURVIVOR: replanning on current costmap
+[mission_node-12] [INFO] [1797112178.773145985] [mission_manager]: [NAV] APPROACH goal (3.75, 3.90) ref=retry
+[planner_server-15] [WARN] [1797112179.737187186] [planner_server]: GridBased plugin failed to plan from (2.92, 3.91) to (3.75, 3.90): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112179.737218809] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797112180.117625801] [traversability_classifier]: [ML] FORWARD=SAFE(0.03) TURN_LEFT=BLOCKED(0.47) TURN_RIGHT=RESTRICTED(0.48)
+[planner_server-15] [WARN] [1797112180.730384561] [planner_server]: GridBased plugin failed to plan from (2.92, 3.91) to (3.75, 3.90): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112180.730427184] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112181.738064235] [planner_server]: GridBased plugin failed to plan from (2.92, 3.91) to (3.75, 3.90): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112181.738120066] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112182.740247576] [planner_server]: GridBased plugin failed to plan from (2.92, 3.91) to (3.75, 3.90): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112182.740282325] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797112185.274653946] [traversability_classifier]: [ML] FORWARD=SAFE(0.03) TURN_LEFT=BLOCKED(0.84) TURN_RIGHT=SAFE(0.01)
+[perception_node-7] [INFO] [1797112187.556219057] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797112190.682256303] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.16) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(0.59)
+[planner_server-15] [WARN] [1797112190.873994853] [planner_server]: GridBased plugin failed to plan from (2.92, 3.91) to (3.75, 3.90): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112190.874021936] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112191.735058140] [planner_server]: GridBased plugin failed to plan from (2.92, 3.91) to (3.75, 3.90): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112191.735085723] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797112196.178809253] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.54) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(0.66)
+[planner_server-15] [WARN] [1797112196.772564512] [planner_server]: GridBased plugin failed to plan from (2.92, 3.91) to (3.75, 3.90): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112196.772589595] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112197.732496425] [planner_server]: GridBased plugin failed to plan from (2.92, 3.91) to (3.75, 3.90): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112197.732545300] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[behavior_server-17] [ERROR] [1797112198.279640931] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the future.  Requested time 496.548000 but the latest data is at time 496.476000, when looking up transform from frame [base_link] to frame [odom]
+[behavior_server-17] [ERROR] [1797112198.290766421] [behavior_server]: Current footprint not available.
+[behavior_server-17] [WARN] [1797112198.290852838] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[behavior_server-17] [WARN] [1797112198.290865338] [behavior_server]: backup failed
+[behavior_server-17] [WARN] [1797112198.290878713] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112198.733997305] [planner_server]: GridBased plugin failed to plan from (2.92, 3.83) to (3.75, 3.90): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112198.734071888] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[perception_node-7] [INFO] [1797112199.710817496] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[planner_server-15] [WARN] [1797112199.736517516] [planner_server]: GridBased plugin failed to plan from (2.92, 3.83) to (3.75, 3.90): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112199.737045016] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797112201.727655118] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(0.75)
+[traversability_node-8] [INFO] [1797112206.765065698] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.98) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(1.00)
+[planner_server-15] [WARN] [1797112207.875340404] [planner_server]: GridBased plugin failed to plan from (2.92, 3.83) to (3.75, 3.90): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112207.875436237] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112208.736762108] [planner_server]: GridBased plugin failed to plan from (2.92, 3.83) to (3.75, 3.90): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112208.736808316] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[perception_node-7] [INFO] [1797112210.156536432] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797112211.976799509] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.98) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(1.00)
+[planner_server-15] [WARN] [1797112213.876645395] [planner_server]: GridBased plugin failed to plan from (2.92, 3.83) to (3.75, 3.90): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112213.876695478] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112214.736104350] [planner_server]: GridBased plugin failed to plan from (2.92, 3.83) to (3.75, 3.90): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112214.736138641] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-18] [WARN] [1797112214.763987660] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-18] [ERROR] [1797112214.764167702] [bt_navigator]: Goal failed
+[mission_node-12] [INFO] [1797112214.766280325] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "APPROACH", "succeeded": false, "goal": [3.7459378433989294, 3.9018970323589195, -0.4866574228430757], "robot": [2.922616771045907, 3.8312660998156858]}
+[mission_node-12] [INFO] [1797112214.766954658] [mission_manager]: [MISSION] STATE_TRANSITION  APPROACHING_SURVIVOR -> RESOLVING_NEXT_TASK: selecting next task
+[mission_node-12] [INFO] [1797112214.767413991] [mission_manager]: [MISSION] STATE_TRANSITION  RESOLVING_NEXT_TASK -> APPROACHING_SURVIVOR: investigating survivor candidate S-0005 (single sighting)
+[mission_node-12] [INFO] [1797112214.768049698] [mission_manager]: [NAV] APPROACH goal (3.53, 4.53) ref=S-0005
+[memory_node-6] [INFO] [1797112214.768800281] [semantic_memory]: [MEMORY] SURVIVOR_STATUS S-0007 AWAITING_CONFIRMATION -> UNREACHABLE
+[planner_server-15] [WARN] [1797112214.771898487] [planner_server]: GridBased plugin failed to plan from (2.92, 3.83) to (3.53, 4.53): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112214.771924737] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[memory_node-6] [INFO] [1797112214.776126858] [semantic_memory]: [MEMORY] SURVIVOR_STATUS S-0005 UNVERIFIED -> APPROACHING
+[planner_server-15] [WARN] [1797112215.735641981] [planner_server]: GridBased plugin failed to plan from (2.92, 3.83) to (3.53, 4.53): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112215.735678356] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112216.734726320] [planner_server]: GridBased plugin failed to plan from (2.92, 3.83) to (3.53, 4.53): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112216.735440111] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797112217.058453344] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.98) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(1.00)
+[planner_server-15] [WARN] [1797112217.737648282] [planner_server]: GridBased plugin failed to plan from (2.92, 3.83) to (3.53, 4.53): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112217.737717073] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[behavior_server-17] [WARN] [1797112218.357652810] [behavior_server]: Collision Ahead - Exiting Spin
+[behavior_server-17] [WARN] [1797112218.357689185] [behavior_server]: spin failed
+[behavior_server-17] [WARN] [1797112218.357700310] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[perception_node-7] [INFO] [1797112222.049612921] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797112222.465345702] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.98) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(1.00)
+[planner_server-15] [WARN] [1797112223.519436829] [planner_server]: GridBased plugin failed to plan from (2.92, 3.83) to (3.53, 4.53): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112223.519465162] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112223.737681190] [planner_server]: GridBased plugin failed to plan from (2.92, 3.83) to (3.53, 4.53): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112223.737734565] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[behavior_server-17] [WARN] [1797112223.757508924] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[behavior_server-17] [WARN] [1797112223.757516424] [behavior_server]: backup failed
+[behavior_server-17] [WARN] [1797112223.757519382] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112224.737133321] [planner_server]: GridBased plugin failed to plan from (2.92, 3.83) to (3.53, 4.53): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112224.737169029] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112225.737048785] [planner_server]: GridBased plugin failed to plan from (2.92, 3.83) to (3.53, 4.53): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112225.737132952] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[behavior_server-17] [WARN] [1797112226.060156101] [behavior_server]: Collision Ahead - Exiting Spin
+[behavior_server-17] [WARN] [1797112226.060182351] [behavior_server]: spin failed
+[behavior_server-17] [WARN] [1797112226.060186934] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797112227.664414273] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.98) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(1.00)
+[planner_server-15] [WARN] [1797112231.197587223] [planner_server]: GridBased plugin failed to plan from (2.92, 3.83) to (3.53, 4.53): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112231.197907431] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112231.738777067] [planner_server]: GridBased plugin failed to plan from (2.92, 3.83) to (3.53, 4.53): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112231.738889650] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[behavior_server-17] [WARN] [1797112231.760154674] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[behavior_server-17] [WARN] [1797112231.760167132] [behavior_server]: backup failed
+[behavior_server-17] [WARN] [1797112231.760173091] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112232.739369155] [planner_server]: GridBased plugin failed to plan from (2.92, 3.83) to (3.53, 4.53): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112232.739411155] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797112233.033267454] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.98) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(1.00)
+[planner_server-15] [WARN] [1797112233.732643833] [planner_server]: GridBased plugin failed to plan from (2.92, 3.83) to (3.53, 4.53): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112233.732674750] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[behavior_server-17] [WARN] [1797112234.549338115] [behavior_server]: Collision Ahead - Exiting Spin
+[behavior_server-17] [WARN] [1797112234.549362990] [behavior_server]: spin failed
+[behavior_server-17] [WARN] [1797112234.549367115] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[perception_node-7] [INFO] [1797112236.417917193] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797112238.485102232] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.98) TURN_LEFT=BLOCKED(0.98) TURN_RIGHT=BLOCKED(1.00)
+[planner_server-15] [WARN] [1797112239.678061828] [planner_server]: GridBased plugin failed to plan from (2.92, 3.83) to (3.53, 4.53): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112239.678571328] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112239.741425859] [planner_server]: GridBased plugin failed to plan from (2.92, 3.83) to (3.53, 4.53): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112239.742194358] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-18] [WARN] [1797112239.766775421] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-18] [ERROR] [1797112239.767362421] [bt_navigator]: Goal failed
+[mission_node-12] [INFO] [1797112239.769086878] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "APPROACH", "succeeded": false, "goal": [3.534172257356318, 4.533949976716935, 0.8546266210047307], "robot": [2.9226167710459006, 3.8312660998156836]}
+[mission_node-12] [INFO] [1797112239.769429211] [mission_manager]: [MISSION] STATE_TRANSITION  APPROACHING_SURVIVOR -> RECOVERING_NAVIGATION: APPROACH failed; retry 1
+[mission_node-12] [INFO] [1797112239.770977460] [mission_manager]: [MISSION] STATE_TRANSITION  RECOVERING_NAVIGATION -> APPROACHING_SURVIVOR: replanning on current costmap
+[mission_node-12] [INFO] [1797112239.771281209] [mission_manager]: [NAV] APPROACH goal (3.53, 4.53) ref=retry
+[planner_server-15] [WARN] [1797112240.733648913] [planner_server]: GridBased plugin failed to plan from (2.92, 3.83) to (3.53, 4.53): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112240.733681579] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112241.733940376] [planner_server]: GridBased plugin failed to plan from (2.92, 3.83) to (3.53, 4.53): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112241.734377084] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112242.737038838] [planner_server]: GridBased plugin failed to plan from (2.92, 3.83) to (3.53, 4.53): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112242.738259003] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112243.733858012] [planner_server]: GridBased plugin failed to plan from (2.92, 3.83) to (3.53, 4.53): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112243.733936762] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797112243.967328486] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.98) TURN_LEFT=BLOCKED(0.98) TURN_RIGHT=BLOCKED(1.00)
+[behavior_server-17] [WARN] [1797112244.154972789] [behavior_server]: Collision Ahead - Exiting Spin
+[behavior_server-17] [WARN] [1797112244.154998955] [behavior_server]: spin failed
+[behavior_server-17] [WARN] [1797112244.155003330] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[perception_node-7] [INFO] [1797112246.978296868] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[planner_server-15] [WARN] [1797112249.295711367] [planner_server]: GridBased plugin failed to plan from (2.92, 3.83) to (3.53, 4.53): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112249.295740367] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797112249.296344366] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.98) TURN_LEFT=BLOCKED(0.94) TURN_RIGHT=BLOCKED(1.00)
+[planner_server-15] [WARN] [1797112249.733896462] [planner_server]: GridBased plugin failed to plan from (2.92, 3.83) to (3.53, 4.53): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112249.733924879] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[behavior_server-17] [WARN] [1797112249.753055530] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[behavior_server-17] [WARN] [1797112249.753062155] [behavior_server]: backup failed
+[behavior_server-17] [WARN] [1797112249.753065363] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112250.735306175] [planner_server]: GridBased plugin failed to plan from (2.92, 3.83) to (3.53, 4.53): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112250.735341008] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112251.736691846] [planner_server]: GridBased plugin failed to plan from (2.92, 3.83) to (3.53, 4.53): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112251.737199637] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[behavior_server-17] [WARN] [1797112253.752904760] [behavior_server]: Collision Ahead - Exiting Spin
+[behavior_server-17] [WARN] [1797112253.752929510] [behavior_server]: spin failed
+[behavior_server-17] [WARN] [1797112253.752933635] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797112254.383400614] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.97) TURN_LEFT=BLOCKED(0.76) TURN_RIGHT=BLOCKED(1.00)
+[planner_server-15] [WARN] [1797112258.883292430] [planner_server]: GridBased plugin failed to plan from (2.92, 3.83) to (3.53, 4.53): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112258.883333097] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[perception_node-7] [INFO] [1797112259.102511707] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797112259.722072986] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.97) TURN_LEFT=BLOCKED(0.84) TURN_RIGHT=BLOCKED(1.00)
+[planner_server-15] [WARN] [1797112259.733757351] [planner_server]: GridBased plugin failed to plan from (2.92, 3.83) to (3.53, 4.53): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112259.733789393] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[behavior_server-17] [WARN] [1797112259.743907843] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[behavior_server-17] [WARN] [1797112259.743912009] [behavior_server]: backup failed
+[behavior_server-17] [WARN] [1797112259.743914718] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112260.735696605] [planner_server]: GridBased plugin failed to plan from (2.92, 3.83) to (3.53, 4.53): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112260.735729938] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112261.733993195] [planner_server]: GridBased plugin failed to plan from (2.92, 3.83) to (3.53, 4.53): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112261.734023320] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797112265.128328511] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.92) TURN_LEFT=RESTRICTED(0.09) TURN_RIGHT=BLOCKED(1.00)
+[planner_server-15] [WARN] [1797112269.874016082] [planner_server]: GridBased plugin failed to plan from (2.92, 3.83) to (3.53, 4.53): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112269.874588082] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797112270.488612407] [traversability_classifier]: [ML] FORWARD=SAFE(0.03) TURN_LEFT=BLOCKED(0.49) TURN_RIGHT=BLOCKED(0.75)
+[planner_server-15] [WARN] [1797112270.737046243] [planner_server]: GridBased plugin failed to plan from (2.92, 3.83) to (3.53, 4.53): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112270.738730741] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-18] [WARN] [1797112270.763402554] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-18] [ERROR] [1797112270.763828637] [bt_navigator]: Goal failed
+[mission_node-12] [INFO] [1797112270.766054510] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "APPROACH", "succeeded": false, "goal": [3.534172257356318, 4.533949976716935, 0.8546266210047307], "robot": [2.922616771045875, 3.8312660998155335]}
+[mission_node-12] [INFO] [1797112270.766939385] [mission_manager]: [MISSION] STATE_TRANSITION  APPROACHING_SURVIVOR -> RECOVERING_NAVIGATION: APPROACH failed; retry 2
+[mission_node-12] [INFO] [1797112270.768950300] [mission_manager]: [MISSION] STATE_TRANSITION  RECOVERING_NAVIGATION -> APPROACHING_SURVIVOR: replanning on current costmap
+[mission_node-12] [INFO] [1797112270.769801882] [mission_manager]: [NAV] APPROACH goal (3.53, 4.53) ref=retry
+[planner_server-15] [WARN] [1797112271.732921127] [planner_server]: GridBased plugin failed to plan from (2.92, 3.83) to (3.53, 4.53): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112271.733721918] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112272.734623006] [planner_server]: GridBased plugin failed to plan from (2.92, 3.83) to (3.53, 4.53): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112272.734697214] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112273.735061761] [planner_server]: GridBased plugin failed to plan from (2.92, 3.83) to (3.53, 4.53): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112273.735098678] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[perception_node-7] [INFO] [1797112274.205112497] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[planner_server-15] [WARN] [1797112274.733120810] [planner_server]: GridBased plugin failed to plan from (2.92, 3.83) to (3.53, 4.53): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112274.733147393] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797112275.925264365] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.13) TURN_LEFT=BLOCKED(0.69) TURN_RIGHT=RESTRICTED(0.30)
+[traversability_node-8] [INFO] [1797112281.181500222] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.14) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(0.41)
+[planner_server-15] [WARN] [1797112282.873685196] [planner_server]: GridBased plugin failed to plan from (2.92, 3.83) to (3.53, 4.53): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112282.873724404] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112283.736439482] [planner_server]: GridBased plugin failed to plan from (2.92, 3.83) to (3.53, 4.53): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112283.736474024] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[perception_node-7] [INFO] [1797112284.986682655] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797112286.193895781] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.96) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(0.70)
+[planner_server-15] [WARN] [1797112288.773659271] [planner_server]: GridBased plugin failed to plan from (2.92, 3.83) to (3.53, 4.53): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112288.774182728] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112289.733067685] [planner_server]: GridBased plugin failed to plan from (2.92, 3.83) to (3.53, 4.53): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112289.733109268] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797112291.308013214] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.91) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(0.69)
+[planner_server-15] [WARN] [1797112291.973699247] [planner_server]: GridBased plugin failed to plan from (2.53, 3.77) to (3.53, 4.53): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112291.973729705] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112292.733431534] [planner_server]: GridBased plugin failed to plan from (2.52, 3.75) to (3.53, 4.53): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112292.733477951] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112293.733558551] [planner_server]: GridBased plugin failed to plan from (2.52, 3.75) to (3.53, 4.53): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112293.733587676] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112294.732952959] [planner_server]: GridBased plugin failed to plan from (2.52, 3.75) to (3.53, 4.53): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112294.732976834] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[perception_node-7] [INFO] [1797112295.413906540] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797112296.523822674] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(0.75)
+[traversability_node-8] [INFO] [1797112301.788114337] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.98) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(1.00)
+[planner_server-15] [WARN] [1797112302.772340312] [planner_server]: GridBased plugin failed to plan from (2.52, 3.75) to (3.53, 4.53): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112302.772389937] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112303.742402437] [planner_server]: GridBased plugin failed to plan from (2.52, 3.75) to (3.53, 4.53): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112303.742434145] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-18] [WARN] [1797112303.772197594] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-18] [ERROR] [1797112303.772543177] [bt_navigator]: Goal failed
+[mission_node-12] [INFO] [1797112303.775134464] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "APPROACH", "succeeded": false, "goal": [3.534172257356318, 4.533949976716935, 0.8546266210047307], "robot": [2.5227476093682055, 3.746844233778793]}
+[mission_node-12] [INFO] [1797112303.775569505] [mission_manager]: [MISSION] STATE_TRANSITION  APPROACHING_SURVIVOR -> RESOLVING_NEXT_TASK: selecting next task
+[mission_node-12] [INFO] [1797112303.775819296] [mission_manager]: [MISSION] STATE_TRANSITION  RESOLVING_NEXT_TASK -> APPROACHING_SURVIVOR: investigating survivor candidate S-0006 (single sighting)
+[mission_node-12] [INFO] [1797112303.776160504] [mission_manager]: [NAV] APPROACH goal (5.27, 2.83) ref=S-0006
+[memory_node-6] [INFO] [1797112303.776937878] [semantic_memory]: [MEMORY] SURVIVOR_STATUS S-0005 APPROACHING -> UNREACHABLE
+[planner_server-15] [WARN] [1797112303.779437832] [planner_server]: GridBased plugin failed to plan from (2.52, 3.75) to (5.27, 2.83): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112303.779458207] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[memory_node-6] [INFO] [1797112303.783611575] [semantic_memory]: [MEMORY] SURVIVOR_STATUS S-0006 UNVERIFIED -> APPROACHING
+[planner_server-15] [WARN] [1797112304.736289146] [planner_server]: GridBased plugin failed to plan from (2.52, 3.75) to (5.27, 2.83): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112304.736317313] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112305.734825514] [planner_server]: GridBased plugin failed to plan from (2.52, 3.75) to (5.27, 2.83): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112305.735296179] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[perception_node-7] [INFO] [1797112306.723946856] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[planner_server-15] [WARN] [1797112306.733943172] [planner_server]: GridBased plugin failed to plan from (2.52, 3.75) to (5.27, 2.83): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112306.733974505] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797112307.038092399] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.98) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(1.00)
+[traversability_node-8] [INFO] [1797112312.583583079] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.06) TURN_LEFT=BLOCKED(0.98) TURN_RIGHT=BLOCKED(1.00)
+[planner_server-15] [WARN] [1797112314.862918120] [planner_server]: GridBased plugin failed to plan from (2.52, 3.75) to (5.27, 2.83): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112314.862970078] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112315.733872040] [planner_server]: GridBased plugin failed to plan from (2.52, 3.75) to (5.27, 2.83): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112315.733900749] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[perception_node-7] [INFO] [1797112317.094885202] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797112317.707880232] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.96) TURN_LEFT=RESTRICTED(0.32) TURN_RIGHT=RESTRICTED(0.36)
+[planner_server-15] [WARN] [1797112321.067726042] [planner_server]: GridBased plugin failed to plan from (2.52, 3.75) to (5.27, 2.83): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112321.067797958] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112321.738766514] [planner_server]: GridBased plugin failed to plan from (2.52, 3.75) to (5.27, 2.83): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112321.739711804] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[behavior_server-17] [WARN] [1797112321.758290813] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[behavior_server-17] [WARN] [1797112321.758297813] [behavior_server]: backup failed
+[behavior_server-17] [WARN] [1797112321.758301563] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112322.730751351] [planner_server]: GridBased plugin failed to plan from (2.52, 3.75) to (5.27, 2.83): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112322.730800892] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797112323.085081367] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.97) TURN_LEFT=RESTRICTED(0.32) TURN_RIGHT=RESTRICTED(0.33)
+[planner_server-15] [WARN] [1797112323.739830034] [planner_server]: GridBased plugin failed to plan from (2.52, 3.75) to (5.27, 2.83): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112323.739873908] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[collision_monitor-21] [ERROR] [1797112325.344373235] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 622.592000 but the latest data is at time 622.584000, when looking up transform from frame [odom] to frame [base_footprint]
+[collision_monitor-21] [WARN] [1797112325.355621382] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[traversability_node-8] [INFO] [1797112328.125562456] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.03) TURN_LEFT=BLOCKED(0.48) TURN_RIGHT=BLOCKED(0.99)
+[perception_node-7] [INFO] [1797112329.108346267] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[planner_server-15] [WARN] [1797112332.077775873] [planner_server]: GridBased plugin failed to plan from (2.52, 3.75) to (5.27, 2.83): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112332.077834706] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112332.739027945] [planner_server]: GridBased plugin failed to plan from (2.52, 3.75) to (5.27, 2.83): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112332.739082195] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797112333.163653715] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.05) TURN_LEFT=BLOCKED(0.87) TURN_RIGHT=SAFE(0.01)
+[planner_server-15] [WARN] [1797112337.877558615] [planner_server]: GridBased plugin failed to plan from (2.52, 3.75) to (5.27, 2.83): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112337.877606615] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797112338.209750628] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.05) TURN_LEFT=BLOCKED(0.87) TURN_RIGHT=SAFE(0.01)
+[planner_server-15] [WARN] [1797112338.739242926] [planner_server]: GridBased plugin failed to plan from (2.52, 3.75) to (5.27, 2.83): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112338.739282093] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-18] [WARN] [1797112338.767478878] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[mission_node-12] [INFO] [1797112338.770752581] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "APPROACH", "succeeded": false, "goal": [5.265829600910922, 2.8281972869950964, -0.3231562158368932], "robot": [2.5227476093680536, 3.746844233778651]}
+[bt_navigator-18] [ERROR] [1797112338.774887115] [bt_navigator]: Goal failed
+[mission_node-12] [INFO] [1797112338.780878605] [mission_manager]: [MISSION] STATE_TRANSITION  APPROACHING_SURVIVOR -> RECOVERING_NAVIGATION: APPROACH failed; retry 1
+[mission_node-12] [INFO] [1797112338.782575060] [mission_manager]: [MISSION] STATE_TRANSITION  RECOVERING_NAVIGATION -> APPROACHING_SURVIVOR: replanning on current costmap
+[mission_node-12] [INFO] [1797112338.782979893] [mission_manager]: [NAV] APPROACH goal (5.27, 2.83) ref=retry
+[planner_server-15] [WARN] [1797112339.735882880] [planner_server]: GridBased plugin failed to plan from (2.52, 3.75) to (5.27, 2.83): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112339.736523171] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112340.737758409] [planner_server]: GridBased plugin failed to plan from (2.52, 3.75) to (5.27, 2.83): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112340.737790201] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112341.733378281] [planner_server]: GridBased plugin failed to plan from (2.52, 3.75) to (5.27, 2.83): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112341.733411615] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112342.732898689] [planner_server]: GridBased plugin failed to plan from (2.52, 3.75) to (5.27, 2.83): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112342.732930314] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797112343.597094037] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.07) TURN_LEFT=BLOCKED(0.77) TURN_RIGHT=SAFE(0.02)
+[perception_node-7] [INFO] [1797112344.084558533] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797112348.885920324] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(0.71)
+[planner_server-15] [WARN] [1797112350.871921579] [planner_server]: GridBased plugin failed to plan from (2.52, 3.75) to (5.27, 2.83): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112350.871974120] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112351.732008809] [planner_server]: GridBased plugin failed to plan from (2.52, 3.75) to (5.27, 2.83): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112351.732040517] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797112354.295092030] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(0.99)
+[perception_node-7] [INFO] [1797112354.778546616] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[planner_server-15] [WARN] [1797112356.870460604] [planner_server]: GridBased plugin failed to plan from (2.52, 3.75) to (5.27, 2.83): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112356.870513104] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112357.734377745] [planner_server]: GridBased plugin failed to plan from (2.52, 3.75) to (5.27, 2.83): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112357.734423495] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797112359.367124898] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(1.00)
+[planner_server-15] [WARN] [1797112359.970843402] [planner_server]: GridBased plugin failed to plan from (2.43, 3.19) to (5.27, 2.83): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112359.970876069] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112360.730704680] [planner_server]: GridBased plugin failed to plan from (2.42, 3.17) to (5.27, 2.83): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112360.730741638] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112361.733104874] [planner_server]: GridBased plugin failed to plan from (2.42, 3.17) to (5.27, 2.83): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112361.733135832] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112362.737068899] [planner_server]: GridBased plugin failed to plan from (2.42, 3.17) to (5.27, 2.83): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112362.737099982] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797112364.819692570] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(1.00)
+[perception_node-7] [INFO] [1797112365.202529787] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797112370.222012245] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.80) TURN_LEFT=BLOCKED(0.99) TURN_RIGHT=BLOCKED(1.00)
+[planner_server-15] [WARN] [1797112370.863207352] [planner_server]: GridBased plugin failed to plan from (2.42, 3.17) to (5.27, 2.83): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112370.863238519] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112371.730308445] [planner_server]: GridBased plugin failed to plan from (2.42, 3.17) to (5.27, 2.83): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112371.730338529] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-18] [WARN] [1797112371.752788032] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-18] [ERROR] [1797112371.753638739] [bt_navigator]: Goal failed
+[mission_node-12] [INFO] [1797112371.756697692] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "APPROACH", "succeeded": false, "goal": [5.265829600910922, 2.8281972869950964, -0.3231562158368932], "robot": [2.424299694877397, 3.1694329746279104]}
+[mission_node-12] [INFO] [1797112371.757209816] [mission_manager]: [MISSION] STATE_TRANSITION  APPROACHING_SURVIVOR -> RECOVERING_NAVIGATION: APPROACH failed; retry 2
+[mission_node-12] [INFO] [1797112371.759217021] [mission_manager]: [MISSION] STATE_TRANSITION  RECOVERING_NAVIGATION -> APPROACHING_SURVIVOR: replanning on current costmap
+[mission_node-12] [INFO] [1797112371.759513229] [mission_manager]: [NAV] APPROACH goal (5.27, 2.83) ref=retry
+[planner_server-15] [WARN] [1797112372.731153517] [planner_server]: GridBased plugin failed to plan from (2.42, 3.17) to (5.27, 2.83): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112372.731183976] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112373.734125294] [planner_server]: GridBased plugin failed to plan from (2.42, 3.17) to (5.27, 2.83): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112373.734485502] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112374.734239742] [planner_server]: GridBased plugin failed to plan from (2.42, 3.17) to (5.27, 2.83): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112374.734274325] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797112375.632946948] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.18) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(1.00)
+[planner_server-15] [WARN] [1797112375.733964399] [planner_server]: GridBased plugin failed to plan from (2.42, 3.17) to (5.27, 2.83): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112375.733997024] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[perception_node-7] [INFO] [1797112377.513254717] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797112380.740968754] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=RESTRICTED(0.12) TURN_RIGHT=BLOCKED(1.00)
+[planner_server-15] [WARN] [1797112383.963676091] [planner_server]: GridBased plugin failed to plan from (2.42, 3.17) to (5.27, 2.83): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112383.963721299] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112384.745420040] [planner_server]: GridBased plugin failed to plan from (2.42, 3.17) to (5.27, 2.83): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112384.745518498] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797112386.325932907] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.08) TURN_LEFT=RESTRICTED(0.24) TURN_RIGHT=BLOCKED(1.00)
+[planner_server-15] [WARN] [1797112389.998678263] [planner_server]: GridBased plugin failed to plan from (2.42, 3.17) to (5.27, 2.83): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112389.998801429] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112390.734348999] [planner_server]: GridBased plugin failed to plan from (2.42, 3.17) to (5.27, 2.83): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112390.734394124] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797112391.406147011] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.18) TURN_LEFT=RESTRICTED(0.25) TURN_RIGHT=BLOCKED(1.00)
+[perception_node-7] [INFO] [1797112392.385930911] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[planner_server-15] [WARN] [1797112393.066708991] [planner_server]: GridBased plugin failed to plan from (2.44, 3.48) to (5.27, 2.83): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112393.066745949] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112393.741056541] [planner_server]: GridBased plugin failed to plan from (2.44, 3.49) to (5.27, 2.83): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112393.741089332] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[perception_node-7] [INFO] [1797112394.314580388] [perception]: [PERCEPTION] PERSON candidate confidence=0.54 map=(2.01, 2.70) range=0.63 m
+[memory_node-6] [INFO] [1797112394.316080427] [semantic_memory]: [MEMORY] SURVIVOR_CANDIDATE S-0008 (2.01, 2.70)
+[mission_node-12] [INFO] [1797112394.319280047] [mission_manager]: [MISSION] SURVIVOR_QUEUED S-0008 {"x": 2.0084182388009673, "y": 2.6984968807368768}
+[planner_server-15] [WARN] [1797112394.740987114] [planner_server]: GridBased plugin failed to plan from (2.44, 3.49) to (5.27, 2.83): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112394.741346655] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112395.739054482] [planner_server]: GridBased plugin failed to plan from (2.44, 3.49) to (5.27, 2.83): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112395.739092107] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[memory_node-6] [INFO] [1797112395.896997503] [semantic_memory]: [MEMORY] SURVIVOR_LOCATED S-0008 (2.01, 2.70) conf=0.54
+[traversability_node-8] [INFO] [1797112396.448815513] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.09) TURN_LEFT=BLOCKED(0.67) TURN_RIGHT=BLOCKED(1.00)
+[traversability_node-8] [INFO] [1797112401.977198430] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.16) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=RESTRICTED(0.46)
+[planner_server-15] [WARN] [1797112403.875276710] [planner_server]: GridBased plugin failed to plan from (2.44, 3.49) to (5.27, 2.83): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112403.875313668] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[perception_node-7] [INFO] [1797112404.212067256] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[planner_server-15] [WARN] [1797112404.739476017] [planner_server]: GridBased plugin failed to plan from (2.44, 3.49) to (5.27, 2.83): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112404.739534392] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-18] [WARN] [1797112404.763679975] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-18] [ERROR] [1797112404.764767557] [bt_navigator]: Goal failed
+[mission_node-12] [INFO] [1797112404.769708881] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "APPROACH", "succeeded": false, "goal": [5.265829600910922, 2.8281972869950964, -0.3231562158368932], "robot": [2.437068922189381, 3.492686212617043]}
+[memory_node-6] [INFO] [1797112404.771685128] [semantic_memory]: [MEMORY] SURVIVOR_STATUS S-0006 APPROACHING -> UNREACHABLE
+[mission_node-12] [INFO] [1797112404.771597753] [mission_manager]: [MISSION] STATE_TRANSITION  APPROACHING_SURVIVOR -> RESOLVING_NEXT_TASK: selecting next task
+[mission_node-12] [INFO] [1797112404.773317417] [mission_manager]: [MISSION] STATE_TRANSITION  RESOLVING_NEXT_TASK -> APPROACHING_SURVIVOR: survivor S-0008 located by perception
+[mission_node-12] [INFO] [1797112404.774120457] [mission_manager]: [NAV] APPROACH goal (2.36, 3.36) ref=S-0008
+[memory_node-6] [INFO] [1797112404.778644324] [semantic_memory]: [MEMORY] SURVIVOR_STATUS S-0008 LOCATED -> APPROACHING
+[traversability_node-8] [INFO] [1797112407.443248912] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.12) TURN_LEFT=BLOCKED(0.84) TURN_RIGHT=BLOCKED(0.98)
+[mission_node-12] [INFO] [1797112408.237619214] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "APPROACH", "succeeded": true, "goal": [2.3646437983460546, 3.358499419161381, -2.0657233272918445], "robot": [2.437068922189491, 3.4926862126168623]}
+[mission_node-12] [INFO] [1797112408.238514504] [mission_manager]: [MISSION] STATE_TRANSITION  APPROACHING_SURVIVOR -> VERIFYING_SURVIVOR: at approach pose; awaiting fresh detection
+[perception_node-7] [INFO] [1797112409.250645307] [perception]: [PERCEPTION] PERSON candidate confidence=0.53 map=(2.05, 2.94) range=0.48 m
+[mission_node-12] [INFO] [1797112409.254046551] [mission_manager]: [MISSION] STATE_TRANSITION  VERIFYING_SURVIVOR -> REQUESTING_RESCUE_CONFIRMATION: fresh camera detection at approach pose
+[mission_node-12] [INFO] [1797112409.254787508] [mission_manager]: [RESCUE] Confirmation requested for S-0008
+[memory_node-6] [INFO] [1797112409.255695048] [semantic_memory]: [MEMORY] SURVIVOR_STATUS S-0008 APPROACHING -> AWAITING_CONFIRMATION
+[adapter_node-9] [INFO] [1797112409.259568666] [rescue_adapter]: [RESCUE] Confirmation requested for S-0008
+[adapter_node-9] [INFO] [1797112409.262842952] [rescue_adapter]: [RESCUE] Confirmed: LOCAL-SIM-CONF-0002 (SIMULATED: robot within assistance radius (0.85 m))
+[memory_node-6] [INFO] [1797112409.265171823] [semantic_memory]: [MEMORY] SURVIVOR_STATUS S-0008 AWAITING_CONFIRMATION -> RESCUED
+[mission_node-12] [INFO] [1797112409.265300323] [mission_manager]: [MISSION] RESCUE_CONFIRMED S-0008 {"confirmation_id": "LOCAL-SIM-CONF-0002", "reason": "SIMULATED: robot within assistance radius (0.85 m)"}
+[mission_node-12] [INFO] [1797112409.266181447] [mission_manager]: [MISSION] STATE_TRANSITION  REQUESTING_RESCUE_CONFIRMATION -> RESOLVING_NEXT_TASK: selecting next task
+[mission_node-12] [INFO] [1797112409.267412653] [mission_manager]: [MISSION] STATE_TRANSITION  RESOLVING_NEXT_TASK -> REVISITING_LANDMARK: continuing clue search
+[mission_node-12] [INFO] [1797112409.267739361] [mission_manager]: [NAV] REVISIT goal (3.34, 0.43) ref=C-0001
+[traversability_node-8] [INFO] [1797112413.002727526] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=RESTRICTED(0.24) TURN_RIGHT=RESTRICTED(0.03)
+[perception_node-7] [INFO] [1797112415.985804275] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[collision_monitor-21] [ERROR] [1797112418.499858330] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 714.812000 but the latest data is at time 714.780000, when looking up transform from frame [odom] to frame [base_footprint]
+[collision_monitor-21] [WARN] [1797112418.499942913] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[traversability_node-8] [INFO] [1797112418.522568000] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=SAFE(0.02) TURN_RIGHT=RESTRICTED(0.23)
+[traversability_node-8] [INFO] [1797112423.973077342] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(1.00)
+[mission_node-12] [INFO] [1797112425.821427564] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "REVISIT", "succeeded": true, "goal": [3.339220637656978, 0.42877477060147456, -0.7853981633974484], "robot": [3.1859524156222876, 0.6204446653625677]}
+[mission_node-12] [INFO] [1797112425.821658480] [mission_manager]: [MISSION] STATE_TRANSITION  REVISITING_LANDMARK -> SEARCHING_CLUE_REGION: at clue search viewpoint
+[mission_node-12] [INFO] [1797112425.821859605] [mission_manager]: [NAV] SEARCH_SPIN: rotating in place to look for survivors
+[perception_node-7] [INFO] [1797112428.170687748] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797112429.374557656] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=RESTRICTED(0.02) TURN_RIGHT=BLOCKED(1.00)
+[traversability_node-8] [INFO] [1797112434.802162519] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.01) TURN_RIGHT=SAFE(0.03)
+[perception_node-7] [INFO] [1797112437.320821354] [perception]: [PERCEPTION] PERSON candidate confidence=0.93 map=(2.80, 2.73) range=1.72 m
+[memory_node-6] [INFO] [1797112438.903896510] [semantic_memory]: [MEMORY] SURVIVOR_CANDIDATE S-0009 (2.89, 2.74)
+[mission_node-12] [INFO] [1797112438.909395211] [mission_manager]: [MISSION] SURVIVOR_QUEUED S-0009 {"x": 2.892542223810822, "y": 2.737517222596103}
+[mission_node-12] [INFO] [1797112438.914109413] [mission_manager]: [MISSION] STATE_TRANSITION  SEARCHING_CLUE_REGION -> APPROACHING_SURVIVOR: investigating survivor candidate S-0009 (single sighting)
+[memory_node-6] [INFO] [1797112438.915116079] [semantic_memory]: [MEMORY] SURVIVOR_STATUS S-0009 UNVERIFIED -> APPROACHING
+[mission_node-12] [INFO] [1797112438.916213369] [mission_manager]: [NAV] APPROACH goal (3.00, 1.99) ref=S-0009
+[perception_node-7] [INFO] [1797112439.588131563] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797112439.808315564] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.01) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=RESTRICTED(0.04)
+[perception_node-7] [INFO] [1797112442.343038211] [perception]: [PERCEPTION] PERSON candidate confidence=0.60 map=(2.10, 2.47) range=1.25 m
+[collision_monitor-21] [ERROR] [1797112442.496015509] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 738.628000 but the latest data is at time 738.612000, when looking up transform from frame [odom] to frame [base_footprint]
+[collision_monitor-21] [WARN] [1797112442.496660508] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[traversability_node-8] [INFO] [1797112444.816853523] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=BLOCKED(0.85) TURN_RIGHT=SAFE(0.04)
+[mission_node-12] [INFO] [1797112446.122744587] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "APPROACH", "succeeded": true, "goal": [2.9964171107456137, 1.9947453815410692, 1.709742831235701], "robot": [2.9505193938641456, 1.7574983688917403]}
+[mission_node-12] [INFO] [1797112446.122988545] [mission_manager]: [MISSION] STATE_TRANSITION  APPROACHING_SURVIVOR -> VERIFYING_SURVIVOR: at approach pose; awaiting fresh detection
+[traversability_node-8] [INFO] [1797112450.040099239] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=BLOCKED(0.93) TURN_RIGHT=RESTRICTED(0.03)
+[perception_node-7] [INFO] [1797112450.715524679] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[mission_node-12] [INFO] [1797112454.695454915] [mission_manager]: [MISSION] VERIFY_LOCAL_SEARCH S-0009 no fresh detection; bounded local search
+[mission_node-12] [INFO] [1797112454.695679457] [mission_manager]: [NAV] VERIFY_SPIN: rotating in place to look for survivors
+[traversability_node-8] [INFO] [1797112455.435824394] [traversability_classifier]: [ML] FORWARD=SAFE(0.00) TURN_LEFT=BLOCKED(0.95) TURN_RIGHT=RESTRICTED(0.26)
+[perception_node-7] [INFO] [1797112457.225886652] [perception]: [PERCEPTION] PERSON candidate confidence=0.46 map=(2.26, 2.55) range=0.80 m
+[traversability_node-8] [INFO] [1797112460.754893901] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.33) TURN_RIGHT=BLOCKED(0.97)
+[perception_node-7] [INFO] [1797112462.537454835] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797112465.823981238] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.60) TURN_LEFT=SAFE(0.01) TURN_RIGHT=SAFE(0.00)
+[traversability_node-8] [INFO] [1797112470.834966360] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.02) TURN_RIGHT=SAFE(0.01)
+[perception_node-7] [INFO] [1797112472.278009493] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.97 map=(5.64, -1.74) range=3.60 m
+[perception_node-7] [INFO] [1797112474.678004360] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(5.52, -1.78) range=4.20 m
+[memory_node-6] [INFO] [1797112474.680722648] [semantic_memory]: [MEMORY] LANDMARK_CONFIRMED L-0004 RED_TANK at (5.60, -1.73)
+[traversability_node-8] [INFO] [1797112476.202400761] [traversability_classifier]: [ML] FORWARD=SAFE(0.03) TURN_LEFT=SAFE(0.04) TURN_RIGHT=SAFE(0.02)
+[perception_node-7] [INFO] [1797112477.269619058] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.97 map=(5.38, -1.90) range=3.61 m
+[perception_node-7] [INFO] [1797112478.793915083] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797112481.319264326] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.02) TURN_RIGHT=SAFE(0.02)
+[perception_node-7] [INFO] [1797112484.821219278] [perception]: [PERCEPTION] PERSON candidate confidence=0.69 map=(3.05, 3.05) range=0.98 m
+[mission_node-12] [INFO] [1797112484.820189863] [mission_manager]: [MISSION] STATE_TRANSITION  VERIFYING_SURVIVOR -> REQUESTING_RESCUE_CONFIRMATION: fresh camera detection at approach pose
+[mission_node-12] [INFO] [1797112484.827164478] [mission_manager]: [RESCUE] Confirmation requested for S-0009
+[memory_node-6] [INFO] [1797112484.828682185] [semantic_memory]: [MEMORY] SURVIVOR_STATUS S-0009 APPROACHING -> AWAITING_CONFIRMATION
+[adapter_node-9] [INFO] [1797112484.832487263] [rescue_adapter]: [RESCUE] Confirmation requested for S-0009
+[adapter_node-9] [INFO] [1797112484.837295840] [rescue_adapter]: [RESCUE] Confirmed: LOCAL-SIM-CONF-0003 (SIMULATED: robot within assistance radius (1.13 m))
+[memory_node-6] [INFO] [1797112484.839750837] [semantic_memory]: [MEMORY] SURVIVOR_STATUS S-0009 AWAITING_CONFIRMATION -> RESCUED
+[mission_node-12] [INFO] [1797112484.839802212] [mission_manager]: [MISSION] RESCUE_CONFIRMED S-0009 {"confirmation_id": "LOCAL-SIM-CONF-0003", "reason": "SIMULATED: robot within assistance radius (1.13 m)"}
+[mission_node-12] [INFO] [1797112484.840132878] [mission_manager]: [MISSION] STATE_TRANSITION  REQUESTING_RESCUE_CONFIRMATION -> RESOLVING_NEXT_TASK: selecting next task
+[mission_node-12] [INFO] [1797112484.840406544] [mission_manager]: [MISSION] STATE_TRANSITION  RESOLVING_NEXT_TASK -> REVISITING_LANDMARK: continuing clue search
+[mission_node-12] [INFO] [1797112484.841470418] [mission_manager]: [NAV] REVISIT goal (3.34, 0.43) ref=C-0001
+[traversability_node-8] [INFO] [1797112486.603807962] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=BLOCKED(0.94) TURN_RIGHT=SAFE(0.02)
+[controller_server-13] [WARN] [1797112487.133908219] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is inf Hz.
+[bt_navigator-18] [WARN] [1797112487.173562333] [bt_navigator_navigate_to_pose_rclcpp_node]: Timed out while waiting for action server to acknowledge goal request for follow_path
+[bt_navigator-18] [WARN] [1797112487.185547151] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-18] [ERROR] [1797112487.190375603] [bt_navigator]: Goal failed
+[mission_node-12] [INFO] [1797112487.199767132] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "REVISIT", "succeeded": false, "goal": [3.339220637656978, 0.42877477060147456, -0.7853981633974484], "robot": [2.950519393863987, 1.7574983688917305]}
+[mission_node-12] [INFO] [1797112487.200882672] [mission_manager]: [MISSION] STATE_TRANSITION  REVISITING_LANDMARK -> RECOVERING_NAVIGATION: REVISIT failed; retry 1
+[mission_node-12] [INFO] [1797112487.212808448] [mission_manager]: [MISSION] STATE_TRANSITION  RECOVERING_NAVIGATION -> REVISITING_LANDMARK: replanning on current costmap
+[mission_node-12] [INFO] [1797112487.213995488] [mission_manager]: [NAV] REVISIT goal (3.34, 0.43) ref=retry
+[controller_server-13] [WARN] [1797112487.376793148] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.8696 Hz.
+[planner_server-15] [WARN] [1797112487.739784543] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 2.3364 Hz
+[bt_navigator-18] [WARN] [1797112487.784541025] [bt_navigator_navigate_to_pose_rclcpp_node]: Timed out while waiting for action server to acknowledge goal request for follow_path
+[bt_navigator-18] [WARN] [1797112487.785074399] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-18] [ERROR] [1797112487.785337857] [bt_navigator]: Goal failed
+[mission_node-12] [INFO] [1797112487.788221937] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "REVISIT", "succeeded": false, "goal": [3.339220637656978, 0.42877477060147456, -0.7853981633974484], "robot": [2.950519393864001, 1.7574983688917323]}
+[mission_node-12] [INFO] [1797112487.790123601] [mission_manager]: [MISSION] STATE_TRANSITION  REVISITING_LANDMARK -> RECOVERING_NAVIGATION: REVISIT failed; retry 2
+[mission_node-12] [INFO] [1797112487.791270350] [mission_manager]: [MISSION] STATE_TRANSITION  RECOVERING_NAVIGATION -> REVISITING_LANDMARK: replanning on current costmap
+[mission_node-12] [INFO] [1797112487.791650849] [mission_manager]: [NAV] REVISIT goal (3.34, 0.43) ref=retry
+[controller_server-13] [WARN] [1797112487.898101208] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 14.7059 Hz.
+[planner_server-15] [WARN] [1797112488.736931265] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 1.1364 Hz
+[perception_node-7] [INFO] [1797112488.842543126] [perception]: [PERCEPTION] frame skipped: robot yaw rate 0.60 rad/s at image stamp (image/TF timing unreliable while turning)
+[mission_node-12] [INFO] [1797112489.917485996] [mission_manager]: [MISSION] STATE_TRANSITION  REVISITING_LANDMARK -> RETURNING_TO_BASE: time budget reached at t=780s (reserving 120s to return)
+[mission_node-12] [INFO] [1797112489.922239573] [mission_manager]: [NAV] RETURN goal (0.00, 0.00) ref=
+[memory_node-6] [INFO] [1797112489.941075589] [semantic_memory]: [MEMORY] CLUE_STATUS C-0001 UNRESOLVED: mission returning: time budget reached at t=780s (reserving 120s to return)
+[planner_server-15] [WARN] [1797112490.800885702] [planner_server]: GridBased plugin failed to plan from (3.05, 1.60) to (0.00, 0.00): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112490.800935202] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[perception_node-7] [INFO] [1797112491.015034169] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(5.56, -1.75) range=3.92 m
+[planner_server-15] [WARN] [1797112491.742588457] [planner_server]: GridBased plugin failed to plan from (3.14, 1.51) to (0.00, 0.00): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112491.742635290] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-18] [ERROR] [1797112491.779381783] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[traversability_node-8] [INFO] [1797112491.918901098] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.02) TURN_LEFT=SAFE(0.02) TURN_RIGHT=RESTRICTED(0.03)
+[planner_server-15] [WARN] [1797112492.732934688] [planner_server]: GridBased plugin failed to plan from (3.16, 1.48) to (0.00, 0.00): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112492.732970688] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112493.735548279] [planner_server]: GridBased plugin failed to plan from (3.16, 1.48) to (0.00, 0.00): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112493.736099903] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[perception_node-7] [INFO] [1797112494.286263217] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.97 map=(6.61, -0.59) range=3.31 m
+[memory_node-6] [INFO] [1797112495.385200389] [semantic_memory]: [MEMORY] LANDMARK_CONFIRMED L-0005 RED_TANK at (6.61, -0.59)
+[traversability_node-8] [INFO] [1797112497.193087789] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=SAFE(0.02) TURN_RIGHT=RESTRICTED(0.04)
+[perception_node-7] [INFO] [1797112499.662799731] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[planner_server-15] [WARN] [1797112502.074895832] [planner_server]: GridBased plugin failed to plan from (3.16, 1.48) to (0.00, 0.00): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112502.074931624] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797112502.293589126] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.01) TURN_RIGHT=SAFE(0.02)
+[planner_server-15] [WARN] [1797112502.737822581] [planner_server]: GridBased plugin failed to plan from (3.16, 1.48) to (0.00, 0.00): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112502.737865955] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797112507.725578317] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.01) TURN_RIGHT=SAFE(0.02)
+[planner_server-15] [WARN] [1797112507.876322576] [planner_server]: GridBased plugin failed to plan from (3.16, 1.48) to (0.00, 0.00): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112507.876357576] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112508.738644852] [planner_server]: GridBased plugin failed to plan from (3.16, 1.48) to (0.00, 0.00): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112508.738716852] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[perception_node-7] [INFO] [1797112510.419601254] [perception]: [PERCEPTION] frame skipped: robot yaw rate 1.04 rad/s at image stamp (image/TF timing unreliable while turning)
+[planner_server-15] [WARN] [1797112510.978258765] [planner_server]: GridBased plugin failed to plan from (3.03, 1.30) to (0.00, 0.00): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112510.978297306] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112511.734906097] [planner_server]: GridBased plugin failed to plan from (3.01, 1.27) to (0.00, 0.00): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112511.734948931] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112512.736749189] [planner_server]: GridBased plugin failed to plan from (3.01, 1.27) to (0.00, 0.00): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112512.736775814] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797112512.740319434] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=SAFE(0.02) TURN_RIGHT=SAFE(0.01)
+[planner_server-15] [WARN] [1797112513.737729032] [planner_server]: GridBased plugin failed to plan from (3.01, 1.27) to (0.00, 0.00): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112513.737762198] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797112517.809962187] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.02) TURN_RIGHT=SAFE(0.02)
+[perception_node-7] [INFO] [1797112519.201150347] [perception]: [PERCEPTION] PERSON candidate confidence=0.69 map=(2.34, 2.60) range=1.27 m
+[collision_monitor-21] [ERROR] [1797112520.001977413] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 814.420000 but the latest data is at time 814.392000, when looking up transform from frame [odom] to frame [base_footprint]
+[collision_monitor-21] [WARN] [1797112520.002521454] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[behavior_server-17] [ERROR] [1797112520.060803210] [transformPoseInTargetFrame]: Extrapolation Error looking up target frame: Lookup would require extrapolation into the future.  Requested time 814.500000 but the latest data is at time 814.392000, when looking up transform from frame [base_link] to frame [odom]
+[behavior_server-17] [ERROR] [1797112520.061953417] [behavior_server]: Current footprint not available.
+[behavior_server-17] [WARN] [1797112520.062020250] [behavior_server]: Collision Ahead - Exiting Spin
+[behavior_server-17] [WARN] [1797112520.062024500] [behavior_server]: spin failed
+[behavior_server-17] [WARN] [1797112520.062030000] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[perception_node-7] [INFO] [1797112520.513468653] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[perception_node-7] [INFO] [1797112522.036750555] [perception]: [PERCEPTION] PERSON candidate confidence=0.63 map=(2.37, 2.61) range=1.30 m
+[memory_node-6] [INFO] [1797112522.038260220] [semantic_memory]: [MEMORY] SURVIVOR_ASSOCIATION_AMBIGUOUS S-0008,S-0009 obs at (2.37, 2.61)
+[memory_node-6] [INFO] [1797112523.328616888] [semantic_memory]: [MEMORY] SURVIVOR_ASSOCIATION_AMBIGUOUS S-0008,S-0009 obs at (2.37, 2.61)
+[traversability_node-8] [INFO] [1797112523.328693638] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=SAFE(0.01) TURN_RIGHT=SAFE(0.01)
+[memory_node-6] [INFO] [1797112523.907154039] [semantic_memory]: [MEMORY] SURVIVOR_ASSOCIATION_AMBIGUOUS S-0008,S-0009 obs at (2.37, 2.61)
+[perception_node-7] [INFO] [1797112524.694603873] [perception]: [PERCEPTION] PERSON candidate confidence=0.63 map=(2.37, 2.61) range=1.30 m
+[memory_node-6] [INFO] [1797112524.694806664] [semantic_memory]: [MEMORY] SURVIVOR_ASSOCIATION_AMBIGUOUS S-0008,S-0009 obs at (2.37, 2.61)
+[planner_server-15] [WARN] [1797112525.199720205] [planner_server]: GridBased plugin failed to plan from (3.01, 1.27) to (0.00, 0.00): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112525.199762830] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[memory_node-6] [INFO] [1797112525.624100477] [semantic_memory]: [MEMORY] SURVIVOR_ASSOCIATION_AMBIGUOUS S-0008,S-0009 obs at (2.37, 2.61)
+[planner_server-15] [WARN] [1797112525.741847446] [planner_server]: GridBased plugin failed to plan from (3.01, 1.27) to (0.00, 0.00): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112525.742162029] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-18] [WARN] [1797112525.768587536] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-18] [ERROR] [1797112525.769534284] [bt_navigator]: Goal failed
+[mission_node-12] [INFO] [1797112525.770887866] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "RETURN", "succeeded": false, "goal": [0.0, 0.0, 0.0], "robot": [3.0077168324935237, 1.2741661685621244]}
+[mission_node-12] [INFO] [1797112525.771239324] [mission_manager]: [MISSION] STATE_TRANSITION  RETURNING_TO_BASE -> RECOVERING_NAVIGATION: RETURN failed; retry 1
+[mission_node-12] [INFO] [1797112525.772954113] [mission_manager]: [MISSION] STATE_TRANSITION  RECOVERING_NAVIGATION -> RETURNING_TO_BASE: replanning on current costmap
+[mission_node-12] [INFO] [1797112525.773224405] [mission_manager]: [NAV] RETURN goal (0.00, 0.00) ref=retry
+[memory_node-6] [INFO] [1797112526.396073831] [semantic_memory]: [MEMORY] SURVIVOR_ASSOCIATION_AMBIGUOUS S-0008,S-0009 obs at (2.37, 2.61)
+[planner_server-15] [WARN] [1797112526.737866587] [planner_server]: GridBased plugin failed to plan from (3.01, 1.27) to (0.00, 0.00): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112526.737902420] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112527.739163221] [planner_server]: GridBased plugin failed to plan from (3.01, 1.27) to (0.00, 0.00): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112527.739192721] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797112528.676821814] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=SAFE(0.02) TURN_RIGHT=SAFE(0.01)
+[planner_server-15] [WARN] [1797112528.736206777] [planner_server]: GridBased plugin failed to plan from (3.01, 1.27) to (0.00, 0.00): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112528.736597652] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112529.740536657] [planner_server]: GridBased plugin failed to plan from (3.01, 1.27) to (0.00, 0.00): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112529.740595699] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[perception_node-7] [INFO] [1797112530.541402390] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797112534.062037733] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.92) TURN_LEFT=BLOCKED(0.98) TURN_RIGHT=SAFE(0.01)
+[planner_server-15] [WARN] [1797112537.868614157] [planner_server]: GridBased plugin failed to plan from (3.01, 1.27) to (0.00, 0.00): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112537.868654448] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112538.739249797] [planner_server]: GridBased plugin failed to plan from (3.01, 1.27) to (0.00, 0.00): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112538.739347588] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797112539.358128353] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=RESTRICTED(0.49) TURN_RIGHT=BLOCKED(0.96)
+[perception_node-7] [INFO] [1797112541.042971583] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[planner_server-15] [WARN] [1797112543.878446999] [planner_server]: GridBased plugin failed to plan from (3.01, 1.27) to (0.00, 0.00): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112543.878483374] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797112544.668618038] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=RESTRICTED(0.49) TURN_RIGHT=BLOCKED(0.97)
+[planner_server-15] [WARN] [1797112544.740001568] [planner_server]: GridBased plugin failed to plan from (3.01, 1.27) to (0.00, 0.00): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112544.740042360] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112546.979483481] [planner_server]: GridBased plugin failed to plan from (3.28, 1.42) to (0.00, 0.00): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112546.979954106] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112547.730644488] [planner_server]: GridBased plugin failed to plan from (3.30, 1.43) to (0.00, 0.00): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112547.731630486] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112548.731359247] [planner_server]: GridBased plugin failed to plan from (3.30, 1.43) to (0.00, 0.00): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112548.731388997] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797112549.700982090] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.02) TURN_LEFT=RESTRICTED(0.01) TURN_RIGHT=RESTRICTED(0.05)
+[planner_server-15] [WARN] [1797112549.740489579] [planner_server]: GridBased plugin failed to plan from (3.30, 1.43) to (0.00, 0.00): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112549.741140995] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797112554.719526756] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.02) TURN_LEFT=SAFE(0.01) TURN_RIGHT=SAFE(0.01)
+[perception_node-7] [INFO] [1797112556.594551600] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(5.62, -1.86) range=3.56 m
+[planner_server-15] [WARN] [1797112557.879065313] [planner_server]: GridBased plugin failed to plan from (3.30, 1.43) to (0.00, 0.00): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112557.879094647] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112558.740216990] [planner_server]: GridBased plugin failed to plan from (3.30, 1.43) to (0.00, 0.00): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112558.740264741] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-18] [WARN] [1797112558.767378717] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-18] [ERROR] [1797112558.768963784] [bt_navigator]: Goal failed
+[mission_node-12] [INFO] [1797112558.770477308] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "RETURN", "succeeded": false, "goal": [0.0, 0.0, 0.0], "robot": [3.2967633575920416, 1.4345305650860265]}
+[mission_node-12] [INFO] [1797112558.771051818] [mission_manager]: [MISSION] STATE_TRANSITION  RETURNING_TO_BASE -> RECOVERING_NAVIGATION: RETURN failed; retry 2
+[mission_node-12] [INFO] [1797112558.772488382] [mission_manager]: [MISSION] STATE_TRANSITION  RECOVERING_NAVIGATION -> RETURNING_TO_BASE: replanning on current costmap
+[mission_node-12] [INFO] [1797112558.772899764] [mission_manager]: [NAV] RETURN goal (0.00, 0.00) ref=retry
+[perception_node-7] [INFO] [1797112559.105773974] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(5.49, -1.96) range=3.85 m
+[planner_server-15] [WARN] [1797112559.734554927] [planner_server]: GridBased plugin failed to plan from (3.30, 1.43) to (0.00, 0.00): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112559.734595011] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797112559.829680910] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=SAFE(0.02) TURN_RIGHT=RESTRICTED(0.02)
+[planner_server-15] [WARN] [1797112560.740715053] [planner_server]: GridBased plugin failed to plan from (3.30, 1.43) to (0.00, 0.00): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112560.740784763] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[perception_node-7] [INFO] [1797112561.324341449] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(5.49, -1.96) range=3.85 m
+[planner_server-15] [WARN] [1797112561.731270971] [planner_server]: GridBased plugin failed to plan from (3.30, 1.43) to (0.00, 0.00): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112561.731301514] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112562.740948446] [planner_server]: GridBased plugin failed to plan from (3.30, 1.43) to (0.00, 0.00): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112562.740982988] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[perception_node-7] [INFO] [1797112563.747325242] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(5.43, -2.00) range=3.84 m
+[traversability_node-8] [INFO] [1797112564.893274484] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=SAFE(0.02) TURN_RIGHT=RESTRICTED(0.03)
+[perception_node-7] [INFO] [1797112566.692512739] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797112570.018046997] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.03) TURN_RIGHT=SAFE(0.02)
+[planner_server-15] [WARN] [1797112570.877566149] [planner_server]: GridBased plugin failed to plan from (3.30, 1.43) to (0.00, 0.00): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112570.877939280] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112571.740666940] [planner_server]: GridBased plugin failed to plan from (3.30, 1.43) to (0.00, 0.00): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112571.740704983] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797112575.036144093] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.05) TURN_RIGHT=SAFE(0.02)
+[planner_server-15] [WARN] [1797112576.877507189] [planner_server]: GridBased plugin failed to plan from (3.30, 1.43) to (0.00, 0.00): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112576.877546731] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112577.742023961] [planner_server]: GridBased plugin failed to plan from (3.30, 1.43) to (0.00, 0.00): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112577.742088671] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[perception_node-7] [INFO] [1797112577.935384769] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[planner_server-15] [WARN] [1797112579.971824992] [planner_server]: GridBased plugin failed to plan from (3.03, 1.27) to (0.00, 0.00): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112579.971853325] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797112580.487622884] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.02) TURN_RIGHT=SAFE(0.01)
+[planner_server-15] [WARN] [1797112580.732578143] [planner_server]: GridBased plugin failed to plan from (2.96, 0.99) to (0.00, 0.00): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112580.732612977] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112581.736149853] [planner_server]: GridBased plugin failed to plan from (2.96, 0.99) to (0.00, 0.00): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112581.736192562] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797112582.737356608] [planner_server]: GridBased plugin failed to plan from (2.96, 0.99) to (0.00, 0.00): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112582.737950201] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[perception_node-7] [INFO] [1797112585.095349485] [perception]: [PERCEPTION] BLUE_CONTAINER candidate confidence=0.59 map=(2.78, 2.60) range=1.33 m
+[memory_node-6] [INFO] [1797112585.099483759] [semantic_memory]: [MEMORY] SURVIVOR_ASSOCIATION_AMBIGUOUS S-0009,S-0008 obs at (2.70, 2.58)
+[traversability_node-8] [INFO] [1797112585.527733332] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=SAFE(0.01) TURN_RIGHT=SAFE(0.02)
+[traversability_node-8] [INFO] [1797112590.735375506] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.76) TURN_LEFT=BLOCKED(0.93) TURN_RIGHT=SAFE(0.01)
+[planner_server-15] [WARN] [1797112590.872370785] [planner_server]: GridBased plugin failed to plan from (2.96, 0.99) to (0.00, 0.00): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112590.872398952] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[perception_node-7] [INFO] [1797112591.009266313] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[planner_server-15] [WARN] [1797112591.736239464] [planner_server]: GridBased plugin failed to plan from (2.96, 0.99) to (0.00, 0.00): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797112591.736266923] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-18] [WARN] [1797112591.761394826] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-18] [ERROR] [1797112591.761589496] [bt_navigator]: Goal failed
+[mission_node-12] [INFO] [1797112591.763358607] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "RETURN", "succeeded": false, "goal": [0.0, 0.0, 0.0], "robot": [2.9590350375868586, 0.9897692024237497]}
+[mission_node-12] [INFO] [1797112591.763615820] [mission_manager]: [MISSION] STATE_TRANSITION  RETURNING_TO_BASE -> SAFE_STOP: cannot reach base
+[mission_node-12] [INFO] [1797112591.766659369] [mission_manager]: [MISSION] MISSION_SUMMARY  {"final_state": "SAFE_STOP", "elapsed_sec": 880.5, "confirmed_rescues": ["S-0001", "S-0008", "S-0009"], "survivors_handled": ["S-0001", "S-0002", "S-0003", "S-0004", "S-0005", "S-0006", "S-0007", "S-0008", "S-0009"], "navigation": {"succeeded": 13, "failed": 17}, "return_reason": "time budget reached at t=780s (reserving 120s to return)", "returned_to_base": false, "final_distance_to_base_m": 3.1201813132786382, "revisit_evidence": {"C-0001": {"landmark_id": "L-0001", "landmark_first_seen": 3.0, "memory_reference_revision": 2, "clue_received_at": 95.56, "landmark_predates_clue": true, "revisit_goal_sent": true, "revisit_reached": true}}, "revisit_requirement_satisfied": true, "state_history": [{"t": 5.0, "from": "INITIALIZING", "to": "EXPLORING", "reason": "mission started without a map"}, {"t": 33.676, "from": "EXPLORING", "to": "APPROACHING_SURVIVOR", "reason": "investigating survivor candidate S-0001 (single sighting)"}, {"t": 52.272000000000006, "from": "APPROACHING_SURVIVOR", "to": "VERIFYING_SURVIVOR", "reason": "at approach pose; awaiting fresh detection"}, {"t": 91.14, "from": "VERIFYING_SURVIVOR", "to": "REQUESTING_RESCUE_CONFIRMATION", "reason": "fresh camera detection at approach pose"}, {"t": 91.152, "from": "REQUESTING_RESCUE_CONFIRMATION", "to": "APPROACHING_SURVIVOR", "reason": "moving closer after rejection"}, {"t": 95.552, "from": "APPROACHING_SURVIVOR", "to": "REQUESTING_RESCUE_CONFIRMATION", "reason": "camera re-detected survivor during approach"}, {"t": 95.58000000000001, "from": "REQUESTING_RESCUE_CONFIRMATION", "to": "RESOLVING_NEXT_TASK", "reason": "selecting next task"}, {"t": 95.58000000000001, "from": "RESOLVING_NEXT_TASK", "to": "APPROACHING_SURVIVOR", "reason": "survivor S-0002 located by perception"}, {"t": 100.796, "from": "APPROACHING_SURVIVOR", "to": "VERIFYING_SURVIVOR", "reason": "at approach pose; awaiting fresh detection"}, {"t": 149.0, "from": "VERIFYING_SURVIVOR", "to": "RESOLVING_NEXT_TASK", "reason": "selecting next task"}, {"t": 149.0, "from": "RESOLVING_NEXT_TASK", "to": "PROCESSING_CLUE", "reason": "resolving clue C-0001"}, {"t": 149.084, "from": "PROCESSING_CLUE", "to": "REVISITING_LANDMARK", "reason": "revisiting remembered RED_TANK"}, {"t": 170.776, "from": "REVISITING_LANDMARK", "to": "SEARCHING_CLUE_REGION", "reason": "at clue search viewpoint"}, {"t": 182.62, "from": "SEARCHING_CLUE_REGION", "to": "APPROACHING_SURVIVOR", "reason": "investigating survivor candidate S-0003 (single sighting)"}, {"t": 200.228, "from": "APPROACHING_SURVIVOR", "to": "VERIFYING_SURVIVOR", "reason": "at approach pose; awaiting fresh detection"}, {"t": 249.00000000000003, "from": "VERIFYING_SURVIVOR", "to": "RESOLVING_NEXT_TASK", "reason": "selecting next task"}, {"t": 249.00000000000003, "from": "RESOLVING_NEXT_TASK", "to": "APPROACHING_SURVIVOR", "reason": "investigating survivor candidate S-0004 (single sighting)"}, {"t": 283.752, "from": "APPROACHING_SURVIVOR", "to": "RECOVERING_NAVIGATION", "reason": "APPROACH failed; retry 1"}, {"t": 283.752, "from": "RECOVERING_NAVIGATION", "to": "APPROACHING_SURVIVOR", "reason": "replanning on current costmap"}, {"t": 315.964, "from": "APPROACHING_SURVIVOR", "to": "RECOVERING_NAVIGATION", "reason": "APPROACH failed; retry 2"}, {"t": 315.964, "from": "RECOVERING_NAVIGATION", "to": "APPROACHING_SURVIVOR", "reason": "replanning on current costmap"}, {"t": 348.844, "from": "APPROACHING_SURVIVOR", "to": "RESOLVING_NEXT_TASK", "reason": "selecting next task"}, {"t": 348.844, "from": "RESOLVING_NEXT_TASK", "to": "APPROACHING_SURVIVOR", "reason": "survivor S-0003 located by perception"}, {"t": 354.28000000000003, "from": "APPROACHING_SURVIVOR", "to": "VERIFYING_SURVIVOR", "reason": "at approach pose; awaiting fresh detection"}, {"t": 403.0, "from": "VERIFYING_SURVIVOR", "to": "RESOLVING_NEXT_TASK", "reason": "selecting next task"}, {"t": 403.0, "from": "RESOLVING_NEXT_TASK", "to": "APPROACHING_SURVIVOR", "reason": "survivor S-0007 located by perception"}, {"t": 406.488, "from": "APPROACHING_SURVIVOR", "to": "VERIFYING_SURVIVOR", "reason": "at approach pose; awaiting fresh detection"}, {"t": 410.696, "from": "VERIFYING_SURVIVOR", "to": "REQUESTING_RESCUE_CONFIRMATION", "reason": "fresh camera detection at approach pose"}, {"t": 410.716, "from": "REQUESTING_RESCUE_CONFIRMATION", "to": "APPROACHING_SURVIVOR", "reason": "moving closer after rejection"}, {"t": 441.98, "from": "APPROACHING_SURVIVOR", "to": "RECOVERING_NAVIGATION", "reason": "APPROACH failed; retry 1"}, {"t": 441.98, "from": "RECOVERING_NAVIGATION", "to": "APPROACHING_SURVIVOR", "reason": "replanning on current costmap"}, {"t": 477.29600000000005, "from": "APPROACHING_SURVIVOR", "to": "RECOVERING_NAVIGATION", "reason": "APPROACH failed; retry 2"}, {"t": 477.29600000000005, "from": "RECOVERING_NAVIGATION", "to": "APPROACHING_SURVIVOR", "reason": "replanning on current costmap"}, {"t": 513.12, "from": "APPROACHING_SURVIVOR", "to": "RESOLVING_NEXT_TASK", "reason": "selecting next task"}, {"t": 513.12, "from": "RESOLVING_NEXT_TASK", "to": "APPROACHING_SURVIVOR", "reason": "investigating survivor candidate S-0005 (single sighting)"}, {"t": 537.956, "from": "APPROACHING_SURVIVOR", "to": "RECOVERING_NAVIGATION", "reason": "APPROACH failed; retry 1"}, {"t": 537.956, "from": "RECOVERING_NAVIGATION", "to": "APPROACHING_SURVIVOR", "reason": "replanning on current costmap"}, {"t": 568.76, "from": "APPROACHING_SURVIVOR", "to": "RECOVERING_NAVIGATION", "reason": "APPROACH failed; retry 2"}, {"t": 568.76, "from": "RECOVERING_NAVIGATION", "to": "APPROACHING_SURVIVOR", "reason": "replanning on current costmap"}, {"t": 601.572, "from": "APPROACHING_SURVIVOR", "to": "RESOLVING_NEXT_TASK", "reason": "selecting next task"}, {"t": 601.572, "from": "RESOLVING_NEXT_TASK", "to": "APPROACHING_SURVIVOR", "reason": "investigating survivor candidate S-0006 (single sighting)"}, {"t": 636.1360000000001, "from": "APPROACHING_SURVIVOR", "to": "RECOVERING_NAVIGATION", "reason": "APPROACH failed; retry 1"}, {"t": 636.1360000000001, "from": "RECOVERING_NAVIGATION", "to": "APPROACHING_SURVIVOR", "reason": "replanning on current costmap"}, {"t": 668.976, "from": "APPROACHING_SURVIVOR", "to": "RECOVERING_NAVIGATION", "reason": "APPROACH failed; retry 2"}, {"t": 668.976, "from": "RECOVERING_NAVIGATION", "to": "APPROACHING_SURVIVOR", "reason": "replanning on current costmap"}, {"t": 701.3720000000001, "from": "APPROACHING_SURVIVOR", "to": "RESOLVING_NEXT_TASK", "reason": "selecting next task"}, {"t": 701.3720000000001, "from": "RESOLVING_NEXT_TASK", "to": "APPROACHING_SURVIVOR", "reason": "survivor S-0008 located by perception"}, {"t": 704.836, "from": "APPROACHING_SURVIVOR", "to": "VERIFYING_SURVIVOR", "reason": "at approach pose; awaiting fresh detection"}, {"t": 705.84, "from": "VERIFYING_SURVIVOR", "to": "REQUESTING_RESCUE_CONFIRMATION", "reason": "fresh camera detection at approach pose"}, {"t": 705.8520000000001, "from": "REQUESTING_RESCUE_CONFIRMATION", "to": "RESOLVING_NEXT_TASK", "reason": "selecting next task"}, {"t": 705.8520000000001, "from": "RESOLVING_NEXT_TASK", "to": "REVISITING_LANDMARK", "reason": "continuing clue search"}, {"t": 722.196, "from": "REVISITING_LANDMARK", "to": "SEARCHING_CLUE_REGION", "reason": "at clue search viewpoint"}, {"t": 735.24, "from": "SEARCHING_CLUE_REGION", "to": "APPROACHING_SURVIVOR", "reason": "investigating survivor candidate S-0009 (single sighting)"}, {"t": 742.4440000000001, "from": "APPROACHING_SURVIVOR", "to": "VERIFYING_SURVIVOR", "reason": "at approach pose; awaiting fresh detection"}, {"t": 780.5200000000001, "from": "VERIFYING_SURVIVOR", "to": "REQUESTING_RESCUE_CONFIRMATION", "reason": "fresh camera detection at approach pose"}, {"t": 780.5440000000001, "from": "REQUESTING_RESCUE_CONFIRMATION", "to": "RESOLVING_NEXT_TASK", "reason": "selecting next task"}, {"t": 780.5440000000001, "from": "RESOLVING_NEXT_TASK", "to": "REVISITING_LANDMARK", "reason": "continuing clue search"}, {"t": 782.432, "from": "REVISITING_LANDMARK", "to": "RECOVERING_NAVIGATION", "reason": "REVISIT failed; retry 1"}, {"t": 782.432, "from": "RECOVERING_NAVIGATION", "to": "REVISITING_LANDMARK", "reason": "replanning on current costmap"}, {"t": 782.932, "from": "REVISITING_LANDMARK", "to": "RECOVERING_NAVIGATION", "reason": "REVISIT failed; retry 2"}, {"t": 782.932, "from": "RECOVERING_NAVIGATION", "to": "REVISITING_LANDMARK", "reason": "replanning on current costmap"}, {"t": 785.0, "from": "REVISITING_LANDMARK", "to": "RETURNING_TO_BASE", "reason": "time budget reached at t=780s (reserving 120s to return)"}, {"t": 820.344, "from": "RETURNING_TO_BASE", "to": "RECOVERING_NAVIGATION", "reason": "RETURN failed; retry 1"}, {"t": 820.344, "from": "RECOVERING_NAVIGATION", "to": "RETURNING_TO_BASE", "reason": "replanning on current costmap"}, {"t": 852.844, "from": "RETURNING_TO_BASE", "to": "RECOVERING_NAVIGATION", "reason": "RETURN failed; retry 2"}, {"t": 852.844, "from": "RECOVERING_NAVIGATION", "to": "RETURNING_TO_BASE", "reason": "replanning on current costmap"}, {"t": 885.4720000000001, "from": "RETURNING_TO_BASE", "to": "SAFE_STOP", "reason": "cannot reach base"}]}
+[mission_node-12] [INFO] [1797112591.767331796] [mission_manager]: [MISSION] Complete

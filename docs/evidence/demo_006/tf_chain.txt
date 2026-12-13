@@ -1,0 +1,12 @@
+== map odom
+At time 11.200000000
+- Translation: [0.000, 0.000, 0.000]
+== odom base_footprint
+At time 14.184000000
+- Translation: [-0.358, -0.116, 0.000]
+== base_footprint laser_frame
+At time 0.0
+- Translation: [0.050, 0.000, 0.220]
+== base_footprint camera_optical_frame
+At time 0.0
+- Translation: [0.180, 0.000, 0.360]

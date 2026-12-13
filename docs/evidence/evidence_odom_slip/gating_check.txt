@@ -1,0 +1,4 @@
+survivor S-0001 status=APPROACHING at (1.89, 4.47); robot at (2.96, 1.60); distance 3.07 m
+adapter: confirmed=False id='' reason='robot 2.93 m from survivor > assistance radius 1.20 m'
+clues published during check: none
+survivor S-0001 status after: APPROACHING

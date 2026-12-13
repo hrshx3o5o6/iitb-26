@@ -1,0 +1,1046 @@
+{
+  "schema_version": 1,
+  "mission_id": "demo_006",
+  "started_at": "2026-12-12T22:14:39.123+00:00",
+  "updated_at": "2026-12-12T22:21:30.191+00:00",
+  "revision": 158,
+  "time_convention": "record stamps are ROS time seconds; *_at fields are wall-clock ISO 8601 UTC",
+  "robot": {
+    "base_frame": "base_link",
+    "map_frame": "map"
+  },
+  "landmarks": [
+    {
+      "id": "L-0001",
+      "type": "RED_TANK",
+      "pose": {
+        "x": 4.300029683295075,
+        "y": -0.45767860583842956,
+        "yaw": 0.0
+      },
+      "uncertainty_m": 0.1,
+      "confidence": 0.981890243380817,
+      "first_seen": 1.5,
+      "last_seen": 404.8,
+      "observation_count": 67,
+      "status": "CONFIRMED",
+      "created_revision": 2,
+      "updated_revision": 158,
+      "confidence_sum": 65.78664630651474
+    },
+    {
+      "id": "L-0002",
+      "type": "BLUE_CONTAINER",
+      "pose": {
+        "x": 4.94747402949296,
+        "y": -2.7608865953980044,
+        "yaw": 0.0
+      },
+      "uncertainty_m": 0.1,
+      "confidence": 0.5982701539993286,
+      "first_seen": 268.2,
+      "last_seen": 301.7,
+      "observation_count": 5,
+      "status": "TENTATIVE",
+      "created_revision": 85,
+      "updated_revision": 97,
+      "confidence_sum": 2.991350769996643
+    }
+  ],
+  "survivors": [
+    {
+      "id": "S-0001",
+      "pose": {
+        "x": 0.8310607023494513,
+        "y": 3.7685419102272952,
+        "yaw": 0.0
+      },
+      "uncertainty_m": 0.14992131527997107,
+      "confidence": 0.8820011275155204,
+      "first_seen": 53.2,
+      "last_seen": 104.4,
+      "observation_count": 7,
+      "status": "RESCUED",
+      "created_revision": 19,
+      "updated_revision": 50,
+      "confirmation_id": "LOCAL-SIM-CONF-0001",
+      "confidence_sum": 6.174007892608643
+    },
+    {
+      "id": "S-0002",
+      "pose": {
+        "x": 3.025560513455739,
+        "y": -4.064124244903654,
+        "yaw": 0.0
+      },
+      "uncertainty_m": 2.466135025024414,
+      "confidence": 0.27354516585667926,
+      "first_seen": 227.8,
+      "last_seen": 227.8,
+      "observation_count": 1,
+      "status": "STALE",
+      "created_revision": 76,
+      "updated_revision": 92,
+      "confirmation_id": null,
+      "confidence_sum": 0.8206354975700378
+    },
+    {
+      "id": "S-0003",
+      "pose": {
+        "x": 4.943828047009498,
+        "y": -2.704154142573807,
+        "yaw": 0.0
+      },
+      "uncertainty_m": 0.10301888734102249,
+      "confidence": 0.7945445577303568,
+      "first_seen": 268.2,
+      "last_seen": 301.7,
+      "observation_count": 6,
+      "status": "RESCUED",
+      "created_revision": 86,
+      "updated_revision": 101,
+      "confirmation_id": "LOCAL-SIM-CONF-0002",
+      "confidence_sum": 4.767267346382141
+    }
+  ],
+  "visited_poses": [
+    {
+      "x": -2.6155580018651863e-19,
+      "y": -5.358012497924178e-37,
+      "yaw": -3.764727156748695e-19,
+      "stamp": 1.0
+    },
+    {
+      "x": 0.5207673777705726,
+      "y": 0.08593495707135979,
+      "yaw": 0.05705297455342903,
+      "stamp": 25.0
+    },
+    {
+      "x": 1.1877975286405946,
+      "y": 0.10488570963959913,
+      "yaw": 0.0424515670380879,
+      "stamp": 28.0
+    },
+    {
+      "x": 1.8415919263684117,
+      "y": 0.14770523018049106,
+      "yaw": 0.12144592531633222,
+      "stamp": 31.000000000000004
+    },
+    {
+      "x": 2.351956695996258,
+      "y": 0.21987067529266627,
+      "yaw": 0.15197324516647637,
+      "stamp": 34.0
+    },
+    {
+      "x": 2.986706126660029,
+      "y": 0.2402616596629722,
+      "yaw": 0.0028799310105760453,
+      "stamp": 38.0
+    },
+    {
+      "x": 3.1399703918929878,
+      "y": 0.908992990592847,
+      "yaw": 1.6536743776204403,
+      "stamp": 44.0
+    },
+    {
+      "x": 3.3434915630142656,
+      "y": 1.4880080325611746,
+      "yaw": 0.7172495653195609,
+      "stamp": 48.0
+    },
+    {
+      "x": 2.8810761479872715,
+      "y": 1.7299299389696068,
+      "yaw": 2.8102487065282,
+      "stamp": 56.0
+    },
+    {
+      "x": 2.435961998448247,
+      "y": 2.255803836532175,
+      "yaw": 2.2729227862906622,
+      "stamp": 61.00000000000001
+    },
+    {
+      "x": 1.9744227913208088,
+      "y": 2.7231370421168952,
+      "yaw": 2.4014119675947985,
+      "stamp": 64.0
+    },
+    {
+      "x": 1.5898474864680066,
+      "y": 3.074644136182608,
+      "yaw": 2.3836813480135097,
+      "stamp": 67.004
+    },
+    {
+      "x": 1.879564848304274,
+      "y": 2.45540158986359,
+      "yaw": -0.8609334030178567,
+      "stamp": 76.0
+    },
+    {
+      "x": 2.3168016449165743,
+      "y": 1.9737783664259023,
+      "yaw": -0.7929869964008832,
+      "stamp": 79.0
+    },
+    {
+      "x": 2.7652322123441095,
+      "y": 1.4939754531745928,
+      "yaw": -0.9455020699416058,
+      "stamp": 82.0
+    },
+    {
+      "x": 3.0246551236488415,
+      "y": 0.8835775469230293,
+      "yaw": -1.1853942886986333,
+      "stamp": 85.0
+    },
+    {
+      "x": 3.276578552529131,
+      "y": 0.3905490247158085,
+      "yaw": -1.3774718543732338,
+      "stamp": 121.00000000000001
+    },
+    {
+      "x": 3.1946727925203455,
+      "y": -0.16250412127569627,
+      "yaw": -2.0141502937303017,
+      "stamp": 124.00000000000001
+    },
+    {
+      "x": 3.780327679232393,
+      "y": -0.08986348725534278,
+      "yaw": 0.5740280835699719,
+      "stamp": 164.0
+    },
+    {
+      "x": 4.35293209690779,
+      "y": 0.22980269037941073,
+      "yaw": 0.37217774566290923,
+      "stamp": 167.0
+    },
+    {
+      "x": 4.896787255750238,
+      "y": 0.38342640151963003,
+      "yaw": 0.22241501071730904,
+      "stamp": 170.0
+    },
+    {
+      "x": 5.382739144658479,
+      "y": 0.002202368178202853,
+      "yaw": -0.6794707268347686,
+      "stamp": 214.0
+    },
+    {
+      "x": 5.944431417186618,
+      "y": -0.3691113413302411,
+      "yaw": -0.5701242663805997,
+      "stamp": 217.0
+    },
+    {
+      "x": 6.3688047623009165,
+      "y": -0.8642502729887549,
+      "yaw": -1.2038046489669985,
+      "stamp": 220.0
+    },
+    {
+      "x": 6.617395875953218,
+      "y": -1.4091948748750573,
+      "yaw": -0.8116996018542663,
+      "stamp": 223.0
+    },
+    {
+      "x": 6.378166864428548,
+      "y": -1.9837461357657327,
+      "yaw": -2.0756980799700915,
+      "stamp": 229.00000000000003
+    },
+    {
+      "x": 6.037991158411996,
+      "y": -2.5460638614504245,
+      "yaw": -2.15715186559142,
+      "stamp": 232.00000000000003
+    },
+    {
+      "x": 5.60229485586563,
+      "y": -3.0353194944063984,
+      "yaw": -2.4511721964599755,
+      "stamp": 235.00000000000003
+    },
+    {
+      "x": 5.01380691416222,
+      "y": -3.3334678192754987,
+      "yaw": -2.8664524666570816,
+      "stamp": 238.00000000000003
+    },
+    {
+      "x": 4.365765200056399,
+      "y": -3.441871012323592,
+      "yaw": -2.999421043393798,
+      "stamp": 241.00000000000003
+    },
+    {
+      "x": 3.876332420635484,
+      "y": -3.55609229795004,
+      "yaw": -2.7983678528580933,
+      "stamp": 245.00000000000003
+    },
+    {
+      "x": 4.362675850504525,
+      "y": -3.194067741516522,
+      "yaw": 0.06406482300953442,
+      "stamp": 304.0
+    },
+    {
+      "x": 5.012696193797243,
+      "y": -3.230214864047665,
+      "yaw": 0.10343067727652351,
+      "stamp": 307.0
+    },
+    {
+      "x": 5.533220070124433,
+      "y": -2.956710382999941,
+      "yaw": 0.8381528759208972,
+      "stamp": 310.0
+    },
+    {
+      "x": 5.851245168087754,
+      "y": -2.385245222967327,
+      "yaw": 1.2083219138263024,
+      "stamp": 313.0
+    },
+    {
+      "x": 6.119835201663209,
+      "y": -1.7837609395464775,
+      "yaw": 1.0762643348536918,
+      "stamp": 316.0
+    },
+    {
+      "x": 6.352532567228919,
+      "y": -1.1653610257808649,
+      "yaw": 1.3558226492954504,
+      "stamp": 319.0
+    },
+    {
+      "x": 6.296425231181261,
+      "y": -0.6337967117103063,
+      "yaw": 2.0527134970927383,
+      "stamp": 322.0
+    },
+    {
+      "x": 5.863861958637168,
+      "y": -0.20810354740883452,
+      "yaw": 2.5959139293482867,
+      "stamp": 325.0
+    },
+    {
+      "x": 5.269767002033665,
+      "y": 0.09026119160766698,
+      "yaw": 2.7334393906843983,
+      "stamp": 328.0
+    },
+    {
+      "x": 4.641309391188793,
+      "y": 0.273843496255504,
+      "yaw": 3.0158217426163345,
+      "stamp": 331.0
+    },
+    {
+      "x": 3.9749729509746077,
+      "y": 0.3038757059845983,
+      "yaw": 3.1154434628386967,
+      "stamp": 334.0
+    },
+    {
+      "x": 3.309826415592558,
+      "y": 0.3167215478916128,
+      "yaw": 3.1311748821333114,
+      "stamp": 337.0
+    },
+    {
+      "x": 2.6624750341980494,
+      "y": 0.3194692502755602,
+      "yaw": -3.1404640960249046,
+      "stamp": 340.0
+    },
+    {
+      "x": 2.0051270777013555,
+      "y": 0.31576800961978196,
+      "yaw": -3.1317833217396385,
+      "stamp": 343.0
+    },
+    {
+      "x": 1.3500438454039214,
+      "y": 0.3006639388727868,
+      "yaw": -3.1015778816590207,
+      "stamp": 346.0
+    },
+    {
+      "x": 0.6858096901377722,
+      "y": 0.24228950621800785,
+      "yaw": -2.967952631151968,
+      "stamp": 349.0
+    }
+  ],
+  "routes": [
+    {
+      "start": {
+        "x": 1.5516393422380081,
+        "y": 3.1109794829098183,
+        "yaw": 0.0
+      },
+      "goal": {
+        "x": 1.3757233711676773,
+        "y": 3.2828256824871147,
+        "yaw": 2.4057630070027627
+      },
+      "outcome": "SUCCEEDED",
+      "purpose": "APPROACH",
+      "stamp": 67.348
+    },
+    {
+      "start": {
+        "x": 3.1756899970116605,
+        "y": 0.6200990946236055,
+        "yaw": 0.0
+      },
+      "goal": {
+        "x": 3.3461696951903113,
+        "y": 0.4425616357735679,
+        "yaw": -0.7853981633974484
+      },
+      "outcome": "SUCCEEDED",
+      "purpose": "REVISIT",
+      "stamp": 87.064
+    },
+    {
+      "start": {
+        "x": 3.173577582722435,
+        "y": 0.6156192004734102,
+        "yaw": 0.0
+      },
+      "goal": {
+        "x": 3.3461696951903113,
+        "y": 0.4425616357735679,
+        "yaw": -0.7853981633974484
+      },
+      "outcome": "SUCCEEDED",
+      "purpose": "SEARCH_SPIN",
+      "stamp": 118.812
+    },
+    {
+      "start": {
+        "x": 3.1147690062850764,
+        "y": -0.2870278333687885,
+        "yaw": 0.0
+      },
+      "goal": {
+        "x": 2.965408510732823,
+        "y": -0.4766771797689438,
+        "yaw": -1.2810265668751808e-16
+      },
+      "outcome": "SUCCEEDED",
+      "purpose": "REVISIT",
+      "stamp": 128.824
+    },
+    {
+      "start": {
+        "x": 3.1147690062851043,
+        "y": -0.28702783336879245,
+        "yaw": 0.0
+      },
+      "goal": {
+        "x": 2.965408510732823,
+        "y": -0.4766771797689438,
+        "yaw": -1.2810265668751808e-16
+      },
+      "outcome": "SUCCEEDED",
+      "purpose": "SEARCH_SPIN",
+      "stamp": 160.152
+    },
+    {
+      "start": {
+        "x": 4.953186105646819,
+        "y": 0.39585863626860857,
+        "yaw": 0.0
+      },
+      "goal": {
+        "x": 5.184647326275335,
+        "y": 0.4425616357735678,
+        "yaw": -2.356194490192345
+      },
+      "outcome": "SUCCEEDED",
+      "purpose": "REVISIT",
+      "stamp": 174.82
+    },
+    {
+      "start": {
+        "x": 4.953186105646697,
+        "y": 0.3958586362685105,
+        "yaw": 0.0
+      },
+      "goal": {
+        "x": 5.184647326275335,
+        "y": 0.4425616357735678,
+        "yaw": -2.356194490192345
+      },
+      "outcome": "SUCCEEDED",
+      "purpose": "SEARCH_SPIN",
+      "stamp": 207.484
+    },
+    {
+      "start": {
+        "x": 3.8818999022984118,
+        "y": -3.5541069822448526,
+        "yaw": 0.0
+      },
+      "goal": {
+        "x": 3.6518638265887287,
+        "y": -3.651517701137514,
+        "yaw": -2.559058309967439
+      },
+      "outcome": "SUCCEEDED",
+      "purpose": "APPROACH",
+      "stamp": 244.004
+    },
+    {
+      "start": {
+        "x": 3.876332420635482,
+        "y": -3.55609229795004,
+        "yaw": 0.0
+      },
+      "goal": {
+        "x": 3.6518638265887287,
+        "y": -3.651517701137514,
+        "yaw": -2.559058309967439
+      },
+      "outcome": "SUCCEEDED",
+      "purpose": "VERIFY_SPIN",
+      "stamp": 284.74
+    },
+    {
+      "start": {
+        "x": 4.088477130695754,
+        "y": -3.271872536356055,
+        "yaw": 0.0
+      },
+      "goal": {
+        "x": 4.327756177766714,
+        "y": -3.2108665810834522,
+        "yaw": 0.6528736283294497
+      },
+      "outcome": "SUCCEEDED",
+      "purpose": "APPROACH",
+      "stamp": 301.936
+    },
+    {
+      "start": {
+        "x": 0.21276913687191665,
+        "y": 0.10664872282249331,
+        "yaw": 0.0
+      },
+      "goal": {
+        "x": 0.0,
+        "y": 0.0,
+        "yaw": 0.0
+      },
+      "outcome": "SUCCEEDED",
+      "purpose": "RETURN",
+      "stamp": 356.528
+    }
+  ],
+  "blocked_regions": [],
+  "clues": [
+    {
+      "clue_id": "C-0001",
+      "source_survivor_id": "S-0001",
+      "target_entity_type": "SURVIVOR",
+      "landmark_type": "RED_TANK",
+      "spatial_relation": "BESIDE",
+      "search_radius_m": 2.5,
+      "received_at": 67.352,
+      "status": "RESOLVED",
+      "history": [
+        {
+          "status": "RELEASED",
+          "revision": 34
+        },
+        {
+          "status": "SEARCHING",
+          "revision": 35,
+          "reason": "BESIDE RED_TANK L-0001 stored at (4.27, -0.48), first seen t=1.5s, created at memory revision 2; 3/8 viewpoints free on current costmap",
+          "stamp": 67.628
+        },
+        {
+          "status": "RESOLVED",
+          "revision": 102,
+          "reason": "survivor S-0003 rescued within 2.5 m of landmark",
+          "stamp": 301.944
+        }
+      ],
+      "reason": "survivor S-0003 rescued within 2.5 m of landmark",
+      "stamp": 301.944
+    }
+  ],
+  "mission_events": [
+    {
+      "event_type": "LANDMARK_CONFIRMED",
+      "entity_id": "L-0001",
+      "detail": "RED_TANK at (4.26, -0.51)",
+      "stamp": 3.3,
+      "wall_time": "2026-12-12T22:14:46.704+00:00",
+      "revision": 4
+    },
+    {
+      "event_type": "STATE_TRANSITION",
+      "entity_id": "",
+      "detail": "INITIALIZING -> EXPLORING: mission started without a map",
+      "stamp": 5.0,
+      "revision": 5
+    },
+    {
+      "event_type": "EXPLORATION_DECISION",
+      "entity_id": "",
+      "detail": "chosen=(-0.68,0.02); (0.8,-0.1) ML FORWARD=SAFE p_blocked=0.01",
+      "stamp": 6.0,
+      "revision": 5
+    },
+    {
+      "event_type": "EXPLORATION_DECISION",
+      "entity_id": "",
+      "detail": "chosen=(1.72,0.16); (-1.0,-0.5) ML TURN_LEFT=BLOCKED p_blocked=0.99",
+      "stamp": 15.0,
+      "revision": 6
+    },
+    {
+      "event_type": "EXPLORATION_DECISION",
+      "entity_id": "",
+      "detail": "chosen=(4.45,1.84); (4.4,1.8) ML TURN_LEFT=RESTRICTED p_blocked=0.13 | (4.6,0.4) ML FORWARD=SAFE p_blocked=0.01 | (6.5,0.3) ML FORWARD=SAFE p_blocked=0.01 | (5.5,2.4) ML TURN_LEFT=RESTRICTED p_blocked=0.13",
+      "stamp": 35.0,
+      "revision": 13
+    },
+    {
+      "event_type": "EXPLORATION_DECISION",
+      "entity_id": "",
+      "detail": "chosen=(-0.10,2.99); (7.8,-0.2) ML TURN_RIGHT=RESTRICTED p_blocked=0.06 | (5.5,3.8) ML FORWARD=SAFE p_blocked=0.01",
+      "stamp": 49.0,
+      "revision": 18
+    },
+    {
+      "event_type": "SURVIVOR_CANDIDATE",
+      "entity_id": "S-0001",
+      "detail": "(0.82, 3.79)",
+      "stamp": 53.2,
+      "wall_time": "2026-12-12T22:15:36.868+00:00",
+      "revision": 19
+    },
+    {
+      "event_type": "SURVIVOR_QUEUED",
+      "entity_id": "S-0001",
+      "detail": "{\"x\": 0.8197677603063229, \"y\": 3.786227469086823}",
+      "stamp": 53.392,
+      "revision": 19
+    },
+    {
+      "event_type": "STATE_TRANSITION",
+      "entity_id": "",
+      "detail": "EXPLORING -> APPROACHING_SURVIVOR: investigating survivor candidate S-0001 (single sighting)",
+      "stamp": 53.392,
+      "revision": 19
+    },
+    {
+      "event_type": "SURVIVOR_STATUS",
+      "entity_id": "S-0001",
+      "detail": "UNVERIFIED -> APPROACHING",
+      "stamp": 53.396,
+      "wall_time": "2026-12-12T22:15:36.873+00:00",
+      "revision": 20
+    },
+    {
+      "event_type": "NAV_RESULT",
+      "entity_id": "",
+      "detail": "{\"purpose\": \"APPROACH\", \"succeeded\": true, \"goal\": [1.3757233711676773, 3.2828256824871147, 2.4057630070027627], \"robot\": [1.5516393422380081, 3.1109794829098183]}",
+      "stamp": 67.348,
+      "revision": 30
+    },
+    {
+      "event_type": "STATE_TRANSITION",
+      "entity_id": "",
+      "detail": "APPROACHING_SURVIVOR -> REQUESTING_RESCUE_CONFIRMATION: camera re-detected survivor during approach",
+      "stamp": 67.348,
+      "revision": 31
+    },
+    {
+      "event_type": "SURVIVOR_STATUS",
+      "entity_id": "S-0001",
+      "detail": "APPROACHING -> AWAITING_CONFIRMATION",
+      "stamp": 67.352,
+      "wall_time": "2026-12-12T22:15:50.900+00:00",
+      "revision": 32
+    },
+    {
+      "event_type": "SURVIVOR_STATUS",
+      "entity_id": "S-0001",
+      "detail": "AWAITING_CONFIRMATION -> RESCUED",
+      "stamp": 67.36,
+      "wall_time": "2026-12-12T22:15:50.908+00:00",
+      "revision": 33
+    },
+    {
+      "event_type": "CLUE_RECEIVED",
+      "entity_id": "C-0001",
+      "detail": "BESIDE RED_TANK from S-0001",
+      "stamp": 67.356,
+      "revision": 34
+    },
+    {
+      "event_type": "RESCUE_CONFIRMED",
+      "entity_id": "S-0001",
+      "detail": "{\"confirmation_id\": \"LOCAL-SIM-CONF-0001\", \"reason\": \"SIMULATED: robot within assistance radius (0.98 m)\"}",
+      "stamp": 67.356,
+      "revision": 34
+    },
+    {
+      "event_type": "STATE_TRANSITION",
+      "entity_id": "",
+      "detail": "REQUESTING_RESCUE_CONFIRMATION -> RESOLVING_NEXT_TASK: selecting next task",
+      "stamp": 67.356,
+      "revision": 34
+    },
+    {
+      "event_type": "STATE_TRANSITION",
+      "entity_id": "",
+      "detail": "RESOLVING_NEXT_TASK -> PROCESSING_CLUE: resolving clue C-0001",
+      "stamp": 67.356,
+      "revision": 34
+    },
+    {
+      "event_type": "CLUE_RESOLUTION",
+      "entity_id": "C-0001",
+      "detail": "REGION_READY: BESIDE RED_TANK L-0001 stored at (4.27, -0.48), first seen t=1.5s, created at memory revision 2; 3/8 viewpoints free on current costmap (memory revision now 34)",
+      "stamp": 67.384,
+      "revision": 34
+    },
+    {
+      "event_type": "CLUE_RESOLVED_TO_LANDMARK",
+      "entity_id": "C-0001",
+      "detail": "{\"landmark_id\": \"L-0001\", \"landmark_first_seen\": 1.5, \"memory_reference_revision\": 2, \"clue_received_at\": 67.352, \"landmark_predates_clue\": true, \"revisit_goal_sent\": true, \"revisit_reached\": false, \"reason\": \"BESIDE RED_TANK L-0001 stored at (4.27, -0.48), first seen t=1.5s, created at memory revision 2; 3/8 viewpoints free on current costmap\"}",
+      "stamp": 67.628,
+      "revision": 34
+    },
+    {
+      "event_type": "STATE_TRANSITION",
+      "entity_id": "",
+      "detail": "PROCESSING_CLUE -> REVISITING_LANDMARK: revisiting remembered RED_TANK",
+      "stamp": 67.628,
+      "revision": 34
+    },
+    {
+      "event_type": "CLUE_STATUS",
+      "entity_id": "C-0001",
+      "detail": "SEARCHING: BESIDE RED_TANK L-0001 stored at (4.27, -0.48), first seen t=1.5s, created at memory revision 2; 3/8 viewpoints free on current costmap",
+      "stamp": 67.628,
+      "wall_time": "2026-12-12T22:15:51.178+00:00",
+      "revision": 35
+    },
+    {
+      "event_type": "NAV_RESULT",
+      "entity_id": "",
+      "detail": "{\"purpose\": \"REVISIT\", \"succeeded\": true, \"goal\": [3.3461696951903113, 0.4425616357735679, -0.7853981633974484], \"robot\": [3.1756899970116605, 0.6200990946236055]}",
+      "stamp": 87.064,
+      "revision": 43
+    },
+    {
+      "event_type": "STATE_TRANSITION",
+      "entity_id": "",
+      "detail": "REVISITING_LANDMARK -> SEARCHING_CLUE_REGION: at clue search viewpoint",
+      "stamp": 87.064,
+      "revision": 44
+    },
+    {
+      "event_type": "NAV_RESULT",
+      "entity_id": "",
+      "detail": "{\"purpose\": \"SEARCH_SPIN\", \"succeeded\": true, \"goal\": [3.3461696951903113, 0.4425616357735679, -0.7853981633974484], \"robot\": [3.173577582722435, 0.6156192004734102]}",
+      "stamp": 118.812,
+      "revision": 51
+    },
+    {
+      "event_type": "STATE_TRANSITION",
+      "entity_id": "",
+      "detail": "SEARCHING_CLUE_REGION -> REVISITING_LANDMARK: next viewpoint around landmark",
+      "stamp": 118.812,
+      "revision": 52
+    },
+    {
+      "event_type": "NAV_RESULT",
+      "entity_id": "",
+      "detail": "{\"purpose\": \"REVISIT\", \"succeeded\": true, \"goal\": [2.965408510732823, -0.4766771797689438, -1.2810265668751808e-16], \"robot\": [3.1147690062850764, -0.2870278333687885]}",
+      "stamp": 128.824,
+      "revision": 54
+    },
+    {
+      "event_type": "STATE_TRANSITION",
+      "entity_id": "",
+      "detail": "REVISITING_LANDMARK -> SEARCHING_CLUE_REGION: at clue search viewpoint",
+      "stamp": 128.824,
+      "revision": 55
+    },
+    {
+      "event_type": "NAV_RESULT",
+      "entity_id": "",
+      "detail": "{\"purpose\": \"SEARCH_SPIN\", \"succeeded\": true, \"goal\": [2.965408510732823, -0.4766771797689438, -1.2810265668751808e-16], \"robot\": [3.1147690062851043, -0.28702783336879245]}",
+      "stamp": 160.152,
+      "revision": 57
+    },
+    {
+      "event_type": "STATE_TRANSITION",
+      "entity_id": "",
+      "detail": "SEARCHING_CLUE_REGION -> REVISITING_LANDMARK: next viewpoint around landmark",
+      "stamp": 160.152,
+      "revision": 58
+    },
+    {
+      "event_type": "NAV_RESULT",
+      "entity_id": "",
+      "detail": "{\"purpose\": \"REVISIT\", \"succeeded\": true, \"goal\": [5.184647326275335, 0.4425616357735678, -2.356194490192345], \"robot\": [4.953186105646819, 0.39585863626860857]}",
+      "stamp": 174.82,
+      "revision": 63
+    },
+    {
+      "event_type": "STATE_TRANSITION",
+      "entity_id": "",
+      "detail": "REVISITING_LANDMARK -> SEARCHING_CLUE_REGION: at clue search viewpoint",
+      "stamp": 174.82,
+      "revision": 64
+    },
+    {
+      "event_type": "NAV_RESULT",
+      "entity_id": "",
+      "detail": "{\"purpose\": \"SEARCH_SPIN\", \"succeeded\": true, \"goal\": [5.184647326275335, 0.4425616357735678, -2.356194490192345], \"robot\": [4.953186105646697, 0.3958586362685105]}",
+      "stamp": 207.484,
+      "revision": 68
+    },
+    {
+      "event_type": "STATE_TRANSITION",
+      "entity_id": "",
+      "detail": "SEARCHING_CLUE_REGION -> SEARCHING_CLUE_REGION: viewpoints searched; exploring unmapped part of clue region (r=4.0 m)",
+      "stamp": 207.484,
+      "revision": 69
+    },
+    {
+      "event_type": "EXPLORATION_DECISION",
+      "entity_id": "",
+      "detail": "chosen=(5.79,-3.14); (7.6,-1.4) ML TURN_LEFT=RESTRICTED p_blocked=0.07 | (6.7,-3.0) ML TURN_RIGHT=SAFE p_blocked=0.02 | (7.3,-2.8) ML TURN_RIGHT=SAFE p_blocked=0.02",
+      "stamp": 224.0,
+      "revision": 75
+    },
+    {
+      "event_type": "SURVIVOR_CANDIDATE",
+      "entity_id": "S-0002",
+      "detail": "(3.03, -4.06)",
+      "stamp": 227.8,
+      "wall_time": "2026-12-12T22:18:32.175+00:00",
+      "revision": 76
+    },
+    {
+      "event_type": "SURVIVOR_QUEUED",
+      "entity_id": "S-0002",
+      "detail": "{\"x\": 3.025560513455739, \"y\": -4.064124244903654}",
+      "stamp": 228.012,
+      "revision": 76
+    },
+    {
+      "event_type": "STATE_TRANSITION",
+      "entity_id": "",
+      "detail": "SEARCHING_CLUE_REGION -> APPROACHING_SURVIVOR: investigating survivor candidate S-0002 (single sighting)",
+      "stamp": 228.012,
+      "revision": 76
+    },
+    {
+      "event_type": "SURVIVOR_STATUS",
+      "entity_id": "S-0002",
+      "detail": "UNVERIFIED -> APPROACHING",
+      "stamp": 228.02,
+      "wall_time": "2026-12-12T22:18:32.184+00:00",
+      "revision": 77
+    },
+    {
+      "event_type": "NAV_RESULT",
+      "entity_id": "",
+      "detail": "{\"purpose\": \"APPROACH\", \"succeeded\": true, \"goal\": [3.6518638265887287, -3.651517701137514, -2.559058309967439], \"robot\": [3.8818999022984118, -3.5541069822448526]}",
+      "stamp": 244.004,
+      "revision": 82
+    },
+    {
+      "event_type": "STATE_TRANSITION",
+      "entity_id": "",
+      "detail": "APPROACHING_SURVIVOR -> VERIFYING_SURVIVOR: at approach pose; awaiting fresh detection",
+      "stamp": 244.004,
+      "revision": 83
+    },
+    {
+      "event_type": "VERIFY_LOCAL_SEARCH",
+      "entity_id": "S-0002",
+      "detail": "no fresh detection; bounded local search",
+      "stamp": 253.0,
+      "revision": 84
+    },
+    {
+      "event_type": "SURVIVOR_CANDIDATE",
+      "entity_id": "S-0003",
+      "detail": "(4.95, -2.79)",
+      "stamp": 268.2,
+      "wall_time": "2026-12-12T22:19:12.652+00:00",
+      "revision": 86
+    },
+    {
+      "event_type": "SURVIVOR_QUEUED",
+      "entity_id": "S-0003",
+      "detail": "{\"x\": 4.945193397595448, \"y\": -2.7930848629321505}",
+      "stamp": 268.34,
+      "revision": 86
+    },
+    {
+      "event_type": "SURVIVOR_LOCATED",
+      "entity_id": "S-0003",
+      "detail": "(4.92, -2.76) conf=0.89",
+      "stamp": 271.8,
+      "wall_time": "2026-12-12T22:19:16.257+00:00",
+      "revision": 90
+    },
+    {
+      "event_type": "NAV_RESULT",
+      "entity_id": "",
+      "detail": "{\"purpose\": \"VERIFY_SPIN\", \"succeeded\": true, \"goal\": [3.6518638265887287, -3.651517701137514, -2.559058309967439], \"robot\": [3.876332420635482, -3.55609229795004]}",
+      "stamp": 284.74,
+      "revision": 90
+    },
+    {
+      "event_type": "VERIFY_FAILED",
+      "entity_id": "S-0002",
+      "detail": "survivor not re-detected after local search",
+      "stamp": 293.0,
+      "revision": 91
+    },
+    {
+      "event_type": "SURVIVOR_STATUS",
+      "entity_id": "S-0002",
+      "detail": "APPROACHING -> STALE",
+      "stamp": 293.004,
+      "wall_time": "2026-12-12T22:19:37.491+00:00",
+      "revision": 92
+    },
+    {
+      "event_type": "STATE_TRANSITION",
+      "entity_id": "",
+      "detail": "VERIFYING_SURVIVOR -> RESOLVING_NEXT_TASK: selecting next task",
+      "stamp": 293.0,
+      "revision": 92
+    },
+    {
+      "event_type": "SURVIVOR_STATUS",
+      "entity_id": "S-0003",
+      "detail": "LOCATED -> APPROACHING",
+      "stamp": 293.016,
+      "wall_time": "2026-12-12T22:19:37.499+00:00",
+      "revision": 93
+    },
+    {
+      "event_type": "STATE_TRANSITION",
+      "entity_id": "",
+      "detail": "RESOLVING_NEXT_TASK -> APPROACHING_SURVIVOR: survivor S-0003 located by perception",
+      "stamp": 293.0,
+      "revision": 93
+    },
+    {
+      "event_type": "NAV_RESULT",
+      "entity_id": "",
+      "detail": "{\"purpose\": \"APPROACH\", \"succeeded\": true, \"goal\": [4.327756177766714, -3.2108665810834522, 0.6528736283294497], \"robot\": [4.088477130695754, -3.271872536356055]}",
+      "stamp": 301.936,
+      "revision": 98
+    },
+    {
+      "event_type": "STATE_TRANSITION",
+      "entity_id": "",
+      "detail": "APPROACHING_SURVIVOR -> REQUESTING_RESCUE_CONFIRMATION: camera re-detected survivor during approach",
+      "stamp": 301.936,
+      "revision": 99
+    },
+    {
+      "event_type": "SURVIVOR_STATUS",
+      "entity_id": "S-0003",
+      "detail": "APPROACHING -> AWAITING_CONFIRMATION",
+      "stamp": 301.93600000000004,
+      "wall_time": "2026-12-12T22:19:46.749+00:00",
+      "revision": 100
+    },
+    {
+      "event_type": "SURVIVOR_STATUS",
+      "entity_id": "S-0003",
+      "detail": "AWAITING_CONFIRMATION -> RESCUED",
+      "stamp": 301.944,
+      "wall_time": "2026-12-12T22:19:46.754+00:00",
+      "revision": 101
+    },
+    {
+      "event_type": "RESCUE_CONFIRMED",
+      "entity_id": "S-0003",
+      "detail": "{\"confirmation_id\": \"LOCAL-SIM-CONF-0002\", \"reason\": \"SIMULATED: robot within assistance radius (1.03 m)\"}",
+      "stamp": 301.944,
+      "revision": 101
+    },
+    {
+      "event_type": "CLUE_STATUS",
+      "entity_id": "C-0001",
+      "detail": "RESOLVED: survivor S-0003 rescued within 2.5 m of landmark",
+      "stamp": 301.944,
+      "wall_time": "2026-12-12T22:19:46.757+00:00",
+      "revision": 102
+    },
+    {
+      "event_type": "STATE_TRANSITION",
+      "entity_id": "",
+      "detail": "REQUESTING_RESCUE_CONFIRMATION -> RESOLVING_NEXT_TASK: selecting next task",
+      "stamp": 301.944,
+      "revision": 102
+    },
+    {
+      "event_type": "STATE_TRANSITION",
+      "entity_id": "",
+      "detail": "RESOLVING_NEXT_TASK -> RETURNING_TO_BASE: all objectives complete (2 rescues)",
+      "stamp": 301.944,
+      "revision": 102
+    },
+    {
+      "event_type": "NAV_RESULT",
+      "entity_id": "",
+      "detail": "{\"purpose\": \"RETURN\", \"succeeded\": true, \"goal\": [0.0, 0.0, 0.0], \"robot\": [0.21276913687191665, 0.10664872282249331]}",
+      "stamp": 356.528,
+      "revision": 118
+    },
+    {
+      "event_type": "STATE_TRANSITION",
+      "entity_id": "",
+      "detail": "RETURNING_TO_BASE -> MISSION_COMPLETE: returned to base",
+      "stamp": 356.528,
+      "revision": 119
+    },
+    {
+      "event_type": "MISSION_SUMMARY",
+      "entity_id": "",
+      "detail": "{\"final_state\": \"MISSION_COMPLETE\", \"elapsed_sec\": 351.5, \"confirmed_rescues\": [\"S-0001\", \"S-0003\"], \"survivors_handled\": [\"S-0001\", \"S-0002\", \"S-0003\"], \"navigation\": {\"succeeded\": 11, \"failed\": 0}, \"return_reason\": \"all objectives complete (2 rescues)\", \"returned_to_base\": true, \"final_distance_to_base_m\": 0.2380013774852772, \"revisit_evidence\": {\"C-0001\": {\"landmark_id\": \"L-0001\", \"landmark_first_seen\": 1.5, \"memory_reference_revision\": 2, \"clue_received_at\": 67.352, \"landmark_predates_clue\": true, \"revisit_goal_sent\": true, \"revisit_reached\": true}}, \"revisit_requirement_satisfied\": true, \"state_history\": [{\"t\": 5.0, \"from\": \"INITIALIZING\", \"to\": \"EXPLORING\", \"reason\": \"mission started without a map\"}, {\"t\": 53.392, \"from\": \"EXPLORING\", \"to\": \"APPROACHING_SURVIVOR\", \"reason\": \"investigating survivor candidate S-0001 (single sighting)\"}, {\"t\": 67.348, \"from\": \"APPROACHING_SURVIVOR\", \"to\": \"REQUESTING_RESCUE_CONFIRMATION\", \"reason\": \"camera re-detected survivor during approach\"}, {\"t\": 67.35600000000001, \"from\": \"REQUESTING_RESCUE_CONFIRMATION\", \"to\": \"RESOLVING_NEXT_TASK\", \"reason\": \"selecting next task\"}, {\"t\": 67.35600000000001, \"from\": \"RESOLVING_NEXT_TASK\", \"to\": \"PROCESSING_CLUE\", \"reason\": \"resolving clue C-0001\"}, {\"t\": 67.628, \"from\": \"PROCESSING_CLUE\", \"to\": \"REVISITING_LANDMARK\", \"reason\": \"revisiting remembered RED_TANK\"}, {\"t\": 87.06400000000001, \"from\": \"REVISITING_LANDMARK\", \"to\": \"SEARCHING_CLUE_REGION\", \"reason\": \"at clue search viewpoint\"}, {\"t\": 118.81200000000001, \"from\": \"SEARCHING_CLUE_REGION\", \"to\": \"REVISITING_LANDMARK\", \"reason\": \"next viewpoint around landmark\"}, {\"t\": 128.824, \"from\": \"REVISITING_LANDMARK\", \"to\": \"SEARCHING_CLUE_REGION\", \"reason\": \"at clue search viewpoint\"}, {\"t\": 160.15200000000002, \"from\": \"SEARCHING_CLUE_REGION\", \"to\": \"REVISITING_LANDMARK\", \"reason\": \"next viewpoint around landmark\"}, {\"t\": 174.82000000000002, \"from\": \"REVISITING_LANDMARK\", \"to\": \"SEARCHING_CLUE_REGION\", \"reason\": \"at clue search viewpoint\"}, {\"t\": 207.484, \"from\": \"SEARCHING_CLUE_REGION\", \"to\": \"SEARCHING_CLUE_REGION\", \"reason\": \"viewpoints searched; exploring unmapped part of clue region (r=4.0 m)\"}, {\"t\": 228.012, \"from\": \"SEARCHING_CLUE_REGION\", \"to\": \"APPROACHING_SURVIVOR\", \"reason\": \"investigating survivor candidate S-0002 (single sighting)\"}, {\"t\": 244.00400000000002, \"from\": \"APPROACHING_SURVIVOR\", \"to\": \"VERIFYING_SURVIVOR\", \"reason\": \"at approach pose; awaiting fresh detection\"}, {\"t\": 293.0, \"from\": \"VERIFYING_SURVIVOR\", \"to\": \"RESOLVING_NEXT_TASK\", \"reason\": \"selecting next task\"}, {\"t\": 293.0, \"from\": \"RESOLVING_NEXT_TASK\", \"to\": \"APPROACHING_SURVIVOR\", \"reason\": \"survivor S-0003 located by perception\"}, {\"t\": 301.93600000000004, \"from\": \"APPROACHING_SURVIVOR\", \"to\": \"REQUESTING_RESCUE_CONFIRMATION\", \"reason\": \"camera re-detected survivor during approach\"}, {\"t\": 301.944, \"from\": \"REQUESTING_RESCUE_CONFIRMATION\", \"to\": \"RESOLVING_NEXT_TASK\", \"reason\": \"selecting next task\"}, {\"t\": 301.944, \"from\": \"RESOLVING_NEXT_TASK\", \"to\": \"RETURNING_TO_BASE\", \"reason\": \"all objectives complete (2 rescues)\"}, {\"t\": 356.528, \"from\": \"RETURNING_TO_BASE\", \"to\": \"MISSION_COMPLETE\", \"reason\": \"returned to base\"}]}",
+      "stamp": 356.528,
+      "revision": 119
+    }
+  ],
+  "artifacts": {
+    "semantic_memory": "/ws/runs/demo_006/semantic_memory.json",
+    "map_pgm": "/ws/runs/demo_006/map.pgm",
+    "map_yaml": "/ws/runs/demo_006/map.yaml"
+  }
+}

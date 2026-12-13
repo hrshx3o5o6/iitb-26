@@ -5,8 +5,9 @@ All runs: 2026-12-12/13. arm64 Ubuntu 24.04 container `resq:jazzy` (ROS 2 Jazzy,
 
 Command for every mission run:
 `RESQ_CONTAINER=resq_demo scripts/dev.sh ros2 launch resq_bringup resq_demo.launch.py mission_id:=<id>`
-(`scripts/launch_demo.sh <id>` does the same plus build and log capture). Run artifacts are in `runs/<id>/`.
-`runs/` is gitignored, so quotes below are copied from those logs.
+(`scripts/launch_demo.sh <id>` does the same plus build and log capture). Run artifacts are written to
+`runs/<id>/` (gitignored); trimmed copies of every run cited here are committed in `docs/evidence/<id>/`
+(see `docs/evidence/README.md`).
 
 | Run | Result | Notes |
 |---|---|---|

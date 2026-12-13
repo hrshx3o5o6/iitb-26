@@ -1,0 +1,4 @@
+robot at (3.30, -0.14); goal (0.3, 0.0) beyond obstacle at x=1.6
+spawned blk_full at (1.6, 0.0) size 0.3x1.85: data: true
+result status=6 (4=SUCCEEDED, 6=ABORTED) after 32s; robot at (3.34, -0.47), 3.08 m from goal
+plans received: 0

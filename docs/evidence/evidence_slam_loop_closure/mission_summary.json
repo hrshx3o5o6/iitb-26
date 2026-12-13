@@ -1,0 +1,163 @@
+{
+  "final_state": "SAFE_STOP",
+  "elapsed_sec": 876.1,
+  "confirmed_rescues": [
+    "S-0002"
+  ],
+  "survivors_handled": [
+    "S-0002"
+  ],
+  "navigation": {
+    "succeeded": 5,
+    "failed": 6
+  },
+  "return_reason": "time budget reached at t=780s (reserving 120s to return)",
+  "returned_to_base": false,
+  "final_distance_to_base_m": 5.649346484000307,
+  "revisit_evidence": {
+    "C-0001": {
+      "landmark_id": "L-0001",
+      "landmark_first_seen": 1.1,
+      "memory_reference_revision": 2,
+      "clue_received_at": 303.88,
+      "landmark_predates_clue": true,
+      "revisit_goal_sent": true,
+      "revisit_reached": true
+    }
+  },
+  "revisit_requirement_satisfied": true,
+  "state_history": [
+    {
+      "t": 6.0,
+      "from": "INITIALIZING",
+      "to": "EXPLORING",
+      "reason": "mission started without a map"
+    },
+    {
+      "t": 266.172,
+      "from": "EXPLORING",
+      "to": "APPROACHING_SURVIVOR",
+      "reason": "survivor S-0002 located by perception"
+    },
+    {
+      "t": 303.87600000000003,
+      "from": "APPROACHING_SURVIVOR",
+      "to": "REQUESTING_RESCUE_CONFIRMATION",
+      "reason": "camera re-detected survivor during approach"
+    },
+    {
+      "t": 303.884,
+      "from": "REQUESTING_RESCUE_CONFIRMATION",
+      "to": "RESOLVING_NEXT_TASK",
+      "reason": "selecting next task"
+    },
+    {
+      "t": 303.884,
+      "from": "RESOLVING_NEXT_TASK",
+      "to": "PROCESSING_CLUE",
+      "reason": "resolving clue C-0001"
+    },
+    {
+      "t": 303.988,
+      "from": "PROCESSING_CLUE",
+      "to": "REVISITING_LANDMARK",
+      "reason": "revisiting remembered RED_TANK"
+    },
+    {
+      "t": 312.62800000000004,
+      "from": "REVISITING_LANDMARK",
+      "to": "SEARCHING_CLUE_REGION",
+      "reason": "at clue search viewpoint"
+    },
+    {
+      "t": 345.172,
+      "from": "SEARCHING_CLUE_REGION",
+      "to": "REVISITING_LANDMARK",
+      "reason": "next viewpoint around landmark"
+    },
+    {
+      "t": 351.072,
+      "from": "REVISITING_LANDMARK",
+      "to": "RECOVERING_NAVIGATION",
+      "reason": "REVISIT failed; retry 1"
+    },
+    {
+      "t": 351.072,
+      "from": "RECOVERING_NAVIGATION",
+      "to": "REVISITING_LANDMARK",
+      "reason": "replanning on current costmap"
+    },
+    {
+      "t": 360.38800000000003,
+      "from": "REVISITING_LANDMARK",
+      "to": "RECOVERING_NAVIGATION",
+      "reason": "REVISIT failed; retry 2"
+    },
+    {
+      "t": 360.38800000000003,
+      "from": "RECOVERING_NAVIGATION",
+      "to": "REVISITING_LANDMARK",
+      "reason": "replanning on current costmap"
+    },
+    {
+      "t": 371.85200000000003,
+      "from": "REVISITING_LANDMARK",
+      "to": "SEARCHING_CLUE_REGION",
+      "reason": "at clue search viewpoint"
+    },
+    {
+      "t": 402.97200000000004,
+      "from": "SEARCHING_CLUE_REGION",
+      "to": "REVISITING_LANDMARK",
+      "reason": "next viewpoint around landmark"
+    },
+    {
+      "t": 434.732,
+      "from": "REVISITING_LANDMARK",
+      "to": "RESOLVING_NEXT_TASK",
+      "reason": "selecting next task"
+    },
+    {
+      "t": 434.732,
+      "from": "RESOLVING_NEXT_TASK",
+      "to": "EXPLORING",
+      "reason": "resuming frontier exploration"
+    },
+    {
+      "t": 786.0,
+      "from": "EXPLORING",
+      "to": "RETURNING_TO_BASE",
+      "reason": "time budget reached at t=780s (reserving 120s to return)"
+    },
+    {
+      "t": 816.8760000000001,
+      "from": "RETURNING_TO_BASE",
+      "to": "RECOVERING_NAVIGATION",
+      "reason": "RETURN failed; retry 1"
+    },
+    {
+      "t": 816.8760000000001,
+      "from": "RECOVERING_NAVIGATION",
+      "to": "RETURNING_TO_BASE",
+      "reason": "replanning on current costmap"
+    },
+    {
+      "t": 849.748,
+      "from": "RETURNING_TO_BASE",
+      "to": "RECOVERING_NAVIGATION",
+      "reason": "RETURN failed; retry 2"
+    },
+    {
+      "t": 849.748,
+      "from": "RECOVERING_NAVIGATION",
+      "to": "RETURNING_TO_BASE",
+      "reason": "replanning on current costmap"
+    },
+    {
+      "t": 882.1360000000001,
+      "from": "RETURNING_TO_BASE",
+      "to": "SAFE_STOP",
+      "reason": "cannot reach base"
+    }
+  ]
+}

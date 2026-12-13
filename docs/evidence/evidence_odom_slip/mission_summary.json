@@ -1,0 +1,443 @@
+{
+  "final_state": "SAFE_STOP",
+  "elapsed_sec": 880.5,
+  "confirmed_rescues": [
+    "S-0001",
+    "S-0008",
+    "S-0009"
+  ],
+  "survivors_handled": [
+    "S-0001",
+    "S-0002",
+    "S-0003",
+    "S-0004",
+    "S-0005",
+    "S-0006",
+    "S-0007",
+    "S-0008",
+    "S-0009"
+  ],
+  "navigation": {
+    "succeeded": 13,
+    "failed": 17
+  },
+  "return_reason": "time budget reached at t=780s (reserving 120s to return)",
+  "returned_to_base": false,
+  "final_distance_to_base_m": 3.1201813132786382,
+  "revisit_evidence": {
+    "C-0001": {
+      "landmark_id": "L-0001",
+      "landmark_first_seen": 3.0,
+      "memory_reference_revision": 2,
+      "clue_received_at": 95.56,
+      "landmark_predates_clue": true,
+      "revisit_goal_sent": true,
+      "revisit_reached": true
+    }
+  },
+  "revisit_requirement_satisfied": true,
+  "state_history": [
+    {
+      "t": 5.0,
+      "from": "INITIALIZING",
+      "to": "EXPLORING",
+      "reason": "mission started without a map"
+    },
+    {
+      "t": 33.676,
+      "from": "EXPLORING",
+      "to": "APPROACHING_SURVIVOR",
+      "reason": "investigating survivor candidate S-0001 (single sighting)"
+    },
+    {
+      "t": 52.272000000000006,
+      "from": "APPROACHING_SURVIVOR",
+      "to": "VERIFYING_SURVIVOR",
+      "reason": "at approach pose; awaiting fresh detection"
+    },
+    {
+      "t": 91.14,
+      "from": "VERIFYING_SURVIVOR",
+      "to": "REQUESTING_RESCUE_CONFIRMATION",
+      "reason": "fresh camera detection at approach pose"
+    },
+    {
+      "t": 91.152,
+      "from": "REQUESTING_RESCUE_CONFIRMATION",
+      "to": "APPROACHING_SURVIVOR",
+      "reason": "moving closer after rejection"
+    },
+    {
+      "t": 95.552,
+      "from": "APPROACHING_SURVIVOR",
+      "to": "REQUESTING_RESCUE_CONFIRMATION",
+      "reason": "camera re-detected survivor during approach"
+    },
+    {
+      "t": 95.58000000000001,
+      "from": "REQUESTING_RESCUE_CONFIRMATION",
+      "to": "RESOLVING_NEXT_TASK",
+      "reason": "selecting next task"
+    },
+    {
+      "t": 95.58000000000001,
+      "from": "RESOLVING_NEXT_TASK",
+      "to": "APPROACHING_SURVIVOR",
+      "reason": "survivor S-0002 located by perception"
+    },
+    {
+      "t": 100.796,
+      "from": "APPROACHING_SURVIVOR",
+      "to": "VERIFYING_SURVIVOR",
+      "reason": "at approach pose; awaiting fresh detection"
+    },
+    {
+      "t": 149.0,
+      "from": "VERIFYING_SURVIVOR",
+      "to": "RESOLVING_NEXT_TASK",
+      "reason": "selecting next task"
+    },
+    {
+      "t": 149.0,
+      "from": "RESOLVING_NEXT_TASK",
+      "to": "PROCESSING_CLUE",
+      "reason": "resolving clue C-0001"
+    },
+    {
+      "t": 149.084,
+      "from": "PROCESSING_CLUE",
+      "to": "REVISITING_LANDMARK",
+      "reason": "revisiting remembered RED_TANK"
+    },
+    {
+      "t": 170.776,
+      "from": "REVISITING_LANDMARK",
+      "to": "SEARCHING_CLUE_REGION",
+      "reason": "at clue search viewpoint"
+    },
+    {
+      "t": 182.62,
+      "from": "SEARCHING_CLUE_REGION",
+      "to": "APPROACHING_SURVIVOR",
+      "reason": "investigating survivor candidate S-0003 (single sighting)"
+    },
+    {
+      "t": 200.228,
+      "from": "APPROACHING_SURVIVOR",
+      "to": "VERIFYING_SURVIVOR",
+      "reason": "at approach pose; awaiting fresh detection"
+    },
+    {
+      "t": 249.00000000000003,
+      "from": "VERIFYING_SURVIVOR",
+      "to": "RESOLVING_NEXT_TASK",
+      "reason": "selecting next task"
+    },
+    {
+      "t": 249.00000000000003,
+      "from": "RESOLVING_NEXT_TASK",
+      "to": "APPROACHING_SURVIVOR",
+      "reason": "investigating survivor candidate S-0004 (single sighting)"
+    },
+    {
+      "t": 283.752,
+      "from": "APPROACHING_SURVIVOR",
+      "to": "RECOVERING_NAVIGATION",
+      "reason": "APPROACH failed; retry 1"
+    },
+    {
+      "t": 283.752,
+      "from": "RECOVERING_NAVIGATION",
+      "to": "APPROACHING_SURVIVOR",
+      "reason": "replanning on current costmap"
+    },
+    {
+      "t": 315.964,
+      "from": "APPROACHING_SURVIVOR",
+      "to": "RECOVERING_NAVIGATION",
+      "reason": "APPROACH failed; retry 2"
+    },
+    {
+      "t": 315.964,
+      "from": "RECOVERING_NAVIGATION",
+      "to": "APPROACHING_SURVIVOR",
+      "reason": "replanning on current costmap"
+    },
+    {
+      "t": 348.844,
+      "from": "APPROACHING_SURVIVOR",
+      "to": "RESOLVING_NEXT_TASK",
+      "reason": "selecting next task"
+    },
+    {
+      "t": 348.844,
+      "from": "RESOLVING_NEXT_TASK",
+      "to": "APPROACHING_SURVIVOR",
+      "reason": "survivor S-0003 located by perception"
+    },
+    {
+      "t": 354.28000000000003,
+      "from": "APPROACHING_SURVIVOR",
+      "to": "VERIFYING_SURVIVOR",
+      "reason": "at approach pose; awaiting fresh detection"
+    },
+    {
+      "t": 403.0,
+      "from": "VERIFYING_SURVIVOR",
+      "to": "RESOLVING_NEXT_TASK",
+      "reason": "selecting next task"
+    },
+    {
+      "t": 403.0,
+      "from": "RESOLVING_NEXT_TASK",
+      "to": "APPROACHING_SURVIVOR",
+      "reason": "survivor S-0007 located by perception"
+    },
+    {
+      "t": 406.488,
+      "from": "APPROACHING_SURVIVOR",
+      "to": "VERIFYING_SURVIVOR",
+      "reason": "at approach pose; awaiting fresh detection"
+    },
+    {
+      "t": 410.696,
+      "from": "VERIFYING_SURVIVOR",
+      "to": "REQUESTING_RESCUE_CONFIRMATION",
+      "reason": "fresh camera detection at approach pose"
+    },
+    {
+      "t": 410.716,
+      "from": "REQUESTING_RESCUE_CONFIRMATION",
+      "to": "APPROACHING_SURVIVOR",
+      "reason": "moving closer after rejection"
+    },
+    {
+      "t": 441.98,
+      "from": "APPROACHING_SURVIVOR",
+      "to": "RECOVERING_NAVIGATION",
+      "reason": "APPROACH failed; retry 1"
+    },
+    {
+      "t": 441.98,
+      "from": "RECOVERING_NAVIGATION",
+      "to": "APPROACHING_SURVIVOR",
+      "reason": "replanning on current costmap"
+    },
+    {
+      "t": 477.29600000000005,
+      "from": "APPROACHING_SURVIVOR",
+      "to": "RECOVERING_NAVIGATION",
+      "reason": "APPROACH failed; retry 2"
+    },
+    {
+      "t": 477.29600000000005,
+      "from": "RECOVERING_NAVIGATION",
+      "to": "APPROACHING_SURVIVOR",
+      "reason": "replanning on current costmap"
+    },
+    {
+      "t": 513.12,
+      "from": "APPROACHING_SURVIVOR",
+      "to": "RESOLVING_NEXT_TASK",
+      "reason": "selecting next task"
+    },
+    {
+      "t": 513.12,
+      "from": "RESOLVING_NEXT_TASK",
+      "to": "APPROACHING_SURVIVOR",
+      "reason": "investigating survivor candidate S-0005 (single sighting)"
+    },
+    {
+      "t": 537.956,
+      "from": "APPROACHING_SURVIVOR",
+      "to": "RECOVERING_NAVIGATION",
+      "reason": "APPROACH failed; retry 1"
+    },
+    {
+      "t": 537.956,
+      "from": "RECOVERING_NAVIGATION",
+      "to": "APPROACHING_SURVIVOR",
+      "reason": "replanning on current costmap"
+    },
+    {
+      "t": 568.76,
+      "from": "APPROACHING_SURVIVOR",
+      "to": "RECOVERING_NAVIGATION",
+      "reason": "APPROACH failed; retry 2"
+    },
+    {
+      "t": 568.76,
+      "from": "RECOVERING_NAVIGATION",
+      "to": "APPROACHING_SURVIVOR",
+      "reason": "replanning on current costmap"
+    },
+    {
+      "t": 601.572,
+      "from": "APPROACHING_SURVIVOR",
+      "to": "RESOLVING_NEXT_TASK",
+      "reason": "selecting next task"
+    },
+    {
+      "t": 601.572,
+      "from": "RESOLVING_NEXT_TASK",
+      "to": "APPROACHING_SURVIVOR",
+      "reason": "investigating survivor candidate S-0006 (single sighting)"
+    },
+    {
+      "t": 636.1360000000001,
+      "from": "APPROACHING_SURVIVOR",
+      "to": "RECOVERING_NAVIGATION",
+      "reason": "APPROACH failed; retry 1"
+    },
+    {
+      "t": 636.1360000000001,
+      "from": "RECOVERING_NAVIGATION",
+      "to": "APPROACHING_SURVIVOR",
+      "reason": "replanning on current costmap"
+    },
+    {
+      "t": 668.976,
+      "from": "APPROACHING_SURVIVOR",
+      "to": "RECOVERING_NAVIGATION",
+      "reason": "APPROACH failed; retry 2"
+    },
+    {
+      "t": 668.976,
+      "from": "RECOVERING_NAVIGATION",
+      "to": "APPROACHING_SURVIVOR",
+      "reason": "replanning on current costmap"
+    },
+    {
+      "t": 701.3720000000001,
+      "from": "APPROACHING_SURVIVOR",
+      "to": "RESOLVING_NEXT_TASK",
+      "reason": "selecting next task"
+    },
+    {
+      "t": 701.3720000000001,
+      "from": "RESOLVING_NEXT_TASK",
+      "to": "APPROACHING_SURVIVOR",
+      "reason": "survivor S-0008 located by perception"
+    },
+    {
+      "t": 704.836,
+      "from": "APPROACHING_SURVIVOR",
+      "to": "VERIFYING_SURVIVOR",
+      "reason": "at approach pose; awaiting fresh detection"
+    },
+    {
+      "t": 705.84,
+      "from": "VERIFYING_SURVIVOR",
+      "to": "REQUESTING_RESCUE_CONFIRMATION",
+      "reason": "fresh camera detection at approach pose"
+    },
+    {
+      "t": 705.8520000000001,
+      "from": "REQUESTING_RESCUE_CONFIRMATION",
+      "to": "RESOLVING_NEXT_TASK",
+      "reason": "selecting next task"
+    },
+    {
+      "t": 705.8520000000001,
+      "from": "RESOLVING_NEXT_TASK",
+      "to": "REVISITING_LANDMARK",
+      "reason": "continuing clue search"
+    },
+    {
+      "t": 722.196,
+      "from": "REVISITING_LANDMARK",
+      "to": "SEARCHING_CLUE_REGION",
+      "reason": "at clue search viewpoint"
+    },
+    {
+      "t": 735.24,
+      "from": "SEARCHING_CLUE_REGION",
+      "to": "APPROACHING_SURVIVOR",
+      "reason": "investigating survivor candidate S-0009 (single sighting)"
+    },
+    {
+      "t": 742.4440000000001,
+      "from": "APPROACHING_SURVIVOR",
+      "to": "VERIFYING_SURVIVOR",
+      "reason": "at approach pose; awaiting fresh detection"
+    },
+    {
+      "t": 780.5200000000001,
+      "from": "VERIFYING_SURVIVOR",
+      "to": "REQUESTING_RESCUE_CONFIRMATION",
+      "reason": "fresh camera detection at approach pose"
+    },
+    {
+      "t": 780.5440000000001,
+      "from": "REQUESTING_RESCUE_CONFIRMATION",
+      "to": "RESOLVING_NEXT_TASK",
+      "reason": "selecting next task"
+    },
+    {
+      "t": 780.5440000000001,
+      "from": "RESOLVING_NEXT_TASK",
+      "to": "REVISITING_LANDMARK",
+      "reason": "continuing clue search"
+    },
+    {
+      "t": 782.432,
+      "from": "REVISITING_LANDMARK",
+      "to": "RECOVERING_NAVIGATION",
+      "reason": "REVISIT failed; retry 1"
+    },
+    {
+      "t": 782.432,
+      "from": "RECOVERING_NAVIGATION",
+      "to": "REVISITING_LANDMARK",
+      "reason": "replanning on current costmap"
+    },
+    {
+      "t": 782.932,
+      "from": "REVISITING_LANDMARK",
+      "to": "RECOVERING_NAVIGATION",
+      "reason": "REVISIT failed; retry 2"
+    },
+    {
+      "t": 782.932,
+      "from": "RECOVERING_NAVIGATION",
+      "to": "REVISITING_LANDMARK",
+      "reason": "replanning on current costmap"
+    },
+    {
+      "t": 785.0,
+      "from": "REVISITING_LANDMARK",
+      "to": "RETURNING_TO_BASE",
+      "reason": "time budget reached at t=780s (reserving 120s to return)"
+    },
+    {
+      "t": 820.344,
+      "from": "RETURNING_TO_BASE",
+      "to": "RECOVERING_NAVIGATION",
+      "reason": "RETURN failed; retry 1"
+    },
+    {
+      "t": 820.344,
+      "from": "RECOVERING_NAVIGATION",
+      "to": "RETURNING_TO_BASE",
+      "reason": "replanning on current costmap"
+    },
+    {
+      "t": 852.844,
+      "from": "RETURNING_TO_BASE",
+      "to": "RECOVERING_NAVIGATION",
+      "reason": "RETURN failed; retry 2"
+    },
+    {
+      "t": 852.844,
+      "from": "RECOVERING_NAVIGATION",
+      "to": "RETURNING_TO_BASE",
+      "reason": "replanning on current costmap"
+    },
+    {
+      "t": 885.4720000000001,
+      "from": "RETURNING_TO_BASE",
+      "to": "SAFE_STOP",
+      "reason": "cannot reach base"
+    }
+  ]
+}

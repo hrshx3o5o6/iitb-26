@@ -1,0 +1,4 @@
+robot at (0.22, 0.09); goal (3.5, 0.0) beyond x=2.0
+spawned blk_partial at (2.0, 0.35) size 0.5x0.6: data: true
+result status=4 (4=SUCCEEDED, 6=ABORTED) after 17s; robot at (3.30, -0.14), 0.24 m from goal
+plans received: 17; max |y| of plan near obstacle: 0.49 m
