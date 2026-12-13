@@ -52,7 +52,18 @@ npm run build                                     # static site in viewer/dist/,
 ```
 
 The committed evidence runs (`docs/evidence/`) are already exported. "Open replay.json" loads an exported file
-without rebuilding.
+without rebuilding. The map can be shown in 2D or 3D (drag to orbit, scroll to zoom).
+
+**Live 3D view of a running mission:** start the stack with the WebSocket bridge, then open the viewer's Live tab and
+press Connect (`ws://localhost:9090`).
+
+```bash
+scripts/launch_demo.sh <id> rosbridge:=true      # rosbridge_server on 127.0.0.1:9090 (host-local only)
+```
+
+The page draws the growing SLAM map, the robot from TF, laser returns, Nav2's plan, semantic memory (survivors,
+landmarks, route) and mission events. The bridge lets clients subscribe to those topics only: publishing, service
+calls and parameters are refused. Rebuild the image once (`scripts/setup_environment.sh`) to get rosbridge.
 
 ## Layout
 
