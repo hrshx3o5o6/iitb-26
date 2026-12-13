@@ -136,3 +136,10 @@ def test_visited_pose_spacing(mem):
     assert not mem.record_visited_pose(Pose2D(0.1, 0), 1)
     assert mem.record_visited_pose(Pose2D(1, 0), 2)
     assert len(mem.visited_poses) == 2
+
+
+def test_stale_survivor_seen_again_becomes_unverified(mem):
+    mem.associate_survivor(person(1, 1, 0))
+    mem.mark_stale(200.0)
+    r = mem.associate_survivor(person(1.1, 1.0, 210.0))
+    assert r.record.status == UNVERIFIED and r.record.observation_count == 2

@@ -79,8 +79,15 @@ def suppress_inside_people(landmarks: Sequence[Detection2D], people: Sequence[De
 
 
 def robust_depth(depth_m: np.ndarray, bbox: Tuple[int, int, int, int], inner_fraction: float = 0.5,
-                 min_valid: int = 10, min_range: float = 0.1, max_range: float = 10.0) -> Optional[Tuple[float, float]]:
-    """Median depth over the bbox centre region; returns (depth, spread) or None."""
+                 min_valid: int = 10, min_range: float = 0.1, max_range: float = 10.0,
+                 band_m: float = 0.35, min_foreground_fraction: float = 0.3) -> Optional[Tuple[float, float]]:
+    """Depth of the nearest surface in the bbox centre region; returns (depth, spread) or None.
+
+    The object is in front of whatever shows through around it (wall behind a person's legs), so the
+    estimate uses the near cluster: values within ``band_m`` of the 10th percentile. If that cluster is
+    under ``min_foreground_fraction`` of the valid pixels, the box is mostly background (e.g. a person's
+    edge against a wall) and no position is returned.
+    """
     x, y, w, h = bbox
     iw, ih = max(1, int(w * inner_fraction)), max(1, int(h * inner_fraction))
     x0, y0 = x + (w - iw) // 2, y + (h - ih) // 2
@@ -88,12 +95,11 @@ def robust_depth(depth_m: np.ndarray, bbox: Tuple[int, int, int, int], inner_fra
     vals = patch[np.isfinite(patch) & (patch > min_range) & (patch < max_range)]
     if vals.size < min_valid:
         return None
-    q1, q3 = np.percentile(vals, [25, 75])
-    iqr = q3 - q1
-    vals = vals[(vals >= q1 - 1.5 * iqr) & (vals <= q3 + 1.5 * iqr)]
-    if vals.size < min_valid:
+    near = float(np.percentile(vals, 10))
+    fg = vals[vals <= near + band_m]
+    if fg.size < max(min_valid, min_foreground_fraction * vals.size):
         return None
-    return float(np.median(vals)), float(np.percentile(vals, 90) - np.percentile(vals, 10))
+    return float(np.median(fg)), float(np.percentile(fg, 90) - np.percentile(fg, 10))
 
 
 def back_project(u: float, v: float, depth: float, K: Sequence[float]) -> Tuple[float, float, float]:

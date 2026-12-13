@@ -87,10 +87,15 @@ def test_colour_blob_inside_person_box_is_suppressed():
     assert suppress_inside_people([shirt], []) == [shirt]
 
 
-def test_depth_spread_flags_box_straddling_person_and_wall():
-    d = np.full((100, 100), 2.0, np.float32)
-    d[:, 50:] = 5.0  # person edge in front of a wall 3 m behind
-    _, spread = robust_depth(d, (25, 25, 50, 50))
-    assert spread > 1.0
-    _, spread = robust_depth(np.full((100, 100), 2.0, np.float32), (25, 25, 50, 50))
-    assert spread < 1.0
+def test_depth_uses_near_surface_when_background_shows_between_legs():
+    d = np.full((100, 100), 4.0, np.float32)   # wall
+    d[:, 30:45] = 1.0                           # left leg
+    d[:, 55:70] = 1.05                          # right leg
+    depth, spread = robust_depth(d, (25, 25, 50, 50))
+    assert abs(depth - 1.0) < 0.06 and spread < 0.1
+
+
+def test_depth_rejects_box_that_is_mostly_background():
+    d = np.full((100, 100), 5.0, np.float32)
+    d[:, 37:42] = 2.0  # person edge covering 20% of the sampled centre, wall 3 m behind
+    assert robust_depth(d, (25, 25, 50, 50)) is None

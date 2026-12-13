@@ -32,7 +32,6 @@ class PerceptionNode(Node):
         self.person_conf = p("confidence_threshold", 0.45).value
         self.landmark_min_conf = p("landmark_min_confidence", 0.3).value
         self.max_range = p("max_detection_range_m", 8.0).value
-        self.max_depth_spread = p("max_depth_spread_m", 1.0).value
         self.base_uncertainty = p("base_uncertainty_m", 0.15).value
         self.tf_timeout = Duration(seconds=p("tf_timeout_sec", 0.2).value)
         self.base_frame = p("base_frame", "base_link").value
@@ -133,13 +132,10 @@ class PerceptionNode(Node):
     def publish(self, det, depth, header):
         rng = robust_depth(depth, det.bbox, max_range=self.max_range)
         if rng is None:
-            self.get_logger().debug(f"{det.label}: no valid depth in bbox; discarded")
+            self.get_logger().info(f"[PERCEPTION] {det.label} discarded: box centre is mostly background or has "
+                                   "no valid depth", throttle_duration_sec=5.0)
             return
         z, spread = rng
-        if spread > self.max_depth_spread:
-            self.get_logger().info(f"[PERCEPTION] {det.label} discarded: depth inside box spans {spread:.2f} m "
-                                   "(box mixes object and background)", throttle_duration_sec=5.0)
-            return
         u, v = det.center
         cam = PointStamped()
         cam.header = header  # optical frame at the image timestamp

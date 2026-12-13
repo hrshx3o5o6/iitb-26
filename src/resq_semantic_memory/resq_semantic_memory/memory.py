@@ -219,6 +219,11 @@ class SemanticMemory:
                 best.status = LOCATED
                 self.append_event("SURVIVOR_LOCATED", best.id,
                                   f"({best.pose.x:.2f}, {best.pose.y:.2f}) conf={best.confidence:.2f}", obs.stamp)
+            elif best.status == STALE:
+                # Seen again after a failed verification: worth another look (the mission bounds re-approaches).
+                best.status = UNVERIFIED
+                self.append_event("SURVIVOR_RESEEN", best.id,
+                                  f"STALE -> UNVERIFIED at ({best.pose.x:.2f}, {best.pose.y:.2f})", obs.stamp)
             return AssociationResult("UPDATED", best, [best.id])
 
         rev = self._bump()
