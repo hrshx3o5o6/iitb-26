@@ -28,6 +28,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 RUN pip3 install --no-cache-dir --break-system-packages onnxruntime==1.22.0
 
+# Live view for the web viewer (viewer/, Live tab): WebSocket bridge, started only with rosbridge:=true.
+RUN apt-get update && apt-get install -y --no-install-recommends ros-jazzy-rosbridge-server \
+    && rm -rf /var/lib/apt/lists/*
+
 RUN echo 'source /opt/ros/jazzy/setup.bash' >> /root/.bashrc && \
     echo '[ -f /ws/install/setup.bash ] && source /ws/install/setup.bash' >> /root/.bashrc
 

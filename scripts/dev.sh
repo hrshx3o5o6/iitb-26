@@ -11,6 +11,7 @@ TTY_FLAGS=(-i)
 mkdir -p "$ROOT/.cache/gz"
 EXTRA=(-v "$ROOT/.cache/gz":/root/.gz)
 [ -n "$NAME" ] && EXTRA+=(--name "$NAME")
+[ -n "${RESQ_PUBLISH:-}" ] && EXTRA+=(-p "$RESQ_PUBLISH")
 if [ $# -eq 0 ]; then
   exec docker run --rm "${TTY_FLAGS[@]}" "${EXTRA[@]}" -v "$ROOT":/ws -w /ws "$IMAGE" bash
 fi

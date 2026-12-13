@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Launch the full RESQ mission headless in the container.
 #   scripts/launch_demo.sh [mission_id] [extra launch args...]
+#   scripts/launch_demo.sh demo rosbridge:=true   -> also serve the web viewer's Live tab on ws://localhost:9090
 # Artifacts: runs/<mission_id>/ (semantic_memory.json, map.pgm/.yaml, mission_summary.json, mission.log)
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -12,5 +13,7 @@ if [ ! -f "$ROOT/src/resq_ml_navigation/models/traversability_rf.joblib" ]; then
 fi
 "$ROOT/scripts/build.sh" >/dev/null
 mkdir -p "$ROOT/runs/$MISSION_ID"
-RESQ_CONTAINER="${RESQ_CONTAINER:-resq_demo}" "$ROOT/scripts/dev.sh" \
+PUBLISH=""
+for a in "$@"; do [ "$a" = "rosbridge:=true" ] && PUBLISH="127.0.0.1:9090:9090"; done   # host-local only
+RESQ_PUBLISH="$PUBLISH" RESQ_CONTAINER="${RESQ_CONTAINER:-resq_demo}" "$ROOT/scripts/dev.sh" \
   ros2 launch resq_bringup resq_demo.launch.py mission_id:="$MISSION_ID" "$@" 2>&1 | tee "$ROOT/runs/$MISSION_ID/mission.log"

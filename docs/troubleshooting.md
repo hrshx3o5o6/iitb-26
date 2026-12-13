@@ -23,6 +23,9 @@ Every entry below was hit during development.
 | `traversability_rf.joblib` missing | Model artifact is gitignored | `scripts/dev.sh python3 src/resq_ml_navigation/training/train_model.py` (seeded, ~3 s; `launch_demo.sh` does this automatically) |
 | Memory node: `already has a mission record; refusing to reuse stale data` | Same `mission_id` launched twice | Use a new mission id or delete `runs/<id>` |
 | Leftover container after Ctrl-C | Named container still running | `docker rm -f resq_demo` |
+| Leftover container after the mission ends | The stack keeps running after `MISSION_COMPLETE` (Gazebo alone uses about one core) | `docker stop resq_demo` once the summary is written |
+| `Timed out while waiting for action server to acknowledge goal request`, then `RETURN failed` and `SAFE_STOP: cannot reach base` | CPU contention: Nav2's planner/controller did not acknowledge a goal in time (demo_012-014: load average 11-19 on 8 cores; the baseline demo_014 without rosbridge or a browser also had them) | `default_server_timeout` is 100 ms (was Nav2's 20 ms); keep other heavy work off the machine during a run |
+| Live tab: `no connection to ws://localhost:9090; retrying` | Stack started without the bridge, or still starting | `scripts/launch_demo.sh <id> rosbridge:=true`; the port is published on 127.0.0.1 only |
 
 ## Useful commands
 

@@ -1,4 +1,4 @@
-"""Full RESQ mission: Gazebo + SLAM Toolbox + Nav2 + RESQ nodes (+ optional RViz)."""
+"""Full RESQ mission: Gazebo + SLAM Toolbox + Nav2 + RESQ nodes (+ optional RViz, optional rosbridge for the web viewer)."""
 import os
 
 from ament_index_python.packages import get_package_share_directory
@@ -8,6 +8,10 @@ from launch.conditions import IfCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
+from launch_ros.parameter_descriptions import ParameterValue
+
+# Topics the web viewer's Live tab reads. Browsers may subscribe to these only; publishing, services and params are off.
+VIEWER_TOPICS = ["/map", "/tf", "/scan", "/plan", "/resq/markers", "/resq/mission_state", "/resq/events"]
 
 
 def generate_launch_description():
@@ -23,6 +27,8 @@ def generate_launch_description():
     return LaunchDescription([
         DeclareLaunchArgument("headless", default_value="true"),
         DeclareLaunchArgument("rviz", default_value="false"),
+        DeclareLaunchArgument("rosbridge", default_value="false"),
+        DeclareLaunchArgument("rosbridge_port", default_value="9090"),
         DeclareLaunchArgument("mission_id", default_value=""),
         DeclareLaunchArgument("mission_config", default_value=os.path.join(cfg, "resq.yaml")),
         DeclareLaunchArgument("world", default_value=os.path.join(
@@ -46,4 +52,9 @@ def generate_launch_description():
         resq("resq_mission_manager", "mission_node", "mission_manager"),
         Node(package="rviz2", executable="rviz2", arguments=["-d", os.path.join(bringup, "rviz", "resq.rviz")],
              parameters=[{"use_sim_time": True}], condition=IfCondition(LaunchConfiguration("rviz"))),
+        Node(package="rosbridge_server", executable="rosbridge_websocket", name="rosbridge_websocket", output="log",
+             parameters=[{"port": ParameterValue(LaunchConfiguration("rosbridge_port"), value_type=int), "address": "",
+                          "topics_sub_glob": "[" + ", ".join(f"'{t}'" for t in VIEWER_TOPICS) + "]",
+                          "topics_pub_glob": "[]", "services_glob": "[]", "params_glob": "[]"}],
+             condition=IfCondition(LaunchConfiguration("rosbridge"))),
     ])
