@@ -67,6 +67,7 @@ class MissionNode(Node):
         self.cli_nav_active = self.create_client(Trigger, "/lifecycle_manager_navigation/is_active")
         self.nav_active = False
         self.nav_active_pending = False
+        self.nav_active_sent = 0.0
         self.cli_clear = [self.create_client(ClearEntireCostmap, n) for n in (
             "/global_costmap/clear_entirely_global_costmap", "/local_costmap/clear_entirely_local_costmap")]
         self.pub_event = self.create_publisher(MissionEvent, "/resq/events", 50)
@@ -118,13 +119,17 @@ class MissionNode(Node):
     def poll_nav_active(self) -> None:
         # The action server is advertised before Nav2's lifecycle nodes are active;
         # goals sent in that window are rejected.
-        if self.nav_active or self.nav_active_pending or not self.cli_nav_active.service_is_ready():
+        if self.nav_active or not self.cli_nav_active.service_is_ready():
             return
+        if self.nav_active_pending and self.now() - self.nav_active_sent < 3.0:
+            return
+        # A request sent right after discovery can lose its reply (demo_008 waited 5 h on one); re-ask.
         self.nav_active_pending = True
+        self.nav_active_sent = self.now()
 
         def done(fut):
             self.nav_active_pending = False
-            self.nav_active = bool(fut.result() and fut.result().success)
+            self.nav_active = self.nav_active or bool(fut.result() and fut.result().success)
         self.cli_nav_active.call_async(Trigger.Request()).add_done_callback(done)
 
     def on_survivor(self, msg: SurvivorRecord) -> None:
