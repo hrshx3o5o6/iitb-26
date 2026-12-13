@@ -1,0 +1,6 @@
+survivor S-0001 status=APPROACHING at (0.83, 3.79); robot at (2.49, 2.30); distance 2.23 m
+adapter (stored position): confirmed=False id='' reason='robot 2.22 m from survivor > assistance radius 1.20 m'
+adapter (spoofed robot position): confirmed=False id='' reason='robot 2.22 m from survivor > assistance radius 1.20 m'
+adapter (unknown id): confirmed=False id='' reason='survivor not in semantic memory'
+clues published during check: none
+survivor S-0001 status after: APPROACHING

@@ -1,0 +1,602 @@
+[adapter_node-9] [WARN] [1797132081.527495958] [rescue_adapter]: [RESCUE] adapter=LOCAL_SIMULATION (SIMULATED stand-in for the organizer interface), assistance radius 1.2 m
+[memory_node-6] [INFO] [1797132081.568078940] [semantic_memory]: [MEMORY] new mission record demo_008 -> /ws/runs/demo_008/semantic_memory.json
+[traversability_node-8] [INFO] [1797132082.340448860] [traversability_classifier]: [ML] loaded rf-v1-seed42 from /ws/install/resq_ml_navigation/share/resq_ml_navigation/models/traversability_rf.joblib
+[perception_node-7] [INFO] [1797132082.931677012] [perception]: [PERCEPTION] person detector /ws/install/resq_perception/share/resq_perception/models/yolo11n.onnx
+[traversability_node-8] [INFO] [1797132086.374225808] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.33) TURN_RIGHT=RESTRICTED(0.25)
+[mission_node-12] [INFO] [1797132086.844588850] [mission_manager]: [MISSION] waiting for: nav2_active, navigate_to_pose
+[perception_node-7] [INFO] [1797132087.651465057] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[perception_node-7] [INFO] [1797132088.324985596] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.26, -0.51) range=4.08 m
+[opennav_docking-22] [WARN] [1797132088.413059259] [docking_server]: Dock database filepath nor dock parameters set. Docking actions can only be executed specifying the dock pose via the action request. Or update the dock database via the reload_database service.
+[perception_node-7] [INFO] [1797132091.430210932] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.26, -0.51) range=4.08 m
+[traversability_node-8] [INFO] [1797132091.692407413] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.24) TURN_RIGHT=RESTRICTED(0.19)
+[mission_node-12] [INFO] [1797132091.846601388] [mission_manager]: [MISSION] Exploration started (no prior map)
+[mission_node-12] [INFO] [1797132091.847190099] [mission_manager]: [MISSION] STATE_TRANSITION  INITIALIZING -> EXPLORING: mission started without a map
+[explorer_node-11] [INFO] [1797132091.867747029] [frontier_explorer]: [EXPLORE] enabled
+[explorer_node-11] [INFO] [1797132092.848166176] [frontier_explorer]: [EXPLORE] 2 frontiers; chose (-0.73, 0.07) utility=11.54 [size=11.90m dist=0.73m]
+[explorer_node-11] [INFO] [1797132092.849167055] [frontier_explorer]: [EXPLORE] EXPLORATION_DECISION chosen=(-0.73,0.07); (0.8,0.1) ML FORWARD=SAFE p_blocked=0.01
+[controller_server-13] [WARN] [1797132092.864245918] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+[controller_server-13] [WARN] [1797132092.864264835] [controller_server]: No progress checker was specified in parameter 'current_progress_checker'. Server will use only plugin loaded progress_checker . This warning will appear once.
+[traversability_node-8] [INFO] [1797132097.193824172] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.98) TURN_LEFT=RESTRICTED(0.30) TURN_RIGHT=BLOCKED(1.00)
+[perception_node-7] [INFO] [1797132097.672964547] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[explorer_node-11] [INFO] [1797132099.862944709] [frontier_explorer]: [EXPLORE] goal area now mapped; selecting next frontier
+[bt_navigator-18] [ERROR] [1797132099.893875688] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[explorer_node-11] [INFO] [1797132100.866621549] [frontier_explorer]: [EXPLORE] 4 frontiers; chose (1.52, 0.17) utility=19.97 [size=20.90m dist=1.85m]
+[explorer_node-11] [INFO] [1797132100.867903888] [frontier_explorer]: [EXPLORE] EXPLORATION_DECISION chosen=(1.52,0.17); (-1.0,0.5) ML TURN_RIGHT=BLOCKED p_blocked=0.99 | (-0.8,-0.5) ML TURN_LEFT=BLOCKED p_blocked=0.93
+[traversability_node-8] [INFO] [1797132102.607240100] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.95) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(0.97)
+[traversability_node-8] [INFO] [1797132108.014704500] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.20) TURN_LEFT=RESTRICTED(0.10) TURN_RIGHT=BLOCKED(1.00)
+[perception_node-7] [INFO] [1797132108.095875965] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[perception_node-7] [INFO] [1797132109.405742951] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.26, -0.51) range=3.62 m
+[memory_node-6] [INFO] [1797132109.406935290] [semantic_memory]: [MEMORY] LANDMARK_CONFIRMED L-0001 RED_TANK at (4.26, -0.51)
+[perception_node-7] [INFO] [1797132111.819123037] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.25, -0.52) range=3.19 m
+[explorer_node-11] [INFO] [1797132111.874969716] [frontier_explorer]: [EXPLORE] goal area now mapped; selecting next frontier
+[explorer_node-11] [INFO] [1797132112.876574587] [frontier_explorer]: [EXPLORE] 8 frontiers; chose (4.82, 0.42) utility=19.81 [size=21.85m dist=4.02m; ML FORWARD=SAFE p_blocked=0.01]
+[explorer_node-11] [INFO] [1797132112.877320091] [frontier_explorer]: [EXPLORE] EXPLORATION_DECISION chosen=(4.82,0.42); (4.8,0.4) ML FORWARD=SAFE p_blocked=0.01 | (3.9,1.4) ML FORWARD=SAFE p_blocked=0.01 | (3.2,-0.5) ML TURN_RIGHT=RESTRICTED p_blocked=0.34 | (3.9,-0.5) ML TURN_RIGHT=RESTRICTED p_blocked=0.34
+[traversability_node-8] [INFO] [1797132113.413682610] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.31) TURN_RIGHT=RESTRICTED(0.20)
+[perception_node-7] [INFO] [1797132114.413616807] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.25, -0.51) range=2.80 m
+[traversability_node-8] [INFO] [1797132119.010867652] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=SAFE(0.03) TURN_RIGHT=RESTRICTED(0.03)
+[perception_node-7] [INFO] [1797132119.198172073] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[perception_node-7] [INFO] [1797132119.796793177] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.25, -0.48) range=1.77 m
+[explorer_node-11] [INFO] [1797132123.905988395] [frontier_explorer]: [EXPLORE] goal area now mapped; selecting next frontier
+[bt_navigator-18] [ERROR] [1797132123.932386686] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[traversability_node-8] [INFO] [1797132124.249165716] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.07) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(0.52)
+[explorer_node-11] [INFO] [1797132124.911344034] [frontier_explorer]: [EXPLORE] 10 frontiers; chose (4.22, 2.77) utility=46.17 [size=50.55m dist=2.77m; ML TURN_LEFT=BLOCKED p_blocked=1.00]
+[explorer_node-11] [INFO] [1797132124.912429123] [frontier_explorer]: [EXPLORE] EXPLORATION_DECISION chosen=(4.22,2.77); (4.2,2.8) ML TURN_LEFT=BLOCKED p_blocked=1.00 | (6.9,0.4) ML FORWARD=RESTRICTED p_blocked=0.08 | (6.3,0.5) ML FORWARD=RESTRICTED p_blocked=0.08
+[traversability_node-8] [INFO] [1797132129.656445323] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.12) TURN_LEFT=BLOCKED(0.99) TURN_RIGHT=BLOCKED(0.99)
+[perception_node-7] [INFO] [1797132129.748854591] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[explorer_node-11] [INFO] [1797132132.017649331] [frontier_explorer]: [EXPLORE] goal area now mapped; selecting next frontier
+[bt_navigator-18] [ERROR] [1797132132.049150562] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[explorer_node-11] [INFO] [1797132133.091401208] [frontier_explorer]: [EXPLORE] 26 frontiers; chose (1.92, 3.62) utility=51.07 [size=52.50m dist=2.70m; ML TURN_LEFT=SAFE p_blocked=0.03]
+[explorer_node-11] [INFO] [1797132133.092856507] [frontier_explorer]: [EXPLORE] EXPLORATION_DECISION chosen=(1.92,3.62); (1.9,3.6) ML TURN_LEFT=SAFE p_blocked=0.03 | (5.1,3.3) ML TURN_RIGHT=RESTRICTED p_blocked=0.07 | (3.2,3.7) ML FORWARD=SAFE p_blocked=0.01
+[perception_node-7] [INFO] [1797132134.901514586] [perception]: [PERCEPTION] PERSON candidate confidence=0.93 map=(0.84, 3.82) range=2.60 m
+[memory_node-6] [INFO] [1797132134.902459465] [semantic_memory]: [MEMORY] SURVIVOR_CANDIDATE S-0001 (0.84, 3.82)
+[mission_node-12] [INFO] [1797132134.905245186] [mission_manager]: [MISSION] SURVIVOR_QUEUED S-0001 {"x": 0.835636668902203, "y": 3.817594561999001}
+[mission_node-12] [INFO] [1797132134.906234233] [mission_manager]: [MISSION] STATE_TRANSITION  EXPLORING -> APPROACHING_SURVIVOR: investigating survivor candidate S-0001 (single sighting)
+[mission_node-12] [INFO] [1797132134.906619901] [mission_manager]: [NAV] APPROACH goal (1.36, 3.28) ref=S-0001
+[explorer_node-11] [INFO] [1797132134.906400150] [frontier_explorer]: [EXPLORE] paused by mission manager
+[memory_node-6] [INFO] [1797132134.909036704] [semantic_memory]: [MEMORY] SURVIVOR_STATUS S-0001 UNVERIFIED -> APPROACHING
+[traversability_node-8] [INFO] [1797132135.064331225] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.00) TURN_RIGHT=SAFE(0.02)
+[perception_node-7] [INFO] [1797132137.562660752] [perception]: [PERCEPTION] PERSON candidate confidence=0.91 map=(0.83, 3.78) range=2.43 m
+[adapter_node-9] [INFO] [1797132139.311045132] [rescue_adapter]: [RESCUE] Confirmation requested for S-0001
+[adapter_node-9] [WARN] [1797132139.315926446] [rescue_adapter]: [RESCUE] Rejected S-0001: robot 2.22 m from survivor > assistance radius 1.20 m
+[memory_node-6] [INFO] [1797132139.316542991] [semantic_memory]: [MEMORY] RESCUE_NOT_CONFIRMED_RECORDED S-0001 robot 2.22 m from survivor > assistance radius 1.20 m
+[adapter_node-9] [INFO] [1797132139.317598329] [rescue_adapter]: [RESCUE] Confirmation requested for S-0001
+[adapter_node-9] [WARN] [1797132139.319695047] [rescue_adapter]: [RESCUE] Rejected S-0001: robot 2.22 m from survivor > assistance radius 1.20 m
+[memory_node-6] [INFO] [1797132139.319961132] [semantic_memory]: [MEMORY] RESCUE_NOT_CONFIRMED_RECORDED S-0001 robot 2.22 m from survivor > assistance radius 1.20 m
+[adapter_node-9] [INFO] [1797132139.321365597] [rescue_adapter]: [RESCUE] Confirmation requested for S-9999
+[adapter_node-9] [WARN] [1797132139.323079605] [rescue_adapter]: [RESCUE] Rejected S-9999: survivor not in semantic memory
+[memory_node-6] [INFO] [1797132139.323377565] [semantic_memory]: [MEMORY] RESCUE_NOT_CONFIRMED_RECORDED S-9999 survivor not in semantic memory
+[perception_node-7] [INFO] [1797132139.768855949] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797132140.483736307] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.03) TURN_RIGHT=SAFE(0.02)
+[perception_node-7] [INFO] [1797132141.290352096] [perception]: [PERCEPTION] PERSON candidate confidence=0.94 map=(0.83, 3.79) range=1.63 m
+[perception_node-7] [INFO] [1797132143.928347109] [perception]: [PERCEPTION] PERSON candidate confidence=0.90 map=(0.84, 3.78) range=1.05 m
+[traversability_node-8] [INFO] [1797132145.485130811] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.82) TURN_LEFT=SAFE(0.01) TURN_RIGHT=SAFE(0.01)
+[mission_node-12] [INFO] [1797132145.647619319] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "APPROACH", "succeeded": true, "goal": [1.356449748617778, 3.2779152720524825, 2.3384063185349993], "robot": [1.5383381341993667, 3.113189080176992]}
+[mission_node-12] [INFO] [1797132145.647910529] [mission_manager]: [MISSION] STATE_TRANSITION  APPROACHING_SURVIVOR -> REQUESTING_RESCUE_CONFIRMATION: camera re-detected survivor during approach
+[mission_node-12] [INFO] [1797132145.648192239] [mission_manager]: [RESCUE] Confirmation requested for S-0001
+[memory_node-6] [INFO] [1797132145.650498416] [semantic_memory]: [MEMORY] SURVIVOR_STATUS S-0001 APPROACHING -> AWAITING_CONFIRMATION
+[adapter_node-9] [INFO] [1797132145.652798801] [rescue_adapter]: [RESCUE] Confirmation requested for S-0001
+[adapter_node-9] [INFO] [1797132145.657032736] [rescue_adapter]: [RESCUE] Confirmed: LOCAL-SIM-CONF-0001 (SIMULATED: robot within assistance radius (0.98 m))
+[memory_node-6] [INFO] [1797132145.658092116] [semantic_memory]: [MEMORY] SURVIVOR_STATUS S-0001 AWAITING_CONFIRMATION -> RESCUED
+[adapter_node-9] [INFO] [1797132145.658916161] [rescue_adapter]: [CLUE] Released C-0001: BESIDE RED_TANK (radius 2.5 m) after LOCAL-SIM-CONF-0001
+[mission_node-12] [INFO] [1797132145.660184792] [mission_manager]: [CLUE] Received: BESIDE RED_TANK
+[mission_node-12] [INFO] [1797132145.660737544] [mission_manager]: [MISSION] CLUE_RECEIVED C-0001 BESIDE RED_TANK from S-0001
+[mission_node-12] [INFO] [1797132145.661538714] [mission_manager]: [MISSION] RESCUE_CONFIRMED S-0001 {"confirmation_id": "LOCAL-SIM-CONF-0001", "reason": "SIMULATED: robot within assistance radius (0.98 m)"}
+[mission_node-12] [INFO] [1797132145.662050008] [mission_manager]: [MISSION] STATE_TRANSITION  REQUESTING_RESCUE_CONFIRMATION -> RESOLVING_NEXT_TASK: selecting next task
+[mission_node-12] [INFO] [1797132145.662547927] [mission_manager]: [MISSION] STATE_TRANSITION  RESOLVING_NEXT_TASK -> PROCESSING_CLUE: resolving clue C-0001
+[resolver_node-10] [INFO] [1797132145.685747613] [clue_resolver]: [CLUE] C-0001 REGION_READY: BESIDE RED_TANK L-0001 stored at (4.26, -0.50), first seen t=2.2s, created at memory revision 2; 3/8 viewpoints free on current costmap
+[mission_node-12] [INFO] [1797132145.687337911] [mission_manager]: [MEMORY] Landmark L-0001 retrieved; first seen t=2.2s (revision 2)
+[mission_node-12] [INFO] [1797132145.687688413] [mission_manager]: [MISSION] CLUE_RESOLVED_TO_LANDMARK C-0001 {"landmark_id": "L-0001", "landmark_first_seen": 2.2, "memory_reference_revision": 2, "clue_received_at": 59.604, "landmark_predates_clue": true, "revisit_goal_sent": true, "revisit_reached": false, "reason": "BESIDE RED_TANK L-0001 stored at (4.26, -0.50), first seen t=2.2s, created at memory revision 2; 3/8 viewpoints free on current costmap"}
+[mission_node-12] [INFO] [1797132145.687904789] [mission_manager]: [MISSION] STATE_TRANSITION  PROCESSING_CLUE -> REVISITING_LANDMARK: revisiting remembered RED_TANK
+[mission_node-12] [INFO] [1797132145.688123540] [mission_manager]: [NAV] REVISIT goal (3.34, 0.42) ref=C-0001
+[memory_node-6] [INFO] [1797132145.688580709] [semantic_memory]: [MEMORY] CLUE_STATUS C-0001 SEARCHING: BESIDE RED_TANK L-0001 stored at (4.26, -0.50), first seen t=2.2s, created at memory revision 2; 3/8 viewpoints free on current costmap
+[traversability_node-8] [INFO] [1797132150.791687598] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.02) TURN_RIGHT=SAFE(0.02)
+[perception_node-7] [INFO] [1797132151.170500352] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.34, -0.31) range=3.76 m
+[perception_node-7] [INFO] [1797132152.395763549] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[perception_node-7] [INFO] [1797132153.887107004] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.35, -0.31) range=3.56 m
+[perception_node-7] [INFO] [1797132156.014524056] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.36, -0.30) range=3.09 m
+[traversability_node-8] [INFO] [1797132156.214117062] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=SAFE(0.02) TURN_RIGHT=BLOCKED(0.98)
+[perception_node-7] [INFO] [1797132159.292423393] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.36, -0.30) range=2.37 m
+[traversability_node-8] [INFO] [1797132161.319736670] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.04) TURN_LEFT=BLOCKED(0.98) TURN_RIGHT=RESTRICTED(0.04)
+[perception_node-7] [INFO] [1797132162.452824544] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.96 map=(4.30, -0.38) range=1.54 m
+[mission_node-12] [INFO] [1797132164.844668263] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "REVISIT", "succeeded": true, "goal": [3.339295020961412, 0.4171019521632897, -0.7853981633974484], "robot": [3.1853101332248346, 0.6165802955954539]}
+[mission_node-12] [INFO] [1797132164.845185557] [mission_manager]: [MISSION] STATE_TRANSITION  REVISITING_LANDMARK -> SEARCHING_CLUE_REGION: at clue search viewpoint
+[mission_node-12] [INFO] [1797132164.845399183] [mission_manager]: [NAV] SEARCH_SPIN: rotating in place to look for survivors
+[perception_node-7] [INFO] [1797132165.118985099] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.33, -0.32) range=1.23 m
+[traversability_node-8] [INFO] [1797132166.734732435] [traversability_classifier]: [ML] FORWARD=SAFE(0.04) TURN_LEFT=BLOCKED(0.90) TURN_RIGHT=SAFE(0.01)
+[perception_node-7] [INFO] [1797132167.431672635] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.32, -0.34) range=1.27 m
+[perception_node-7] [INFO] [1797132170.309222455] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797132171.755312335] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=RESTRICTED(0.06)
+[traversability_node-8] [INFO] [1797132177.136380659] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.29) TURN_LEFT=SAFE(0.02) TURN_RIGHT=BLOCKED(0.99)
+[perception_node-7] [INFO] [1797132178.968188699] [perception]: [PERCEPTION] PERSON candidate confidence=0.88 map=(0.83, 3.78) range=3.42 m
+[perception_node-7] [INFO] [1797132181.227575083] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[perception_node-7] [INFO] [1797132181.839934160] [perception]: [PERCEPTION] PERSON candidate confidence=0.85 map=(0.82, 3.79) range=3.73 m
+[traversability_node-8] [INFO] [1797132182.442845987] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.94) TURN_LEFT=RESTRICTED(0.11) TURN_RIGHT=RESTRICTED(0.09)
+[perception_node-7] [INFO] [1797132184.046186810] [perception]: [PERCEPTION] PERSON discarded: depth inside box spans 1.40 m (box mixes object and background)
+[traversability_node-8] [INFO] [1797132187.852993105] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=SAFE(0.01) TURN_RIGHT=BLOCKED(0.99)
+[perception_node-7] [INFO] [1797132192.036477020] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797132193.056250519] [traversability_classifier]: [ML] FORWARD=SAFE(0.03) TURN_LEFT=BLOCKED(0.62) TURN_RIGHT=SAFE(0.01)
+[mission_node-12] [INFO] [1797132196.467158109] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "SEARCH_SPIN", "succeeded": true, "goal": [3.339295020961412, 0.4171019521632897, -0.7853981633974484], "robot": [3.188437392445382, 0.6119415343507677]}
+[mission_node-12] [INFO] [1797132196.468034613] [mission_manager]: [MISSION] STATE_TRANSITION  SEARCHING_CLUE_REGION -> REVISITING_LANDMARK: next viewpoint around landmark
+[mission_node-12] [INFO] [1797132196.468327240] [mission_manager]: [NAV] REVISIT goal (5.18, 0.42) ref=C-0001
+[perception_node-7] [INFO] [1797132197.463330171] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.33, -0.33) range=1.19 m
+[traversability_node-8] [INFO] [1797132198.369101500] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.54) TURN_LEFT=RESTRICTED(0.22) TURN_RIGHT=RESTRICTED(0.06)
+[perception_node-7] [INFO] [1797132202.655683787] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797132203.889692481] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=RESTRICTED(0.39)
+[traversability_node-8] [INFO] [1797132209.404420853] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=BLOCKED(0.60) TURN_RIGHT=BLOCKED(1.00)
+[mission_node-12] [INFO] [1797132210.723504839] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "REVISIT", "succeeded": true, "goal": [5.1777726520464356, 0.4171019521632896, -2.356194490192345], "robot": [4.946676900322696, 0.35558638170000145]}
+[mission_node-12] [INFO] [1797132210.724013216] [mission_manager]: [MISSION] STATE_TRANSITION  REVISITING_LANDMARK -> SEARCHING_CLUE_REGION: at clue search viewpoint
+[mission_node-12] [INFO] [1797132210.724215009] [mission_manager]: [NAV] SEARCH_SPIN: rotating in place to look for survivors
+[perception_node-7] [INFO] [1797132212.005348828] [perception]: [PERCEPTION] RED_TANK candidate confidence=1.00 map=(4.69, -0.22) range=0.44 m
+[perception_node-7] [INFO] [1797132213.197496421] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797132214.817277234] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=RESTRICTED(0.28) TURN_RIGHT=BLOCKED(1.00)
+[perception_node-7] [INFO] [1797132215.902355979] [perception]: [PERCEPTION] RED_TANK candidate confidence=1.00 map=(4.85, -0.32) range=0.47 m
+[traversability_node-8] [INFO] [1797132220.019107141] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.07) TURN_LEFT=BLOCKED(0.57) TURN_RIGHT=RESTRICTED(0.09)
+[perception_node-7] [INFO] [1797132223.498370991] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797132225.513844383] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.98) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(0.78)
+[traversability_node-8] [INFO] [1797132230.716178543] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(1.00)
+[perception_node-7] [INFO] [1797132233.910050092] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797132236.225677475] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.98) TURN_LEFT=RESTRICTED(0.07) TURN_RIGHT=BLOCKED(1.00)
+[traversability_node-8] [INFO] [1797132241.527303157] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.98) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(0.65)
+[mission_node-12] [INFO] [1797132243.434216653] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "SEARCH_SPIN", "succeeded": true, "goal": [5.1777726520464356, 0.4171019521632896, -2.356194490192345], "robot": [4.94667690032254, 0.35558638169986734]}
+[mission_node-12] [INFO] [1797132243.434488529] [mission_manager]: [MISSION] STATE_TRANSITION  SEARCHING_CLUE_REGION -> REVISITING_LANDMARK: next viewpoint around landmark
+[mission_node-12] [INFO] [1797132243.434852489] [mission_manager]: [NAV] REVISIT goal (5.56, -0.50) ref=C-0001
+[perception_node-7] [INFO] [1797132243.858113940] [perception]: [PERCEPTION] RED_TANK candidate confidence=1.00 map=(4.71, -0.23) range=0.44 m
+[perception_node-7] [INFO] [1797132244.707349728] [perception]: [PERCEPTION] frame skipped: robot yaw rate 0.57 rad/s at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797132246.925629056] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.08) TURN_LEFT=BLOCKED(0.52) TURN_RIGHT=BLOCKED(0.84)
+[traversability_node-8] [INFO] [1797132252.233459015] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(1.00)
+[mission_node-12] [INFO] [1797132254.243295591] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "REVISIT", "succeeded": true, "goal": [5.558533836503924, -0.5021368633792221, 3.141592653589793], "robot": [5.432148450817434, -0.29715037373444686]}
+[mission_node-12] [INFO] [1797132254.243756759] [mission_manager]: [MISSION] STATE_TRANSITION  REVISITING_LANDMARK -> SEARCHING_CLUE_REGION: at clue search viewpoint
+[mission_node-12] [INFO] [1797132254.243925010] [mission_manager]: [NAV] SEARCH_SPIN: rotating in place to look for survivors
+[perception_node-7] [INFO] [1797132256.066052757] [perception]: [PERCEPTION] RED_TANK candidate confidence=1.00 map=(4.93, -0.45) range=0.34 m
+[traversability_node-8] [INFO] [1797132257.375679285] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(0.97)
+[perception_node-7] [INFO] [1797132258.230417223] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[perception_node-7] [INFO] [1797132259.282185113] [perception]: [PERCEPTION] RED_TANK candidate confidence=1.00 map=(4.93, -0.65) range=0.40 m
+[traversability_node-8] [INFO] [1797132262.865746381] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=BLOCKED(0.98) TURN_RIGHT=BLOCKED(1.00)
+[traversability_node-8] [INFO] [1797132268.162110248] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.06) TURN_LEFT=SAFE(0.01) TURN_RIGHT=BLOCKED(0.98)
+[perception_node-7] [INFO] [1797132268.444421452] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797132273.562983783] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=BLOCKED(0.65) TURN_RIGHT=RESTRICTED(0.14)
+[perception_node-7] [INFO] [1797132278.476911124] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797132278.797514193] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.95) TURN_LEFT=RESTRICTED(0.33) TURN_RIGHT=RESTRICTED(0.25)
+[traversability_node-8] [INFO] [1797132283.809965601] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.81) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(0.78)
+[perception_node-7] [INFO] [1797132284.987767684] [perception]: [PERCEPTION] RED_TANK candidate confidence=1.00 map=(4.87, -0.33) range=0.36 m
+[mission_node-12] [INFO] [1797132286.947969547] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "SEARCH_SPIN", "succeeded": true, "goal": [5.558533836503924, -0.5021368633792221, 3.141592653589793], "robot": [5.43214845081731, -0.29715037373446673]}
+[mission_node-12] [INFO] [1797132286.948292380] [mission_manager]: [MISSION] STATE_TRANSITION  SEARCHING_CLUE_REGION -> SEARCHING_CLUE_REGION: viewpoints searched; exploring unmapped part of clue region (r=4.0 m)
+[explorer_node-11] [INFO] [1797132286.956805296] [frontier_explorer]: [EXPLORE] focus (4.26, -0.50) r=4.0 m
+[explorer_node-11] [INFO] [1797132286.957767045] [frontier_explorer]: [EXPLORE] enabled
+[explorer_node-11] [INFO] [1797132287.290165112] [frontier_explorer]: [EXPLORE] 1 frontiers; chose (7.37, -1.82) utility=6.97 [size=8.20m dist=2.46m]
+[perception_node-7] [INFO] [1797132287.633052635] [perception]: [PERCEPTION] RED_TANK candidate confidence=1.00 map=(4.93, -0.45) range=0.34 m
+[traversability_node-8] [INFO] [1797132288.829173632] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(1.00)
+[perception_node-7] [INFO] [1797132289.405991405] [perception]: [PERCEPTION] frame skipped: robot yaw rate 0.60 rad/s at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797132294.125539990] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.90) TURN_LEFT=SAFE(0.01) TURN_RIGHT=BLOCKED(0.64)
+[explorer_node-11] [INFO] [1797132296.293708108] [frontier_explorer]: [EXPLORE] goal area now mapped; selecting next frontier
+[explorer_node-11] [INFO] [1797132297.293916431] [frontier_explorer]: [EXPLORE] 2 frontiers; chose (6.57, -2.47) utility=11.45 [size=12.95m dist=1.79m; ML TURN_RIGHT=RESTRICTED p_blocked=0.20]
+[explorer_node-11] [INFO] [1797132297.294769973] [frontier_explorer]: [EXPLORE] EXPLORATION_DECISION chosen=(6.57,-2.47); (6.6,-2.5) ML TURN_RIGHT=RESTRICTED p_blocked=0.20 | (7.6,-1.4) ML TURN_LEFT=BLOCKED p_blocked=0.97
+[controller_server-13] [WARN] [1797132297.924816528] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[explorer_node-11] [INFO] [1797132298.288464839] [frontier_explorer]: [EXPLORE] goal area now mapped; selecting next frontier
+[traversability_node-8] [INFO] [1797132299.125716442] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.17) TURN_LEFT=BLOCKED(0.98) TURN_RIGHT=BLOCKED(0.69)
+[explorer_node-11] [INFO] [1797132299.293300787] [frontier_explorer]: [EXPLORE] 6 frontiers; chose (6.52, -3.07) utility=16.07 [size=19.25m dist=2.25m; ML TURN_RIGHT=BLOCKED p_blocked=0.69]
+[explorer_node-11] [INFO] [1797132299.294110412] [frontier_explorer]: [EXPLORE] EXPLORATION_DECISION chosen=(6.52,-3.07); (6.5,-3.1) ML TURN_RIGHT=BLOCKED p_blocked=0.69 | (7.6,-1.4) ML TURN_LEFT=BLOCKED p_blocked=0.98 | (5.8,-3.5) ML TURN_RIGHT=BLOCKED p_blocked=0.69 | (5.6,-3.5) ML TURN_RIGHT=BLOCKED p_blocked=0.69
+[perception_node-7] [INFO] [1797132301.417211871] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[explorer_node-11] [INFO] [1797132302.291013967] [frontier_explorer]: [EXPLORE] goal area now mapped; selecting next frontier
+[explorer_node-11] [INFO] [1797132303.302563538] [frontier_explorer]: [EXPLORE] 2 frontiers; chose (5.37, -3.72) utility=17.61 [size=18.95m dist=2.55m; ML TURN_RIGHT=SAFE p_blocked=0.02]
+[explorer_node-11] [INFO] [1797132303.303544038] [frontier_explorer]: [EXPLORE] EXPLORATION_DECISION chosen=(5.37,-3.72); (5.4,-3.7) ML TURN_RIGHT=SAFE p_blocked=0.02
+[traversability_node-8] [INFO] [1797132304.527452781] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=RESTRICTED(0.27) TURN_RIGHT=SAFE(0.02)
+[perception_node-7] [INFO] [1797132305.746693816] [perception]: [PERCEPTION] PERSON candidate confidence=0.75 map=(5.13, -2.71) range=1.24 m
+[memory_node-6] [INFO] [1797132305.747728732] [semantic_memory]: [MEMORY] SURVIVOR_CANDIDATE S-0002 (5.13, -2.71)
+[mission_node-12] [INFO] [1797132305.750356440] [mission_manager]: [MISSION] SURVIVOR_QUEUED S-0002 {"x": 5.1290458640454215, "y": -2.7126733280958137}
+[explorer_node-11] [INFO] [1797132305.751112565] [frontier_explorer]: [EXPLORE] paused by mission manager
+[mission_node-12] [INFO] [1797132305.751346565] [mission_manager]: [MISSION] STATE_TRANSITION  SEARCHING_CLUE_REGION -> APPROACHING_SURVIVOR: investigating survivor candidate S-0002 (single sighting)
+[mission_node-12] [INFO] [1797132305.753012481] [mission_manager]: [NAV] APPROACH goal (5.74, -2.27) ref=S-0002
+[memory_node-6] [INFO] [1797132305.753133606] [semantic_memory]: [MEMORY] SURVIVOR_STATUS S-0002 UNVERIFIED -> APPROACHING
+[mission_node-12] [INFO] [1797132309.406294962] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "APPROACH", "succeeded": true, "goal": [5.737661173364224, -2.2743955562857683, -2.517488718663542], "robot": [5.974208317946307, -2.2048764670194707]}
+[mission_node-12] [INFO] [1797132309.406491920] [mission_manager]: [MISSION] STATE_TRANSITION  APPROACHING_SURVIVOR -> VERIFYING_SURVIVOR: at approach pose; awaiting fresh detection
+[traversability_node-8] [INFO] [1797132309.649948419] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=SAFE(0.01) TURN_RIGHT=SAFE(0.01)
+[perception_node-7] [INFO] [1797132312.249487753] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797132314.966627440] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=SAFE(0.01) TURN_RIGHT=SAFE(0.02)
+[mission_node-12] [INFO] [1797132318.346192303] [mission_manager]: [MISSION] VERIFY_LOCAL_SEARCH S-0002 no fresh detection; bounded local search
+[mission_node-12] [INFO] [1797132318.346490302] [mission_manager]: [NAV] VERIFY_SPIN: rotating in place to look for survivors
+[traversability_node-8] [INFO] [1797132320.289313418] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.96) TURN_LEFT=SAFE(0.01) TURN_RIGHT=BLOCKED(1.00)
+[perception_node-7] [INFO] [1797132323.079791718] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797132325.292633744] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.02) TURN_RIGHT=SAFE(0.01)
+[traversability_node-8] [INFO] [1797132330.616929347] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=RESTRICTED(0.02) TURN_RIGHT=SAFE(0.03)
+[perception_node-7] [INFO] [1797132333.100999409] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797132335.856132632] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=BLOCKED(0.81) TURN_RIGHT=SAFE(0.02)
+[traversability_node-8] [INFO] [1797132341.232365225] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.96) TURN_LEFT=RESTRICTED(0.07) TURN_RIGHT=SAFE(0.01)
+[perception_node-7] [INFO] [1797132343.815454978] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797132346.629860149] [traversability_classifier]: [ML] FORWARD=SAFE(0.03) TURN_LEFT=BLOCKED(0.98) TURN_RIGHT=BLOCKED(0.52)
+[mission_node-12] [INFO] [1797132350.053694753] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "VERIFY_SPIN", "succeeded": true, "goal": [5.737661173364224, -2.2743955562857683, -2.517488718663542], "robot": [5.968672096554565, -2.207354602069709]}
+[traversability_node-8] [INFO] [1797132352.136132844] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=SAFE(0.01) TURN_RIGHT=SAFE(0.01)
+[perception_node-7] [INFO] [1797132353.837119086] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797132357.673932493] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=SAFE(0.01) TURN_RIGHT=SAFE(0.01)
+[mission_node-12] [INFO] [1797132358.435437567] [mission_manager]: [MISSION] VERIFY_FAILED S-0002 survivor not re-detected after local search
+[mission_node-12] [INFO] [1797132358.435940900] [mission_manager]: [MISSION] STATE_TRANSITION  VERIFYING_SURVIVOR -> RESOLVING_NEXT_TASK: selecting next task
+[mission_node-12] [INFO] [1797132358.436150192] [mission_manager]: [MISSION] STATE_TRANSITION  RESOLVING_NEXT_TASK -> SEARCHING_CLUE_REGION: resuming clue region exploration
+[memory_node-6] [INFO] [1797132358.439066150] [semantic_memory]: [MEMORY] SURVIVOR_STATUS S-0002 APPROACHING -> STALE
+[explorer_node-11] [INFO] [1797132358.440803858] [frontier_explorer]: [EXPLORE] enabled
+[explorer_node-11] [INFO] [1797132359.451005513] [frontier_explorer]: [EXPLORE] 2 frontiers; chose (3.87, -2.97) utility=7.86 [size=11.95m dist=2.24m; ML FORWARD=BLOCKED p_blocked=0.99]
+[explorer_node-11] [INFO] [1797132359.452392221] [frontier_explorer]: [EXPLORE] EXPLORATION_DECISION chosen=(3.87,-2.97); (3.9,-3.0) ML FORWARD=BLOCKED p_blocked=0.99 | (4.0,-3.9) ML FORWARD=BLOCKED p_blocked=0.99
+[collision_monitor-21] [ERROR] [1797132362.297609636] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 275.608000 but the latest data is at time 275.580000, when looking up transform from frame [odom] to frame [base_footprint]
+[collision_monitor-21] [WARN] [1797132362.297950636] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[traversability_node-8] [INFO] [1797132363.215694807] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.09) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(0.83)
+[perception_node-7] [INFO] [1797132364.194626677] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[collision_monitor-21] [ERROR] [1797132364.980617996] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 278.308000 but the latest data is at time 278.280000, when looking up transform from frame [odom] to frame [base_footprint]
+[collision_monitor-21] [WARN] [1797132364.981241788] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[traversability_node-8] [INFO] [1797132368.520847497] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.13) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(0.70)
+[traversability_node-8] [INFO] [1797132373.724019246] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.98) TURN_LEFT=BLOCKED(0.73) TURN_RIGHT=RESTRICTED(0.07)
+[perception_node-7] [INFO] [1797132375.003412729] [perception]: [PERCEPTION] frame skipped: robot yaw rate 0.56 rad/s at image stamp (image/TF timing unreliable while turning)
+[controller_server-13] [WARN] [1797132375.630275660] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132375.783619508] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132375.830036375] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132375.881593949] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132375.931932440] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132375.982212431] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132376.032216423] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132376.081372331] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [ERROR] [1797132376.081930372] [controller_server]: Controller patience exceeded
+[controller_server-13] [WARN] [1797132376.082008205] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[bt_navigator-18] [WARN] [1797132376.208677766] [bt_navigator_navigate_to_pose_rclcpp_node]: Node timed out while executing service call to local_costmap/clear_entirely_local_costmap.
+[planner_server-15] [WARN] [1797132376.892761563] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 1.5152 Hz
+[traversability_node-8] [INFO] [1797132378.730606155] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.97) TURN_LEFT=BLOCKED(0.78) TURN_RIGHT=BLOCKED(0.75)
+[controller_server-13] [WARN] [1797132381.467283798] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132381.516251581] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132381.565855697] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132381.616264313] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132381.665893554] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132381.716592462] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132381.766223870] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [ERROR] [1797132381.766272537] [controller_server]: Controller patience exceeded
+[controller_server-13] [WARN] [1797132381.766329620] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-13] [WARN] [1797132381.824132901] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132381.834183775] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132381.884458349] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132381.935088298] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132381.984521498] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[traversability_node-8] [INFO] [1797132383.751361020] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.97) TURN_LEFT=BLOCKED(0.77) TURN_RIGHT=BLOCKED(0.82)
+[controller_server-13] [WARN] [1797132385.738316044] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[perception_node-7] [INFO] [1797132386.107213688] [perception]: [PERCEPTION] frame skipped: robot yaw rate 0.47 rad/s at image stamp (image/TF timing unreliable while turning)
+[controller_server-13] [WARN] [1797132388.736046933] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132388.784827257] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132388.834752207] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132388.884332823] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132388.937843147] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132388.984664764] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132389.036653046] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [ERROR] [1797132389.036696005] [controller_server]: Controller patience exceeded
+[controller_server-13] [WARN] [1797132389.036770671] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797132389.229637346] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.75) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(0.63)
+[traversability_node-8] [INFO] [1797132394.700528881] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.98) TURN_LEFT=RESTRICTED(0.06) TURN_RIGHT=BLOCKED(1.00)
+[behavior_server-17] [WARN] [1797132395.657339254] [behavior_server]: Collision Ahead - Exiting Spin
+[behavior_server-17] [WARN] [1797132395.657947129] [behavior_server]: spin failed
+[behavior_server-17] [WARN] [1797132395.657959004] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[perception_node-7] [INFO] [1797132396.535093807] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797132400.052160270] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.91) TURN_LEFT=RESTRICTED(0.04) TURN_RIGHT=BLOCKED(1.00)
+[controller_server-13] [WARN] [1797132400.824732289] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132400.874646098] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132400.925105892] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132400.975204238] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132401.025570743] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132401.075057438] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132401.126310421] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132401.174617020] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [ERROR] [1797132401.174655353] [controller_server]: Controller patience exceeded
+[controller_server-13] [WARN] [1797132401.174703226] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-13] [WARN] [1797132401.228503144] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132401.248749252] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132401.295739302] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132401.345382784] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132401.395583752] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132401.447978539] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132401.497488941] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132401.547945736] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [ERROR] [1797132401.548407141] [controller_server]: Controller patience exceeded
+[controller_server-13] [WARN] [1797132401.548453598] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-17] [WARN] [1797132401.574946296] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[behavior_server-17] [WARN] [1797132401.574970129] [behavior_server]: backup failed
+[behavior_server-17] [WARN] [1797132401.574978879] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797132401.895312073] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 3.3333 Hz
+[controller_server-13] [WARN] [1797132401.914114092] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132401.967950384] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132402.014121788] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132402.064434545] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132402.116879789] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132402.165711167] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132402.214394924] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132402.268529083] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [ERROR] [1797132402.268887574] [controller_server]: Controller patience exceeded
+[controller_server-13] [WARN] [1797132402.268940947] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-13] [WARN] [1797132402.423923906] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132402.424018820] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 7.1429 Hz.
+[controller_server-13] [WARN] [1797132402.424222356] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132402.477802113] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132402.525764388] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132402.574996339] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132402.624442285] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [ERROR] [1797132402.624478450] [controller_server]: Controller patience exceeded
+[controller_server-13] [WARN] [1797132402.624533616] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-17] [WARN] [1797132403.044616304] [behavior_server]: Collision Ahead - Exiting Spin
+[behavior_server-17] [WARN] [1797132403.044648095] [behavior_server]: spin failed
+[behavior_server-17] [WARN] [1797132403.044652886] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797132405.157239599] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.75) TURN_LEFT=SAFE(0.02) TURN_RIGHT=BLOCKED(0.99)
+[controller_server-13] [WARN] [1797132408.204084621] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132408.254305256] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132408.306680210] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132408.355447589] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132408.404142721] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132408.457441568] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132408.504141125] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132408.554424508] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [ERROR] [1797132408.554491798] [controller_server]: Controller patience exceeded
+[controller_server-13] [WARN] [1797132408.554539963] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-13] [WARN] [1797132408.625388404] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132408.625977805] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 19.2308 Hz.
+[controller_server-13] [WARN] [1797132408.626155134] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132408.679741849] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132408.727033975] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132408.777516185] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132408.828349804] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132408.880077858] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [ERROR] [1797132408.880120315] [controller_server]: Controller patience exceeded
+[controller_server-13] [WARN] [1797132408.880168480] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-17] [WARN] [1797132408.894577946] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[behavior_server-17] [WARN] [1797132408.894584237] [behavior_server]: backup failed
+[behavior_server-17] [WARN] [1797132408.894587071] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[perception_node-7] [INFO] [1797132409.569463502] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[planner_server-15] [WARN] [1797132409.895982705] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 1.0204 Hz
+[controller_server-13] [WARN] [1797132409.916098900] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132409.966855562] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132410.018301956] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132410.066414936] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132410.116505615] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132410.166337426] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132410.216407355] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132410.266203458] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [ERROR] [1797132410.266250166] [controller_server]: Controller patience exceeded
+[controller_server-13] [WARN] [1797132410.266322039] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797132410.379081034] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.75) TURN_LEFT=SAFE(0.01) TURN_RIGHT=BLOCKED(0.99)
+[controller_server-13] [WARN] [1797132410.417296142] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132410.417351682] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 7.8125 Hz.
+[controller_server-13] [WARN] [1797132410.417507928] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132410.468193425] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132410.517657578] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132410.567712383] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132410.617646942] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [ERROR] [1797132410.617681066] [controller_server]: Controller patience exceeded
+[controller_server-13] [WARN] [1797132410.617720523] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797132415.803104056] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.08) TURN_RIGHT=RESTRICTED(0.10)
+[perception_node-7] [INFO] [1797132419.895129219] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797132420.910071091] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.51) TURN_LEFT=BLOCKED(0.99) TURN_RIGHT=RESTRICTED(0.11)
+[traversability_node-8] [INFO] [1797132426.011805510] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.94) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=RESTRICTED(0.19)
+[explorer_node-11] [INFO] [1797132429.883988580] [frontier_explorer]: [EXPLORE] goal area now mapped; selecting next frontier
+[bt_navigator-18] [ERROR] [1797132429.915362153] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[explorer_node-11] [INFO] [1797132430.879632486] [frontier_explorer]: [EXPLORE] 2 frontiers; chose (3.77, -3.67) utility=8.91 [size=10.00m dist=2.17m]
+[perception_node-7] [INFO] [1797132431.309829208] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797132431.514702601] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=RESTRICTED(0.05) TURN_RIGHT=BLOCKED(1.00)
+[explorer_node-11] [INFO] [1797132435.873882775] [frontier_explorer]: [EXPLORE] goal area now mapped; selecting next frontier
+[traversability_node-8] [INFO] [1797132437.118058534] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.07) TURN_RIGHT=RESTRICTED(0.01)
+[perception_node-7] [INFO] [1797132441.528112200] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797132442.177218805] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.06) TURN_RIGHT=RESTRICTED(0.01)
+[mission_node-12] [INFO] [1797132443.911839406] [mission_manager]: [MISSION] STATE_TRANSITION  SEARCHING_CLUE_REGION -> RESOLVING_NEXT_TASK: selecting next task
+[explorer_node-11] [INFO] [1797132443.914665741] [frontier_explorer]: [EXPLORE] EXPLORATION_FOCUS_EXHAUSTED no reachable frontiers in focus region
+[memory_node-6] [INFO] [1797132443.916166076] [semantic_memory]: [MEMORY] CLUE_STATUS C-0001 UNRESOLVED: clue region explored; viewpoints reached, no survivor detected
+[explorer_node-11] [INFO] [1797132443.916481451] [frontier_explorer]: [EXPLORE] paused by mission manager
+[explorer_node-11] [INFO] [1797132443.923059665] [frontier_explorer]: [EXPLORE] focus cleared
+[mission_node-12] [INFO] [1797132443.923949832] [mission_manager]: [MISSION] STATE_TRANSITION  RESOLVING_NEXT_TASK -> EXPLORING: resuming frontier exploration
+[explorer_node-11] [INFO] [1797132443.924648791] [frontier_explorer]: [EXPLORE] enabled
+[explorer_node-11] [INFO] [1797132444.915034378] [frontier_explorer]: [EXPLORE] 8 frontiers; chose (11.47, -3.88) utility=19.91 [size=23.50m dist=7.19m]
+[traversability_node-8] [INFO] [1797132447.564786214] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.96) TURN_LEFT=BLOCKED(0.99) TURN_RIGHT=RESTRICTED(0.03)
+[controller_server-13] [WARN] [1797132450.842937221] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132450.889114634] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132450.939936799] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132450.989851339] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[perception_node-7] [INFO] [1797132451.574382517] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797132452.881267275] [traversability_classifier]: [ML] FORWARD=SAFE(0.03) TURN_LEFT=BLOCKED(0.94) TURN_RIGHT=RESTRICTED(0.27)
+[collision_monitor-21] [ERROR] [1797132456.743751543] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 369.580000 but the latest data is at time 369.576000, when looking up transform from frame [odom] to frame [base_footprint]
+[collision_monitor-21] [WARN] [1797132456.749547881] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[traversability_node-8] [INFO] [1797132457.912341565] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.49) TURN_RIGHT=RESTRICTED(0.03)
+[perception_node-7] [INFO] [1797132461.792632306] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797132462.955996490] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.01) TURN_LEFT=BLOCKED(0.93) TURN_RIGHT=RESTRICTED(0.04)
+[traversability_node-8] [INFO] [1797132468.322289757] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.07) TURN_RIGHT=RESTRICTED(0.18)
+[perception_node-7] [INFO] [1797132473.621917388] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797132473.743634027] [traversability_classifier]: [ML] FORWARD=SAFE(0.04) TURN_LEFT=SAFE(0.03) TURN_RIGHT=BLOCKED(0.70)
+[explorer_node-11] [INFO] [1797132476.015937269] [frontier_explorer]: [EXPLORE] goal area now mapped; selecting next frontier
+[bt_navigator-18] [ERROR] [1797132476.041306372] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[explorer_node-11] [INFO] [1797132477.016181280] [frontier_explorer]: [EXPLORE] 7 frontiers; chose (11.22, 0.52) utility=12.49 [size=14.15m dist=3.32m]
+[traversability_node-8] [INFO] [1797132479.060743755] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.01) TURN_RIGHT=SAFE(0.02)
+[traversability_node-8] [INFO] [1797132484.069245569] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.04) TURN_LEFT=BLOCKED(0.98) TURN_RIGHT=RESTRICTED(0.30)
+[perception_node-7] [INFO] [1797132485.265590113] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[collision_monitor-21] [ERROR] [1797132486.141182982] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 398.892000 but the latest data is at time 398.880000, when looking up transform from frame [odom] to frame [base_footprint]
+[collision_monitor-21] [WARN] [1797132486.141282274] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[explorer_node-11] [INFO] [1797132488.036310212] [frontier_explorer]: [EXPLORE] goal area now mapped; selecting next frontier
+[explorer_node-11] [INFO] [1797132489.038743642] [frontier_explorer]: [EXPLORE] 6 frontiers; chose (8.92, 0.87) utility=1.06 [size=2.70m dist=3.28m]
+[explorer_node-11] [INFO] [1797132489.039470601] [frontier_explorer]: [EXPLORE] EXPLORATION_DECISION chosen=(8.92,0.87); (10.9,0.5) ML TURN_LEFT=RESTRICTED p_blocked=0.08
+[traversability_node-8] [INFO] [1797132489.370316950] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.03) TURN_LEFT=RESTRICTED(0.07) TURN_RIGHT=BLOCKED(1.00)
+[traversability_node-8] [INFO] [1797132494.577916673] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=SAFE(0.02) TURN_RIGHT=RESTRICTED(0.14)
+[perception_node-7] [INFO] [1797132495.845273982] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.92 map=(4.97, -0.46) range=4.93 m
+[perception_node-7] [INFO] [1797132498.671205375] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.98, -0.51) range=4.60 m
+[traversability_node-8] [INFO] [1797132499.992007935] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.02) TURN_LEFT=RESTRICTED(0.07) TURN_RIGHT=BLOCKED(0.99)
+[perception_node-7] [INFO] [1797132501.413962160] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.98, -0.50) range=4.06 m
+[perception_node-7] [INFO] [1797132503.377868862] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797132505.489873307] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.98) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(0.76)
+[explorer_node-11] [INFO] [1797132506.052240467] [frontier_explorer]: [EXPLORE] 15 frontiers; chose (9.27, 3.02) utility=13.21 [size=16.65m dist=2.34m; ML TURN_RIGHT=BLOCKED p_blocked=0.76]
+[explorer_node-11] [INFO] [1797132506.052757300] [frontier_explorer]: [EXPLORE] EXPLORATION_DECISION chosen=(9.27,3.02); (9.3,3.0) ML TURN_RIGHT=BLOCKED p_blocked=0.76 | (6.8,3.3) ML FORWARD=BLOCKED p_blocked=0.98 | (7.1,2.1) ML FORWARD=BLOCKED p_blocked=0.98 | (9.5,3.7) ML TURN_RIGHT=BLOCKED p_blocked=0.76
+[controller_server-13] [WARN] [1797132507.218153111] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132507.266425441] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132507.316939023] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132507.366313813] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132507.418027771] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132507.468969104] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [ERROR] [1797132507.469043937] [controller_server]: Controller patience exceeded
+[controller_server-13] [WARN] [1797132507.469126979] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-13] [WARN] [1797132507.623951937] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132507.624259020] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 7.3529 Hz.
+[controller_server-13] [WARN] [1797132507.624422520] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132507.677929688] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132507.725014934] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132507.774505641] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797132507.825115931] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [ERROR] [1797132507.825391557] [controller_server]: Controller patience exceeded
+[controller_server-13] [WARN] [1797132507.825547973] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797132507.898682949] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 19.2308 Hz
+[controller_server-13] [WARN] [1797132508.019441629] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 9.6154 Hz.
+[perception_node-7] [INFO] [1797132510.293795996] [perception]: [PERCEPTION] BLUE_CONTAINER candidate confidence=0.98 map=(10.27, 3.57) range=2.37 m
+[traversability_node-8] [INFO] [1797132510.790549062] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.03) TURN_LEFT=BLOCKED(0.73) TURN_RIGHT=RESTRICTED(0.02)
+[perception_node-7] [INFO] [1797132513.796081849] [perception]: [PERCEPTION] BLUE_CONTAINER candidate confidence=0.94 map=(10.35, 3.56) range=1.93 m
+[explorer_node-11] [INFO] [1797132514.049185177] [frontier_explorer]: [EXPLORE] goal area now mapped; selecting next frontier
+[explorer_node-11] [INFO] [1797132515.057165528] [frontier_explorer]: [EXPLORE] 16 frontiers; chose (11.62, 2.62) utility=41.38 [size=42.70m dist=2.54m; ML TURN_RIGHT=SAFE p_blocked=0.02]
+[explorer_node-11] [INFO] [1797132515.057853445] [frontier_explorer]: [EXPLORE] EXPLORATION_DECISION chosen=(11.62,2.62); (11.6,2.6) ML TURN_RIGHT=SAFE p_blocked=0.02 | (8.7,4.4) ML TURN_LEFT=SAFE p_blocked=0.01 | (9.8,4.4) ML FORWARD=SAFE p_blocked=0.01
+[perception_node-7] [INFO] [1797132515.873914142] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797132516.089012065] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.01) TURN_RIGHT=SAFE(0.01)
+[collision_monitor-21] [ERROR] [1797132517.132652778] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 429.880000 but the latest data is at time 429.876000, when looking up transform from frame [odom] to frame [base_footprint]
+[collision_monitor-21] [WARN] [1797132517.133130445] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[traversability_node-8] [INFO] [1797132521.205174297] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.02) TURN_RIGHT=BLOCKED(1.00)
+[explorer_node-11] [INFO] [1797132522.066041029] [frontier_explorer]: [EXPLORE] goal area now mapped; selecting next frontier
+[explorer_node-11] [INFO] [1797132523.073367005] [frontier_explorer]: [EXPLORE] 9 frontiers; chose (12.02, 4.17) utility=6.44 [size=7.95m dist=2.93m; ML TURN_LEFT=SAFE p_blocked=0.02]
+[explorer_node-11] [INFO] [1797132523.074148214] [frontier_explorer]: [EXPLORE] EXPLORATION_DECISION chosen=(12.02,4.17); (12.0,4.2) ML TURN_LEFT=SAFE p_blocked=0.02 | (12.1,2.7) ML TURN_LEFT=SAFE p_blocked=0.02
+[perception_node-7] [INFO] [1797132526.315319357] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797132526.628909109] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.05) TURN_RIGHT=SAFE(0.02)
+[explorer_node-11] [INFO] [1797132528.088633153] [frontier_explorer]: [EXPLORE] goal area now mapped; selecting next frontier
+[explorer_node-11] [INFO] [1797132529.090023268] [frontier_explorer]: [EXPLORE] 9 frontiers; chose (6.67, 4.07) utility=5.36 [size=7.65m dist=4.57m]
+[explorer_node-11] [INFO] [1797132529.090327810] [frontier_explorer]: [EXPLORE] EXPLORATION_DECISION chosen=(6.67,4.07); (11.7,4.5) ML FORWARD=SAFE p_blocked=0.00 | (11.2,4.0) ML TURN_LEFT=BLOCKED p_blocked=0.81
+[traversability_node-8] [INFO] [1797132531.828546173] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.03) TURN_LEFT=SAFE(0.01) TURN_RIGHT=BLOCKED(0.91)
+[traversability_node-8] [INFO] [1797132537.132962121] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=SAFE(0.02) TURN_RIGHT=SAFE(0.01)
+[perception_node-7] [INFO] [1797132537.616174067] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[controller_server-13] [WARN] [1797132539.077496578] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 4.8077 Hz.
+[traversability_node-8] [INFO] [1797132542.155947496] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.02) TURN_LEFT=BLOCKED(0.99) TURN_RIGHT=RESTRICTED(0.27)
+[explorer_node-11] [INFO] [1797132544.124428255] [frontier_explorer]: [EXPLORE] goal area now mapped; selecting next frontier
+[bt_navigator-18] [ERROR] [1797132544.154573017] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[explorer_node-11] [INFO] [1797132545.125752912] [frontier_explorer]: [EXPLORE] 7 frontiers; chose (10.52, 4.52) utility=1.52 [size=2.50m dist=1.96m]
+[explorer_node-11] [INFO] [1797132545.126016495] [frontier_explorer]: [EXPLORE] EXPLORATION_DECISION chosen=(10.52,4.52); (7.7,4.5) ML FORWARD=SAFE p_blocked=0.04 | (0.1,4.4) ML TURN_LEFT=BLOCKED p_blocked=0.99
+[traversability_node-8] [INFO] [1797132547.657812191] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.98) TURN_LEFT=BLOCKED(0.92) TURN_RIGHT=RESTRICTED(0.06)
+[perception_node-7] [INFO] [1797132547.949351643] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[explorer_node-11] [INFO] [1797132552.138741721] [frontier_explorer]: [EXPLORE] goal area now mapped; selecting next frontier
+[traversability_node-8] [INFO] [1797132552.970121642] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.97) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(1.00)
+[explorer_node-11] [INFO] [1797132553.136873418] [frontier_explorer]: [EXPLORE] 5 frontiers; chose (10.97, 4.42) utility=0.24 [size=4.05m dist=1.63m; ML TURN_RIGHT=BLOCKED p_blocked=1.00]
+[explorer_node-11] [INFO] [1797132553.138131668] [frontier_explorer]: [EXPLORE] EXPLORATION_DECISION chosen=(10.97,4.42); (11.0,4.4) ML TURN_RIGHT=BLOCKED p_blocked=1.00
+[explorer_node-11] [INFO] [1797132556.152856269] [frontier_explorer]: [EXPLORE] goal area now mapped; selecting next frontier
+[explorer_node-11] [INFO] [1797132557.165675931] [frontier_explorer]: [EXPLORE] 4 frontiers; chose (0.12, 4.42) utility=-3.18 [size=1.75m dist=9.86m]
+[traversability_node-8] [INFO] [1797132558.534497737] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.97) TURN_LEFT=BLOCKED(0.98) TURN_RIGHT=BLOCKED(1.00)
+[perception_node-7] [INFO] [1797132558.824573438] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[planner_server-15] [WARN] [1797132559.242529858] [planner_server]: GridBased plugin failed to plan from (9.98, 4.53) to (0.12, 4.42): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797132559.242584525] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797132559.901374709] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 1.5528 Hz
+[traversability_node-8] [INFO] [1797132563.654896485] [traversability_classifier]: [ML] FORWARD=SAFE(0.07) TURN_LEFT=BLOCKED(0.76) TURN_RIGHT=BLOCKED(0.99)
+[traversability_node-8] [INFO] [1797132568.671163941] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.02) TURN_RIGHT=BLOCKED(0.75)
+[perception_node-7] [INFO] [1797132570.558987666] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797132573.693867107] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.06) TURN_RIGHT=SAFE(0.01)
+[traversability_node-8] [INFO] [1797132579.106312932] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.04) TURN_LEFT=BLOCKED(0.99) TURN_RIGHT=BLOCKED(0.99)
+[perception_node-7] [INFO] [1797132579.450265364] [perception]: [PERCEPTION] PERSON candidate confidence=0.50 map=(5.13, -2.79) range=4.80 m
+[perception_node-7] [INFO] [1797132584.192124458] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797132584.612390712] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.05) TURN_LEFT=RESTRICTED(0.33) TURN_RIGHT=RESTRICTED(0.15)
+[perception_node-7] [INFO] [1797132589.212607249] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.99, -0.53) range=2.90 m
+[traversability_node-8] [INFO] [1797132589.616953330] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.97) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(0.76)
+[perception_node-7] [INFO] [1797132591.958178115] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.99, -0.54) range=2.71 m
+[perception_node-7] [INFO] [1797132594.629095117] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797132594.946523121] [traversability_classifier]: [ML] FORWARD=SAFE(0.09) TURN_LEFT=BLOCKED(0.48) TURN_RIGHT=RESTRICTED(0.39)
+[traversability_node-8] [INFO] [1797132599.963550744] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.13) TURN_LEFT=RESTRICTED(0.01) TURN_RIGHT=BLOCKED(1.00)
+[traversability_node-8] [INFO] [1797132605.024768384] [traversability_classifier]: [ML] FORWARD=SAFE(0.05) TURN_LEFT=BLOCKED(0.96) TURN_RIGHT=BLOCKED(1.00)
+[perception_node-7] [INFO] [1797132606.650979129] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797132610.272925726] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.03) TURN_RIGHT=BLOCKED(0.99)
+[traversability_node-8] [INFO] [1797132615.381089386] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.64) TURN_LEFT=SAFE(0.01) TURN_RIGHT=RESTRICTED(0.13)
+[perception_node-7] [INFO] [1797132618.508736740] [perception]: [PERCEPTION] PERSON candidate confidence=0.86 map=(0.86, 3.80) range=3.29 m
+[perception_node-7] [INFO] [1797132620.176858794] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797132620.689572085] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.05) TURN_RIGHT=SAFE(0.02)
+[perception_node-7] [INFO] [1797132622.686153314] [perception]: [PERCEPTION] PERSON candidate confidence=0.91 map=(0.86, 3.79) range=2.54 m
+[perception_node-7] [INFO] [1797132624.764588117] [perception]: [PERCEPTION] PERSON candidate confidence=0.91 map=(0.87, 3.79) range=2.06 m
+[traversability_node-8] [INFO] [1797132626.096255158] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.08) TURN_RIGHT=SAFE(0.02)
+[perception_node-7] [INFO] [1797132628.493150174] [perception]: [PERCEPTION] PERSON candidate confidence=0.83 map=(0.86, 3.76) range=1.17 m
+[traversability_node-8] [INFO] [1797132631.296045980] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=BLOCKED(0.96) TURN_RIGHT=BLOCKED(0.98)
+[perception_node-7] [INFO] [1797132631.583210555] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[explorer_node-11] [INFO] [1797132636.366283041] [frontier_explorer]: [EXPLORE] goal area now mapped; selecting next frontier
+[bt_navigator-18] [ERROR] [1797132636.389746800] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[traversability_node-8] [INFO] [1797132636.702100594] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.01) TURN_LEFT=SAFE(0.03) TURN_RIGHT=RESTRICTED(0.16)
+[explorer_node-11] [INFO] [1797132637.367992323] [frontier_explorer]: [EXPLORE] 1 frontiers; chose (-0.94, 2.27) utility=0.49 [size=1.40m dist=1.81m]
+[traversability_node-8] [INFO] [1797132641.909176961] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.07) TURN_LEFT=BLOCKED(0.69) TURN_RIGHT=RESTRICTED(0.10)
+[perception_node-7] [INFO] [1797132642.002281457] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[explorer_node-11] [INFO] [1797132646.373647150] [frontier_explorer]: [EXPLORE] goal area now mapped; selecting next frontier
+[traversability_node-8] [INFO] [1797132647.220454536] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=BLOCKED(0.99) TURN_RIGHT=BLOCKED(1.00)
+[traversability_node-8] [INFO] [1797132652.530794903] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=BLOCKED(0.99) TURN_RIGHT=BLOCKED(1.00)
+[explorer_node-11] [INFO] [1797132654.416795003] [frontier_explorer]: [EXPLORE] EXPLORATION_COMPLETE no reachable frontiers remain
+[mission_node-12] [INFO] [1797132654.418966421] [mission_manager]: [MISSION] STATE_TRANSITION  EXPLORING -> RESOLVING_NEXT_TASK: selecting next task
+[mission_node-12] [INFO] [1797132654.420058713] [mission_manager]: [MISSION] STATE_TRANSITION  RESOLVING_NEXT_TASK -> RETURNING_TO_BASE: no reachable frontiers and no remaining tasks
+[mission_node-12] [INFO] [1797132654.423488589] [mission_manager]: [NAV] RETURN goal (0.00, 0.00) ref=
+[explorer_node-11] [INFO] [1797132654.427488841] [frontier_explorer]: [EXPLORE] paused by mission manager
+[perception_node-7] [INFO] [1797132654.946144302] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797132658.087833662] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.98) TURN_LEFT=RESTRICTED(0.07) TURN_RIGHT=BLOCKED(1.00)
+[perception_node-7] [INFO] [1797132661.507929044] [perception]: [PERCEPTION] PERSON candidate confidence=0.77 map=(0.78, 3.74) range=0.97 m
+[traversability_node-8] [INFO] [1797132663.609751410] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.01) TURN_RIGHT=RESTRICTED(0.14)
+[collision_monitor-21] [ERROR] [1797132663.837792869] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 576.184000 but the latest data is at time 576.180000, when looking up transform from frame [odom] to frame [base_footprint]
+[collision_monitor-21] [WARN] [1797132663.837970954] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[perception_node-7] [INFO] [1797132665.518159155] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.38, -0.30) range=4.45 m
+[perception_node-7] [INFO] [1797132667.693450267] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797132668.904169702] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=SAFE(0.02) TURN_RIGHT=RESTRICTED(0.07)
+[perception_node-7] [INFO] [1797132669.498666507] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.37, -0.31) range=3.76 m
+[perception_node-7] [INFO] [1797132673.340643179] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.38, -0.30) range=2.96 m
+[traversability_node-8] [INFO] [1797132674.213771938] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=SAFE(0.02) TURN_RIGHT=BLOCKED(1.00)
+[perception_node-7] [INFO] [1797132675.396674086] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.39, -0.29) range=2.53 m
+[perception_node-7] [INFO] [1797132677.990587217] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[perception_node-7] [INFO] [1797132678.511383108] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.40, -0.28) range=1.78 m
+[traversability_node-8] [INFO] [1797132679.614655174] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.11) TURN_RIGHT=RESTRICTED(0.05)
+[traversability_node-8] [INFO] [1797132685.035632849] [traversability_classifier]: [ML] FORWARD=SAFE(0.00) TURN_LEFT=RESTRICTED(0.35) TURN_RIGHT=RESTRICTED(0.04)
+[perception_node-7] [INFO] [1797132688.337201487] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797132690.379812213] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=RESTRICTED(0.06) TURN_RIGHT=BLOCKED(0.91)
+[traversability_node-8] [INFO] [1797132695.868617300] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=BLOCKED(0.96) TURN_RIGHT=RESTRICTED(0.05)
+[perception_node-7] [INFO] [1797132699.647758763] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797132701.383778539] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.69) TURN_LEFT=RESTRICTED(0.10) TURN_RIGHT=BLOCKED(1.00)
+[collision_monitor-21] [ERROR] [1797132701.733976432] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 614.000000 but the latest data is at time 613.980000, when looking up transform from frame [odom] to frame [base_footprint]
+[collision_monitor-21] [WARN] [1797132701.734097142] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[mission_node-12] [INFO] [1797132702.482731407] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "RETURN", "succeeded": true, "goal": [0.0, 0.0, 0.0], "robot": [0.2367613240934037, 0.040824179234369096]}
+[mission_node-12] [INFO] [1797132702.483299869] [mission_manager]: [MISSION] STATE_TRANSITION  RETURNING_TO_BASE -> MISSION_COMPLETE: returned to base
+[mission_node-12] [INFO] [1797132702.486339641] [mission_manager]: [MISSION] MISSION_SUMMARY  {"final_state": "MISSION_COMPLETE", "elapsed_sec": 608.9, "confirmed_rescues": ["S-0001"], "survivors_handled": ["S-0001", "S-0002"], "navigation": {"succeeded": 10, "failed": 0}, "return_reason": "no reachable frontiers and no remaining tasks", "returned_to_base": true, "final_distance_to_base_m": 0.24025515227903363, "revisit_evidence": {"C-0001": {"landmark_id": "L-0001", "landmark_first_seen": 2.2, "memory_reference_revision": 2, "clue_received_at": 59.604, "landmark_predates_clue": true, "revisit_goal_sent": true, "revisit_reached": true}}, "revisit_requirement_satisfied": true, "state_history": [{"t": 6.0, "from": "INITIALIZING", "to": "EXPLORING", "reason": "mission started without a map"}, {"t": 48.88, "from": "EXPLORING", "to": "APPROACHING_SURVIVOR", "reason": "investigating survivor candidate S-0001 (single sighting)"}, {"t": 59.6, "from": "APPROACHING_SURVIVOR", "to": "REQUESTING_RESCUE_CONFIRMATION", "reason": "camera re-detected survivor during approach"}, {"t": 59.61600000000001, "from": "REQUESTING_RESCUE_CONFIRMATION", "to": "RESOLVING_NEXT_TASK", "reason": "selecting next task"}, {"t": 59.61600000000001, "from": "RESOLVING_NEXT_TASK", "to": "PROCESSING_CLUE", "reason": "resolving clue C-0001"}, {"t": 59.644000000000005, "from": "PROCESSING_CLUE", "to": "REVISITING_LANDMARK", "reason": "revisiting remembered RED_TANK"}, {"t": 78.756, "from": "REVISITING_LANDMARK", "to": "SEARCHING_CLUE_REGION", "reason": "at clue search viewpoint"}, {"t": 110.34800000000001, "from": "SEARCHING_CLUE_REGION", "to": "REVISITING_LANDMARK", "reason": "next viewpoint around landmark"}, {"t": 124.56, "from": "REVISITING_LANDMARK", "to": "SEARCHING_CLUE_REGION", "reason": "at clue search viewpoint"}, {"t": 157.24800000000002, "from": "SEARCHING_CLUE_REGION", "to": "REVISITING_LANDMARK", "reason": "next viewpoint around landmark"}, {"t": 168.05200000000002, "from": "REVISITING_LANDMARK", "to": "SEARCHING_CLUE_REGION", "reason": "at clue search viewpoint"}, {"t": 200.66400000000002, "from": "SEARCHING_CLUE_REGION", "to": "SEARCHING_CLUE_REGION", "reason": "viewpoints searched; exploring unmapped part of clue region (r=4.0 m)"}, {"t": 219.45600000000002, "from": "SEARCHING_CLUE_REGION", "to": "APPROACHING_SURVIVOR", "reason": "investigating survivor candidate S-0002 (single sighting)"}, {"t": 223.092, "from": "APPROACHING_SURVIVOR", "to": "VERIFYING_SURVIVOR", "reason": "at approach pose; awaiting fresh detection"}, {"t": 272.0, "from": "VERIFYING_SURVIVOR", "to": "RESOLVING_NEXT_TASK", "reason": "selecting next task"}, {"t": 272.0, "from": "RESOLVING_NEXT_TASK", "to": "SEARCHING_CLUE_REGION", "reason": "resuming clue region exploration"}, {"t": 357.004, "from": "SEARCHING_CLUE_REGION", "to": "RESOLVING_NEXT_TASK", "reason": "selecting next task"}, {"t": 357.004, "from": "RESOLVING_NEXT_TASK", "to": "EXPLORING", "reason": "resuming frontier exploration"}, {"t": 567.0, "from": "EXPLORING", "to": "RESOLVING_NEXT_TASK", "reason": "selecting next task"}, {"t": 567.0, "from": "RESOLVING_NEXT_TASK", "to": "RETURNING_TO_BASE", "reason": "no reachable frontiers and no remaining tasks"}, {"t": 614.9480000000001, "from": "RETURNING_TO_BASE", "to": "MISSION_COMPLETE", "reason": "returned to base"}]}
+[mission_node-12] [INFO] [1797132702.486734603] [mission_manager]: [MISSION] Complete
+[perception_node-7] [INFO] [1797132703.313797816] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.29, -0.52) range=3.91 m
+[perception_node-7] [INFO] [1797132705.578768959] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.29, -0.52) range=3.91 m
+[traversability_node-8] [INFO] [1797132706.816653426] [traversability_classifier]: [ML] FORWARD=SAFE(0.03) TURN_LEFT=RESTRICTED(0.03) TURN_RIGHT=BLOCKED(0.93)
+[perception_node-7] [INFO] [1797132710.566105463] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.29, -0.52) range=3.91 m
+[perception_node-7] [INFO] [1797132712.268125657] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797132712.293979263] [traversability_classifier]: [ML] FORWARD=SAFE(0.03) TURN_LEFT=RESTRICTED(0.05) TURN_RIGHT=BLOCKED(0.96)
+[perception_node-7] [INFO] [1797132713.210024104] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.29, -0.52) range=3.91 m
+[perception_node-7] [INFO] [1797132715.982386978] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.29, -0.52) range=3.91 m
+[traversability_node-8] [INFO] [1797132717.714896521] [traversability_classifier]: [ML] FORWARD=SAFE(0.03) TURN_LEFT=RESTRICTED(0.04) TURN_RIGHT=BLOCKED(0.94)
+[perception_node-7] [INFO] [1797132718.283079731] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.29, -0.52) range=3.91 m
+[perception_node-7] [INFO] [1797132722.301519341] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.29, -0.52) range=3.91 m
+[traversability_node-8] [INFO] [1797132722.793703451] [traversability_classifier]: [ML] FORWARD=SAFE(0.03) TURN_LEFT=RESTRICTED(0.04) TURN_RIGHT=BLOCKED(0.96)
+[perception_node-7] [INFO] [1797132723.987528822] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[perception_node-7] [INFO] [1797132724.508936471] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.29, -0.52) range=3.91 m
+[perception_node-7] [INFO] [1797132727.584032791] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.29, -0.52) range=3.91 m
+[traversability_node-8] [INFO] [1797132727.798366533] [traversability_classifier]: [ML] FORWARD=SAFE(0.03) TURN_LEFT=RESTRICTED(0.05) TURN_RIGHT=BLOCKED(0.96)
+[perception_node-7] [INFO] [1797132729.877592785] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.29, -0.52) range=3.91 m
+[perception_node-7] [INFO] [1797132732.281098799] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.29, -0.52) range=3.91 m
+[traversability_node-8] [INFO] [1797132733.125896209] [traversability_classifier]: [ML] FORWARD=SAFE(0.03) TURN_LEFT=RESTRICTED(0.04) TURN_RIGHT=BLOCKED(0.96)
+[perception_node-7] [INFO] [1797132734.792924623] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[perception_node-7] [INFO] [1797132738.039464087] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.29, -0.52) range=3.91 m
+[traversability_node-8] [INFO] [1797132738.410291744] [traversability_classifier]: [ML] FORWARD=SAFE(0.03) TURN_LEFT=RESTRICTED(0.04) TURN_RIGHT=BLOCKED(0.87)
+[perception_node-7] [INFO] [1797132740.712808000] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.29, -0.52) range=3.91 m
+[traversability_node-8] [INFO] [1797132743.915096030] [traversability_classifier]: [ML] FORWARD=SAFE(0.03) TURN_LEFT=RESTRICTED(0.03) TURN_RIGHT=BLOCKED(0.97)
+[perception_node-7] [INFO] [1797132744.431817755] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.29, -0.52) range=3.91 m
+[perception_node-7] [INFO] [1797132746.596340328] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.29, -0.52) range=3.91 m
+[perception_node-7] [INFO] [1797132749.220502135] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.29, -0.52) range=3.91 m
+[traversability_node-8] [INFO] [1797132749.429040494] [traversability_classifier]: [ML] FORWARD=SAFE(0.03) TURN_LEFT=RESTRICTED(0.04) TURN_RIGHT=BLOCKED(0.97)
+[perception_node-7] [INFO] [1797132750.009345262] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[perception_node-7] [INFO] [1797132751.260701835] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.29, -0.52) range=3.91 m
+[perception_node-7] [INFO] [1797132753.921073606] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.29, -0.52) range=3.91 m
+[traversability_node-8] [INFO] [1797132754.838084611] [traversability_classifier]: [ML] FORWARD=SAFE(0.03) TURN_LEFT=RESTRICTED(0.03) TURN_RIGHT=BLOCKED(0.97)
+[perception_node-7] [INFO] [1797132757.848790096] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.29, -0.52) range=3.91 m
+[traversability_node-8] [INFO] [1797132760.269347924] [traversability_classifier]: [ML] FORWARD=SAFE(0.03) TURN_LEFT=RESTRICTED(0.04) TURN_RIGHT=BLOCKED(0.89)
+[perception_node-7] [INFO] [1797132760.767542667] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.29, -0.52) range=3.91 m
+[perception_node-7] [INFO] [1797132762.342677543] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[perception_node-7] [INFO] [1797132764.548578713] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.29, -0.52) range=3.91 m
+[traversability_node-8] [INFO] [1797132765.861271867] [traversability_classifier]: [ML] FORWARD=SAFE(0.03) TURN_LEFT=RESTRICTED(0.04) TURN_RIGHT=BLOCKED(0.97)
+[perception_node-7] [INFO] [1797132766.950035849] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.29, -0.52) range=3.91 m
+[perception_node-7] [INFO] [1797132770.172207697] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.29, -0.52) range=3.91 m
+[traversability_node-8] [INFO] [1797132771.399334030] [traversability_classifier]: [ML] FORWARD=SAFE(0.03) TURN_LEFT=RESTRICTED(0.04) TURN_RIGHT=BLOCKED(0.97)
+[perception_node-7] [INFO] [1797132772.357075256] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.29, -0.52) range=3.91 m
+[perception_node-7] [INFO] [1797132774.663503766] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.29, -0.52) range=3.91 m
+[traversability_node-8] [INFO] [1797132776.865087430] [traversability_classifier]: [ML] FORWARD=SAFE(0.03) TURN_LEFT=RESTRICTED(0.04) TURN_RIGHT=BLOCKED(0.85)
+[perception_node-7] [INFO] [1797132777.049240466] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[perception_node-7] [INFO] [1797132777.775412093] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.29, -0.52) range=3.91 m
+[perception_node-7] [INFO] [1797132779.963666406] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.29, -0.52) range=3.91 m
+[traversability_node-8] [INFO] [1797132782.191835813] [traversability_classifier]: [ML] FORWARD=SAFE(0.03) TURN_LEFT=RESTRICTED(0.09) TURN_RIGHT=BLOCKED(0.94)
+[perception_node-7] [INFO] [1797132783.238342574] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.29, -0.52) range=3.91 m
+[perception_node-7] [INFO] [1797132787.175080284] [perception]: [PERCEPTION] RED_TANK candidate confidence=0.98 map=(4.29, -0.52) range=3.91 m
+[traversability_node-8] [INFO] [1797132787.495432973] [traversability_classifier]: [ML] FORWARD=SAFE(0.03) TURN_LEFT=RESTRICTED(0.03) TURN_RIGHT=BLOCKED(0.93)
+[perception_node-7] [INFO] [1797132787.978498785] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
