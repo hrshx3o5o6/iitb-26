@@ -9,10 +9,11 @@ mission_manager:
   ros__parameters:
     mission_timeout_sec: 900.0
     return_buffer_sec: 120.0
+    return_speed_mps: 0.14             # nominal 0.22 m/s / 1.6 for detours: reserve = max(buffer, distance / this)
     base_x: 0.0
     base_y: 0.0
     base_yaw: 0.0
-    target_rescues: 2
+    target_rescues: 0   # 0 = unknown count
     approach_standoff_m: 0.75
     assistance_radius_m: 1.2
     max_nav_retries: 2
@@ -22,7 +23,12 @@ mission_manager:
     max_approach_cycles: 2
     clue_focus_margin_m: 1.5
     clue_focus_timeout_sec: 180.0
+    clue_spin_viewpoints: 1            # coverage-driven views replace blind spins that take over 30 s each
+    viewed_max_open_m2: 0.5
+    viewed_min_seen_share: 0.6         # seen area / (seen + unseen + unmapped) needed to call a region viewed
     service_reply_timeout_sec: 15.0    # no reply from adapter/resolver: rejection / deferred clue
+    person_evidence_max_age_sec: 10.0  # newest close (<= close_range_m) person detection may be this old on arrival
+    max_contrary_count: 3              # net frames of 'landmark here, no person' that refuse a rescue request
     landmark_retry_period_sec: 3.0
 
 frontier_explorer:
@@ -38,6 +44,12 @@ frontier_explorer:
     empty_checks_to_finish: 8
     ml_penalty_weight: 3.0
     ml_max_age_sec: 2.0
+    max_frontier_failures: 3
+    camera_hfov_rad: 1.2
+    person_range_m: 5.0
+    min_unseen_area_m2: 0.5
+    min_view_gain_m2: 0.3
+    max_view_attempts: 3
 
 perception:
   ros__parameters:
@@ -48,6 +60,7 @@ perception:
     person_input_size: 640
     max_yaw_rate_radps: 0.3
     tf_timeout_sec: 0.2
+    landmark_min_height_m: 0.15
 
 semantic_memory:
   ros__parameters:
@@ -60,6 +73,12 @@ semantic_memory:
     landmark_min_confidence: 0.65
     stale_after_sec: 300.0
     save_period_sec: 5.0
+    blocked_region_expiry_sec: 120.0
+    close_range_m: 2.5                 # person detection from this near is close evidence for the rescue request
+    contrary_min_range_m: 1.0          # landmark seen from closer than this may be legs, not contrary evidence
+    contrary_radius_m: 0.6             # landmark within this of a survivor record counts against it
+    contrary_min_confidence: 0.75
+    contrary_cap: 6                    # the contrary count never grows beyond this
 
 rescue_adapter:
   ros__parameters:
@@ -70,7 +89,8 @@ rescue_adapter:
 
 clue_resolver:
   ros__parameters:
-    landmark_types: ["RED_TANK", "BLUE_CONTAINER"]
+    landmark_types: ["RED_TANK", "BLUE_TANK", "GREEN_TANK", "YELLOW_TANK",
+                     "RED_CONTAINER", "BLUE_CONTAINER", "GREEN_CONTAINER", "YELLOW_CONTAINER"]
     default_near_radius_m: 2.5
     default_beside_radius_m: 1.5
     min_landmark_confidence: 0.75
@@ -79,8 +99,12 @@ clue_resolver:
     viewpoint_count: 8
     viewpoint_standoff_m: 1.3
     viewpoint_max_cost: 50
-    # Room rectangles from the world layout, used only for INSIDE: name,xmin,ymin,xmax,ymax
-    rooms: ["room_a,-1.5,1,6,5", "room_b,6,1,12.5,5", "room_c,3,-5,12.5,-1", "corridor,-1.5,-1,12.5,1"]
+    default_direction_radius_m: 3.0
+    direction_half_angle_deg: 60.0
+    north_offset_deg: 0.0
+    viewpoint_min_separation_m: 1.5
+    max_search_viewpoints: 3
+    doorway_max_width_m: 1.35
 
 traversability_classifier:
   ros__parameters:

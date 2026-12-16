@@ -1,0 +1,15 @@
+{
+ "status": "spawned",
+ "sim_sec": 60.0,
+ "robot_distance_m": 5.083859316466364,
+ "blockage": {
+  "kind": "wide",
+  "sx": 0.3,
+  "sy": 1.0,
+  "sz": 0.6,
+  "x": -0.12,
+  "y": 9.48,
+  "yaw": 1.5708
+ },
+ "output": "data: true"
+}

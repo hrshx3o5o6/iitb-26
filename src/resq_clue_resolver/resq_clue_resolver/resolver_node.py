@@ -1,17 +1,21 @@
 """ResolveClue service: fetches landmark records from semantic memory, checks viewpoints on the live costmap."""
 import math
 
+import numpy as np
 import rclpy
 from geometry_msgs.msg import PoseStamped
 from nav_msgs.msg import OccupancyGrid
 from rclpy.callback_groups import MutuallyExclusiveCallbackGroup
 from rclpy.node import Node
+from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy
 from tf2_ros import Buffer, TransformException, TransformListener
 
-from resq_interfaces.msg import MissionEvent
+from resq_interfaces.msg import BlockedRegionArray, MissionEvent
 from resq_interfaces.srv import GetSemanticMemory, ResolveClue
 
-from .resolver import LandmarkView, ResolverConfig, Room, resolve, search_viewpoints
+from .resolver import (LANDMARK_TYPES, LandmarkView, ResolverConfig, enclosing_circle, rasterize_region, resolve,
+                       search_viewpoints)
+from .rooms import RoomConfig, find_room
 
 
 def yaw_quat(yaw):
@@ -25,17 +29,24 @@ class ClueResolverNode(Node):
         self.map_frame = p("map_frame", "map").value
         self.base_frame = p("base_frame", "base_link").value
         self.cfg = ResolverConfig(
-            landmark_types=tuple(p("landmark_types", ["RED_TANK", "BLUE_CONTAINER"]).value),
+            landmark_types=tuple(p("landmark_types", list(LANDMARK_TYPES)).value),
             default_near_radius_m=p("default_near_radius_m", 2.5).value,
             default_beside_radius_m=p("default_beside_radius_m", 1.5).value,
+            default_direction_radius_m=p("default_direction_radius_m", 3.0).value,
+            direction_half_angle_deg=p("direction_half_angle_deg", 60.0).value,
+            north_offset_deg=p("north_offset_deg", 0.0).value,
+            viewpoint_min_separation_m=p("viewpoint_min_separation_m", 1.5).value,
+            max_search_viewpoints=p("max_search_viewpoints", 3).value,
             min_landmark_confidence=p("min_landmark_confidence", 0.75).value,
             duplicate_merge_distance_m=p("ambiguity_distance_margin_m", 0.5).value,
             stale_after_sec=p("landmark_stale_after_sec", 600.0).value,
             viewpoint_count=p("viewpoint_count", 8).value,
             viewpoint_standoff_m=p("viewpoint_standoff_m", 1.2).value)
         self.free_cost_max = p("viewpoint_max_cost", 50).value
-        self.rooms = [self._room(r) for r in p("rooms", [""]).value if r]
+        self.seg_cfg = RoomConfig(doorway_max_width_m=p("doorway_max_width_m", 1.35).value)
         self.costmap = None
+        self.map = None
+        self.blocked = []
         self.tf_buffer = Buffer()
         self.tf_listener = TransformListener(self.tf_buffer, self)
         # The service callback holds the default group until it returns, so the memory reply and the
@@ -44,14 +55,29 @@ class ClueResolverNode(Node):
         self.memory = self.create_client(GetSemanticMemory, "/resq/memory/query", callback_group=self.io_group)
         self.pub_event = self.create_publisher(MissionEvent, "/resq/events", 20)
         self.create_subscription(OccupancyGrid, "/global_costmap/costmap", self.on_costmap, 1)
+        latched = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL,
+                             reliability=ReliabilityPolicy.RELIABLE)
+        self.create_subscription(OccupancyGrid, "/map", self.on_map, latched)
+        self.create_subscription(BlockedRegionArray, "/resq/memory/blocked_regions", self.on_blocked, latched)
         # Async callback on a single-threaded executor: awaiting the memory query yields to the
         # executor instead of blocking a thread (a MultiThreadedExecutor here idled at ~55% CPU).
         self.create_service(ResolveClue, "/resq/resolve_clue", self.on_resolve)
 
-    @staticmethod
-    def _room(spec):
-        name, *vals = [x.strip() for x in spec.split(",")]
-        return Room(name, *map(float, vals))
+    def on_map(self, msg):
+        self.map = msg
+
+    def on_blocked(self, msg):
+        self.blocked = list(msg.regions)
+
+    def room_finder(self, x, y):
+        m = self.map
+        if m is None:
+            return None, "no map yet"
+        if abs(m.info.origin.orientation.z) > 1e-3:
+            return None, "rotated map origin"
+        grid = np.asarray(m.data, dtype=np.int8).reshape(m.info.height, m.info.width)
+        return find_room(grid, m.info.resolution, m.info.origin.position.x, m.info.origin.position.y, (x, y),
+                         self.seg_cfg)
 
     def on_costmap(self, msg):
         self.costmap = msg
@@ -81,7 +107,8 @@ class ClueResolverNode(Node):
             raise RuntimeError("semantic memory query timed out")
         views = [LandmarkView(lm.landmark_id, lm.landmark_type, lm.pose.pose.position.x, lm.pose.pose.position.y,
                               lm.confidence, lm.status, lm.first_seen.sec + lm.first_seen.nanosec * 1e-9,
-                              lm.last_seen.sec + lm.last_seen.nanosec * 1e-9, lm.created_revision)
+                              lm.last_seen.sec + lm.last_seen.nanosec * 1e-9, lm.created_revision,
+                              (lm.first_observer.x, lm.first_observer.y) if lm.first_observer_valid else None)
                  for lm in res.landmarks]
         return views, res.revision
 
@@ -96,7 +123,7 @@ class ClueResolverNode(Node):
         except RuntimeError as exc:
             resp.resolution_status, resp.reason = "PENDING_LANDMARK", str(exc)
             return resp
-        res = resolve(clue, landmarks, now, self.cfg, self.rooms)
+        res = resolve(clue, landmarks, now, self.cfg, self.room_finder)
         resp.resolution_status, resp.reason = res.status, res.reason
         resp.candidate_landmark_ids = res.candidate_ids
         resp.confidence = float(res.confidence)
@@ -106,9 +133,20 @@ class ClueResolverNode(Node):
         if res.target is not None:
             resp.target_pose = self._pose(res.target[0], res.target[1], 0.0)
             robot = self._robot_xy() or res.target
-            vps = search_viewpoints(res.target, robot, self.cfg, self.is_free)
+            if res.status == "REGION_READY":
+                cells, ox, oy = rasterize_region(clue, res, self.cfg)
+                fx, fy, fr = enclosing_circle(cells, ox, oy, 0.1, res)
+                resp.region = self._region_grid(cells, ox, oy)
+                resp.region_basis = res.basis
+                resp.focus_center.x, resp.focus_center.y = float(fx), float(fy)
+                resp.focus_radius_m = float(fr)
+                in_region = lambda x, y: self._in_cells(cells, ox, oy, x, y)  # noqa: E731
+            else:
+                in_region = None
+            vps = search_viewpoints(res.target, robot, self.cfg, self.is_free, in_region, self.is_blocked)
             resp.search_goals = [self._pose(x, y, yaw) for x, y, yaw in vps]
-            res.reason += f"; {len(vps)}/{self.cfg.viewpoint_count} viewpoints free on current costmap"
+            res.reason += (f"; region: {res.basis}; {len(vps)}/{self.cfg.viewpoint_count} viewpoints "
+                           "free on current costmap")
             resp.reason = res.reason
         ev = MissionEvent(event_type="CLUE_RESOLUTION", entity_id=c.clue_id,
                           detail=f"{res.status}: {res.reason} (memory revision now {revision})")
@@ -117,6 +155,23 @@ class ClueResolverNode(Node):
         self.pub_event.publish(ev)
         self.get_logger().info(f"[CLUE] {c.clue_id} {res.status}: {res.reason}")
         return resp
+
+    def is_blocked(self, x, y):
+        return any(math.hypot(x - b.x, y - b.y) <= b.radius_m + 0.35 for b in self.blocked)
+
+    @staticmethod
+    def _in_cells(cells, ox, oy, x, y, res=0.1):
+        c, r = int(math.floor((x - ox) / res)), int(math.floor((y - oy) / res))
+        return 0 <= r < cells.shape[0] and 0 <= c < cells.shape[1] and bool(cells[r, c])
+
+    def _region_grid(self, cells, ox, oy, res=0.1):
+        g = OccupancyGrid()
+        g.header.frame_id, g.header.stamp = self.map_frame, self.get_clock().now().to_msg()
+        g.info.resolution, g.info.width, g.info.height = res, int(cells.shape[1]), int(cells.shape[0])
+        g.info.origin.position.x, g.info.origin.position.y = float(ox), float(oy)
+        g.info.origin.orientation.w = 1.0
+        g.data = (cells.astype(np.int8) * 100).ravel().tolist()
+        return g
 
     def _robot_xy(self):
         try:

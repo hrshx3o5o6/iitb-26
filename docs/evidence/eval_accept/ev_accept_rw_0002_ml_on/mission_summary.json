@@ -1,0 +1,167 @@
+{
+  "final_state": "MISSION_COMPLETE",
+  "target_rescues": 0,
+  "camera_coverage": {
+    "seen_fraction": 0.988,
+    "unseen_m2": 1.5,
+    "unmapped_m2": 268.0,
+    "unmapped_note": "mapped-as-unknown area, mostly outside the building; not part of seen_fraction"
+  },
+  "elapsed_sec": 622.7,
+  "confirmed_rescues": [
+    "S-0001",
+    "S-0003"
+  ],
+  "survivors_handled": [
+    "S-0001",
+    "S-0002",
+    "S-0003"
+  ],
+  "navigation": {
+    "succeeded": 5,
+    "failed": 1
+  },
+  "return_reason": "no reachable frontiers and no remaining tasks; camera saw 99% of reachable space (1.7 m2 unseen)",
+  "returned_to_base": true,
+  "final_distance_to_base_m": 0.23546488224375572,
+  "revisit_evidence": {
+    "C-0001": {
+      "landmark_id": "L-0003",
+      "landmark_first_seen": 235.199999999,
+      "memory_reference_revision": 166,
+      "clue_received_at": 21.328,
+      "landmark_predates_clue": false,
+      "revisit_goal_sent": false,
+      "revisit_reached": false
+    }
+  },
+  "revisit_requirement_satisfied": false,
+  "state_history": [
+    {
+      "t": 6.0,
+      "from": "INITIALIZING",
+      "to": "EXPLORING",
+      "reason": "mission started without a map"
+    },
+    {
+      "t": 9.364,
+      "from": "EXPLORING",
+      "to": "APPROACHING_SURVIVOR",
+      "reason": "investigating survivor candidate S-0001 (single sighting)"
+    },
+    {
+      "t": 21.324,
+      "from": "APPROACHING_SURVIVOR",
+      "to": "REQUESTING_RESCUE_CONFIRMATION",
+      "reason": "camera re-detected survivor during approach"
+    },
+    {
+      "t": 21.34,
+      "from": "REQUESTING_RESCUE_CONFIRMATION",
+      "to": "RESOLVING_NEXT_TASK",
+      "reason": "selecting next task"
+    },
+    {
+      "t": 21.34,
+      "from": "RESOLVING_NEXT_TASK",
+      "to": "PROCESSING_CLUE",
+      "reason": "resolving clue C-0001"
+    },
+    {
+      "t": 21.364,
+      "from": "PROCESSING_CLUE",
+      "to": "WAITING_FOR_LANDMARK",
+      "reason": "no BLUE_TANK in memory yet"
+    },
+    {
+      "t": 163.568,
+      "from": "WAITING_FOR_LANDMARK",
+      "to": "APPROACHING_SURVIVOR",
+      "reason": "investigating survivor candidate S-0002 (single sighting)"
+    },
+    {
+      "t": 164.56,
+      "from": "APPROACHING_SURVIVOR",
+      "to": "RECOVERING_NAVIGATION",
+      "reason": "APPROACH failed; retry 1"
+    },
+    {
+      "t": 164.56,
+      "from": "RECOVERING_NAVIGATION",
+      "to": "APPROACHING_SURVIVOR",
+      "reason": "replanning on current costmap"
+    },
+    {
+      "t": 170.964,
+      "from": "APPROACHING_SURVIVOR",
+      "to": "VERIFYING_SURVIVOR",
+      "reason": "at approach pose; awaiting fresh detection"
+    },
+    {
+      "t": 219.0,
+      "from": "VERIFYING_SURVIVOR",
+      "to": "RESOLVING_NEXT_TASK",
+      "reason": "selecting next task"
+    },
+    {
+      "t": 219.0,
+      "from": "RESOLVING_NEXT_TASK",
+      "to": "WAITING_FOR_LANDMARK",
+      "reason": "resuming frontier exploration"
+    },
+    {
+      "t": 236.96400000000003,
+      "from": "WAITING_FOR_LANDMARK",
+      "to": "APPROACHING_SURVIVOR",
+      "reason": "investigating survivor candidate S-0003 (single sighting)"
+    },
+    {
+      "t": 263.74,
+      "from": "APPROACHING_SURVIVOR",
+      "to": "REQUESTING_RESCUE_CONFIRMATION",
+      "reason": "camera re-detected survivor during approach"
+    },
+    {
+      "t": 263.76,
+      "from": "REQUESTING_RESCUE_CONFIRMATION",
+      "to": "RESOLVING_NEXT_TASK",
+      "reason": "selecting next task"
+    },
+    {
+      "t": 263.76,
+      "from": "RESOLVING_NEXT_TASK",
+      "to": "PROCESSING_CLUE",
+      "reason": "resolving clue C-0001"
+    },
+    {
+      "t": 263.78000000000003,
+      "from": "PROCESSING_CLUE",
+      "to": "RESOLVING_NEXT_TASK",
+      "reason": "selecting next task"
+    },
+    {
+      "t": 263.78000000000003,
+      "from": "RESOLVING_NEXT_TASK",
+      "to": "EXPLORING",
+      "reason": "resuming frontier exploration"
+    },
+    {
+      "t": 578.0160000000001,
+      "from": "EXPLORING",
+      "to": "RESOLVING_NEXT_TASK",
+      "reason": "selecting next task"
+    },
+    {
+      "t": 578.0160000000001,
+      "from": "RESOLVING_NEXT_TASK",
+      "to": "RETURNING_TO_BASE",
+      "reason": "no reachable frontiers and no remaining tasks; camera saw 99% of reachable space (1.7 m2 unseen)"
+    },
+    {
+      "t": 628.712,
+      "from": "RETURNING_TO_BASE",
+      "to": "MISSION_COMPLETE",
+      "reason": "returned to base"
+    }
+  ]
+}

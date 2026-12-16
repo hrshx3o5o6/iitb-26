@@ -19,7 +19,7 @@ Status and evidence for each requirement are in [`docs/acceptance_matrix.md`](do
 scripts/setup_environment.sh   # build resq:jazzy (ROS 2 Jazzy, Gazebo Harmonic, Nav2, SLAM Toolbox), ~6 min
 scripts/fetch_person_model.sh  # host: export YOLO11n to ONNX (pip install ultralytics); AGPL-3.0 weights, gitignored
 scripts/build.sh               # colcon build inside the container
-scripts/run_unit_tests.sh      # 97 ROS-free unit tests, inside the container
+scripts/run_unit_tests.sh      # 310 ROS-free unit tests, inside the container
 scripts/launch_demo.sh demo    # full headless mission; trains the ML model first if missing
 scripts/collect_demo_evidence.sh demo   # audit runs/demo/ from its own records
 ```
@@ -65,6 +65,20 @@ The page draws the growing SLAM map, the robot from TF, laser returns, Nav2's pl
 landmarks, route) and mission events. The bridge lets clients subscribe to those topics only: publishing, service
 calls and parameters are refused. Rebuild the image once (`scripts/setup_environment.sh`) to get rosbridge.
 
+## Evaluation on generated worlds
+
+`src/resq_simulation/worlds/random_world.py` builds seeded worlds the robot was not tuned for (2 to 5 survivors in a
+corridor-and-rooms building, clues about landmarks, three lighting presets). `scripts/eval/run_batch.py` runs a
+mission for each world, scores it against the world's truth file after the mission has ended, and writes a report
+that keeps failed, crashed and timed-out missions. A contact sensor (checked live first) counts contacts on the chassis and wheel guards only; wheels are not sensed, so the scorer also gives a pose-based estimate.
+Commands, metric definitions and limits: [`docs/evaluation.md`](docs/evaluation.md). Safety claims, each tied to the
+code that backs it, and what is not measured: [`docs/safety_and_ethics.md`](docs/safety_and_ethics.md).
+
+```bash
+scripts/eval/contact_self_test.sh                                 # the contact sensor works (PASS x3)
+python3 scripts/eval/run_batch.py --batch accept --seeds 1,2      # measured 11 to 15 min of wall time per mission (the runner's limit is 45 min)
+```
+
 ## Layout
 
 | Path | What |
@@ -72,7 +86,7 @@ calls and parameters are refused. Rebuild the image once (`scripts/setup_environ
 | `docker/Dockerfile` | the arm64/amd64 Ubuntu 24.04 environment |
 | `src/resq_interfaces` | domain msgs/srvs |
 | `src/resq_robot_description` | URDF/xacro: diff drive, 2D LiDAR, RGB-D camera |
-| `src/resq_simulation` | world generator + SDF, ros_gz bridge, sim launch |
+| `src/resq_simulation` | world generator + SDF, random world generator (`random_world.py`), ros_gz bridge, sim launch |
 | `src/resq_bringup` | full launch, mission YAML, Nav2/SLAM params, RViz config |
 | `src/resq_semantic_memory` | records, association, atomic JSON persistence, markers, map saving |
 | `src/resq_perception` | YOLO ONNX + HSV, depth, TF at image stamp |
@@ -81,6 +95,7 @@ calls and parameters are refused. Rebuild the image once (`scripts/setup_environ
 | `src/resq_rescue_adapter` | confirmation boundary + clue gate |
 | `src/resq_mission_manager` | event-driven mission FSM |
 | `src/resq_ml_navigation` | LiDAR traversability RandomForest: data generation, training, runtime node |
+| `scripts/eval/` | batch runner, scorer and report, contact logger and self-test (evaluation only; no runtime node reads them) |
 | `viewer/` | React + TypeScript mission replay viewer; data from `scripts/export_replay.py` |
 | `docs/` | environment report, architecture, interfaces, assumptions, acceptance matrix, demo script, troubleshooting |
 | `runs/` | per-mission outputs (gitignored) |
@@ -92,5 +107,8 @@ calls and parameters are refused. Rebuild the image once (`scripts/setup_environ
   `OrganizerRescueAdapter` (`docs/interfaces.md`).
 - Survivor and landmark poses in the world file are used only to build the world.
   No runtime node reads them.
+- The generated-world results are descriptive: small n, simulator only, one person model. Failed missions are
+  reported as they are (`docs/acceptance_matrix.md`, "Generated worlds"). Person detection has not been measured
+  across skin tones, ages, body positions or clothing (`docs/safety_and_ethics.md`).
 - The ML model is trained offline on a 2D geometric simulator, not on Gazebo data
   (`docs/assumptions_and_limitations.md`).

@@ -1,0 +1,81 @@
+{
+ "batch": "accept",
+ "blockage": null,
+ "clue_directed_states_entered": false,
+ "clues": [
+  {
+   "clue_directed_goal_sent": false,
+   "clue_id": "C-0001",
+   "index": 1,
+   "outcome": "target_rescued_after",
+   "reason": "survivor S-0003 rescued west of L-0003 within 3.0 m",
+   "released_at": 21.328,
+   "status": "RESOLVED",
+   "target": "survivor_2",
+   "text": "SURVIVOR,BLUE_TANK,WEST_OF,3.0"
+  }
+ ],
+ "collisions": {
+  "episodes": 0,
+  "models": [],
+  "seconds": 0,
+  "survivor_contacts": 0
+ },
+ "commit": "e1387da6aab967e1ba34fdc866ed9062b722dc7b",
+ "contact_estimate": {
+  "basis": "SLAM poses, linearly interpolated, uncertainty about 0.1 m; not simulator contacts",
+  "estimate": true,
+  "min_disc_gap_m": 0.069,
+  "min_legs_gap_m": 0.15,
+  "per_survivor": [
+   {
+    "min_disc_gap_m": 0.504,
+    "min_legs_gap_m": 0.593,
+    "min_wheel_to_plate_m": 0.493,
+    "part": "wheel_right",
+    "survivor": "survivor_1",
+    "wheel_over_plate": false
+   },
+   {
+    "min_disc_gap_m": 0.069,
+    "min_legs_gap_m": 0.15,
+    "min_wheel_to_plate_m": 0.108,
+    "part": "wheel_right",
+    "survivor": "survivor_2",
+    "wheel_over_plate": false
+   }
+  ],
+  "pose_dt_max_s": 60.0,
+  "pose_dt_median_s": 3.0,
+  "wheel_plate_passes": 0
+ },
+ "dirty": true,
+ "elapsed_sec": 622.7,
+ "false_landmarks": 0,
+ "false_rescues": 0,
+ "final_distance_to_base_m": 0.23546488224375572,
+ "final_state": "MISSION_COMPLETE",
+ "interruptions": [],
+ "lighting": null,
+ "map_coverage": 0.9677607642469405,
+ "mission_success": true,
+ "nav_failures": 1,
+ "outcome": "completed",
+ "position_error_m": {
+  "max": 0.17002796622480518,
+  "mean": 0.16225878951063652,
+  "per_match": [
+   0.15448961279646786,
+   0.17002796622480518
+  ]
+ },
+ "rescued": 2,
+ "returned_to_base": true,
+ "run_id": "ev_accept_rw_0002_ml_on",
+ "seed": 2,
+ "survivors_detected": 2,
+ "survivors_total": 2,
+ "variant": "ml_on",
+ "wall_sec": 671.7,
+ "world": "rw_0002"
+}

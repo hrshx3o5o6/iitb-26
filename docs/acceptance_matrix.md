@@ -63,3 +63,49 @@ Status key: **PASS** = shown in a live run. **PASS (unit)** = covered by ROS-fre
 - A16 is covered only by unit tests.
 - The rescue adapter is the local simulation (`LOCAL-SIM-CONF-*`, reasons prefixed `SIMULATED`). The organizer API is
   not implemented (`OrganizerRescueAdapter` raises `NotImplementedError`).
+
+## Generated worlds
+
+Measured on 2026-12-16 with `scripts/eval/run_batch.py` (method, metrics and limits: `docs/evaluation.md`). Worlds come
+from `random_world.py` seeds 1 and 2 (seed 1 is `dim`, spine corridor, 4 survivors; seed 2 is `dusk`, spine corridor,
+2 survivors). Descriptive only: **n = 4 missions on 2 worlds**, one variant (`ml_on`), one machine, a dirty working
+tree (the code under test was not yet committed). No significance claim is made. The contact sensor was proven live
+before these runs (`scripts/eval/contact_self_test.sh`: three `PASS`). The robot's published brief for each run holds
+only the time limit, an unknown survivor count and the clue texts. Wall time was 10.8 to 15.2 min per mission.
+
+**Sensed contacts are 0 in all four runs, but that covers the chassis and the two wheel guards only (nothing lower than
+about 6 cm is sensed).** Wheels, casters and the 2 cm collision plate under each person are not sensed. From the
+recorded SLAM poses (estimate: median spacing 3.0 s, largest gaps 60 to 83 s, uncertainty about 0.1 m), a wheel very
+likely crossed survivor_2's plate in all three rw_0001 runs (gap -0.045 m); rw_0002 shows none. "Disc" is the gap from the
+robot outline (chassis plus guards) to the 0.30 m keep-out disc around a person, "legs" the gap to the modelled legs;
+negative means inside. Read the 0 as "no chassis or guard contact", not "no collision".
+
+| Run | World | Outcome | Rescued | False rescues | Clues (all RESOLVED) | Clue-directed goals sent | Sensed contacts | Est. wheel passes (of survivors) | Min gap to disc / legs | Largest pose gap | Returned | Mission time | Coverage |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `ev_smoke_rw_0001_ml_on` | rw_0001, dim | completed | 4/4 | 0 | 2 | 0 of 2 | 0 | 1 of 4 | -0.042 / 0.064 m | 68 s | yes | 617 s | 0.96 |
+| `ev_accept_rw_0001_ml_on` | rw_0001, dim | completed | 4/4 | 0 | 2 | 0 of 2 | 0 | 1 of 4 | -0.112 / 0.002 m | 63 s | yes | 601 s | 0.97 |
+| `ev_accept_rw_0002_ml_on` | rw_0002, dusk | completed | 2/2 | 0 | 1 | 0 of 1 | 0 | 0 of 2 | 0.069 / 0.150 m | 60 s | yes | 623 s | 0.97 |
+| `ev_block_rw_0001_ml_on` (box 1.0 x 0.3 m spawned at 60 s) | rw_0001, dim | completed | 4/4 | **1** | 2 | 0 of 2 | 0 | 1 of 4 | -0.017 / 0.067 m | 83 s | yes | 854 s | 0.97 |
+
+No leg gap is negative, so the poses do not show contact with a person; 0.002 m (accept 1) is far inside the pose
+uncertainty, so it cannot be excluded either.
+
+- **No clue was followed.** No revisit or clue-region goal was sent in any of the four missions: exploration reached
+  each clue's target first, so "clue RESOLVED" means the target was rescued inside the clue region, not that the clue
+  steered the robot. These runs say little about clue following. In every case the target was rescued after the
+  release (no stale clue, no mismatch).
+- `ev_block_rw_0001_ml_on` is **not a success** by the scorer's definition: a fifth survivor record (S-0005) was
+  rescued at (3.54, 1.47), 0.44 m from the true yellow tank and 2.1 m from the nearest person. The same record
+  appeared in the other two rw_0001 runs and was marked STALE there when it was not re-detected during the approach.
+  This is a person-detector false positive on a tank that the confirmation gate does not stop
+  (`docs/safety_and_ethics.md`); it is reported, not fixed. In that run the box did obstruct the robot: the explorer
+  chose the goal (-0.01, 8.54), just beyond the box, got 3 failed plans and repeated "collision ahead" stops, and the
+  goal timed out. The nearest recorded pose of the robot centre to the box edge is 0.33 m (t = 812 s, SLAM pose). The
+  mission ended through the time budget at t = 780 s rather than by finishing exploration (854 s against 600-620 s
+  without the box).
+- Failed navigation goals (summary plus log lines) in the four runs: 3, 3, 1 and 7. The sensed contact count of 0 is a
+  measured 0: the sensor was advertised in every run and the logger saw no contact message.
+- Evidence copies: `docs/evidence/eval_accept/`, `eval_smoke/`, `eval_block/` (with `blockage.json`).
+- A first attempt of the `smoke` batch crashed after 5 s because `scripts/eval/container_entry.sh` used `set -u` with
+  the ROS setup scripts. That was a defect in the tooling, not a mission result; its files are kept outside the
+  batch as `runs/eval/discarded_smoke_entry_script_bug` and the batch was run again after the fix.

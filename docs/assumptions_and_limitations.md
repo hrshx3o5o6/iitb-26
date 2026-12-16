@@ -6,11 +6,13 @@
 |---|---|---|
 | Rescue confirmation API | Unknown, so `LocalSimulationRescueAdapter` stands in. It is labelled `LOCAL_SIMULATION` everywhere and confirms when the TF robot pose is within `assistance_radius_m` (1.2 m) of the perception-derived survivor position. | `resq_rescue_adapter/adapter.py` (`OrganizerRescueAdapter`), `rescue_adapter.adapter` param |
 | Assistance radius | 1.2 m | `resq.yaml`: `rescue_adapter.assistance_radius_m`, `mission_manager.assistance_radius_m` |
-| Mission time limit | 900 s sim time, with a 120 s return buffer | `mission_manager.mission_timeout_sec`, `return_buffer_sec` |
+| Mission time limit | 900 s sim time. The reserve for the drive home is `max(120 s, distance_to_base / 0.14 m/s)`: 0.22 m/s nominal speed divided by 1.6 for detours. Only the time-budget return is final | `mission_manager.mission_timeout_sec`, `return_buffer_sec`, `return_speed_mps` |
 | Clue source | Configured clue list, released in rescue order, only after confirmation: `SURVIVOR,RED_TANK,BESIDE,2.5` | `rescue_adapter.clues` |
-| Clue vocabulary | Structured fields only. Relations `NEAR`/`BESIDE`/`INSIDE`, landmark types `RED_TANK`/`BLUE_CONTAINER`, target `SURVIVOR`. No natural-language parsing. | `resolver.py` |
-| `INSIDE` | Room rectangles from the world layout, given as config. If no room contains the landmark, `UNSUPPORTED`. | `clue_resolver.rooms` |
-| `BESIDE` vs `NEAR` | Both are distance tests. `BESIDE` defaults to 1.5 m, `NEAR` to 2.5 m; an explicit clue radius overrides either. No architectural adjacency is inferred. | `clue_resolver.default_*_radius_m` |
+| Clue vocabulary | Structured fields only. Relations `NEAR`, `BESIDE`, `INSIDE`, `NORTH_OF`, `SOUTH_OF`, `EAST_OF`, `WEST_OF`, `BEHIND`; landmark types `{RED,BLUE,GREEN,YELLOW}_{TANK,CONTAINER}`; target `SURVIVOR`. No natural-language parsing. Map +Y is north unless `north_offset_deg` says otherwise. | `resolver.py`, `clue_resolver.north_offset_deg` |
+| Survivor count | Unknown (`target_rescues: 0`): the mission explores until nothing reachable is left unexplored and unseen, or the time budget ends it. | `mission_manager.target_rescues` |
+| `INSIDE` | The room is segmented from the live map around the landmark (walls, doorways narrower than 1.35 m split rooms). If no room can be separated (open hall, merged space, no map), the region is a circle of the clue radius (default 2.5 m) and the basis says so. | `clue_resolver.doorway_max_width_m`, `rooms.py` |
+| `BEHIND` | The far side of the landmark from where the camera was when the landmark was first observed. An organiser may mean something else. | `resolver.py` |
+| `BESIDE` vs `NEAR` | Both are distance tests (directional relations add a 60° cone, default radius 3 m). `BESIDE` defaults to 1.5 m, `NEAR` to 2.5 m; an explicit clue radius overrides either. No architectural adjacency is inferred. | `clue_resolver.default_*_radius_m` |
 
 ## Engineering approximations
 
@@ -24,12 +26,16 @@
   published. A survivor mostly behind rubble is found only once more of them is
   visible.
 - **Landmark position** is likewise a surface point, not the object centre.
-- **Landmark detection** is HSV colour segmentation with area, aspect and fill
-  filters. It assumes the fixed baseline lighting and distinct red/blue
-  materials of `resq_disaster.sdf`. Blue clothing on a survivor produced
-  low-confidence `BLUE_CONTAINER` blobs; the 0.5 candidate floor and the
-  3-observation / 0.65-confidence confirmation gate keep these out of memory as
-  confirmed landmarks.
+- **Landmark detection** is HSV colour segmentation (one mask per colour: red, blue, green, yellow) with area, fill,
+  aspect and, when depth is measurable, depth-shape filters: tanks must be curved, containers flat if narrower than
+  1.3 times their height. A blob gets a label only if exactly one of tank/container accepts it, so a colour-only
+  blob of ambiguous aspect gets none. A dim band (V 40-69) asks for more saturation than normal light, so dim
+  scenes are not rejected outright and grey, brown and dark cloth stay excluded (checked on synthetic images and in a finished
+  dim-light run, `gen_dusk_002`, which rescued 2 of 2 and resolved the clue). Blobs cut by the image side or narrower than 0.45 m are dropped. A landmark is also
+  dropped if it lies inside a person box, near three earlier person sightings (legs at close range), or less than
+  0.15 m above the floor (the green base marker). Blue clothing on a survivor produced low-confidence blobs; the
+  0.5 candidate floor and the 3-observation / 0.65-confidence confirmation gate keep these out of memory.
+  Tanks are assumed taller than wide.
 - **Person detection** uses pretrained YOLO11n (COCO, AGPL-3.0, Ultralytics)
   through ONNX Runtime on CPU at 2 Hz. It was not trained on this world. At
   close range the 0.36 m-high camera sees only legs, so survivor verification
@@ -37,9 +43,10 @@
 - **Deduplication** is spatial only: nearest same-class record within 0.8 m.
   An observation that is equally close to two records is logged as ambiguous
   and merged into neither. There is no appearance-based re-identification.
-- **Route memory** is a list of Nav2 attempts and outcomes plus visited poses.
-  A blocked region is recorded only after Nav2 fails a goal twice on the current
-  costmap. It is marked `temporarily_blocked` and never erases map knowledge.
+- **Route memory** is a list of Nav2 attempts and outcomes plus visited poses, an audit log: a failed route
+  affects decisions only through the blocked region derived from it. A blocked region is recorded after Nav2 fails
+  a goal twice, or a survivor approach is given up. It is `temporarily_blocked` for 120 s, or until a mission-manager goal
+  (approach, revisit, return) inside it succeeds (explorer goals emit no `NAV_RESULT`, so they never clear it), and never erases map knowledge. Consumers only reorder goals by it.
 - **ML classifier** (RandomForest, 18 LiDAR-sector features per candidate
   action) is trained on a 2D geometric simulator, not on Gazebo scans. Labels
   come from swept clearance along a 1 m motion primitive against ground-truth
@@ -47,12 +54,27 @@
   held-out worlds. It only biases frontier utility; Nav2 keeps collision
   authority. `RESTRICTED` is the weakest class (recall ~0.65).
 - **Exploration** is greedy frontier selection (size − 0.5 × distance). It is
-  not guaranteed to find survivors in any particular order. A second survivor
-  can be found by exploration before any clue points to it; the clue is then
-  resolved only if a rescue lands inside its radius while it is active.
-- **Clue search** visits viewpoints on the current costmap around the
-  remembered landmark, then explores frontiers clipped to the clue region
-  (radius + 1.5 m) for at most 180 s before marking the clue UNRESOLVED.
+  not guaranteed to find survivors in any particular order. When no frontier is left, the explorer plans a bounded
+  number of camera views (at most 90 ray casts per choice, 3 attempts per cell) so that reachable space the LiDAR
+  cleared is also looked at, and only then reports completion. Frontier goals that fail repeatedly back off (30 s,
+  60 s, ... up to 240 s); after 3 failures a frontier is given up so it cannot hold exploration until the time budget. Failures can come from
+  load or TF delays, so before reporting completion every given-up frontier gets one more set of tries after a 45 s
+  pause (`given_up_retry_rounds`, 1 by default); what is still given up is counted in the `EXPLORATION_COMPLETE`
+  detail. A frontier's goal moves along the frontier after a failure, and view-goal failures are counted apart from
+  frontier failures.
+- **Residual frontiers** are not chased. A frontier is skipped if it is not reachable from the robot, or if the unknown area
+  behind it is under 0.5 m2 (neither the robot nor a person fits). Reachable means: through cells that are not
+  occupied, with unmapped cells counted as passable (Nav2 plans through them, and a door seen at a grazing angle
+  leaves unknown cells between its free strips); a pocket closed by occupied cells (debris, a wall) stays unreachable.
+  A thin unknown band is not skipped when it separates the robot from a mapped, navigable patch of 0.5 m2 or more
+  (a doorway between two mapped rooms). A real doorway or unexplored room is kept. Leftover
+  frontiers with negative utility are visited nearest first. The skipped counts are in the `EXPLORATION_COMPLETE`
+  detail, and unmapped area beyond them is never counted as seen.
+- **Clue search** visits up to 3 viewpoints (relevant side first) on the current costmap around the remembered
+  landmark, then explores frontiers and plans camera views inside the clue region for at most 180 s. A clue closes
+  `RESOLVED` when a survivor is rescued inside the region (or was rescued before the clue arrived and the region
+  is viewed with nobody else recorded there), otherwise `UNRESOLVED` with the camera coverage in the reason. The time
+  budget ends any search.
 - **Single-sighting survivor candidates** are approached to check them.
   Confirmation still needs a fresh detection, and a candidate that is not
   re-detected after a bounded local search becomes STALE.
@@ -62,6 +84,23 @@
 - **Perception skips frames** while the robot turns faster than 0.3 rad/s
   (image/TF timing risk). Nav2 search spins are limited to 0.2 rad/s so they
   still produce frames.
+
+## Limits of the mission logic
+
+- **Seen is not the same as empty.** A person in view can still be missed by the detector. Coverage only says the camera looked.
+- **Low obstacles block coverage**, although the camera may see over them. This errs towards looking again.
+- **At very close range** only legs are visible, so a cell next to the robot may count as seen without a usable view.
+- **Rooms.** Doors wider than about 1.3 m do not separate rooms, and corridors narrower than about 1.4 m are not found as rooms. Both lead to a merged region or the stated circle fallback. Debris against a corridor wall can split it and make the region too small.
+- **BEHIND** depends on the robot's first view of the landmark.
+- **Shape labels** assume tanks taller than wide.
+- **Time.** An unknown survivor count plus coverage makes missions longer. In large buildings the time budget, not full coverage, will end them. Measured runs in the default world used 643 s (`gen_001`) and 616 s (`gen_002`) of the 900 s sim-time budget, and
+  the dim-light run `gen_dusk_002` 585 s; all three ended by themselves with 2 of 2 rescued.
+- **CPU.** View planning is bounded by design (`candidates_per_patch`, `max_patches`) and measured at 40-210 ms per choice on synthetic 15x11 to 50x40 m buildings, on the explorer's single thread. If Nav2 timeouts rise, lower `candidates_per_patch` first. No acknowledge timeouts were seen in `gen_001`.
+- **The 60 % rule at an outer wall.** A region that reaches an outer wall of the building contains unmapped cells
+  (the outside) that count against the seen share, so "viewed" may never reach 60 % there. A clue that was already
+  rescued before it arrived then cannot close early on coverage: the search runs to its end and the clue closes
+  `UNRESOLVED` with the coverage text, which lists the unmapped area. A survivor rescued inside the region after the
+  clue arrives still closes it `RESOLVED`.
 
 ## Platform limitations
 

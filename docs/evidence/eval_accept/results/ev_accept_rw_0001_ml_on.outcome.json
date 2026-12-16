@@ -1,0 +1,15 @@
+{
+ "batch": "accept",
+ "block_at": null,
+ "blockage": null,
+ "commit": "e1387da6aab967e1ba34fdc866ed9062b722dc7b",
+ "dirty": true,
+ "interruptions": [],
+ "lighting": null,
+ "outcome": "completed",
+ "run_id": "ev_accept_rw_0001_ml_on",
+ "seed": 1,
+ "variant": "ml_on",
+ "wall_sec": 646.5,
+ "world": "rw_0001"
+}

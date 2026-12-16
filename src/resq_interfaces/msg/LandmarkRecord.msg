@@ -11,3 +11,5 @@ builtin_interfaces/Time first_seen
 builtin_interfaces/Time last_seen
 uint32 observation_count
 uint64 created_revision
+bool first_observer_valid
+geometry_msgs/Point first_observer   # camera position in map at the first observation

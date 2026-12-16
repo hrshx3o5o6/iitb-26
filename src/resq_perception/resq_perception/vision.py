@@ -1,6 +1,7 @@
 """ROS-free perception helpers: HSV landmark detection, depth sampling, projection, YOLO decode."""
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 from typing import Dict, List, Optional, Sequence, Tuple
 
@@ -28,42 +29,144 @@ class HsvClass:
     aspect_min: float = 0.3   # w / h
     aspect_max: float = 3.0
     min_fill: float = 0.55    # contour area / bbox area
+    shape: str = ""           # CYLINDER (curved depth), BOX (flat depth if aspect < 1.3), or no check
+    min_width_m: float = 0.45
 
 
-DEFAULT_HSV_CLASSES = (
-    HsvClass("RED_TANK", [((0, 120, 70), (10, 255, 255)), ((170, 120, 70), (180, 255, 255))],
-             aspect_min=0.3, aspect_max=1.6),
-    HsvClass("BLUE_CONTAINER", [((100, 150, 50), (130, 255, 255))], aspect_min=0.6, aspect_max=3.5),
-)
+# Hue ranges per colour. Min saturation for normal light (V 70-255) and for dim light (V 40-69): dark greys and
+# browns have unstable hue, so the dim band asks for more saturation.
+COLOR_HUES = {"RED": ((0, 10), (170, 180)), "YELLOW": ((20, 35),), "GREEN": ((45, 85),), "BLUE": ((100, 130),)}
+COLOR_MIN_SAT = {"RED": 120, "YELLOW": 120, "GREEN": 120, "BLUE": 150}
+DIM_MIN_SAT = 150
+CURVED_MIN = 0.2
+FLAT_ASPECT_MAX = 1.3
+
+
+def color_ranges(color: str):
+    out = []
+    for h0, h1 in COLOR_HUES[color]:
+        out.append(((h0, COLOR_MIN_SAT[color], 70), (h1, 255, 255)))
+        out.append(((h0, DIM_MIN_SAT, 40), (h1, 255, 69)))
+    return out
+
+
+def _default_classes():
+    classes = []
+    for color in COLOR_HUES:
+        classes.append(HsvClass(f"{color}_TANK", color_ranges(color), aspect_min=0.3, aspect_max=0.95,
+                                shape="CYLINDER"))
+        classes.append(HsvClass(f"{color}_CONTAINER", color_ranges(color), aspect_min=0.6, aspect_max=3.5,
+                                shape="BOX"))
+    return tuple(classes)
+
+
+DEFAULT_HSV_CLASSES = _default_classes()
+
+
+def _valid_depths(depth_m: np.ndarray, mask: np.ndarray) -> np.ndarray:
+    v = depth_m[mask].astype(np.float64)
+    return v[np.isfinite(v) & (v > 0.1) & (v < 10.0)]
+
+
+def blob_curvature(depth_m: np.ndarray, blob: np.ndarray, bbox: Tuple[int, int, int, int],
+                   fx: float) -> Optional[float]:
+    """(mean outer-band depth - centre depth) / half-width in metres, from the blob's own pixels.
+
+    An upright cylinder gives about 0.4 and a flat face 0. None when a band has fewer than 5 valid pixels.
+    """
+    x, y, w, h = bbox
+    rows = slice(y + h // 4, y + (3 * h) // 4 + 1)
+    meds = []
+    for lo, hi in ((0.05, 0.15), (0.45, 0.55), (0.85, 0.95)):
+        cols = slice(x + int(lo * w), max(x + int(lo * w) + 1, x + int(hi * w)))
+        band = np.zeros(blob.shape, dtype=bool)
+        band[rows, cols] = True
+        v = _valid_depths(depth_m, band & blob)
+        if v.size < 5:
+            return None
+        meds.append(float(np.median(v)))
+    half_width = 0.5 * w * meds[1] / fx
+    return (0.5 * (meds[0] + meds[2]) - meds[1]) / max(half_width, 1e-6)
+
+
+def _accepts(cls: HsvClass, aspect: float, curvature: Optional[float]) -> bool:
+    if not cls.aspect_min <= aspect <= cls.aspect_max:
+        return False
+    if curvature is None:
+        return True  # not measurable: aspect alone decides
+    if cls.shape == "CYLINDER":
+        return curvature >= CURVED_MIN
+    if cls.shape == "BOX" and aspect < FLAT_ASPECT_MAX:
+        return curvature < CURVED_MIN
+    return True
 
 
 def detect_color_landmarks(bgr: np.ndarray, classes: Sequence[HsvClass] = DEFAULT_HSV_CLASSES,
-                           kernel_px: int = 5) -> List[Detection2D]:
+                           kernel_px: int = 5, depth_m: Optional[np.ndarray] = None,
+                           fx: Optional[float] = None) -> List[Detection2D]:
+    """Colour blobs with a landmark label. One mask per colour, shared by its classes; a blob is labelled only
+    if exactly one class accepts it. With depth and fx, blobs touching the side border or narrower than
+    ``min_width_m`` are dropped and tank / container are told apart by depth shape."""
     hsv = cv2.cvtColor(bgr, cv2.COLOR_BGR2HSV)
     kernel = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (kernel_px, kernel_px))
-    image_area = float(bgr.shape[0] * bgr.shape[1])
-    out = []
+    H, W = bgr.shape[:2]
+    image_area = float(H * W)
+    use_depth = depth_m is not None and fx is not None and depth_m.shape[:2] == (H, W)
+    groups = {}
     for cls in classes:
-        mask = np.zeros(hsv.shape[:2], dtype=np.uint8)
-        for lo, hi in cls.ranges:  # several ranges handle red hue wraparound
+        groups.setdefault(tuple(tuple(r) for r in cls.ranges), []).append(cls)
+    out = []
+    for ranges, group in groups.items():
+        mask = np.zeros((H, W), dtype=np.uint8)
+        for lo, hi in ranges:  # several ranges handle red hue wraparound and the dim band
             mask |= cv2.inRange(hsv, np.array(lo, np.uint8), np.array(hi, np.uint8))
         mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, kernel)
         mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, kernel)
         contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
         for c in contours:
             area = cv2.contourArea(c)
-            if area < cls.min_area_px:
-                continue
             x, y, w, h = cv2.boundingRect(c)
-            aspect, fill = w / float(h), area / float(w * h)
-            if not (cls.aspect_min <= aspect <= cls.aspect_max) or fill < cls.min_fill:
+            fill = area / float(w * h)
+            candidates = [k for k in group if area >= k.min_area_px and fill >= k.min_fill]
+            if not candidates:
+                continue
+            aspect = w / float(h)
+            curvature = None
+            if use_depth:
+                if x <= 0 or x + w >= W:
+                    continue  # cut by the image side: true width unknown
+                blob = np.zeros((H, W), dtype=np.uint8)
+                cv2.drawContours(blob, [c], -1, 1, -1)
+                z = _valid_depths(depth_m, blob.astype(bool))
+                if z.size >= 10:
+                    width_m = w * float(np.median(z)) / fx
+                    candidates = [k for k in candidates if width_m >= k.min_width_m]
+                curvature = blob_curvature(depth_m, blob.astype(bool), (x, y, w, h), fx)
+            accepted = [k for k in candidates if _accepts(k, aspect, curvature)]
+            if len(accepted) != 1:
                 continue
             # Confidence from shape regularity and apparent size; temporal
             # aggregation in semantic memory decides whether it becomes a landmark.
             size_score = min(1.0, area / (0.02 * image_area))
             conf = float(np.clip(0.5 * fill + 0.5 * size_score, 0.0, 1.0))
-            out.append(Detection2D(cls.label, conf, (x, y, w, h)))
+            out.append(Detection2D(accepted[0].label, conf, (x, y, w, h)))
     return out
+
+
+def near_people(xy: Tuple[float, float], people: Sequence[Tuple[float, float, float]], blob_range: float,
+                radius_m: float = 0.4, min_count: int = 3, max_extra_range_m: float = 1.5) -> bool:
+    """True if at least ``min_count`` earlier PERSON detections lie within ``radius_m`` (close-range legs).
+
+    ``people`` are (x, y, range) with the range from which each was seen. Only detections made from at most
+    ``max_extra_range_m`` further away than the blob is now count: far false persons must not hide a close landmark.
+    """
+    return sum(1 for p in people if math.hypot(p[0] - xy[0], p[1] - xy[1]) <= radius_m
+               and p[2] <= blob_range + max_extra_range_m) >= min_count
+
+
+def optical_yaw(qx: float, qy: float, qz: float, qw: float) -> float:
+    """Map heading of the optical +z axis (forward) for a camera-optical-to-map rotation."""
+    return math.atan2(2 * (qy * qz - qw * qx), 2 * (qx * qz + qw * qy))
 
 
 def suppress_inside_people(landmarks: Sequence[Detection2D], people: Sequence[Detection2D],
@@ -167,5 +270,6 @@ def hsv_classes_from_params(params: Dict[str, dict]) -> List[HsvClass]:
     for label, p in params.items():
         ranges = [(tuple(r[0:3]), tuple(r[3:6])) for r in p["ranges"]]
         classes.append(HsvClass(label, ranges, int(p.get("min_area_px", 400)), float(p.get("aspect_min", 0.3)),
-                                float(p.get("aspect_max", 3.0)), float(p.get("min_fill", 0.55))))
+                                float(p.get("aspect_max", 3.0)), float(p.get("min_fill", 0.55)),
+                                str(p.get("shape", "")), float(p.get("min_width_m", 0.45))))
     return classes

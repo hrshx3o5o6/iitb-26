@@ -7,3 +7,4 @@ float32 confidence            # [0, 1]
 geometry_msgs/PointStamped position
 float32 position_uncertainty_m
 string source_sensor          # e.g. camera+depth
+geometry_msgs/Point observer_position   # camera position in map at the image stamp

@@ -1,0 +1,1141 @@
+[INFO] [gazebo-1]: process started with pid [107]
+[INFO] [robot_state_publisher-2]: process started with pid [108]
+[INFO] [create-3]: process started with pid [110]
+[INFO] [parameter_bridge-4]: process started with pid [111]
+[INFO] [async_slam_toolbox_node-5]: process started with pid [112]
+[INFO] [memory_node-6]: process started with pid [113]
+[INFO] [perception_node-7]: process started with pid [114]
+[INFO] [traversability_node-8]: process started with pid [121]
+[INFO] [adapter_node-9]: process started with pid [127]
+[INFO] [resolver_node-10]: process started with pid [134]
+[INFO] [explorer_node-11]: process started with pid [138]
+[INFO] [mission_node-12]: process started with pid [139]
+[adapter_node-9] [WARN] [1797431154.428967413] [rescue_adapter]: [RESCUE] adapter=LOCAL_SIMULATION (SIMULATED stand-in for the organizer interface), assistance radius 1.2 m
+[memory_node-6] [INFO] [1797431154.543842868] [semantic_memory]: [MEMORY] new mission record ev_block_rw_0001_ml_on -> /ws/runs/ev_block_rw_0001_ml_on/semantic_memory.json
+[perception_node-7] [INFO] [1797431154.860972768] [perception]: [PERCEPTION] person detector /ws/install/resq_perception/share/resq_perception/models/yolo11n.onnx
+[perception_node-7] [WARN] [1797431154.862823796] [rcl.logging_rosout]: Publisher already registered for node name: 'perception'. If this is due to multiple nodes with the same name then all logs for the logger named 'perception' will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+[traversability_node-8] [INFO] [1797431155.211740214] [traversability_classifier]: [ML] loaded rf-v1-seed42 from /ws/install/resq_ml_navigation/share/resq_ml_navigation/models/traversability_rf.joblib
+[INFO] [controller_server-13]: process started with pid [353]
+[INFO] [smoother_server-14]: process started with pid [354]
+[INFO] [planner_server-15]: process started with pid [355]
+[INFO] [route_server-16]: process started with pid [356]
+[INFO] [behavior_server-17]: process started with pid [357]
+[INFO] [bt_navigator-18]: process started with pid [358]
+[INFO] [waypoint_follower-19]: process started with pid [359]
+[INFO] [velocity_smoother-20]: process started with pid [360]
+[INFO] [collision_monitor-21]: process started with pid [361]
+[INFO] [opennav_docking-22]: process started with pid [362]
+[INFO] [lifecycle_manager-23]: process started with pid [363]
+[traversability_node-8] [INFO] [1797431159.267494107] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=RESTRICTED(0.37) TURN_RIGHT=RESTRICTED(0.31)
+[mission_node-12] [INFO] [1797431159.731151148] [mission_manager]: [MISSION] waiting for: nav2_active, navigate_to_pose
+[opennav_docking-22] [WARN] [1797431161.702474297] [docking_server]: Dock database filepath nor dock parameters set. Docking actions can only be executed specifying the dock pose via the action request. Or update the dock database via the reload_database service.
+[mission_node-12] [INFO] [1797431164.809653928] [mission_manager]: [MISSION] Exploration started (no prior map)
+[mission_node-12] [INFO] [1797431164.810996752] [mission_manager]: [MISSION] STATE_TRANSITION  INITIALIZING -> EXPLORING: mission started without a map
+[explorer_node-11] [INFO] [1797431164.834191374] [frontier_explorer]: [EXPLORE] enabled
+[traversability_node-8] [INFO] [1797431164.858702238] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=RESTRICTED(0.35) TURN_RIGHT=RESTRICTED(0.48)
+[explorer_node-11] [INFO] [1797431165.822368347] [frontier_explorer]: [EXPLORE] 1 frontiers; chose (-0.53, -1.02) utility=-0.13 [size=0.45m dist=1.15m]
+[controller_server-13] [WARN] [1797431165.849088028] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+[controller_server-13] [WARN] [1797431165.849096736] [controller_server]: No progress checker was specified in parameter 'current_progress_checker'. Server will use only plugin loaded progress_checker . This warning will appear once.
+[perception_node-7] [INFO] [1797431166.896023448] [perception]: [PERCEPTION] frame skipped: robot yaw rate 0.60 rad/s at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797431170.150260383] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.86) TURN_LEFT=RESTRICTED(0.07) TURN_RIGHT=RESTRICTED(0.25)
+[explorer_node-11] [INFO] [1797431172.902757221] [frontier_explorer]: [EXPLORE] goal area now mapped; selecting next frontier
+[bt_navigator-18] [ERROR] [1797431172.930659393] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[explorer_node-11] [INFO] [1797431173.915533848] [frontier_explorer]: [EXPLORE] 2 frontiers; chose (-0.63, 2.24) utility=15.37 [size=16.85m dist=2.96m]
+[traversability_node-8] [INFO] [1797431175.648893480] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(0.99)
+[perception_node-7] [INFO] [1797431178.681275489] [perception]: [PERCEPTION] frame skipped: robot yaw rate 0.51 rad/s at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797431180.987939530] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.17) TURN_RIGHT=SAFE(0.02)
+[perception_node-7] [INFO] [1797431181.311740006] [perception]: [PERCEPTION] GREEN_CONTAINER discarded: box centre is mostly background or has no valid depth
+[traversability_node-8] [INFO] [1797431186.551185532] [traversability_classifier]: [ML] FORWARD=SAFE(0.03) TURN_LEFT=BLOCKED(0.99) TURN_RIGHT=BLOCKED(0.99)
+[perception_node-7] [INFO] [1797431188.697412158] [perception]: [PERCEPTION] PERSON candidate confidence=0.54 map=(-3.39, 7.74) range=6.81 m
+[memory_node-6] [INFO] [1797431188.698143277] [semantic_memory]: [MEMORY] SURVIVOR_CANDIDATE S-0001 (-3.39, 7.74)
+[mission_node-12] [INFO] [1797431188.699739308] [mission_manager]: [MISSION] SURVIVOR_QUEUED S-0001 {"x": -3.3892898355523355, "y": 7.740412361727277}
+[explorer_node-11] [INFO] [1797431188.701762251] [frontier_explorer]: [EXPLORE] paused by mission manager
+[mission_node-12] [INFO] [1797431188.701991083] [mission_manager]: [MISSION] STATE_TRANSITION  EXPLORING -> APPROACHING_SURVIVOR: investigating survivor candidate S-0001 (single sighting)
+[mission_node-12] [INFO] [1797431188.702800285] [mission_manager]: [NAV] APPROACH goal (-3.07, 7.06) ref=S-0001
+[memory_node-6] [INFO] [1797431188.703895236] [semantic_memory]: [MEMORY] SURVIVOR_STATUS S-0001 UNVERIFIED -> APPROACHING
+[planner_server-15] [ERROR] [1797431189.270075656] [planner_server]: Failed to create a plan from potential when a legal potential was found. This shouldn't happen.
+[planner_server-15] [WARN] [1797431189.270519444] [planner_server]: GridBased plugin failed to plan from (-0.36, 1.40) to (-3.07, 7.06): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797431189.270529402] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797431190.182177516] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 1.1261 Hz
+[perception_node-7] [INFO] [1797431191.178660553] [perception]: [PERCEPTION] PERSON candidate confidence=0.91 map=(-3.51, 7.62) range=6.18 m
+[planner_server-15] [ERROR] [1797431191.207181679] [planner_server]: Failed to create a plan from potential when a legal potential was found. This shouldn't happen.
+[planner_server-15] [WARN] [1797431191.207481844] [planner_server]: GridBased plugin failed to plan from (-0.46, 1.82) to (-3.07, 7.06): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797431191.207489177] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797431191.968787177] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.04) TURN_LEFT=BLOCKED(0.99) TURN_RIGHT=BLOCKED(0.43)
+[planner_server-15] [ERROR] [1797431192.188512202] [planner_server]: Failed to create a plan from potential when a legal potential was found. This shouldn't happen.
+[planner_server-15] [WARN] [1797431192.188576243] [planner_server]: GridBased plugin failed to plan from (-0.50, 2.03) to (-3.07, 7.06): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797431192.188581952] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-18] [ERROR] [1797431192.218049154] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[planner_server-15] [WARN] [1797431193.190344201] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 1.0373 Hz
+[perception_node-7] [INFO] [1797431194.989059273] [perception]: [PERCEPTION] PERSON candidate confidence=0.90 map=(-3.51, 7.62) range=5.36 m
+[planner_server-15] [ERROR] [1797431196.261936924] [planner_server]: Failed to create a plan from potential when a legal potential was found. This shouldn't happen.
+[planner_server-15] [WARN] [1797431196.262006965] [planner_server]: GridBased plugin failed to plan from (-0.58, 2.70) to (-3.07, 7.06): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797431196.262014882] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[collision_monitor-21] [ERROR] [1797431197.005182222] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 37.732000 but the latest data is at time 37.728000, when looking up transform from frame [odom] to frame [base_footprint]
+[collision_monitor-21] [WARN] [1797431197.005574260] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[planner_server-15] [ERROR] [1797431197.182501764] [planner_server]: Failed to create a plan from potential when a legal potential was found. This shouldn't happen.
+[planner_server-15] [WARN] [1797431197.182566180] [planner_server]: GridBased plugin failed to plan from (-0.61, 2.86) to (-3.07, 7.06): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797431197.182572722] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797431197.414047120] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.30) TURN_LEFT=RESTRICTED(0.22) TURN_RIGHT=SAFE(0.03)
+[perception_node-7] [INFO] [1797431197.671919368] [perception]: [PERCEPTION] PERSON candidate confidence=0.75 map=(-3.57, 7.58) range=5.17 m
+[perception_node-7] [INFO] [1797431199.849460933] [perception]: [PERCEPTION] PERSON candidate confidence=0.91 map=(-3.48, 7.64) range=5.29 m
+[traversability_node-8] [INFO] [1797431202.429720191] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.98) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(0.69)
+[perception_node-7] [INFO] [1797431206.004463210] [perception]: [PERCEPTION] frame skipped: robot yaw rate 0.43 rad/s at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797431207.870675291] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.19) TURN_LEFT=BLOCKED(0.99) TURN_RIGHT=BLOCKED(0.60)
+[perception_node-7] [INFO] [1797431208.493305925] [perception]: [PERCEPTION] PERSON candidate confidence=0.90 map=(-3.49, 7.64) range=5.21 m
+[perception_node-7] [INFO] [1797431210.927228748] [perception]: [PERCEPTION] PERSON candidate confidence=0.88 map=(-3.51, 7.63) range=4.36 m
+[perception_node-7] [INFO] [1797431213.040551614] [perception]: [PERCEPTION] PERSON candidate confidence=0.91 map=(-3.51, 7.64) range=3.81 m
+[traversability_node-8] [INFO] [1797431213.212730736] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.02) TURN_RIGHT=RESTRICTED(0.07)
+[memory_node-6] [INFO] [1797431214.957262578] [semantic_memory]: [MEMORY] SURVIVOR_CANDIDATE S-0002 (-2.63, 11.25)
+[memory_node-6] [INFO] [1797431214.959158481] [semantic_memory]: [MEMORY] LANDMARK_CONFIRMED L-0001 GREEN_CONTAINER at (-3.31, 10.29)
+[mission_node-12] [INFO] [1797431214.959214480] [mission_manager]: [MISSION] SURVIVOR_QUEUED S-0002 {"x": -2.631886346805675, "y": 11.251437747471853}
+[perception_node-7] [INFO] [1797431215.996691303] [perception]: [PERCEPTION] PERSON candidate confidence=0.89 map=(-3.51, 7.61) range=3.73 m
+[memory_node-6] [INFO] [1797431216.592857629] [semantic_memory]: [MEMORY] SURVIVOR_LOCATED S-0002 (-2.60, 11.24) conf=0.87
+[traversability_node-8] [INFO] [1797431218.281366213] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=SAFE(0.02) TURN_RIGHT=RESTRICTED(0.03)
+[perception_node-7] [INFO] [1797431219.231811544] [perception]: [PERCEPTION] PERSON candidate confidence=0.91 map=(-3.52, 7.62) range=2.98 m
+[perception_node-7] [INFO] [1797431221.732768546] [perception]: [PERCEPTION] PERSON candidate confidence=0.91 map=(-3.51, 7.61) range=2.49 m
+[traversability_node-8] [INFO] [1797431223.739013608] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.02) TURN_RIGHT=SAFE(0.01)
+[perception_node-7] [INFO] [1797431224.068949914] [perception]: [PERCEPTION] PERSON candidate confidence=0.93 map=(-2.54, 11.22) range=5.05 m
+[collision_monitor-21] [ERROR] [1797431225.191980739] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 65.492000 but the latest data is at time 65.484000, when looking up transform from frame [odom] to frame [base_footprint]
+[collision_monitor-21] [WARN] [1797431225.192095988] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[controller_server-13] [WARN] [1797431225.615494489] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 6.2500 Hz.
+[perception_node-7] [INFO] [1797431226.451751735] [perception]: [PERCEPTION] PERSON candidate confidence=0.90 map=(-2.54, 11.22) range=4.46 m
+[traversability_node-8] [INFO] [1797431228.859587839] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.82) TURN_LEFT=SAFE(0.01) TURN_RIGHT=SAFE(0.01)
+[perception_node-7] [INFO] [1797431229.100518358] [perception]: [PERCEPTION] PERSON candidate confidence=0.91 map=(-2.66, 11.24) range=3.74 m
+[mission_node-12] [INFO] [1797431230.641597627] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "APPROACH", "succeeded": true, "goal": [-3.0686490400886894, 7.062408320231623, 2.0125451466792015], "robot": [-2.9286569226822357, 6.862415717291538]}
+[mission_node-12] [INFO] [1797431230.641849711] [mission_manager]: [MISSION] STATE_TRANSITION  APPROACHING_SURVIVOR -> REQUESTING_RESCUE_CONFIRMATION: camera re-detected survivor during approach
+[mission_node-12] [INFO] [1797431230.642106336] [mission_manager]: [RESCUE] Confirmation requested for S-0001
+[memory_node-6] [INFO] [1797431230.643548006] [semantic_memory]: [MEMORY] SURVIVOR_STATUS S-0001 APPROACHING -> AWAITING_CONFIRMATION
+[adapter_node-9] [INFO] [1797431230.645135802] [rescue_adapter]: [RESCUE] Confirmation requested for S-0001
+[adapter_node-9] [INFO] [1797431230.652804280] [rescue_adapter]: [RESCUE] Confirmed: LOCAL-SIM-CONF-0001 (SIMULATED: robot within assistance radius (0.96 m))
+[adapter_node-9] [INFO] [1797431230.653120489] [rescue_adapter]: [CLUE] Released C-0001: NEAR YELLOW_TANK (radius 3.0 m) after LOCAL-SIM-CONF-0001
+[mission_node-12] [INFO] [1797431230.653762032] [mission_manager]: [CLUE] Received: NEAR YELLOW_TANK
+[mission_node-12] [INFO] [1797431230.654007741] [mission_manager]: [MISSION] CLUE_RECEIVED C-0001 NEAR YELLOW_TANK from S-0001
+[mission_node-12] [INFO] [1797431230.654370200] [mission_manager]: [MISSION] RESCUE_CONFIRMED S-0001 {"confirmation_id": "LOCAL-SIM-CONF-0001", "reason": "SIMULATED: robot within assistance radius (0.96 m)"}
+[memory_node-6] [INFO] [1797431230.654146741] [semantic_memory]: [MEMORY] SURVIVOR_STATUS S-0001 AWAITING_CONFIRMATION -> RESCUED
+[mission_node-12] [INFO] [1797431230.654539909] [mission_manager]: [MISSION] STATE_TRANSITION  REQUESTING_RESCUE_CONFIRMATION -> RESOLVING_NEXT_TASK: selecting next task
+[mission_node-12] [INFO] [1797431230.654698659] [mission_manager]: [MISSION] STATE_TRANSITION  RESOLVING_NEXT_TASK -> APPROACHING_SURVIVOR: survivor S-0002 located by perception
+[mission_node-12] [INFO] [1797431230.654968827] [mission_manager]: [NAV] APPROACH goal (-2.63, 10.48) ref=S-0002
+[memory_node-6] [INFO] [1797431230.665585395] [semantic_memory]: [MEMORY] SURVIVOR_STATUS S-0002 LOCATED -> APPROACHING
+[perception_node-7] [INFO] [1797431231.790853874] [perception]: [PERCEPTION] PERSON candidate confidence=0.90 map=(-2.56, 11.23) range=3.66 m
+[perception_node-7] [INFO] [1797431233.937622279] [perception]: [PERCEPTION] PERSON candidate confidence=0.90 map=(-2.58, 11.22) range=3.75 m
+[traversability_node-8] [INFO] [1797431233.950945563] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.02) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=SAFE(0.02)
+[collision_monitor-21] [ERROR] [1797431236.030235799] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 76.296000 but the latest data is at time 76.284000, when looking up transform from frame [odom] to frame [base_footprint]
+[collision_monitor-21] [WARN] [1797431236.030308382] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[perception_node-7] [INFO] [1797431236.793929998] [perception]: [PERCEPTION] PERSON candidate confidence=0.93 map=(-2.57, 11.22) range=3.14 m
+[perception_node-7] [INFO] [1797431239.117945846] [perception]: [PERCEPTION] PERSON candidate confidence=0.92 map=(-2.57, 11.23) range=2.63 m
+[traversability_node-8] [INFO] [1797431239.493326617] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=BLOCKED(0.99) TURN_RIGHT=BLOCKED(0.93)
+[perception_node-7] [INFO] [1797431241.306612939] [perception]: [PERCEPTION] PERSON candidate confidence=0.92 map=(-2.57, 11.23) range=2.14 m
+[perception_node-7] [INFO] [1797431244.644107401] [perception]: [PERCEPTION] PERSON candidate confidence=0.94 map=(-2.58, 11.24) range=1.37 m
+[traversability_node-8] [INFO] [1797431244.806156723] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.03) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(0.62)
+[perception_node-7] [INFO] [1797431247.105373592] [perception]: [PERCEPTION] PERSON candidate confidence=0.57 map=(-2.55, 11.24) range=0.95 m
+[mission_node-12] [INFO] [1797431248.208675848] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "APPROACH", "succeeded": true, "goal": [-2.628430696758132, 10.48229994719295, 1.4874876260441252], "robot": [-2.567776605605091, 10.24338311015818]}
+[mission_node-12] [INFO] [1797431248.209524017] [mission_manager]: [MISSION] STATE_TRANSITION  APPROACHING_SURVIVOR -> REQUESTING_RESCUE_CONFIRMATION: camera re-detected survivor during approach
+[mission_node-12] [INFO] [1797431248.209960268] [mission_manager]: [RESCUE] Confirmation requested for S-0002
+[memory_node-6] [INFO] [1797431248.210227810] [semantic_memory]: [MEMORY] SURVIVOR_STATUS S-0002 APPROACHING -> AWAITING_CONFIRMATION
+[adapter_node-9] [INFO] [1797431248.211610855] [rescue_adapter]: [RESCUE] Confirmation requested for S-0002
+[adapter_node-9] [INFO] [1797431248.216576826] [rescue_adapter]: [RESCUE] Confirmed: LOCAL-SIM-CONF-0002 (SIMULATED: robot within assistance radius (0.99 m))
+[memory_node-6] [INFO] [1797431248.217489703] [semantic_memory]: [MEMORY] SURVIVOR_STATUS S-0002 AWAITING_CONFIRMATION -> RESCUED
+[adapter_node-9] [INFO] [1797431248.217596454] [rescue_adapter]: [CLUE] Released C-0002: BESIDE YELLOW_CONTAINER (radius 2.0 m) after LOCAL-SIM-CONF-0002
+[mission_node-12] [INFO] [1797431248.218310664] [mission_manager]: [CLUE] Received: BESIDE YELLOW_CONTAINER
+[mission_node-12] [INFO] [1797431248.218688956] [mission_manager]: [MISSION] CLUE_RECEIVED C-0002 BESIDE YELLOW_CONTAINER from S-0002
+[mission_node-12] [INFO] [1797431248.219114457] [mission_manager]: [MISSION] RESCUE_CONFIRMED S-0002 {"confirmation_id": "LOCAL-SIM-CONF-0002", "reason": "SIMULATED: robot within assistance radius (0.99 m)"}
+[mission_node-12] [INFO] [1797431248.219422583] [mission_manager]: [MISSION] STATE_TRANSITION  REQUESTING_RESCUE_CONFIRMATION -> RESOLVING_NEXT_TASK: selecting next task
+[mission_node-12] [INFO] [1797431248.219723209] [mission_manager]: [MISSION] STATE_TRANSITION  RESOLVING_NEXT_TASK -> PROCESSING_CLUE: resolving clue C-0001
+[resolver_node-10] [INFO] [1797431248.243920394] [clue_resolver]: [CLUE] C-0001 PENDING_LANDMARK: no YELLOW_TANK in memory yet
+[mission_node-12] [INFO] [1797431248.245553315] [mission_manager]: [MISSION] STATE_TRANSITION  PROCESSING_CLUE -> WAITING_FOR_LANDMARK: no YELLOW_TANK in memory yet
+[memory_node-6] [INFO] [1797431248.245916441] [semantic_memory]: [MEMORY] CLUE_STATUS C-0001 PENDING_LANDMARK: no YELLOW_TANK in memory yet
+[explorer_node-11] [INFO] [1797431248.247044111] [frontier_explorer]: [EXPLORE] enabled
+[explorer_node-11] [INFO] [1797431248.591109762] [frontier_explorer]: [EXPLORE] 5 frontiers; chose (0.19, 10.14) utility=79.22 [size=80.60m dist=2.76m]
+[explorer_node-11] [INFO] [1797431248.591508054] [frontier_explorer]: [EXPLORE] EXPLORATION_DECISION chosen=(0.19,10.14); (-3.0,11.6) ML FORWARD=BLOCKED p_blocked=0.83 | (-2.4,11.8) ML FORWARD=BLOCKED p_blocked=0.83
+[perception_node-7] [INFO] [1797431249.501901704] [perception]: [PERCEPTION] frame skipped: robot yaw rate 0.58 rad/s at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797431250.011538394] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.20) TURN_LEFT=BLOCKED(0.91) TURN_RIGHT=SAFE(0.02)
+[explorer_node-11] [INFO] [1797431254.581194268] [frontier_explorer]: [EXPLORE] goal area now mapped; selecting next frontier
+[traversability_node-8] [INFO] [1797431255.429821430] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=BLOCKED(0.99) TURN_RIGHT=BLOCKED(0.98)
+[explorer_node-11] [INFO] [1797431255.607196289] [frontier_explorer]: [EXPLORE] 12 frontiers; chose (-0.01, 8.54) utility=26.05 [size=30.35m dist=2.71m; ML TURN_RIGHT=BLOCKED p_blocked=0.98]
+[explorer_node-11] [INFO] [1797431255.608151792] [frontier_explorer]: [EXPLORE] EXPLORATION_DECISION chosen=(-0.01,8.54); (-0.0,8.5) ML TURN_RIGHT=BLOCKED p_blocked=0.98 | (2.1,11.5) ML FORWARD=SAFE p_blocked=0.01
+[collision_monitor-21] [ERROR] [1797431256.280086845] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 96.492000 but the latest data is at time 96.480000, when looking up transform from frame [odom] to frame [base_footprint]
+[collision_monitor-21] [WARN] [1797431256.280130221] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[traversability_node-8] [INFO] [1797431260.940148529] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=SAFE(0.01) TURN_RIGHT=BLOCKED(0.86)
+[traversability_node-8] [INFO] [1797431265.963891996] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(1.00)
+[perception_node-7] [INFO] [1797431267.728439029] [perception]: [PERCEPTION] frame skipped: robot yaw rate 0.60 rad/s at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797431271.463901903] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.06) TURN_LEFT=BLOCKED(0.99) TURN_RIGHT=BLOCKED(0.44)
+[perception_node-7] [INFO] [1797431273.928522810] [perception]: [PERCEPTION] PERSON candidate confidence=0.80 map=(-2.37, 11.26) range=2.44 m
+[perception_node-7] [INFO] [1797431276.006143584] [perception]: [PERCEPTION] PERSON candidate confidence=0.82 map=(-2.37, 11.28) range=2.23 m
+[planner_server-15] [ERROR] [1797431276.100169735] [planner_server]: Failed to create a plan from potential when a legal potential was found. This shouldn't happen.
+[planner_server-15] [WARN] [1797431276.100304152] [planner_server]: GridBased plugin failed to plan from (-0.06, 10.45) to (-0.01, 8.54): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797431276.100312319] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [ERROR] [1797431276.184766780] [planner_server]: Failed to create a plan from potential when a legal potential was found. This shouldn't happen.
+[planner_server-15] [WARN] [1797431276.184832780] [planner_server]: GridBased plugin failed to plan from (-0.08, 10.46) to (-0.01, 8.54): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797431276.184838822] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-18] [ERROR] [1797431276.214894397] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[traversability_node-8] [INFO] [1797431276.629021431] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.10) TURN_LEFT=RESTRICTED(0.31) TURN_RIGHT=SAFE(0.01)
+[planner_server-15] [WARN] [1797431277.186831700] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 1.0331 Hz
+[perception_node-7] [INFO] [1797431277.851748736] [perception]: [PERCEPTION] frame skipped: robot yaw rate 0.35 rad/s at image stamp (image/TF timing unreliable while turning)
+[perception_node-7] [INFO] [1797431279.321278199] [perception]: [PERCEPTION] PERSON candidate confidence=0.88 map=(-2.38, 11.24) range=1.87 m
+[planner_server-15] [ERROR] [1797431280.268751941] [planner_server]: Failed to create a plan from potential when a legal potential was found. This shouldn't happen.
+[planner_server-15] [WARN] [1797431280.270713779] [planner_server]: GridBased plugin failed to plan from (-0.33, 10.43) to (-0.01, 8.54): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797431280.270741113] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797431281.189972076] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 1.1161 Hz
+[traversability_node-8] [INFO] [1797431282.027799085] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(0.99)
+[controller_server-13] [WARN] [1797431283.260817531] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431283.308360482] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431283.358401261] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431283.410969827] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431283.459678109] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431283.510569845] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431283.558315879] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [ERROR] [1797431283.559306669] [controller_server]: Controller patience exceeded
+[controller_server-13] [WARN] [1797431283.559391544] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-13] [WARN] [1797431283.717557491] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431283.718011157] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 7.5758 Hz.
+[controller_server-13] [WARN] [1797431283.718231615] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431283.768811351] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431283.818713881] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431283.868442452] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431283.919333855] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [ERROR] [1797431283.919805396] [controller_server]: Controller patience exceeded
+[controller_server-13] [WARN] [1797431283.920121895] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797431287.598409860] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.97) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(1.00)
+[traversability_node-8] [INFO] [1797431292.999410489] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.97) TURN_LEFT=SAFE(0.03) TURN_RIGHT=BLOCKED(1.00)
+[perception_node-7] [INFO] [1797431293.167502834] [perception]: [PERCEPTION] frame skipped: robot yaw rate 0.60 rad/s at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797431298.425440278] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.08) TURN_LEFT=BLOCKED(0.64) TURN_RIGHT=SAFE(0.01)
+[perception_node-7] [INFO] [1797431299.367443435] [perception]: [PERCEPTION] PERSON candidate confidence=0.85 map=(-2.33, 11.34) range=1.37 m
+[perception_node-7] [INFO] [1797431301.712731741] [perception]: [PERCEPTION] PERSON candidate confidence=0.80 map=(-2.39, 11.25) range=1.22 m
+[perception_node-7] [INFO] [1797431303.769619057] [perception]: [PERCEPTION] GREEN_CONTAINER candidate confidence=0.99 map=(-2.93, 10.57) range=1.17 m
+[traversability_node-8] [INFO] [1797431303.911263245] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.10) TURN_LEFT=BLOCKED(0.66) TURN_RIGHT=BLOCKED(0.97)
+[collision_monitor-21] [ERROR] [1797431304.583154251] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 144.612000 but the latest data is at time 144.576000, when looking up transform from frame [odom] to frame [base_footprint]
+[collision_monitor-21] [WARN] [1797431304.583243543] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[perception_node-7] [INFO] [1797431304.688447758] [perception]: [PERCEPTION] frame skipped: robot yaw rate unknown at image stamp (image/TF timing unreliable while turning)
+[perception_node-7] [INFO] [1797431306.024868327] [perception]: [PERCEPTION] PERSON candidate confidence=0.77 map=(-3.58, 7.85) range=2.42 m
+[perception_node-7] [INFO] [1797431308.304038218] [perception]: [PERCEPTION] PERSON candidate confidence=0.89 map=(-3.49, 7.89) range=2.11 m
+[traversability_node-8] [INFO] [1797431309.339821154] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=RESTRICTED(0.15) TURN_RIGHT=BLOCKED(0.94)
+[controller_server-13] [WARN] [1797431312.994798330] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 4.7170 Hz.
+[traversability_node-8] [INFO] [1797431314.769271061] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.98) TURN_LEFT=RESTRICTED(0.28) TURN_RIGHT=BLOCKED(0.99)
+[perception_node-7] [INFO] [1797431317.782192007] [perception]: [PERCEPTION] frame skipped: robot yaw rate 0.53 rad/s at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797431320.217156059] [traversability_classifier]: [ML] FORWARD=SAFE(0.00) TURN_LEFT=BLOCKED(0.56) TURN_RIGHT=BLOCKED(0.88)
+[traversability_node-8] [INFO] [1797431325.445239560] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=SAFE(0.01) TURN_RIGHT=BLOCKED(0.52)
+[perception_node-7] [INFO] [1797431327.874243539] [perception]: [PERCEPTION] frame skipped: robot yaw rate 0.60 rad/s at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797431330.454194230] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.88) TURN_LEFT=BLOCKED(0.98) TURN_RIGHT=SAFE(0.00)
+[traversability_node-8] [INFO] [1797431335.721676780] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.10) TURN_LEFT=BLOCKED(0.88) TURN_RIGHT=BLOCKED(0.99)
+[perception_node-7] [INFO] [1797431338.347531592] [perception]: [PERCEPTION] PERSON candidate confidence=0.77 map=(-3.66, 7.72) range=1.94 m
+[perception_node-7] [INFO] [1797431340.799641569] [perception]: [PERCEPTION] PERSON candidate confidence=0.81 map=(-3.50, 7.87) range=1.69 m
+[traversability_node-8] [INFO] [1797431341.146858530] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.07) TURN_RIGHT=RESTRICTED(0.03)
+[perception_node-7] [INFO] [1797431343.189751497] [perception]: [PERCEPTION] PERSON candidate confidence=0.65 map=(-3.40, 7.85) range=1.18 m
+[traversability_node-8] [INFO] [1797431346.565016000] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=RESTRICTED(0.31) TURN_RIGHT=SAFE(0.02)
+[explorer_node-11] [WARN] [1797431346.922306817] [frontier_explorer]: [EXPLORE] FRONTIER goal timed out; blacklisting
+[explorer_node-11] [INFO] [1797431347.936678502] [frontier_explorer]: [EXPLORE] 4 frontiers; chose (-4.16, -0.51) utility=21.59 [size=26.20m dist=9.15m; ML TURN_RIGHT=SAFE p_blocked=0.01]
+[explorer_node-11] [INFO] [1797431347.937755958] [frontier_explorer]: [EXPLORE] EXPLORATION_DECISION chosen=(-4.16,-0.51); (-4.2,-0.5) ML TURN_RIGHT=SAFE p_blocked=0.01
+[planner_server-15] [ERROR] [1797431347.940032871] [planner_server]: Failed to create a plan from potential when a legal potential was found. This shouldn't happen.
+[planner_server-15] [WARN] [1797431347.940154037] [planner_server]: GridBased plugin failed to plan from (-2.53, 8.50) to (-4.16, -0.51): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797431347.940163037] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [ERROR] [1797431348.191884097] [planner_server]: Failed to create a plan from potential when a legal potential was found. This shouldn't happen.
+[planner_server-15] [WARN] [1797431348.192177388] [planner_server]: GridBased plugin failed to plan from (-2.53, 8.50) to (-4.16, -0.51): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797431348.192275846] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [ERROR] [1797431349.182250411] [planner_server]: Failed to create a plan from potential when a legal potential was found. This shouldn't happen.
+[planner_server-15] [WARN] [1797431349.182552536] [planner_server]: GridBased plugin failed to plan from (-2.53, 8.50) to (-4.16, -0.51): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797431349.182558952] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [ERROR] [1797431350.182844498] [planner_server]: Failed to create a plan from potential when a legal potential was found. This shouldn't happen.
+[planner_server-15] [WARN] [1797431350.183176164] [planner_server]: GridBased plugin failed to plan from (-2.53, 8.50) to (-4.16, -0.51): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797431350.183182747] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797431351.910971318] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.33) TURN_RIGHT=RESTRICTED(0.05)
+[traversability_node-8] [INFO] [1797431357.301546591] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.88) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=RESTRICTED(0.23)
+[planner_server-15] [ERROR] [1797431358.321475724] [planner_server]: Failed to create a plan from potential when a legal potential was found. This shouldn't happen.
+[planner_server-15] [WARN] [1797431358.321533807] [planner_server]: GridBased plugin failed to plan from (-2.53, 8.50) to (-4.16, -0.51): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797431358.321539599] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [ERROR] [1797431359.181545204] [planner_server]: Failed to create a plan from potential when a legal potential was found. This shouldn't happen.
+[planner_server-15] [WARN] [1797431359.181604245] [planner_server]: GridBased plugin failed to plan from (-2.53, 8.50) to (-4.16, -0.51): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797431359.181609995] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797431362.366885945] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.61) TURN_LEFT=BLOCKED(0.99) TURN_RIGHT=BLOCKED(0.81)
+[planner_server-15] [ERROR] [1797431364.330674731] [planner_server]: Failed to create a plan from potential when a legal potential was found. This shouldn't happen.
+[planner_server-15] [WARN] [1797431364.330969105] [planner_server]: GridBased plugin failed to plan from (-2.53, 8.50) to (-4.16, -0.51): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797431364.330974897] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [ERROR] [1797431365.191247418] [planner_server]: Failed to create a plan from potential when a legal potential was found. This shouldn't happen.
+[planner_server-15] [WARN] [1797431365.191616043] [planner_server]: GridBased plugin failed to plan from (-2.53, 8.50) to (-4.16, -0.51): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797431365.191623834] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [ERROR] [1797431367.442632779] [planner_server]: Failed to create a plan from potential when a legal potential was found. This shouldn't happen.
+[planner_server-15] [WARN] [1797431367.442697112] [planner_server]: GridBased plugin failed to plan from (-2.83, 8.39) to (-4.16, -0.51): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797431367.442705904] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797431367.744040078] [traversability_classifier]: [ML] FORWARD=SAFE(0.00) TURN_LEFT=RESTRICTED(0.39) TURN_RIGHT=SAFE(0.02)
+[planner_server-15] [ERROR] [1797431368.184537569] [planner_server]: Failed to create a plan from potential when a legal potential was found. This shouldn't happen.
+[planner_server-15] [WARN] [1797431368.184836193] [planner_server]: GridBased plugin failed to plan from (-2.84, 8.39) to (-4.16, -0.51): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797431368.184847735] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [ERROR] [1797431369.191515768] [planner_server]: Failed to create a plan from potential when a legal potential was found. This shouldn't happen.
+[planner_server-15] [WARN] [1797431369.191611142] [planner_server]: GridBased plugin failed to plan from (-2.84, 8.39) to (-4.16, -0.51): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797431369.191620392] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [ERROR] [1797431370.191018439] [planner_server]: Failed to create a plan from potential when a legal potential was found. This shouldn't happen.
+[planner_server-15] [WARN] [1797431370.191432772] [planner_server]: GridBased plugin failed to plan from (-2.84, 8.39) to (-4.16, -0.51): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797431370.191572938] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[perception_node-7] [INFO] [1797431372.972336120] [perception]: [PERCEPTION] PERSON candidate confidence=0.54 map=(-2.36, 11.26) range=2.31 m
+[traversability_node-8] [INFO] [1797431373.050032180] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.77) TURN_LEFT=SAFE(0.01) TURN_RIGHT=SAFE(0.02)
+[perception_node-7] [INFO] [1797431375.374061443] [perception]: [PERCEPTION] PERSON candidate confidence=0.92 map=(-2.57, 11.23) range=2.65 m
+[perception_node-7] [INFO] [1797431377.585212006] [perception]: [PERCEPTION] PERSON candidate confidence=0.90 map=(-2.55, 11.23) range=2.54 m
+[planner_server-15] [ERROR] [1797431378.330511664] [planner_server]: Failed to create a plan from potential when a legal potential was found. This shouldn't happen.
+[planner_server-15] [WARN] [1797431378.330574455] [planner_server]: GridBased plugin failed to plan from (-2.84, 8.39) to (-4.16, -0.51): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797431378.330580955] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797431378.364741098] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.28) TURN_LEFT=RESTRICTED(0.03) TURN_RIGHT=RESTRICTED(0.35)
+[planner_server-15] [ERROR] [1797431379.193074764] [planner_server]: Failed to create a plan from potential when a legal potential was found. This shouldn't happen.
+[planner_server-15] [WARN] [1797431379.193131889] [planner_server]: GridBased plugin failed to plan from (-2.84, 8.39) to (-4.16, -0.51): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797431379.193137472] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-18] [WARN] [1797431379.220898169] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-18] [ERROR] [1797431379.221324335] [bt_navigator]: Goal failed
+[explorer_node-11] [WARN] [1797431379.222362833] [frontier_explorer]: [EXPLORE] frontier (-4.16, -0.51) failed (status 6); blacklisted
+[perception_node-7] [INFO] [1797431379.608354595] [perception]: [PERCEPTION] PERSON candidate confidence=0.91 map=(-2.57, 11.25) range=2.36 m
+[explorer_node-11] [INFO] [1797431380.054756241] [frontier_explorer]: [EXPLORE] 5 frontiers; chose (-3.46, -0.91) utility=21.54 [size=26.20m dist=9.32m]
+[explorer_node-11] [INFO] [1797431380.055424907] [frontier_explorer]: [EXPLORE] EXPLORATION_DECISION chosen=(-3.46,-0.91); (-4.5,10.8) ML FORWARD=RESTRICTED p_blocked=0.36
+[perception_node-7] [INFO] [1797431380.762100180] [perception]: [PERCEPTION] frame skipped: robot yaw rate 0.41 rad/s at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797431383.583736742] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.95) TURN_LEFT=RESTRICTED(0.04) TURN_RIGHT=RESTRICTED(0.02)
+[collision_monitor-21] [ERROR] [1797431385.687253927] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 225.436000 but the latest data is at time 225.396000, when looking up transform from frame [odom] to frame [base_footprint]
+[collision_monitor-21] [WARN] [1797431385.687354927] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[traversability_node-8] [INFO] [1797431389.048325915] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.02) TURN_RIGHT=RESTRICTED(0.01)
+[collision_monitor-21] [ERROR] [1797431390.277438125] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 230.016000 but the latest data is at time 230.004000, when looking up transform from frame [odom] to frame [base_footprint]
+[collision_monitor-21] [WARN] [1797431390.277476875] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[traversability_node-8] [INFO] [1797431394.314601272] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.03) TURN_RIGHT=SAFE(0.02)
+[traversability_node-8] [INFO] [1797431399.360945494] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=SAFE(0.02) TURN_RIGHT=SAFE(0.02)
+[traversability_node-8] [INFO] [1797431404.612879765] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.02) TURN_RIGHT=SAFE(0.02)
+[traversability_node-8] [INFO] [1797431409.645667995] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.02) TURN_RIGHT=SAFE(0.02)
+[explorer_node-11] [INFO] [1797431411.338713099] [frontier_explorer]: [EXPLORE] goal area now mapped; selecting next frontier
+[bt_navigator-18] [ERROR] [1797431411.367108770] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[explorer_node-11] [INFO] [1797431412.351210516] [frontier_explorer]: [EXPLORE] 4 frontiers; chose (-3.61, 0.09) utility=9.44 [size=10.80m dist=2.61m; ML FORWARD=SAFE p_blocked=0.02]
+[explorer_node-11] [INFO] [1797431412.352343641] [frontier_explorer]: [EXPLORE] EXPLORATION_DECISION chosen=(-3.61,0.09); (-3.6,0.1) ML FORWARD=SAFE p_blocked=0.02
+[controller_server-13] [WARN] [1797431412.773341610] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 5.5556 Hz.
+[traversability_node-8] [INFO] [1797431415.016678220] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.03) TURN_RIGHT=BLOCKED(1.00)
+[explorer_node-11] [INFO] [1797431419.403637595] [frontier_explorer]: [EXPLORE] goal area now mapped; selecting next frontier
+[explorer_node-11] [INFO] [1797431420.429032931] [frontier_explorer]: [EXPLORE] 4 frontiers; chose (-4.41, 10.80) utility=-0.32 [size=4.60m dist=9.85m]
+[traversability_node-8] [INFO] [1797431420.470910561] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.01) TURN_RIGHT=RESTRICTED(0.03)
+[perception_node-7] [INFO] [1797431422.768032512] [perception]: [PERCEPTION] frame skipped: robot yaw rate 0.60 rad/s at image stamp (image/TF timing unreliable while turning)
+[perception_node-7] [INFO] [1797431425.234894650] [perception]: [PERCEPTION] PERSON candidate confidence=0.89 map=(-3.56, 7.61) range=5.65 m
+[traversability_node-8] [INFO] [1797431425.931861612] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.07) TURN_LEFT=BLOCKED(0.90) TURN_RIGHT=SAFE(0.03)
+[perception_node-7] [INFO] [1797431427.596224026] [perception]: [PERCEPTION] PERSON candidate confidence=0.87 map=(-3.55, 7.59) range=5.84 m
+[perception_node-7] [INFO] [1797431427.597857026] [perception]: [PERCEPTION] PERSON discarded: box centre is mostly background or has no valid depth
+[perception_node-7] [INFO] [1797431430.137371590] [perception]: [PERCEPTION] PERSON candidate confidence=0.87 map=(-3.54, 7.59) range=5.48 m
+[traversability_node-8] [INFO] [1797431431.419564499] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.11) TURN_RIGHT=SAFE(0.02)
+[perception_node-7] [INFO] [1797431432.657175944] [perception]: [PERCEPTION] PERSON candidate confidence=0.89 map=(-3.53, 7.60) range=5.10 m
+[perception_node-7] [INFO] [1797431432.657504777] [perception]: [PERCEPTION] PERSON discarded: box centre is mostly background or has no valid depth
+[perception_node-7] [INFO] [1797431435.600944975] [perception]: [PERCEPTION] PERSON candidate confidence=0.88 map=(-3.54, 7.60) range=4.51 m
+[traversability_node-8] [INFO] [1797431436.667527982] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=SAFE(0.02) TURN_RIGHT=SAFE(0.03)
+[perception_node-7] [INFO] [1797431438.104963243] [perception]: [PERCEPTION] PERSON candidate confidence=0.88 map=(-2.54, 11.24) range=7.62 m
+[perception_node-7] [INFO] [1797431440.310390641] [perception]: [PERCEPTION] PERSON candidate confidence=0.89 map=(-3.56, 7.60) range=3.56 m
+[traversability_node-8] [INFO] [1797431441.969726888] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=SAFE(0.02) TURN_RIGHT=SAFE(0.01)
+[perception_node-7] [INFO] [1797431442.948597509] [perception]: [PERCEPTION] PERSON candidate confidence=0.90 map=(-3.55, 7.61) range=2.99 m
+[perception_node-7] [INFO] [1797431446.285371005] [perception]: [PERCEPTION] PERSON candidate confidence=0.90 map=(-2.55, 11.25) range=5.93 m
+[traversability_node-8] [INFO] [1797431447.150872988] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.02) TURN_RIGHT=SAFE(0.01)
+[perception_node-7] [INFO] [1797431449.353934302] [perception]: [PERCEPTION] PERSON candidate confidence=0.95 map=(-3.52, 7.61) range=1.65 m
+[perception_node-7] [INFO] [1797431451.731633679] [perception]: [PERCEPTION] PERSON candidate confidence=0.89 map=(-2.55, 11.24) range=4.78 m
+[traversability_node-8] [INFO] [1797431452.299570458] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=RESTRICTED(0.06) TURN_RIGHT=SAFE(0.01)
+[perception_node-7] [INFO] [1797431454.121269600] [perception]: [PERCEPTION] PERSON candidate confidence=0.90 map=(-2.55, 11.24) range=4.28 m
+[perception_node-7] [INFO] [1797431457.092557093] [perception]: [PERCEPTION] PERSON candidate confidence=0.90 map=(-2.55, 11.24) range=3.66 m
+[traversability_node-8] [INFO] [1797431457.406023798] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.06) TURN_RIGHT=SAFE(0.01)
+[perception_node-7] [INFO] [1797431460.265731027] [perception]: [PERCEPTION] PERSON candidate confidence=0.92 map=(-2.55, 11.24) range=2.98 m
+[traversability_node-8] [INFO] [1797431462.449452339] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=BLOCKED(0.99) TURN_RIGHT=BLOCKED(0.96)
+[perception_node-7] [INFO] [1797431462.707429204] [perception]: [PERCEPTION] PERSON candidate confidence=0.90 map=(-2.56, 11.23) range=2.44 m
+[collision_monitor-21] [ERROR] [1797431464.894456517] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 302.200000 but the latest data is at time 302.184000, when looking up transform from frame [odom] to frame [base_footprint]
+[collision_monitor-21] [WARN] [1797431464.895310725] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[perception_node-7] [INFO] [1797431465.284430315] [perception]: [PERCEPTION] PERSON candidate confidence=0.91 map=(-2.55, 11.23) range=1.93 m
+[perception_node-7] [INFO] [1797431467.352277321] [perception]: [PERCEPTION] PERSON candidate confidence=0.93 map=(-2.56, 11.25) range=1.50 m
+[traversability_node-8] [INFO] [1797431467.999987443] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.10) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(0.86)
+[perception_node-7] [INFO] [1797431469.579958555] [perception]: [PERCEPTION] PERSON candidate confidence=0.83 map=(-2.56, 11.24) range=0.98 m
+[traversability_node-8] [INFO] [1797431473.047601734] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.93) TURN_LEFT=BLOCKED(0.76) TURN_RIGHT=RESTRICTED(0.47)
+[perception_node-7] [INFO] [1797431476.421137568] [perception]: [PERCEPTION] frame skipped: robot yaw rate 0.57 rad/s at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797431478.351575057] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.98) TURN_LEFT=RESTRICTED(0.11) TURN_RIGHT=BLOCKED(1.00)
+[collision_monitor-21] [ERROR] [1797431479.135523071] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 316.316000 but the latest data is at time 316.296000, when looking up transform from frame [odom] to frame [base_footprint]
+[collision_monitor-21] [WARN] [1797431479.135579112] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[planner_server-15] [WARN] [1797431480.850404575] [planner_server]: GridBased plugin failed to plan from (-2.24, 11.78) to (-4.41, 10.80): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797431480.853441575] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797431481.185812783] [planner_server]: GridBased plugin failed to plan from (-2.30, 11.81) to (-4.41, 10.80): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797431481.186373283] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-18] [ERROR] [1797431481.222298496] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[planner_server-15] [WARN] [1797431482.186918948] [planner_server]: GridBased plugin failed to plan from (-2.34, 11.83) to (-4.41, 10.80): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797431482.187228823] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797431483.195164031] [planner_server]: GridBased plugin failed to plan from (-2.34, 11.83) to (-4.41, 10.80): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797431483.195826240] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797431483.584155788] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.88) TURN_LEFT=RESTRICTED(0.12) TURN_RIGHT=BLOCKED(1.00)
+[perception_node-7] [INFO] [1797431488.156250770] [perception]: [PERCEPTION] GREEN_TANK candidate confidence=0.87 map=(-3.34, 10.84) range=1.19 m
+[traversability_node-8] [INFO] [1797431488.870810901] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=BLOCKED(0.99) TURN_RIGHT=BLOCKED(0.80)
+[perception_node-7] [INFO] [1797431490.235355194] [perception]: [PERCEPTION] PERSON candidate confidence=0.86 map=(-3.51, 7.88) range=3.73 m
+[planner_server-15] [WARN] [1797431491.341968290] [planner_server]: GridBased plugin failed to plan from (-2.34, 11.83) to (-4.41, 10.80): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797431491.342011373] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797431492.192400437] [planner_server]: GridBased plugin failed to plan from (-2.34, 11.83) to (-4.41, 10.80): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797431492.192443728] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[perception_node-7] [INFO] [1797431492.958298365] [perception]: [PERCEPTION] PERSON candidate confidence=0.85 map=(-3.51, 7.87) range=3.94 m
+[traversability_node-8] [INFO] [1797431494.449596716] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.97) TURN_LEFT=RESTRICTED(0.24) TURN_RIGHT=RESTRICTED(0.19)
+[perception_node-7] [INFO] [1797431495.167024221] [perception]: [PERCEPTION] PERSON candidate confidence=0.85 map=(-3.51, 7.87) range=3.94 m
+[planner_server-15] [WARN] [1797431497.436980211] [planner_server]: GridBased plugin failed to plan from (-2.34, 11.83) to (-4.41, 10.80): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797431497.437010002] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[perception_node-7] [INFO] [1797431497.784205420] [perception]: [PERCEPTION] PERSON candidate confidence=0.85 map=(-3.51, 7.87) range=3.94 m
+[planner_server-15] [WARN] [1797431498.182193095] [planner_server]: GridBased plugin failed to plan from (-2.34, 11.83) to (-4.41, 10.80): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797431498.182229720] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797431499.460958503] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.97) TURN_LEFT=RESTRICTED(0.09) TURN_RIGHT=RESTRICTED(0.05)
+[perception_node-7] [INFO] [1797431499.892580598] [perception]: [PERCEPTION] PERSON candidate confidence=0.77 map=(-3.54, 7.87) range=4.16 m
+[planner_server-15] [WARN] [1797431501.117433999] [planner_server]: GridBased plugin failed to plan from (-2.24, 12.11) to (-4.41, 10.80): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797431501.117464999] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797431501.188284717] [planner_server]: GridBased plugin failed to plan from (-2.24, 12.11) to (-4.41, 10.80): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797431501.188311758] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797431502.189219715] [planner_server]: GridBased plugin failed to plan from (-2.24, 12.12) to (-4.41, 10.80): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797431502.189572674] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797431503.191579923] [planner_server]: GridBased plugin failed to plan from (-2.24, 12.12) to (-4.41, 10.80): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797431503.191636631] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797431504.566905343] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.97) TURN_LEFT=BLOCKED(0.69) TURN_RIGHT=BLOCKED(0.99)
+[traversability_node-8] [INFO] [1797431509.671335641] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.94) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=RESTRICTED(0.14)
+[planner_server-15] [WARN] [1797431511.429584901] [planner_server]: GridBased plugin failed to plan from (-2.24, 12.12) to (-4.41, 10.80): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797431511.429611192] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797431512.188222911] [planner_server]: GridBased plugin failed to plan from (-2.24, 12.12) to (-4.41, 10.80): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797431512.188275536] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-18] [WARN] [1797431512.214488873] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-18] [ERROR] [1797431512.214761789] [bt_navigator]: Goal failed
+[explorer_node-11] [WARN] [1797431512.216389831] [frontier_explorer]: [EXPLORE] frontier (-4.41, 10.80) failed (status 6); blacklisted
+[explorer_node-11] [INFO] [1797431512.258941878] [frontier_explorer]: [EXPLORE] 2 frontiers; chose (2.54, 10.75) utility=-2.48 [size=2.95m dist=4.97m; ML FORWARD=BLOCKED p_blocked=0.98]
+[explorer_node-11] [INFO] [1797431512.259381628] [frontier_explorer]: [EXPLORE] EXPLORATION_DECISION chosen=(2.54,10.75); (2.5,10.7) ML FORWARD=BLOCKED p_blocked=0.98 | (4.7,11.0) ML FORWARD=BLOCKED p_blocked=0.98
+[controller_server-13] [WARN] [1797431512.833720283] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431512.882200455] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[traversability_node-8] [INFO] [1797431515.137229734] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.96) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(0.70)
+[controller_server-13] [WARN] [1797431516.736267766] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 19.2308 Hz.
+[perception_node-7] [INFO] [1797431520.295143664] [perception]: [PERCEPTION] frame skipped: robot yaw rate 0.46 rad/s at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797431520.429990223] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.95) TURN_LEFT=RESTRICTED(0.22) TURN_RIGHT=RESTRICTED(0.08)
+[perception_node-7] [INFO] [1797431522.457909307] [perception]: [PERCEPTION] YELLOW_CONTAINER candidate confidence=0.75 map=(3.82, 10.75) range=4.38 m
+[controller_server-13] [WARN] [1797431525.714544752] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 12.5000 Hz.
+[traversability_node-8] [INFO] [1797431525.927398403] [traversability_classifier]: [ML] FORWARD=SAFE(0.03) TURN_LEFT=RESTRICTED(0.22) TURN_RIGHT=RESTRICTED(0.10)
+[perception_node-7] [INFO] [1797431527.161899181] [perception]: [PERCEPTION] YELLOW_CONTAINER candidate confidence=0.79 map=(3.82, 10.72) range=3.99 m
+[memory_node-6] [INFO] [1797431527.709351290] [semantic_memory]: [MEMORY] LANDMARK_CONFIRMED L-0003 YELLOW_CONTAINER at (3.82, 10.72)
+[perception_node-7] [INFO] [1797431529.341230326] [perception]: [PERCEPTION] YELLOW_CONTAINER candidate confidence=0.98 map=(3.82, 10.69) range=3.43 m
+[explorer_node-11] [INFO] [1797431530.859820430] [frontier_explorer]: [EXPLORE] goal area now mapped; selecting next frontier
+[bt_navigator-18] [ERROR] [1797431530.891450559] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[traversability_node-8] [INFO] [1797431530.998011031] [traversability_classifier]: [ML] FORWARD=SAFE(0.03) TURN_LEFT=BLOCKED(0.82) TURN_RIGHT=BLOCKED(0.99)
+[explorer_node-11] [INFO] [1797431531.869854972] [frontier_explorer]: [EXPLORE] 2 frontiers; chose (2.74, 10.55) utility=-0.45 [size=3.70m dist=2.33m; ML TURN_RIGHT=BLOCKED p_blocked=0.99]
+[explorer_node-11] [INFO] [1797431531.870964014] [frontier_explorer]: [EXPLORE] EXPLORATION_DECISION chosen=(2.74,10.55); (2.7,10.5) ML TURN_RIGHT=BLOCKED p_blocked=0.99 | (4.7,11.0) ML FORWARD=SAFE p_blocked=0.03
+[perception_node-7] [INFO] [1797431532.141320547] [perception]: [PERCEPTION] YELLOW_CONTAINER candidate confidence=0.97 map=(3.82, 10.67) range=2.91 m
+[perception_node-7] [INFO] [1797431534.199840052] [perception]: [PERCEPTION] YELLOW_CONTAINER candidate confidence=0.97 map=(3.82, 10.70) range=2.60 m
+[memory_node-6] [INFO] [1797431536.097182412] [semantic_memory]: [MEMORY] SURVIVOR_CANDIDATE S-0003 (3.29, 10.15)
+[mission_node-12] [INFO] [1797431536.100952537] [mission_manager]: [MISSION] SURVIVOR_QUEUED S-0003 {"x": 3.286158850661339, "y": 10.15468458084413}
+[mission_node-12] [INFO] [1797431536.104167912] [mission_manager]: [MISSION] STATE_TRANSITION  WAITING_FOR_LANDMARK -> APPROACHING_SURVIVOR: investigating survivor candidate S-0003 (single sighting)
+[explorer_node-11] [INFO] [1797431536.106591788] [frontier_explorer]: [EXPLORE] paused by mission manager
+[mission_node-12] [INFO] [1797431536.108581788] [mission_manager]: [NAV] APPROACH goal (2.61, 10.48) ref=S-0003
+[memory_node-6] [INFO] [1797431536.109634288] [semantic_memory]: [MEMORY] SURVIVOR_STATUS S-0003 UNVERIFIED -> APPROACHING
+[traversability_node-8] [INFO] [1797431536.239371554] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.02) TURN_RIGHT=RESTRICTED(0.14)
+[perception_node-7] [INFO] [1797431537.078323450] [perception]: [PERCEPTION] PERSON candidate confidence=0.58 map=(3.26, 10.13) range=1.63 m
+[perception_node-7] [INFO] [1797431539.079535982] [perception]: [PERCEPTION] YELLOW_CONTAINER candidate confidence=0.97 map=(3.82, 10.73) range=1.78 m
+[perception_node-7] [INFO] [1797431541.262912785] [perception]: [PERCEPTION] PERSON candidate confidence=0.76 map=(3.04, 10.12) range=0.90 m
+[traversability_node-8] [INFO] [1797431541.296503620] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.23) TURN_LEFT=SAFE(0.00) TURN_RIGHT=BLOCKED(0.60)
+[perception_node-7] [INFO] [1797431543.464159903] [perception]: [PERCEPTION] PERSON discarded: box centre is mostly background or has no valid depth
+[perception_node-7] [INFO] [1797431543.466727615] [perception]: [PERCEPTION] YELLOW_TANK candidate confidence=0.66 map=(3.89, 1.68) range=7.93 m
+[perception_node-7] [INFO] [1797431545.544240447] [perception]: [PERCEPTION] frame skipped: robot yaw rate 0.59 rad/s at image stamp (image/TF timing unreliable while turning)
+[mission_node-12] [INFO] [1797431545.577860282] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "APPROACH", "succeeded": true, "goal": [2.611174975946904, 10.481635294064773, -0.4510761345410894], "robot": [2.5312223827698426, 10.709796769963933]}
+[mission_node-12] [INFO] [1797431545.578057866] [mission_manager]: [MISSION] STATE_TRANSITION  APPROACHING_SURVIVOR -> REQUESTING_RESCUE_CONFIRMATION: camera re-detected survivor during approach
+[mission_node-12] [INFO] [1797431545.578262366] [mission_manager]: [RESCUE] Confirmation requested for S-0003
+[memory_node-6] [INFO] [1797431545.578855367] [semantic_memory]: [MEMORY] SURVIVOR_STATUS S-0003 APPROACHING -> AWAITING_CONFIRMATION
+[adapter_node-9] [INFO] [1797431545.580285202] [rescue_adapter]: [RESCUE] Confirmation requested for S-0003
+[memory_node-6] [INFO] [1797431545.587105336] [semantic_memory]: [MEMORY] SURVIVOR_STATUS S-0003 AWAITING_CONFIRMATION -> RESCUED
+[adapter_node-9] [INFO] [1797431545.587048127] [rescue_adapter]: [RESCUE] Confirmed: LOCAL-SIM-CONF-0003 (SIMULATED: robot within assistance radius (0.92 m))
+[mission_node-12] [INFO] [1797431545.588217171] [mission_manager]: [MISSION] RESCUE_CONFIRMED S-0003 {"confirmation_id": "LOCAL-SIM-CONF-0003", "reason": "SIMULATED: robot within assistance radius (0.92 m)"}
+[mission_node-12] [INFO] [1797431545.588645671] [mission_manager]: [MISSION] STATE_TRANSITION  REQUESTING_RESCUE_CONFIRMATION -> RESOLVING_NEXT_TASK: selecting next task
+[mission_node-12] [INFO] [1797431545.589028672] [mission_manager]: [MISSION] STATE_TRANSITION  RESOLVING_NEXT_TASK -> PROCESSING_CLUE: resolving clue C-0002
+[resolver_node-10] [INFO] [1797431545.604695942] [clue_resolver]: [CLUE] C-0002 REGION_READY: BESIDE YELLOW_CONTAINER L-0003 stored at (3.82, 10.71), first seen t=358.5s, created at memory revision 351; region: within 2.0 m of L-0003; 3/8 viewpoints free on current costmap
+[mission_node-12] [INFO] [1797431545.606403944] [mission_manager]: [MEMORY] Landmark L-0003 retrieved; first seen t=358.5s (revision 351)
+[mission_node-12] [INFO] [1797431545.606924612] [mission_manager]: [MISSION] CLUE_RESOLVED_TO_LANDMARK C-0002 {"landmark_id": "L-0003", "landmark_first_seen": 358.5, "memory_reference_revision": 351, "clue_received_at": 88.644, "landmark_predates_clue": false, "revisit_goal_sent": false, "revisit_reached": false, "reason": "BESIDE YELLOW_CONTAINER L-0003 stored at (3.82, 10.71), first seen t=358.5s, created at memory revision 351; region: within 2.0 m of L-0003; 3/8 viewpoints free on current costmap"}
+[mission_node-12] [INFO] [1797431545.607220654] [mission_manager]: [MISSION] STATE_TRANSITION  PROCESSING_CLUE -> RESOLVING_NEXT_TASK: selecting next task
+[mission_node-12] [INFO] [1797431545.607438196] [mission_manager]: [MISSION] STATE_TRANSITION  RESOLVING_NEXT_TASK -> WAITING_FOR_LANDMARK: resuming frontier exploration
+[memory_node-6] [INFO] [1797431545.607634196] [semantic_memory]: [MEMORY] CLUE_STATUS C-0002 SEARCHING: BESIDE YELLOW_CONTAINER L-0003 stored at (3.82, 10.71), first seen t=358.5s, created at memory revision 351; region: within 2.0 m of L-0003; 3/8 viewpoints free on current costmap
+[explorer_node-11] [INFO] [1797431545.607835863] [frontier_explorer]: [EXPLORE] enabled
+[memory_node-6] [INFO] [1797431545.613699329] [semantic_memory]: [MEMORY] CLUE_STATUS C-0002 RESOLVED: survivor S-0003 rescued within 2.0 m of L-0003
+[explorer_node-11] [INFO] [1797431546.030418913] [frontier_explorer]: [EXPLORE] 14 frontiers; chose (3.79, 6.80) utility=86.57 [size=91.55m dist=4.11m; ML TURN_RIGHT=BLOCKED p_blocked=0.98]
+[explorer_node-11] [INFO] [1797431546.031080664] [frontier_explorer]: [EXPLORE] EXPLORATION_DECISION chosen=(3.79,6.80); (3.8,6.8) ML TURN_RIGHT=BLOCKED p_blocked=0.98 | (4.8,9.4) ML FORWARD=BLOCKED p_blocked=0.93 | (4.8,10.2) ML FORWARD=BLOCKED p_blocked=0.93 | (4.6,9.2) ML FORWARD=BLOCKED p_blocked=0.93
+[traversability_node-8] [INFO] [1797431546.354179544] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.93) TURN_LEFT=RESTRICTED(0.17) TURN_RIGHT=BLOCKED(0.98)
+[perception_node-7] [INFO] [1797431546.705209418] [perception]: [PERCEPTION] PERSON candidate confidence=0.57 map=(3.20, 10.02) range=0.76 m
+[perception_node-7] [INFO] [1797431548.978680505] [perception]: [PERCEPTION] PERSON discarded: box centre is mostly background or has no valid depth
+[perception_node-7] [INFO] [1797431550.366054354] [perception]: [PERCEPTION] YELLOW_TANK candidate confidence=0.64 map=(3.89, 1.67) range=7.70 m
+[traversability_node-8] [INFO] [1797431551.750779075] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.04) TURN_LEFT=SAFE(0.02) TURN_RIGHT=BLOCKED(1.00)
+[perception_node-7] [INFO] [1797431556.311139017] [perception]: [PERCEPTION] PERSON discarded: box centre is mostly background or has no valid depth
+[traversability_node-8] [INFO] [1797431556.755574096] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=SAFE(0.01) TURN_RIGHT=SAFE(0.02)
+[perception_node-7] [INFO] [1797431559.125907810] [perception]: [PERCEPTION] YELLOW_TANK candidate confidence=0.73 map=(3.88, 1.65) range=6.60 m
+[memory_node-6] [INFO] [1797431559.136990449] [semantic_memory]: [MEMORY] LANDMARK_CONFIRMED L-0004 YELLOW_TANK at (3.89, 1.67)
+[mission_node-12] [INFO] [1797431559.140150828] [mission_manager]: [MISSION] STATE_TRANSITION  WAITING_FOR_LANDMARK -> PROCESSING_CLUE: resolving clue C-0001
+[explorer_node-11] [INFO] [1797431559.140634829] [frontier_explorer]: [EXPLORE] paused by mission manager
+[resolver_node-10] [INFO] [1797431559.146060253] [clue_resolver]: [CLUE] C-0001 PENDING_LANDMARK: 1 YELLOW_TANK record(s) in memory, none confirmed/confident/fresh
+[memory_node-6] [INFO] [1797431559.147949047] [semantic_memory]: [MEMORY] CLUE_STATUS C-0001 PENDING_LANDMARK: 1 YELLOW_TANK record(s) in memory, none confirmed/confident/fresh
+[mission_node-12] [INFO] [1797431559.148927715] [mission_manager]: [MISSION] STATE_TRANSITION  PROCESSING_CLUE -> WAITING_FOR_LANDMARK: 1 YELLOW_TANK record(s) in memory, none confirmed/confident/fresh
+[explorer_node-11] [INFO] [1797431559.149591716] [frontier_explorer]: [EXPLORE] enabled
+[memory_node-6] [INFO] [1797431559.644502735] [semantic_memory]: [MEMORY] SURVIVOR_CANDIDATE S-0004 (3.29, -0.48)
+[mission_node-12] [INFO] [1797431559.646444113] [mission_manager]: [MISSION] SURVIVOR_QUEUED S-0004 {"x": 3.285971006555672, "y": -0.4799775260742951}
+[mission_node-12] [INFO] [1797431559.649119283] [mission_manager]: [MISSION] STATE_TRANSITION  WAITING_FOR_LANDMARK -> APPROACHING_SURVIVOR: investigating survivor candidate S-0004 (single sighting)
+[mission_node-12] [INFO] [1797431559.650916410] [mission_manager]: [NAV] APPROACH goal (3.24, 0.27) ref=S-0004
+[memory_node-6] [INFO] [1797431559.650101659] [semantic_memory]: [MEMORY] SURVIVOR_STATUS S-0004 UNVERIFIED -> APPROACHING
+[explorer_node-11] [INFO] [1797431559.650214160] [frontier_explorer]: [EXPLORE] paused by mission manager
+[planner_server-15] [ERROR] [1797431560.395719839] [planner_server]: Failed to create a plan from potential when a legal potential was found. This shouldn't happen.
+[planner_server-15] [WARN] [1797431560.396374548] [planner_server]: GridBased plugin failed to plan from (2.72, 9.00) to (3.24, 0.27): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797431560.396574507] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [ERROR] [1797431561.186777453] [planner_server]: Failed to create a plan from potential when a legal potential was found. This shouldn't happen.
+[planner_server-15] [WARN] [1797431561.186878537] [planner_server]: GridBased plugin failed to plan from (2.80, 8.84) to (3.24, 0.27): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797431561.186888995] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[perception_node-7] [INFO] [1797431561.342235906] [perception]: [PERCEPTION] PERSON discarded: box centre is mostly background or has no valid depth
+[perception_node-7] [INFO] [1797431561.345991702] [perception]: [PERCEPTION] YELLOW_TANK candidate confidence=0.74 map=(3.90, 1.65) range=6.77 m
+[traversability_node-8] [INFO] [1797431562.013018363] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.04) TURN_RIGHT=SAFE(0.02)
+[planner_server-15] [ERROR] [1797431562.182029292] [planner_server]: Failed to create a plan from potential when a legal potential was found. This shouldn't happen.
+[planner_server-15] [WARN] [1797431562.182095375] [planner_server]: GridBased plugin failed to plan from (2.82, 8.81) to (3.24, 0.27): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797431562.182102167] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797431563.189305187] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 1.0288 Hz
+[perception_node-7] [INFO] [1797431564.353102079] [perception]: [PERCEPTION] YELLOW_TANK candidate confidence=0.77 map=(3.90, 1.65) range=6.63 m
+[perception_node-7] [INFO] [1797431566.586396155] [perception]: [PERCEPTION] PERSON candidate confidence=0.85 map=(3.30, -0.49) range=7.90 m
+[traversability_node-8] [INFO] [1797431567.457837499] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.02) TURN_RIGHT=SAFE(0.04)
+[perception_node-7] [INFO] [1797431569.292428806] [perception]: [PERCEPTION] PERSON candidate confidence=0.78 map=(3.29, -0.50) range=7.90 m
+[perception_node-7] [INFO] [1797431571.403025515] [perception]: [PERCEPTION] PERSON candidate confidence=0.84 map=(3.25, -0.51) range=7.48 m
+[collision_monitor-21] [ERROR] [1797431572.428579559] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 407.920000 but the latest data is at time 407.880000, when looking up transform from frame [odom] to frame [base_footprint]
+[collision_monitor-21] [WARN] [1797431572.429520435] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[traversability_node-8] [INFO] [1797431572.970778224] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=SAFE(0.02) TURN_RIGHT=SAFE(0.02)
+[planner_server-15] [ERROR] [1797431573.396775029] [planner_server]: Failed to create a plan from potential when a legal potential was found. This shouldn't happen.
+[planner_server-15] [WARN] [1797431573.396909821] [planner_server]: GridBased plugin failed to plan from (3.32, 6.79) to (3.24, 0.27): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797431573.396919696] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[perception_node-7] [INFO] [1797431573.528392367] [perception]: [PERCEPTION] PERSON candidate confidence=0.84 map=(3.31, -0.48) range=7.08 m
+[planner_server-15] [WARN] [1797431574.186503475] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 1.3514 Hz
+[planner_server-15] [ERROR] [1797431575.205645594] [planner_server]: Failed to create a plan from potential when a legal potential was found. This shouldn't happen.
+[planner_server-15] [WARN] [1797431575.205709053] [planner_server]: GridBased plugin failed to plan from (3.26, 6.39) to (3.24, 0.27): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797431575.205714261] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[perception_node-7] [INFO] [1797431576.041390017] [perception]: [PERCEPTION] PERSON candidate confidence=0.86 map=(3.28, -0.51) range=6.26 m
+[planner_server-15] [ERROR] [1797431576.185298704] [planner_server]: Failed to create a plan from potential when a legal potential was found. This shouldn't happen.
+[planner_server-15] [WARN] [1797431576.185421829] [planner_server]: GridBased plugin failed to plan from (3.20, 6.18) to (3.24, 0.27): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797431576.185429621] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[perception_node-7] [INFO] [1797431578.087554641] [perception]: [PERCEPTION] PERSON candidate confidence=0.84 map=(3.29, -0.50) range=6.47 m
+[traversability_node-8] [INFO] [1797431578.444703106] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.03) TURN_RIGHT=SAFE(0.02)
+[perception_node-7] [INFO] [1797431580.763110044] [perception]: [PERCEPTION] PERSON candidate confidence=0.87 map=(3.30, -0.50) range=5.78 m
+[traversability_node-8] [INFO] [1797431583.506111410] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.02) TURN_RIGHT=SAFE(0.02)
+[perception_node-7] [INFO] [1797431586.380609238] [perception]: [PERCEPTION] frame skipped: robot yaw rate 0.60 rad/s at image stamp (image/TF timing unreliable while turning)
+[perception_node-7] [INFO] [1797431587.591224066] [perception]: [PERCEPTION] PERSON candidate confidence=0.86 map=(3.30, -0.50) range=6.35 m
+[planner_server-15] [ERROR] [1797431587.596023447] [planner_server]: Failed to create a plan from potential when a legal potential was found. This shouldn't happen.
+[planner_server-15] [WARN] [1797431587.596175280] [planner_server]: GridBased plugin failed to plan from (3.21, 6.04) to (3.24, 0.27): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797431587.596187114] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [ERROR] [1797431588.187880510] [planner_server]: Failed to create a plan from potential when a legal potential was found. This shouldn't happen.
+[planner_server-15] [WARN] [1797431588.187951635] [planner_server]: GridBased plugin failed to plan from (3.21, 5.96) to (3.24, 0.27): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797431588.187958885] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-18] [ERROR] [1797431588.229886856] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[traversability_node-8] [INFO] [1797431588.930712769] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.03) TURN_RIGHT=SAFE(0.02)
+[perception_node-7] [INFO] [1797431589.650329582] [perception]: [PERCEPTION] PERSON candidate confidence=0.84 map=(3.26, -0.50) range=6.18 m
+[perception_node-7] [INFO] [1797431592.384811478] [perception]: [PERCEPTION] PERSON candidate confidence=0.84 map=(3.26, -0.50) range=6.18 m
+[planner_server-15] [ERROR] [1797431593.344893479] [planner_server]: Failed to create a plan from potential when a legal potential was found. This shouldn't happen.
+[planner_server-15] [WARN] [1797431593.344972688] [planner_server]: GridBased plugin failed to plan from (3.20, 5.92) to (3.24, 0.27): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797431593.344979313] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [ERROR] [1797431594.186308284] [planner_server]: Failed to create a plan from potential when a legal potential was found. This shouldn't happen.
+[planner_server-15] [WARN] [1797431594.186467117] [planner_server]: GridBased plugin failed to plan from (3.20, 5.92) to (3.24, 0.27): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797431594.186478951] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797431594.239175144] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.03) TURN_RIGHT=SAFE(0.02)
+[perception_node-7] [INFO] [1797431595.117590247] [perception]: [PERCEPTION] PERSON candidate confidence=0.84 map=(3.27, -0.50) range=6.26 m
+[planner_server-15] [ERROR] [1797431596.424690950] [planner_server]: Failed to create a plan from potential when a legal potential was found. This shouldn't happen.
+[planner_server-15] [WARN] [1797431596.425109909] [planner_server]: GridBased plugin failed to plan from (3.24, 6.23) to (3.24, 0.27): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797431596.425275826] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [ERROR] [1797431597.189333363] [planner_server]: Failed to create a plan from potential when a legal potential was found. This shouldn't happen.
+[planner_server-15] [WARN] [1797431597.189669905] [planner_server]: GridBased plugin failed to plan from (3.25, 6.25) to (3.24, 0.27): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797431597.189679322] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[perception_node-7] [INFO] [1797431597.605555322] [perception]: [PERCEPTION] PERSON candidate confidence=0.83 map=(3.27, -0.50) range=6.51 m
+[planner_server-15] [ERROR] [1797431598.188099831] [planner_server]: Failed to create a plan from potential when a legal potential was found. This shouldn't happen.
+[planner_server-15] [WARN] [1797431598.188559582] [planner_server]: GridBased plugin failed to plan from (3.25, 6.25) to (3.24, 0.27): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797431598.188741499] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [ERROR] [1797431599.184755713] [planner_server]: Failed to create a plan from potential when a legal potential was found. This shouldn't happen.
+[planner_server-15] [WARN] [1797431599.185200422] [planner_server]: GridBased plugin failed to plan from (3.25, 6.25) to (3.24, 0.27): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797431599.185207881] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797431599.789940752] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=SAFE(0.03) TURN_RIGHT=SAFE(0.02)
+[perception_node-7] [INFO] [1797431600.509294231] [perception]: [PERCEPTION] PERSON candidate confidence=0.82 map=(3.28, -0.50) range=6.55 m
+[perception_node-7] [INFO] [1797431603.033368186] [perception]: [PERCEPTION] PERSON candidate confidence=0.88 map=(3.32, -0.47) range=5.51 m
+[collision_monitor-21] [ERROR] [1797431604.730930773] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 439.784000 but the latest data is at time 439.776000, when looking up transform from frame [odom] to frame [base_footprint]
+[collision_monitor-21] [WARN] [1797431604.731001648] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[traversability_node-8] [INFO] [1797431605.194740919] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.02) TURN_RIGHT=SAFE(0.02)
+[perception_node-7] [INFO] [1797431608.386049369] [perception]: [PERCEPTION] frame skipped: robot yaw rate 0.50 rad/s at image stamp (image/TF timing unreliable while turning)
+[perception_node-7] [INFO] [1797431610.343999503] [perception]: [PERCEPTION] PERSON candidate confidence=0.85 map=(3.27, -0.50) range=6.35 m
+[traversability_node-8] [INFO] [1797431610.605551553] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=SAFE(0.02) TURN_RIGHT=SAFE(0.02)
+[planner_server-15] [ERROR] [1797431611.526825211] [planner_server]: Failed to create a plan from potential when a legal potential was found. This shouldn't happen.
+[planner_server-15] [WARN] [1797431611.527234003] [planner_server]: GridBased plugin failed to plan from (3.27, 6.02) to (3.24, 0.27): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797431611.527369045] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797431612.184604860] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 1.6129 Hz
+[perception_node-7] [INFO] [1797431612.904084131] [perception]: [PERCEPTION] PERSON candidate confidence=0.87 map=(3.30, -0.49) range=5.74 m
+[planner_server-15] [ERROR] [1797431614.225470686] [planner_server]: Failed to create a plan from potential when a legal potential was found. This shouldn't happen.
+[planner_server-15] [WARN] [1797431614.225543311] [planner_server]: GridBased plugin failed to plan from (3.09, 5.49) to (3.24, 0.27): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797431614.225549353] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797431615.185912521] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 1.1364 Hz
+[traversability_node-8] [INFO] [1797431615.614509996] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=BLOCKED(0.96) TURN_RIGHT=RESTRICTED(0.30)
+[perception_node-7] [INFO] [1797431615.703862737] [perception]: [PERCEPTION] PERSON candidate confidence=0.66 map=(3.14, -0.60) range=4.75 m
+[traversability_node-8] [INFO] [1797431620.885261030] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=RESTRICTED(0.06) TURN_RIGHT=BLOCKED(0.79)
+[perception_node-7] [INFO] [1797431621.537069171] [perception]: [PERCEPTION] PERSON candidate confidence=0.91 map=(3.24, -0.50) range=4.03 m
+[perception_node-7] [INFO] [1797431623.594496477] [perception]: [PERCEPTION] PERSON candidate confidence=0.91 map=(3.24, -0.50) range=4.01 m
+[perception_node-7] [INFO] [1797431626.053092888] [perception]: [PERCEPTION] PERSON candidate confidence=0.90 map=(3.23, -0.50) range=3.62 m
+[traversability_node-8] [INFO] [1797431626.088858560] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=RESTRICTED(0.21) TURN_RIGHT=RESTRICTED(0.05)
+[perception_node-7] [INFO] [1797431628.164174972] [perception]: [PERCEPTION] PERSON candidate confidence=0.92 map=(3.21, -0.51) range=3.17 m
+[perception_node-7] [INFO] [1797431630.241499429] [perception]: [PERCEPTION] PERSON candidate confidence=0.91 map=(3.23, -0.52) range=2.75 m
+[traversability_node-8] [INFO] [1797431631.467864694] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=BLOCKED(0.69) TURN_RIGHT=RESTRICTED(0.05)
+[perception_node-7] [INFO] [1797431632.440590586] [perception]: [PERCEPTION] PERSON candidate confidence=0.93 map=(3.22, -0.51) range=2.26 m
+[perception_node-7] [INFO] [1797431635.143352691] [perception]: [PERCEPTION] PERSON candidate confidence=0.94 map=(3.23, -0.51) range=1.67 m
+[traversability_node-8] [INFO] [1797431636.963641688] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.02) TURN_LEFT=SAFE(0.02) TURN_RIGHT=SAFE(0.02)
+[perception_node-7] [INFO] [1797431637.972134085] [perception]: [PERCEPTION] PERSON candidate confidence=0.88 map=(3.23, -0.50) range=1.03 m
+[perception_node-7] [INFO] [1797431640.456955281] [perception]: [PERCEPTION] frame skipped: robot yaw rate 0.36 rad/s at image stamp (image/TF timing unreliable while turning)
+[mission_node-12] [INFO] [1797431640.626295252] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "APPROACH", "succeeded": true, "goal": [3.2351095557684157, 0.26829589509193574, -1.5029289718197736], "robot": [3.101563132400418, 0.4667940184952465]}
+[mission_node-12] [INFO] [1797431640.626668044] [mission_manager]: [MISSION] STATE_TRANSITION  APPROACHING_SURVIVOR -> REQUESTING_RESCUE_CONFIRMATION: camera re-detected survivor during approach
+[mission_node-12] [INFO] [1797431640.627096920] [mission_manager]: [RESCUE] Confirmation requested for S-0004
+[memory_node-6] [INFO] [1797431640.629853590] [semantic_memory]: [MEMORY] SURVIVOR_STATUS S-0004 APPROACHING -> AWAITING_CONFIRMATION
+[adapter_node-9] [INFO] [1797431640.630791674] [rescue_adapter]: [RESCUE] Confirmation requested for S-0004
+[adapter_node-9] [INFO] [1797431640.638900560] [rescue_adapter]: [RESCUE] Confirmed: LOCAL-SIM-CONF-0004 (SIMULATED: robot within assistance radius (0.98 m))
+[memory_node-6] [INFO] [1797431640.639949978] [semantic_memory]: [MEMORY] SURVIVOR_STATUS S-0004 AWAITING_CONFIRMATION -> RESCUED
+[mission_node-12] [INFO] [1797431640.642367939] [mission_manager]: [MISSION] RESCUE_CONFIRMED S-0004 {"confirmation_id": "LOCAL-SIM-CONF-0004", "reason": "SIMULATED: robot within assistance radius (0.98 m)"}
+[mission_node-12] [INFO] [1797431640.643071732] [mission_manager]: [MISSION] STATE_TRANSITION  REQUESTING_RESCUE_CONFIRMATION -> RESOLVING_NEXT_TASK: selecting next task
+[mission_node-12] [INFO] [1797431640.643811400] [mission_manager]: [MISSION] STATE_TRANSITION  RESOLVING_NEXT_TASK -> PROCESSING_CLUE: resolving clue C-0001
+[resolver_node-10] [INFO] [1797431640.650423992] [clue_resolver]: [CLUE] C-0001 REGION_READY: NEAR YELLOW_TANK L-0004 stored at (3.89, 1.66), first seen t=379.3s, created at memory revision 385; region: within 3.0 m of L-0004; 3/8 viewpoints free on current costmap
+[mission_node-12] [INFO] [1797431640.651734827] [mission_manager]: [MEMORY] Landmark L-0004 retrieved; first seen t=379.3s (revision 385)
+[mission_node-12] [INFO] [1797431640.652691995] [mission_manager]: [MISSION] CLUE_RESOLVED_TO_LANDMARK C-0001 {"landmark_id": "L-0004", "landmark_first_seen": 379.3, "memory_reference_revision": 385, "clue_received_at": 71.128, "landmark_predates_clue": false, "revisit_goal_sent": false, "revisit_reached": false, "reason": "NEAR YELLOW_TANK L-0004 stored at (3.89, 1.66), first seen t=379.3s, created at memory revision 385; region: within 3.0 m of L-0004; 3/8 viewpoints free on current costmap"}
+[mission_node-12] [INFO] [1797431640.653410371] [mission_manager]: [MISSION] STATE_TRANSITION  PROCESSING_CLUE -> RESOLVING_NEXT_TASK: selecting next task
+[mission_node-12] [INFO] [1797431640.654030413] [mission_manager]: [MISSION] STATE_TRANSITION  RESOLVING_NEXT_TASK -> EXPLORING: resuming frontier exploration
+[memory_node-6] [INFO] [1797431640.654122580] [semantic_memory]: [MEMORY] CLUE_STATUS C-0001 SEARCHING: NEAR YELLOW_TANK L-0004 stored at (3.89, 1.66), first seen t=379.3s, created at memory revision 385; region: within 3.0 m of L-0004; 3/8 viewpoints free on current costmap
+[explorer_node-11] [INFO] [1797431640.655626498] [frontier_explorer]: [EXPLORE] enabled
+[memory_node-6] [INFO] [1797431640.660345296] [semantic_memory]: [MEMORY] CLUE_STATUS C-0001 RESOLVED: survivor S-0004 rescued within 3.0 m of L-0004
+[explorer_node-11] [INFO] [1797431641.332350380] [frontier_explorer]: [EXPLORE] 4 frontiers; chose (3.54, -0.90) utility=-2.69 [size=0.85m dist=1.44m; ML FORWARD=BLOCKED p_blocked=0.94]
+[explorer_node-11] [INFO] [1797431641.333643340] [frontier_explorer]: [EXPLORE] EXPLORATION_DECISION chosen=(3.54,-0.90); (3.5,-0.9) ML FORWARD=BLOCKED p_blocked=0.94 | (3.3,-1.0) ML FORWARD=BLOCKED p_blocked=0.94
+[traversability_node-8] [INFO] [1797431641.964644412] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.93) TURN_LEFT=RESTRICTED(0.13) TURN_RIGHT=SAFE(0.01)
+[traversability_node-8] [INFO] [1797431647.064948725] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.91) TURN_LEFT=SAFE(0.01) TURN_RIGHT=BLOCKED(0.92)
+[explorer_node-11] [INFO] [1797431649.338719146] [frontier_explorer]: [EXPLORE] goal area now mapped; selecting next frontier
+[explorer_node-11] [INFO] [1797431650.352125299] [frontier_explorer]: [EXPLORE] 2 frontiers; chose (4.94, 11.00) utility=-4.69 [size=1.10m dist=11.59m]
+[perception_node-7] [INFO] [1797431651.685379911] [perception]: [PERCEPTION] frame skipped: robot yaw rate 0.60 rad/s at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797431652.485618287] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.96) TURN_LEFT=SAFE(0.01) TURN_RIGHT=BLOCKED(1.00)
+[traversability_node-8] [INFO] [1797431657.905852683] [traversability_classifier]: [ML] FORWARD=SAFE(0.05) TURN_LEFT=BLOCKED(0.98) TURN_RIGHT=RESTRICTED(0.30)
+[perception_node-7] [INFO] [1797431658.478887930] [perception]: [PERCEPTION] YELLOW_CONTAINER discarded: box centre is mostly background or has no valid depth
+[perception_node-7] [INFO] [1797431660.199169296] [perception]: [PERCEPTION] PERSON candidate confidence=0.90 map=(3.23, 9.95) range=7.98 m
+[perception_node-7] [INFO] [1797431662.644227565] [perception]: [PERCEPTION] PERSON candidate confidence=0.91 map=(3.22, 9.98) range=7.71 m
+[traversability_node-8] [INFO] [1797431663.338510678] [traversability_classifier]: [ML] FORWARD=SAFE(0.04) TURN_LEFT=RESTRICTED(0.22) TURN_RIGHT=BLOCKED(0.99)
+[perception_node-7] [INFO] [1797431664.246461528] [perception]: [PERCEPTION] PERSON discarded: box centre is mostly background or has no valid depth
+[perception_node-7] [INFO] [1797431667.969228608] [perception]: [PERCEPTION] PERSON candidate confidence=0.88 map=(3.23, 9.97) range=7.90 m
+[traversability_node-8] [INFO] [1797431668.432339953] [traversability_classifier]: [ML] FORWARD=SAFE(0.04) TURN_LEFT=RESTRICTED(0.28) TURN_RIGHT=BLOCKED(1.00)
+[perception_node-7] [INFO] [1797431669.390898316] [perception]: [PERCEPTION] YELLOW_CONTAINER discarded: box centre is mostly background or has no valid depth
+[perception_node-7] [INFO] [1797431669.991754614] [perception]: [PERCEPTION] PERSON candidate confidence=0.86 map=(3.22, 9.97) range=7.48 m
+[perception_node-7] [INFO] [1797431672.530123542] [perception]: [PERCEPTION] PERSON candidate confidence=0.90 map=(3.21, 9.97) range=6.92 m
+[traversability_node-8] [INFO] [1797431673.440896086] [traversability_classifier]: [ML] FORWARD=SAFE(0.03) TURN_LEFT=SAFE(0.03) TURN_RIGHT=BLOCKED(0.94)
+[perception_node-7] [INFO] [1797431675.236666384] [perception]: [PERCEPTION] PERSON candidate confidence=0.91 map=(3.24, 9.98) range=6.33 m
+[perception_node-7] [INFO] [1797431677.376077228] [perception]: [PERCEPTION] PERSON candidate confidence=0.91 map=(3.23, 9.97) range=5.86 m
+[traversability_node-8] [INFO] [1797431678.449672635] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=SAFE(0.02) TURN_RIGHT=BLOCKED(0.98)
+[perception_node-7] [INFO] [1797431680.414449056] [perception]: [PERCEPTION] PERSON candidate confidence=0.92 map=(3.24, 9.97) range=5.20 m
+[perception_node-7] [INFO] [1797431682.586893032] [perception]: [PERCEPTION] PERSON candidate confidence=0.92 map=(3.25, 9.98) range=4.29 m
+[traversability_node-8] [INFO] [1797431683.980038782] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.03) TURN_LEFT=SAFE(0.03) TURN_RIGHT=BLOCKED(1.00)
+[perception_node-7] [INFO] [1797431685.162020973] [perception]: [PERCEPTION] PERSON candidate confidence=0.91 map=(3.25, 9.97) range=4.03 m
+[perception_node-7] [INFO] [1797431687.386610067] [perception]: [PERCEPTION] PERSON candidate confidence=0.92 map=(3.27, 9.97) range=3.52 m
+[traversability_node-8] [INFO] [1797431689.067797822] [traversability_classifier]: [ML] FORWARD=SAFE(0.05) TURN_LEFT=SAFE(0.03) TURN_RIGHT=BLOCKED(1.00)
+[perception_node-7] [INFO] [1797431690.087390442] [perception]: [PERCEPTION] PERSON candidate confidence=0.92 map=(3.35, 9.98) range=3.06 m
+[perception_node-7] [INFO] [1797431692.525166723] [perception]: [PERCEPTION] PERSON candidate confidence=0.89 map=(3.41, 10.06) range=2.69 m
+[traversability_node-8] [INFO] [1797431694.086257678] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.05) TURN_LEFT=SAFE(0.02) TURN_RIGHT=BLOCKED(1.00)
+[perception_node-7] [INFO] [1797431695.734178343] [perception]: [PERCEPTION] YELLOW_CONTAINER candidate confidence=0.99 map=(4.43, 10.42) range=2.38 m
+[traversability_node-8] [INFO] [1797431699.251452873] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.01) TURN_LEFT=SAFE(0.01) TURN_RIGHT=BLOCKED(1.00)
+[collision_monitor-21] [ERROR] [1797431704.537897079] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 537.900000 but the latest data is at time 537.876000, when looking up transform from frame [laser_frame] to frame [odom]
+[collision_monitor-21] [WARN] [1797431704.538878706] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[traversability_node-8] [INFO] [1797431704.546506300] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.54) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(1.00)
+[controller_server-13] [WARN] [1797431705.726657280] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431705.776614436] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431705.824588548] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431705.876029165] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431705.924724029] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431705.974340351] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431706.024769883] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [ERROR] [1797431706.028394889] [controller_server]: Controller patience exceeded
+[controller_server-13] [WARN] [1797431706.028465347] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-13] [WARN] [1797431706.115382933] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431706.115466141] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 14.7059 Hz.
+[controller_server-13] [WARN] [1797431706.115545808] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431706.167199134] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431706.215788997] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431706.267677489] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431706.316609353] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431706.365717883] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [ERROR] [1797431706.365975925] [controller_server]: Controller patience exceeded
+[controller_server-13] [WARN] [1797431706.366017175] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797431707.188330797] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 1.2563 Hz
+[controller_server-13] [WARN] [1797431707.206068782] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431707.256061230] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431707.306095553] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431707.356052418] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431707.407690910] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431707.458910819] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431707.506230638] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431707.559837883] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [ERROR] [1797431707.559879592] [controller_server]: Controller patience exceeded
+[controller_server-13] [WARN] [1797431707.559928508] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-13] [WARN] [1797431707.709545769] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431707.709601270] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 7.5758 Hz.
+[controller_server-13] [WARN] [1797431707.709800811] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431707.760386136] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431707.811036002] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431707.859945115] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431707.911710982] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [ERROR] [1797431707.911742899] [controller_server]: Controller patience exceeded
+[controller_server-13] [WARN] [1797431707.911797149] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797431709.681104576] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.98) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(1.00)
+[perception_node-7] [INFO] [1797431713.981976379] [perception]: [PERCEPTION] PERSON candidate confidence=0.82 map=(-2.34, 11.28) range=6.51 m
+[traversability_node-8] [INFO] [1797431715.198036078] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.97) TURN_LEFT=RESTRICTED(0.10) TURN_RIGHT=BLOCKED(1.00)
+[perception_node-7] [INFO] [1797431716.506989330] [perception]: [PERCEPTION] PERSON candidate confidence=0.87 map=(3.41, 10.07) range=1.54 m
+[perception_node-7] [INFO] [1797431716.961639788] [perception]: [PERCEPTION] frame skipped: robot yaw rate 0.45 rad/s at image stamp (image/TF timing unreliable while turning)
+[perception_node-7] [INFO] [1797431718.946590239] [perception]: [PERCEPTION] PERSON candidate confidence=0.79 map=(-2.33, 11.29) range=6.38 m
+[controller_server-13] [WARN] [1797431719.556594008] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431719.610077545] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431719.658393907] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431719.708060313] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431719.759038388] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431719.806478582] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [ERROR] [1797431719.806505541] [controller_server]: Controller patience exceeded
+[controller_server-13] [WARN] [1797431719.806549833] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-13] [WARN] [1797431719.916053993] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431719.916628911] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 11.9048 Hz.
+[controller_server-13] [WARN] [1797431719.916727911] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431719.966914984] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431720.016892391] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431720.067244423] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431720.118098039] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431720.170324532] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [ERROR] [1797431720.170349824] [controller_server]: Controller patience exceeded
+[controller_server-13] [WARN] [1797431720.170972575] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797431720.543929163] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(0.99)
+[traversability_node-8] [INFO] [1797431725.945210996] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=BLOCKED(0.99) TURN_RIGHT=RESTRICTED(0.29)
+[perception_node-7] [INFO] [1797431727.314525087] [perception]: [PERCEPTION] PERSON candidate confidence=0.81 map=(-2.33, 11.29) range=6.79 m
+[controller_server-13] [WARN] [1797431728.486199220] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431728.537587754] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[perception_node-7] [INFO] [1797431728.546263017] [perception]: [PERCEPTION] frame skipped: robot yaw rate 0.60 rad/s at image stamp (image/TF timing unreliable while turning)
+[controller_server-13] [WARN] [1797431728.584969574] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431728.635255147] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431728.684875595] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431728.735087419] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431729.086738809] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431729.136336132] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431729.184875578] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431729.236305112] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431729.285906518] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431729.337219426] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431729.384942038] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [ERROR] [1797431729.384990913] [controller_server]: Controller patience exceeded
+[controller_server-13] [WARN] [1797431729.385067663] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-13] [WARN] [1797431729.507403176] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431729.508875928] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.0000 Hz.
+[controller_server-13] [WARN] [1797431729.508989428] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[traversability_node-8] [INFO] [1797431731.397167695] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.97) TURN_LEFT=RESTRICTED(0.09) TURN_RIGHT=BLOCKED(1.00)
+[perception_node-7] [INFO] [1797431732.423124657] [perception]: [PERCEPTION] PERSON candidate confidence=0.89 map=(3.40, 10.07) range=1.56 m
+[perception_node-7] [INFO] [1797431735.359927337] [perception]: [PERCEPTION] PERSON candidate confidence=0.66 map=(3.40, 9.97) range=1.29 m
+[traversability_node-8] [INFO] [1797431736.415015216] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.15) TURN_LEFT=RESTRICTED(0.29) TURN_RIGHT=BLOCKED(1.00)
+[perception_node-7] [INFO] [1797431737.456999785] [perception]: [PERCEPTION] PERSON candidate confidence=0.86 map=(3.40, 10.07) range=1.28 m
+[perception_node-7] [INFO] [1797431738.605368677] [perception]: [PERCEPTION] frame skipped: robot yaw rate 0.60 rad/s at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797431741.430203858] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.10) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=RESTRICTED(0.31)
+[explorer_node-11] [WARN] [1797431742.995289402] [frontier_explorer]: [EXPLORE] FRONTIER goal timed out; blacklisting
+[explorer_node-11] [INFO] [1797431744.007191469] [frontier_explorer]: [EXPLORE] 1 frontiers; chose (-4.21, 10.65) utility=-3.76 [size=0.75m dist=9.02m]
+[traversability_node-8] [INFO] [1797431746.747762610] [traversability_classifier]: [ML] FORWARD=SAFE(0.03) TURN_LEFT=BLOCKED(0.97) TURN_RIGHT=RESTRICTED(0.07)
+[memory_node-6] [INFO] [1797431747.751613373] [semantic_memory]: [MEMORY] SURVIVOR_CANDIDATE S-0005 (3.53, 1.53)
+[perception_node-7] [INFO] [1797431747.751727082] [perception]: [PERCEPTION] PERSON candidate confidence=0.71 map=(3.53, 1.53) range=8.00 m
+[mission_node-12] [INFO] [1797431747.753027167] [mission_manager]: [MISSION] SURVIVOR_QUEUED S-0005 {"x": 3.5260276033534135, "y": 1.533808892422794}
+[mission_node-12] [INFO] [1797431747.756195588] [mission_manager]: [MISSION] STATE_TRANSITION  EXPLORING -> APPROACHING_SURVIVOR: investigating survivor candidate S-0005 (single sighting)
+[explorer_node-11] [INFO] [1797431747.756341964] [frontier_explorer]: [EXPLORE] paused by mission manager
+[mission_node-12] [INFO] [1797431747.757732757] [mission_manager]: [NAV] APPROACH goal (3.64, 2.28) ref=S-0005
+[memory_node-6] [INFO] [1797431747.757976466] [semantic_memory]: [MEMORY] SURVIVOR_STATUS S-0005 UNVERIFIED -> APPROACHING
+[perception_node-7] [INFO] [1797431749.642225644] [perception]: [PERCEPTION] PERSON discarded: box centre is mostly background or has no valid depth
+[perception_node-7] [INFO] [1797431750.435069140] [perception]: [PERCEPTION] PERSON candidate confidence=0.66 map=(3.50, 1.40) range=7.88 m
+[traversability_node-8] [INFO] [1797431752.340228474] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.03) TURN_RIGHT=SAFE(0.02)
+[perception_node-7] [INFO] [1797431752.476991466] [perception]: [PERCEPTION] PERSON candidate confidence=0.74 map=(3.52, 1.44) range=7.62 m
+[perception_node-7] [INFO] [1797431754.546105248] [perception]: [PERCEPTION] PERSON candidate confidence=0.74 map=(3.52, 1.46) range=7.14 m
+[perception_node-7] [INFO] [1797431755.364371906] [perception]: [PERCEPTION] PERSON discarded: box centre is mostly background or has no valid depth
+[perception_node-7] [INFO] [1797431757.302617955] [perception]: [PERCEPTION] YELLOW_TANK candidate confidence=0.83 map=(3.95, 1.65) range=6.33 m
+[traversability_node-8] [INFO] [1797431757.460373061] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.02) TURN_RIGHT=SAFE(0.02)
+[perception_node-7] [INFO] [1797431759.799481906] [perception]: [PERCEPTION] PERSON candidate confidence=0.76 map=(3.54, 1.48) range=5.97 m
+[perception_node-7] [INFO] [1797431762.211044732] [perception]: [PERCEPTION] PERSON candidate confidence=0.79 map=(3.54, 1.47) range=5.48 m
+[traversability_node-8] [INFO] [1797431762.498361028] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.02) TURN_RIGHT=SAFE(0.02)
+[perception_node-7] [INFO] [1797431764.816303467] [perception]: [PERCEPTION] PERSON candidate confidence=0.78 map=(3.57, 1.50) range=4.92 m
+[perception_node-7] [INFO] [1797431766.926153351] [perception]: [PERCEPTION] PERSON candidate confidence=0.74 map=(3.57, 1.47) range=4.48 m
+[traversability_node-8] [INFO] [1797431768.016586033] [traversability_classifier]: [ML] FORWARD=SAFE(0.03) TURN_LEFT=SAFE(0.01) TURN_RIGHT=SAFE(0.03)
+[perception_node-7] [INFO] [1797431768.106041039] [perception]: [PERCEPTION] YELLOW_TANK ignored: at a place where people were seen (legs, not a landmark)
+[perception_node-7] [INFO] [1797431769.755479456] [perception]: [PERCEPTION] PERSON candidate confidence=0.47 map=(3.61, 1.51) range=3.84 m
+[perception_node-7] [INFO] [1797431772.416922149] [perception]: [PERCEPTION] YELLOW_TANK candidate confidence=0.98 map=(3.96, 1.64) range=3.10 m
+[traversability_node-8] [INFO] [1797431773.498517442] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=SAFE(0.01) TURN_RIGHT=BLOCKED(0.97)
+[perception_node-7] [INFO] [1797431774.562046543] [perception]: [PERCEPTION] YELLOW_TANK candidate confidence=0.98 map=(3.96, 1.63) range=2.64 m
+[perception_node-7] [INFO] [1797431777.551623466] [perception]: [PERCEPTION] YELLOW_TANK candidate confidence=0.98 map=(3.95, 1.65) range=1.99 m
+[traversability_node-8] [INFO] [1797431778.745868800] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.02) TURN_RIGHT=SAFE(0.02)
+[perception_node-7] [INFO] [1797431779.793285335] [perception]: [PERCEPTION] YELLOW_TANK ignored: at a place where people were seen (legs, not a landmark)
+[controller_server-13] [WARN] [1797431780.135711670] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 4.8077 Hz.
+[perception_node-7] [INFO] [1797431782.474175431] [perception]: [PERCEPTION] PERSON candidate confidence=0.78 map=(3.11, -0.62) range=3.30 m
+[traversability_node-8] [INFO] [1797431783.785052977] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.96) TURN_LEFT=BLOCKED(0.99) TURN_RIGHT=RESTRICTED(0.27)
+[perception_node-7] [INFO] [1797431784.761471491] [perception]: [PERCEPTION] PERSON candidate confidence=0.88 map=(3.22, -0.51) range=2.79 m
+[mission_node-12] [INFO] [1797431784.972812093] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "APPROACH", "succeeded": true, "goal": [3.6351793685358116, 2.2758236444038893, -1.716850729509708], "robot": [3.7369590257704335, 2.4881441481669224]}
+[mission_node-12] [INFO] [1797431784.973742302] [mission_manager]: [MISSION] STATE_TRANSITION  APPROACHING_SURVIVOR -> REQUESTING_RESCUE_CONFIRMATION: camera re-detected survivor during approach
+[mission_node-12] [INFO] [1797431784.977164099] [mission_manager]: [RESCUE] Confirmation requested for S-0005
+[memory_node-6] [INFO] [1797431784.978743768] [semantic_memory]: [MEMORY] SURVIVOR_STATUS S-0005 APPROACHING -> AWAITING_CONFIRMATION
+[adapter_node-9] [INFO] [1797431784.983026941] [rescue_adapter]: [RESCUE] Confirmation requested for S-0005
+[adapter_node-9] [INFO] [1797431784.993613873] [rescue_adapter]: [RESCUE] Confirmed: LOCAL-SIM-CONF-0005 (SIMULATED: robot within assistance radius (1.04 m))
+[memory_node-6] [INFO] [1797431784.993922082] [semantic_memory]: [MEMORY] SURVIVOR_STATUS S-0005 AWAITING_CONFIRMATION -> RESCUED
+[mission_node-12] [INFO] [1797431784.995150626] [mission_manager]: [MISSION] RESCUE_CONFIRMED S-0005 {"confirmation_id": "LOCAL-SIM-CONF-0005", "reason": "SIMULATED: robot within assistance radius (1.04 m)"}
+[mission_node-12] [INFO] [1797431784.995435334] [mission_manager]: [MISSION] STATE_TRANSITION  REQUESTING_RESCUE_CONFIRMATION -> RESOLVING_NEXT_TASK: selecting next task
+[mission_node-12] [INFO] [1797431784.995652251] [mission_manager]: [MISSION] STATE_TRANSITION  RESOLVING_NEXT_TASK -> EXPLORING: resuming frontier exploration
+[explorer_node-11] [INFO] [1797431784.996290086] [frontier_explorer]: [EXPLORE] enabled
+[explorer_node-11] [INFO] [1797431785.997343053] [frontier_explorer]: [EXPLORE] 1 frontiers; chose (-4.21, 10.65) utility=-4.94 [size=0.75m dist=11.39m]
+[perception_node-7] [INFO] [1797431787.201379109] [perception]: [PERCEPTION] frame skipped: robot yaw rate 0.60 rad/s at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797431789.247220816] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=RESTRICTED(0.21) TURN_RIGHT=RESTRICTED(0.45)
+[perception_node-7] [INFO] [1797431790.550671310] [perception]: [PERCEPTION] PERSON candidate confidence=0.91 map=(3.23, 9.96) range=6.46 m
+[perception_node-7] [INFO] [1797431793.195046352] [perception]: [PERCEPTION] PERSON candidate confidence=0.90 map=(3.21, 9.96) range=6.83 m
+[traversability_node-8] [INFO] [1797431794.329808223] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.15) TURN_LEFT=BLOCKED(0.99) TURN_RIGHT=BLOCKED(0.58)
+[collision_monitor-21] [ERROR] [1797431794.638090147] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 626.216000 but the latest data is at time 626.184000, when looking up transform from frame [odom] to frame [base_footprint]
+[collision_monitor-21] [WARN] [1797431794.638241475] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[perception_node-7] [INFO] [1797431798.732574204] [perception]: [PERCEPTION] PERSON candidate confidence=0.90 map=(3.29, 9.97) range=5.24 m
+[traversability_node-8] [INFO] [1797431799.867258397] [traversability_classifier]: [ML] FORWARD=SAFE(0.03) TURN_LEFT=RESTRICTED(0.05) TURN_RIGHT=SAFE(0.02)
+[perception_node-7] [INFO] [1797431801.631561210] [perception]: [PERCEPTION] PERSON candidate confidence=0.91 map=(3.22, 9.97) range=5.60 m
+[perception_node-7] [INFO] [1797431803.711021334] [perception]: [PERCEPTION] PERSON candidate confidence=0.91 map=(3.22, 9.96) range=5.16 m
+[traversability_node-8] [INFO] [1797431804.878407344] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.26) TURN_RIGHT=SAFE(0.02)
+[perception_node-7] [INFO] [1797431806.750498628] [perception]: [PERCEPTION] PERSON candidate confidence=0.91 map=(3.23, 9.95) range=4.49 m
+[perception_node-7] [INFO] [1797431809.301718466] [perception]: [PERCEPTION] PERSON candidate confidence=0.89 map=(3.23, 9.95) range=3.92 m
+[traversability_node-8] [INFO] [1797431810.183479267] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=SAFE(0.02) TURN_RIGHT=SAFE(0.02)
+[controller_server-13] [WARN] [1797431810.851496591] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 12.5000 Hz.
+[perception_node-7] [INFO] [1797431812.461381422] [perception]: [PERCEPTION] PERSON candidate confidence=0.91 map=(3.23, 9.95) range=3.23 m
+[perception_node-7] [INFO] [1797431814.621988503] [perception]: [PERCEPTION] PERSON candidate confidence=0.93 map=(3.23, 9.95) range=2.76 m
+[traversability_node-8] [INFO] [1797431815.271493247] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.02) TURN_RIGHT=SAFE(0.02)
+[perception_node-7] [INFO] [1797431816.706542095] [perception]: [PERCEPTION] PERSON candidate confidence=0.90 map=(3.22, 9.94) range=2.32 m
+[perception_node-7] [INFO] [1797431819.017500901] [perception]: [PERCEPTION] PERSON candidate confidence=0.91 map=(3.23, 9.97) range=1.82 m
+[traversability_node-8] [INFO] [1797431820.317408432] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=SAFE(0.02) TURN_RIGHT=SAFE(0.03)
+[perception_node-7] [INFO] [1797431821.264034658] [perception]: [PERCEPTION] PERSON candidate confidence=0.85 map=(3.15, 9.99) range=1.35 m
+[traversability_node-8] [INFO] [1797431825.785011728] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=RESTRICTED(0.02) TURN_RIGHT=BLOCKED(0.99)
+[traversability_node-8] [INFO] [1797431831.145810390] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=RESTRICTED(0.32)
+[traversability_node-8] [INFO] [1797431836.704306456] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.09) TURN_RIGHT=RESTRICTED(0.09)
+[perception_node-7] [INFO] [1797431837.034843339] [perception]: [PERCEPTION] GREEN_CONTAINER candidate confidence=0.98 map=(-2.88, 10.62) range=3.74 m
+[perception_node-7] [INFO] [1797431839.104763444] [perception]: [PERCEPTION] GREEN_CONTAINER candidate confidence=0.98 map=(-2.88, 10.63) range=3.53 m
+[perception_node-7] [INFO] [1797431841.366924316] [perception]: [PERCEPTION] GREEN_CONTAINER candidate confidence=0.98 map=(-2.88, 10.63) range=3.07 m
+[traversability_node-8] [INFO] [1797431842.136810014] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.05) TURN_LEFT=RESTRICTED(0.03) TURN_RIGHT=RESTRICTED(0.34)
+[perception_node-7] [INFO] [1797431843.866844424] [perception]: [PERCEPTION] PERSON candidate confidence=0.89 map=(-2.31, 11.34) range=1.75 m
+[perception_node-7] [INFO] [1797431845.897680115] [perception]: [PERCEPTION] GREEN_CONTAINER candidate confidence=0.97 map=(-2.88, 10.62) range=2.06 m
+[traversability_node-8] [INFO] [1797431847.146014916] [traversability_classifier]: [ML] FORWARD=SAFE(0.02) TURN_LEFT=BLOCKED(0.98) TURN_RIGHT=RESTRICTED(0.06)
+[perception_node-7] [INFO] [1797431847.898275286] [perception]: [PERCEPTION] GREEN_CONTAINER candidate confidence=0.97 map=(-2.88, 10.62) range=1.67 m
+[traversability_node-8] [INFO] [1797431852.377678230] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.52) TURN_LEFT=BLOCKED(0.98) TURN_RIGHT=RESTRICTED(0.05)
+[perception_node-7] [INFO] [1797431852.482228694] [perception]: [PERCEPTION] PERSON candidate confidence=0.68 map=(-2.30, 11.31) range=0.48 m
+[traversability_node-8] [INFO] [1797431857.493733850] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.95) TURN_LEFT=RESTRICTED(0.20) TURN_RIGHT=BLOCKED(1.00)
+[planner_server-15] [WARN] [1797431857.767740952] [planner_server]: GridBased plugin failed to plan from (-2.38, 11.82) to (-4.21, 10.65): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797431857.778506515] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797431858.188932312] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 2.8090 Hz
+[planner_server-15] [WARN] [1797431859.208757854] [planner_server]: GridBased plugin failed to plan from (-2.62, 11.89) to (-4.21, 10.65): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797431859.209171772] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797431860.188815232] [planner_server]: GridBased plugin failed to plan from (-2.78, 11.88) to (-4.21, 10.65): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797431860.188852524] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797431861.186685979] [planner_server]: GridBased plugin failed to plan from (-2.80, 11.87) to (-4.21, 10.65): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797431861.186722771] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797431862.190599114] [planner_server]: GridBased plugin failed to plan from (-2.80, 11.87) to (-4.21, 10.65): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797431862.190655447] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797431862.927324619] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.30) TURN_LEFT=BLOCKED(0.97) TURN_RIGHT=BLOCKED(0.93)
+[perception_node-7] [INFO] [1797431866.627073220] [perception]: [PERCEPTION] PERSON candidate confidence=0.62 map=(-3.55, 7.88) range=3.62 m
+[collision_monitor-21] [ERROR] [1797431868.263849315] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 698.676000 but the latest data is at time 698.652000, when looking up transform from frame [odom] to frame [base_footprint]
+[collision_monitor-21] [WARN] [1797431868.263974148] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[traversability_node-8] [INFO] [1797431868.338515050] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.85) TURN_LEFT=BLOCKED(0.98) TURN_RIGHT=RESTRICTED(0.44)
+[perception_node-7] [INFO] [1797431870.368618657] [perception]: [PERCEPTION] PERSON candidate confidence=0.75 map=(-3.55, 7.88) range=3.61 m
+[planner_server-15] [WARN] [1797431870.429981865] [planner_server]: GridBased plugin failed to plan from (-2.80, 11.87) to (-4.21, 10.65): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797431870.430346950] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797431871.190857378] [planner_server]: GridBased plugin failed to plan from (-2.80, 11.87) to (-4.21, 10.65): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797431871.190889920] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[collision_monitor-21] [ERROR] [1797431871.547851775] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 701.904000 but the latest data is at time 701.892000, when looking up transform from frame [odom] to frame [base_footprint]
+[collision_monitor-21] [WARN] [1797431871.547917858] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[perception_node-7] [INFO] [1797431872.391086831] [perception]: [PERCEPTION] PERSON candidate confidence=0.66 map=(-3.55, 7.89) range=3.52 m
+[traversability_node-8] [INFO] [1797431873.949134639] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.98) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(1.00)
+[perception_node-7] [INFO] [1797431874.612802120] [perception]: [PERCEPTION] PERSON candidate confidence=0.66 map=(-3.55, 7.89) range=3.52 m
+[planner_server-15] [WARN] [1797431876.530043204] [planner_server]: GridBased plugin failed to plan from (-2.80, 11.87) to (-4.21, 10.65): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797431876.530372122] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[perception_node-7] [INFO] [1797431877.152469476] [perception]: [PERCEPTION] PERSON candidate confidence=0.66 map=(-3.55, 7.89) range=3.52 m
+[planner_server-15] [WARN] [1797431877.190161928] [planner_server]: GridBased plugin failed to plan from (-2.80, 11.87) to (-4.21, 10.65): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797431877.192295766] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[behavior_server-17] [WARN] [1797431877.211930598] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[behavior_server-17] [WARN] [1797431877.211939723] [behavior_server]: backup failed
+[behavior_server-17] [WARN] [1797431877.211944014] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797431878.192598518] [planner_server]: GridBased plugin failed to plan from (-2.80, 11.87) to (-4.21, 10.65): "Failed to create plan with tolerance of: 0.500000"
+[planner_server-15] [WARN] [1797431878.192634185] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[explorer_node-11] [WARN] [1797431878.707389903] [frontier_explorer]: [EXPLORE] FRONTIER goal timed out; blacklisting
+[explorer_node-11] [INFO] [1797431878.707876154] [frontier_explorer]: [EXPLORE] ROUTE_BLOCKED {"x": -4.21, "y": 10.65, "radius_m": 0.5, "reason": "goal timed out twice"}
+[bt_navigator-18] [ERROR] [1797431878.786360690] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for compute_path_to_pose in node halt!
+[traversability_node-8] [INFO] [1797431879.494044427] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.98) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(0.99)
+[perception_node-7] [INFO] [1797431879.734701627] [perception]: [PERCEPTION] PERSON candidate confidence=0.66 map=(-3.55, 7.89) range=3.52 m
+[explorer_node-11] [INFO] [1797431879.781038722] [frontier_explorer]: [EXPLORE] VIEW_GOAL {"x": 0.5, "y": 10.0, "yaw": -1.57, "gain_m2": 0.91}
+[perception_node-7] [INFO] [1797431880.989514358] [perception]: [PERCEPTION] frame skipped: robot yaw rate 0.60 rad/s at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797431884.892839708] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.91) TURN_LEFT=BLOCKED(0.89) TURN_RIGHT=RESTRICTED(0.25)
+[traversability_node-8] [INFO] [1797431889.999320684] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.14) TURN_LEFT=RESTRICTED(0.12) TURN_RIGHT=BLOCKED(0.99)
+[traversability_node-8] [INFO] [1797431895.113931384] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.11) TURN_RIGHT=BLOCKED(1.00)
+[traversability_node-8] [INFO] [1797431900.257151435] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(1.00)
+[perception_node-7] [INFO] [1797431901.057712987] [perception]: [PERCEPTION] frame skipped: robot yaw rate 0.49 rad/s at image stamp (image/TF timing unreliable while turning)
+[explorer_node-11] [INFO] [1797431904.301436781] [frontier_explorer]: [EXPLORE] VIEW_GOAL {"x": 0.5, "y": 10.0, "yaw": -1.57, "gain_m2": 0.82}
+[traversability_node-8] [INFO] [1797431905.576655845] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.98) TURN_LEFT=BLOCKED(0.98) TURN_RIGHT=BLOCKED(1.00)
+[explorer_node-11] [INFO] [1797431906.366888752] [frontier_explorer]: [EXPLORE] VIEW_GOAL {"x": 0.5, "y": 10.0, "yaw": -1.57, "gain_m2": 0.82}
+[explorer_node-11] [INFO] [1797431908.407604296] [frontier_explorer]: [EXPLORE] VIEW_GOAL {"x": -0.5, "y": 1.5, "yaw": -1.05, "gain_m2": 0.45}
+[controller_server-13] [WARN] [1797431909.285177173] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431909.331675893] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431909.383244123] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431909.431128304] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431909.485903791] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431909.531051717] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431909.581130111] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [ERROR] [1797431909.587049040] [controller_server]: Controller patience exceeded
+[controller_server-13] [WARN] [1797431909.587196332] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-13] [WARN] [1797431909.713700673] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431909.714111424] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 10.8696 Hz.
+[controller_server-13] [WARN] [1797431909.714404966] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431909.764590319] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431909.814629421] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431909.864748274] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431909.918045883] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431909.964632769] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [ERROR] [1797431909.964678478] [controller_server]: Controller patience exceeded
+[controller_server-13] [WARN] [1797431909.964784311] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797431910.182884965] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 5.0000 Hz
+[controller_server-13] [WARN] [1797431910.202813298] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431910.254358611] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431910.304237588] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431910.352945396] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431910.406892340] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431910.455734940] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431910.503083620] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431910.554985184] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [ERROR] [1797431910.555805019] [controller_server]: Controller patience exceeded
+[controller_server-13] [WARN] [1797431910.556071686] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797431910.634771055] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.98) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(1.00)
+[controller_server-13] [WARN] [1797431910.711270128] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431910.711337378] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 7.1429 Hz.
+[controller_server-13] [WARN] [1797431910.711464879] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431910.761587606] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431910.811606583] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431910.862056728] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431910.911603454] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [ERROR] [1797431910.911637913] [controller_server]: Controller patience exceeded
+[controller_server-13] [WARN] [1797431910.911684371] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797431915.867558914] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(0.59)
+[perception_node-7] [INFO] [1797431920.134437965] [perception]: [PERCEPTION] frame skipped: robot yaw rate 0.52 rad/s at image stamp (image/TF timing unreliable while turning)
+[traversability_node-8] [INFO] [1797431920.968454753] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(0.97)
+[traversability_node-8] [INFO] [1797431926.273628395] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(0.95)
+[controller_server-13] [WARN] [1797431927.472413751] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431927.520857600] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431927.570791118] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431927.620971053] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431927.672145116] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431927.722173343] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [ERROR] [1797431927.722216384] [controller_server]: Controller patience exceeded
+[controller_server-13] [WARN] [1797431927.722822927] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-13] [WARN] [1797431927.910715059] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431927.911268186] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 5.9524 Hz.
+[controller_server-13] [WARN] [1797431927.911368227] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431927.961590246] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431928.011527223] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431928.062027909] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [ERROR] [1797431928.062059659] [controller_server]: Controller patience exceeded
+[controller_server-13] [WARN] [1797431928.062172826] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797431931.773628878] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.95) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(0.98)
+[controller_server-13] [WARN] [1797431933.320003024] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431933.370097251] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431933.420556937] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431933.470211746] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431933.520245181] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431933.570252158] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431933.623766267] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431933.670251445] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [ERROR] [1797431933.670322820] [controller_server]: Controller patience exceeded
+[controller_server-13] [WARN] [1797431933.670808779] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-13] [WARN] [1797431933.711359362] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431933.741481215] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431933.790760815] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431933.840591750] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431933.890637935] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431933.940927996] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431933.990918556] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [ERROR] [1797431933.990948097] [controller_server]: Controller patience exceeded
+[controller_server-13] [WARN] [1797431933.991003597] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-17] [WARN] [1797431934.010550304] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[behavior_server-17] [WARN] [1797431934.010557471] [behavior_server]: backup failed
+[behavior_server-17] [WARN] [1797431934.010562304] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797431934.195135929] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 6.0976 Hz
+[controller_server-13] [WARN] [1797431934.211185837] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431934.261266772] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431934.313001628] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431934.361269434] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431934.413901333] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431934.461342013] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431934.512769242] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431934.561331508] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [ERROR] [1797431934.561370675] [controller_server]: Controller patience exceeded
+[controller_server-13] [WARN] [1797431934.561430341] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-13] [WARN] [1797431934.713456276] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431934.713516484] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 7.8125 Hz.
+[controller_server-13] [WARN] [1797431934.715078154] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431934.763900753] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431934.814740523] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431934.864034290] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431934.914853769] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [ERROR] [1797431934.914904602] [controller_server]: Controller patience exceeded
+[controller_server-13] [WARN] [1797431934.914971269] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797431937.135545204] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(0.72)
+[traversability_node-8] [INFO] [1797431942.540523409] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=BLOCKED(0.97) TURN_RIGHT=BLOCKED(1.00)
+[perception_node-7] [INFO] [1797431944.340894281] [perception]: [PERCEPTION] frame skipped: robot yaw rate 0.60 rad/s at image stamp (image/TF timing unreliable while turning)
+[controller_server-13] [WARN] [1797431946.271078667] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431946.320080183] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431946.370276452] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431946.420758263] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431946.471733575] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431946.520057340] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [ERROR] [1797431946.520098215] [controller_server]: Controller patience exceeded
+[controller_server-13] [WARN] [1797431946.520148048] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-13] [WARN] [1797431946.712287189] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431946.712691857] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 5.8140 Hz.
+[controller_server-13] [WARN] [1797431946.712804607] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431946.763325751] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431946.815942358] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431946.864767083] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [ERROR] [1797431946.865115917] [controller_server]: Controller patience exceeded
+[controller_server-13] [WARN] [1797431946.865155417] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797431948.003321024] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.87) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(0.96)
+[controller_server-13] [WARN] [1797431952.120397943] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431952.171239671] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431952.220749814] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431952.270534373] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431952.324161524] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431952.372072830] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431952.420671804] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431952.470525989] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [ERROR] [1797431952.470747447] [controller_server]: Controller patience exceeded
+[controller_server-13] [WARN] [1797431952.471058781] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-13] [WARN] [1797431952.515046663] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431952.543806304] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431952.596961621] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431952.644201967] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431952.696919158] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431952.744775713] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431952.793794646] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431952.844154041] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [ERROR] [1797431952.844193707] [controller_server]: Controller patience exceeded
+[controller_server-13] [WARN] [1797431952.844248291] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[bt_navigator-18] [WARN] [1797431952.869626801] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-18] [ERROR] [1797431952.870605261] [bt_navigator]: Goal failed
+[explorer_node-11] [WARN] [1797431952.872407890] [frontier_explorer]: [EXPLORE] view goal (-0.50, 1.50) failed (status 6)
+[explorer_node-11] [INFO] [1797431953.158365722] [frontier_explorer]: [EXPLORE] VIEW_GOAL {"x": 0.5, "y": 0.5, "yaw": -1.57, "gain_m2": 0.47}
+[controller_server-13] [WARN] [1797431953.180712642] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431953.232752581] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431953.282832350] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431953.331066948] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431953.382752928] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431953.432304487] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431953.481040836] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[traversability_node-8] [INFO] [1797431953.481843380] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.86) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(0.97)
+[controller_server-13] [WARN] [1797431953.531273564] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [ERROR] [1797431953.531560772] [controller_server]: Controller patience exceeded
+[controller_server-13] [WARN] [1797431953.531611273] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-13] [WARN] [1797431953.714379144] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431953.714456853] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 5.9524 Hz.
+[controller_server-13] [WARN] [1797431953.714593603] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431953.765712082] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431953.814875682] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431953.867561914] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [ERROR] [1797431953.868025165] [controller_server]: Controller patience exceeded
+[controller_server-13] [WARN] [1797431953.868239166] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797431954.184861393] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 3.3333 Hz
+[controller_server-13] [WARN] [1797431954.201475886] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431954.251904113] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431954.301801340] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431954.352511818] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431954.403556422] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431954.451553561] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431954.501904080] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431954.551772182] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [ERROR] [1797431954.551828848] [controller_server]: Controller patience exceeded
+[controller_server-13] [WARN] [1797431954.551906349] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-13] [WARN] [1797431954.711432340] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431954.711489965] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 6.5789 Hz.
+[controller_server-13] [WARN] [1797431954.711590923] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431954.762512694] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431954.814522050] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431954.861914604] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431954.911643789] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [ERROR] [1797431954.911670747] [controller_server]: Controller patience exceeded
+[controller_server-13] [WARN] [1797431954.911705206] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[mission_node-12] [INFO] [1797431957.197403648] [mission_manager]: [MISSION] STATE_TRANSITION  EXPLORING -> RETURNING_TO_BASE: time budget reached at t=780s (reserving 120s to return)
+[mission_node-12] [INFO] [1797431957.201131405] [mission_manager]: [NAV] RETURN goal (0.00, 0.00) ref=
+[explorer_node-11] [INFO] [1797431957.217795564] [frontier_explorer]: [EXPLORE] paused by mission manager
+[traversability_node-8] [INFO] [1797431958.634734864] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(0.94)
+[traversability_node-8] [INFO] [1797431963.718231707] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=BLOCKED(0.98) TURN_RIGHT=BLOCKED(1.00)
+[perception_node-7] [INFO] [1797431964.242234857] [perception]: [PERCEPTION] frame skipped: robot yaw rate 0.58 rad/s at image stamp (image/TF timing unreliable while turning)
+[controller_server-13] [WARN] [1797431966.371900273] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431966.595268686] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431966.595325894] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 5.6818 Hz.
+[controller_server-13] [WARN] [1797431966.595844396] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431966.645877997] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [ERROR] [1797431966.645908664] [controller_server]: Controller patience exceeded
+[controller_server-13] [WARN] [1797431966.645953831] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-13] [WARN] [1797431966.712876425] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431966.713433926] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 19.2308 Hz.
+[controller_server-13] [WARN] [1797431966.713572635] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431966.764887281] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431966.814735841] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431966.864254567] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431966.913793792] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431966.965135272] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [ERROR] [1797431966.965819065] [controller_server]: Controller patience exceeded
+[controller_server-13] [WARN] [1797431966.965863440] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797431969.175115602] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.92) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(0.97)
+[controller_server-13] [WARN] [1797431972.227358812] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431972.281733756] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431972.328489893] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431972.378722537] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431972.428012762] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431972.477372779] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431972.527491506] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431972.577988234] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [ERROR] [1797431972.578593235] [controller_server]: Controller patience exceeded
+[controller_server-13] [WARN] [1797431972.578673610] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-13] [WARN] [1797431972.713832094] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431972.714781054] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 8.0645 Hz.
+[controller_server-13] [WARN] [1797431972.714916387] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431972.765153406] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431972.815021424] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431972.867736073] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431972.915179462] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [ERROR] [1797431972.915234753] [controller_server]: Controller patience exceeded
+[controller_server-13] [WARN] [1797431972.915323879] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-17] [WARN] [1797431973.737045967] [behavior_server]: Collision Ahead - Exiting DriveOnHeading
+[behavior_server-17] [WARN] [1797431973.737487885] [behavior_server]: backup failed
+[behavior_server-17] [WARN] [1797431973.737498010] [behavior_server]: [backup] [ActionServer] Aborting handle.
+[planner_server-15] [WARN] [1797431974.189963389] [planner_server]: Planner loop missed its desired rate of 20.0000 Hz. Current loop rate is 2.3585 Hz
+[traversability_node-8] [INFO] [1797431974.380158317] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.87) TURN_LEFT=BLOCKED(0.99) TURN_RIGHT=BLOCKED(0.97)
+[controller_server-13] [WARN] [1797431974.856689495] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431974.902998048] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431974.953165067] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431975.003636961] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431975.052918311] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431975.105996127] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431975.153057973] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [ERROR] [1797431975.154173225] [controller_server]: Controller patience exceeded
+[controller_server-13] [WARN] [1797431975.154234017] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-13] [WARN] [1797431975.312815590] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431975.312841132] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 7.1429 Hz.
+[controller_server-13] [WARN] [1797431975.312975507] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431975.363916194] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431975.414817381] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431975.463228146] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431975.513241164] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [ERROR] [1797431975.513883832] [controller_server]: Controller patience exceeded
+[controller_server-13] [WARN] [1797431975.514140875] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-17] [WARN] [1797431977.330873946] [behavior_server]: Collision Ahead - Exiting Spin
+[behavior_server-17] [WARN] [1797431977.331177905] [behavior_server]: spin failed
+[behavior_server-17] [WARN] [1797431977.331185905] [behavior_server]: [spin] [ActionServer] Aborting handle.
+[traversability_node-8] [INFO] [1797431980.006646307] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.99) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(0.81)
+[controller_server-13] [WARN] [1797431984.343555048] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431984.393318816] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431984.443281292] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431984.493584978] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431984.643336241] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[traversability_node-8] [INFO] [1797431985.158998582] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.97) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(0.81)
+[controller_server-13] [WARN] [1797431985.393683184] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431985.443299369] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431985.493301220] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431986.545990821] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431986.595693755] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431986.643377185] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[controller_server-13] [WARN] [1797431986.693793371] [controller_server]: RegulatedPurePursuitController detected collision ahead!
+[traversability_node-8] [INFO] [1797431990.652716551] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.10) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=RESTRICTED(0.22)
+[traversability_node-8] [INFO] [1797431996.131144740] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.02) TURN_LEFT=RESTRICTED(0.38) TURN_RIGHT=SAFE(0.02)
+[traversability_node-8] [INFO] [1797432001.399899210] [traversability_classifier]: [ML] FORWARD=RESTRICTED(0.01) TURN_LEFT=RESTRICTED(0.44) TURN_RIGHT=SAFE(0.06)
+[collision_monitor-21] [ERROR] [1797432005.085716001] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 832.296000 but the latest data is at time 832.284000, when looking up transform from frame [odom] to frame [base_footprint]
+[collision_monitor-21] [WARN] [1797432005.086334502] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[traversability_node-8] [INFO] [1797432006.469238733] [traversability_classifier]: [ML] FORWARD=SAFE(0.00) TURN_LEFT=RESTRICTED(0.07) TURN_RIGHT=SAFE(0.01)
+[traversability_node-8] [INFO] [1797432011.622804802] [traversability_classifier]: [ML] FORWARD=SAFE(0.00) TURN_LEFT=RESTRICTED(0.03) TURN_RIGHT=SAFE(0.02)
+[traversability_node-8] [INFO] [1797432017.091858763] [traversability_classifier]: [ML] FORWARD=SAFE(0.03) TURN_LEFT=RESTRICTED(0.04) TURN_RIGHT=RESTRICTED(0.28)
+[traversability_node-8] [INFO] [1797432022.325831829] [traversability_classifier]: [ML] FORWARD=SAFE(0.03) TURN_LEFT=BLOCKED(1.00) TURN_RIGHT=BLOCKED(1.00)
+[traversability_node-8] [INFO] [1797432027.798269588] [traversability_classifier]: [ML] FORWARD=SAFE(0.01) TURN_LEFT=RESTRICTED(0.27) TURN_RIGHT=RESTRICTED(0.04)
+[collision_monitor-21] [ERROR] [1797432029.137525522] [getTransform]: Failed to get "laser_frame"->"base_footprint" frame transform: Lookup would require extrapolation into the future.  Requested time 856.084000 but the latest data is at time 856.080000, when looking up transform from frame [odom] to frame [base_footprint]
+[collision_monitor-21] [WARN] [1797432029.137660980] [collision_monitor]: Robot to stop due to invalid source. Either due to data not published yet, or to lack of new data received within the sensor timeout, or if impossible to transform data to base frame
+[perception_node-7] [INFO] [1797432031.211684577] [perception]: [PERCEPTION] frame skipped: robot yaw rate 0.34 rad/s at image stamp (image/TF timing unreliable while turning)
+[mission_node-12] [INFO] [1797432032.622469741] [mission_manager]: [MISSION] NAV_RESULT  {"purpose": "RETURN", "succeeded": true, "goal": [0.0, 0.0, 0.0], "robot": [-0.09656190116513275, 0.21770206784659218]}
+[mission_node-12] [INFO] [1797432032.622753825] [mission_manager]: [MISSION] STATE_TRANSITION  RETURNING_TO_BASE -> MISSION_COMPLETE: returned to base
+[mission_node-12] [INFO] [1797432032.634919683] [mission_manager]: [MISSION] MISSION_SUMMARY  {"final_state": "MISSION_COMPLETE", "target_rescues": 0, "camera_coverage": {"seen_fraction": 0.989, "unseen_m2": 1.4, "unmapped_m2": 348.8, "unmapped_note": "mapped-as-unknown area, mostly outside the building; not part of seen_fraction"}, "elapsed_sec": 853.7, "confirmed_rescues": ["S-0001", "S-0002", "S-0003", "S-0004", "S-0005"], "survivors_handled": ["S-0001", "S-0002", "S-0003", "S-0004", "S-0005"], "navigation": {"succeeded": 6, "failed": 0}, "return_reason": "time budget reached at t=780s (reserving 120s to return)", "returned_to_base": true, "final_distance_to_base_m": 0.23815623254768517, "revisit_evidence": {"C-0002": {"landmark_id": "L-0003", "landmark_first_seen": 358.5, "memory_reference_revision": 351, "clue_received_at": 88.644, "landmark_predates_clue": false, "revisit_goal_sent": false, "revisit_reached": false}, "C-0001": {"landmark_id": "L-0004", "landmark_first_seen": 379.3, "memory_reference_revision": 385, "clue_received_at": 71.128, "landmark_predates_clue": false, "revisit_goal_sent": false, "revisit_reached": false}}, "revisit_requirement_satisfied": false, "state_history": [{"t": 6.0, "from": "INITIALIZING", "to": "EXPLORING", "reason": "mission started without a map"}, {"t": 29.684, "from": "EXPLORING", "to": "APPROACHING_SURVIVOR", "reason": "investigating survivor candidate S-0001 (single sighting)"}, {"t": 71.12400000000001, "from": "APPROACHING_SURVIVOR", "to": "REQUESTING_RESCUE_CONFIRMATION", "reason": "camera re-detected survivor during approach"}, {"t": 71.14, "from": "REQUESTING_RESCUE_CONFIRMATION", "to": "RESOLVING_NEXT_TASK", "reason": "selecting next task"}, {"t": 71.14, "from": "RESOLVING_NEXT_TASK", "to": "APPROACHING_SURVIVOR", "reason": "survivor S-0002 located by perception"}, {"t": 88.64, "from": "APPROACHING_SURVIVOR", "to": "REQUESTING_RESCUE_CONFIRMATION", "reason": "camera re-detected survivor during approach"}, {"t": 88.652, "from": "REQUESTING_RESCUE_CONFIRMATION", "to": "RESOLVING_NEXT_TASK", "reason": "selecting next task"}, {"t": 88.652, "from": "RESOLVING_NEXT_TASK", "to": "PROCESSING_CLUE", "reason": "resolving clue C-0001"}, {"t": 88.676, "from": "PROCESSING_CLUE", "to": "WAITING_FOR_LANDMARK", "reason": "no YELLOW_TANK in memory yet"}, {"t": 372.204, "from": "WAITING_FOR_LANDMARK", "to": "APPROACHING_SURVIVOR", "reason": "investigating survivor candidate S-0003 (single sighting)"}, {"t": 381.572, "from": "APPROACHING_SURVIVOR", "to": "REQUESTING_RESCUE_CONFIRMATION", "reason": "camera re-detected survivor during approach"}, {"t": 381.58000000000004, "from": "REQUESTING_RESCUE_CONFIRMATION", "to": "RESOLVING_NEXT_TASK", "reason": "selecting next task"}, {"t": 381.58000000000004, "from": "RESOLVING_NEXT_TASK", "to": "PROCESSING_CLUE", "reason": "resolving clue C-0002"}, {"t": 381.6, "from": "PROCESSING_CLUE", "to": "RESOLVING_NEXT_TASK", "reason": "selecting next task"}, {"t": 381.6, "from": "RESOLVING_NEXT_TASK", "to": "WAITING_FOR_LANDMARK", "reason": "resuming frontier exploration"}, {"t": 395.00800000000004, "from": "WAITING_FOR_LANDMARK", "to": "PROCESSING_CLUE", "reason": "resolving clue C-0001"}, {"t": 395.02000000000004, "from": "PROCESSING_CLUE", "to": "WAITING_FOR_LANDMARK", "reason": "1 YELLOW_TANK record(s) in memory, none confirmed/confident/fresh"}, {"t": 395.504, "from": "WAITING_FOR_LANDMARK", "to": "APPROACHING_SURVIVOR", "reason": "investigating survivor candidate S-0004 (single sighting)"}, {"t": 475.31600000000003, "from": "APPROACHING_SURVIVOR", "to": "REQUESTING_RESCUE_CONFIRMATION", "reason": "camera re-detected survivor during approach"}, {"t": 475.33200000000005, "from": "REQUESTING_RESCUE_CONFIRMATION", "to": "RESOLVING_NEXT_TASK", "reason": "selecting next task"}, {"t": 475.33200000000005, "from": "RESOLVING_NEXT_TASK", "to": "PROCESSING_CLUE", "reason": "resolving clue C-0001"}, {"t": 475.34000000000003, "from": "PROCESSING_CLUE", "to": "RESOLVING_NEXT_TASK", "reason": "selecting next task"}, {"t": 475.34000000000003, "from": "RESOLVING_NEXT_TASK", "to": "EXPLORING", "reason": "resuming frontier exploration"}, {"t": 580.744, "from": "EXPLORING", "to": "APPROACHING_SURVIVOR", "reason": "investigating survivor candidate S-0005 (single sighting)"}, {"t": 617.004, "from": "APPROACHING_SURVIVOR", "to": "REQUESTING_RESCUE_CONFIRMATION", "reason": "camera re-detected survivor during approach"}, {"t": 617.028, "from": "REQUESTING_RESCUE_CONFIRMATION", "to": "RESOLVING_NEXT_TASK", "reason": "selecting next task"}, {"t": 617.028, "from": "RESOLVING_NEXT_TASK", "to": "EXPLORING", "reason": "resuming frontier exploration"}, {"t": 786.0, "from": "EXPLORING", "to": "RETURNING_TO_BASE", "reason": "time budget reached at t=780s (reserving 120s to return)"}, {"t": 859.74, "from": "RETURNING_TO_BASE", "to": "MISSION_COMPLETE", "reason": "returned to base"}]}
+[mission_node-12] [INFO] [1797432032.636411645] [mission_manager]: [MISSION] Complete
+[traversability_node-8] [INFO] [1797432032.934915544] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.93) TURN_LEFT=RESTRICTED(0.10) TURN_RIGHT=RESTRICTED(0.07)
+[traversability_node-8] [INFO] [1797432038.467883850] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.93) TURN_LEFT=RESTRICTED(0.11) TURN_RIGHT=RESTRICTED(0.07)
+[traversability_node-8] [INFO] [1797432043.982808494] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.93) TURN_LEFT=RESTRICTED(0.09) TURN_RIGHT=RESTRICTED(0.07)
+[traversability_node-8] [INFO] [1797432049.345492244] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.92) TURN_LEFT=RESTRICTED(0.09) TURN_RIGHT=RESTRICTED(0.08)
+[traversability_node-8] [INFO] [1797432054.798102116] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.93) TURN_LEFT=RESTRICTED(0.09) TURN_RIGHT=RESTRICTED(0.07)
+[traversability_node-8] [INFO] [1797432060.250319324] [traversability_classifier]: [ML] FORWARD=BLOCKED(0.93) TURN_LEFT=RESTRICTED(0.08) TURN_RIGHT=RESTRICTED(0.08)

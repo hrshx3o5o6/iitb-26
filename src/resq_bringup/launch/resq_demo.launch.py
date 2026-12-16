@@ -3,7 +3,7 @@ import os
 
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, TimerAction
+from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, OpaqueFunction, TimerAction
 from launch.conditions import IfCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
@@ -20,9 +20,25 @@ def generate_launch_description():
     mission_cfg = LaunchConfiguration("mission_config")
     mission_id = LaunchConfiguration("mission_id")
 
-    def resq(pkg, exe, name, extra=None):
-        params = [mission_cfg] + ([extra] if extra else [])
-        return Node(package=pkg, executable=exe, name=name, output="screen", parameters=params)
+    def resq_nodes(context):
+        overlay = context.perform_substitution(LaunchConfiguration("mission_overlay"))
+        if overlay and not os.path.isfile(overlay):
+            raise RuntimeError(f"mission_overlay file does not exist: {overlay}")
+
+        def resq(pkg, exe, name, extra=None):
+            # The overlay uses the same node keys as resq.yaml and comes after it, so its values win.
+            params = [mission_cfg] + ([overlay] if overlay else []) + ([extra] if extra else [])
+            return Node(package=pkg, executable=exe, name=name, output="screen", parameters=params)
+
+        return [
+            resq("resq_semantic_memory", "memory_node", "semantic_memory", {"mission_id": mission_id}),
+            resq("resq_perception", "perception_node", "perception"),
+            resq("resq_ml_navigation", "traversability_node", "traversability_classifier"),
+            resq("resq_rescue_adapter", "adapter_node", "rescue_adapter"),
+            resq("resq_clue_resolver", "resolver_node", "clue_resolver"),
+            resq("resq_exploration", "explorer_node", "frontier_explorer"),
+            resq("resq_mission_manager", "mission_node", "mission_manager"),
+        ]
 
     return LaunchDescription([
         DeclareLaunchArgument("headless", default_value="true"),
@@ -31,6 +47,7 @@ def generate_launch_description():
         DeclareLaunchArgument("rosbridge_port", default_value="9090"),
         DeclareLaunchArgument("mission_id", default_value=""),
         DeclareLaunchArgument("mission_config", default_value=os.path.join(cfg, "resq.yaml")),
+        DeclareLaunchArgument("mission_overlay", default_value=""),   # optional parameter file applied after mission_config
         DeclareLaunchArgument("world", default_value=os.path.join(
             get_package_share_directory("resq_simulation"), "worlds", "resq_disaster.sdf")),
         IncludeLaunchDescription(
@@ -43,13 +60,7 @@ def generate_launch_description():
             PythonLaunchDescriptionSource(os.path.join(get_package_share_directory("nav2_bringup"), "launch", "navigation_launch.py")),
             launch_arguments={"params_file": os.path.join(cfg, "nav2_params.yaml"), "use_sim_time": "true",
                               "autostart": "true"}.items())]),
-        resq("resq_semantic_memory", "memory_node", "semantic_memory", {"mission_id": mission_id}),
-        resq("resq_perception", "perception_node", "perception"),
-        resq("resq_ml_navigation", "traversability_node", "traversability_classifier"),
-        resq("resq_rescue_adapter", "adapter_node", "rescue_adapter"),
-        resq("resq_clue_resolver", "resolver_node", "clue_resolver"),
-        resq("resq_exploration", "explorer_node", "frontier_explorer"),
-        resq("resq_mission_manager", "mission_node", "mission_manager"),
+        OpaqueFunction(function=resq_nodes),
         Node(package="rviz2", executable="rviz2", arguments=["-d", os.path.join(bringup, "rviz", "resq.rviz")],
              parameters=[{"use_sim_time": True}], condition=IfCondition(LaunchConfiguration("rviz"))),
         Node(package="rosbridge_server", executable="rosbridge_websocket", name="rosbridge_websocket", output="log",

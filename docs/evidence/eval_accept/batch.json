@@ -1,0 +1,16 @@
+{
+ "baseline": false,
+ "batch": "accept",
+ "block_at": null,
+ "git_commit": "e1387da6aab967e1ba34fdc866ed9062b722dc7b",
+ "git_dirty": true,
+ "lighting": null,
+ "seeds": [
+  1,
+  2
+ ],
+ "variants": [
+  "ml_on"
+ ],
+ "wall_limit": 2700.0
+}

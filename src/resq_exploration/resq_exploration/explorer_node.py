@@ -1,4 +1,6 @@
 """Frontier explorer: picks frontiers from the live SLAM map and sends them to Nav2."""
+import dataclasses
+import json
 import math
 
 import numpy as np
@@ -15,8 +17,9 @@ from std_srvs.srv import SetBool
 from tf2_ros import Buffer, TransformException, TransformListener
 from visualization_msgs.msg import Marker, MarkerArray
 
-from resq_interfaces.msg import MissionEvent, TraversabilityScores
+from resq_interfaces.msg import BlockedRegionArray, MissionEvent, TraversabilityScores
 
+from .coverage import CameraCoverage, CoverageConfig
 from .frontier import Blacklist, FrontierConfig, GridInfo, find_frontiers, frontier_mask, world_to_cell
 
 SOURCE = "explorer"
@@ -41,8 +44,28 @@ class ExplorerNode(Node):
         self.ml_weight = p("ml_penalty_weight", 3.0).value
         self.ml_max_age = p("ml_max_age_sec", 2.0).value
         self.enabled = p("start_enabled", False).value
+        self.max_frontier_failures = p("max_frontier_failures", 3).value
+        self.view_wait_sec = p("view_wait_sec", 3.0).value
+        # Rounds of forgiving given-up frontiers before reporting completion (each is a fresh set of failures).
+        self.max_retry_rounds = p("given_up_retry_rounds", 1).value
+        self.retry_delay_sec = p("given_up_retry_delay_sec", 45.0).value
+        self.retry_rounds_done = 0
+        self.retry_due = None
+        self.coverage = CameraCoverage(CoverageConfig(
+            hfov_rad=p("camera_hfov_rad", 1.2).value, person_range_m=p("person_range_m", 5.0).value,
+            min_unseen_area_m2=p("min_unseen_area_m2", 0.5).value, min_view_gain_m2=p("min_view_gain_m2", 0.3).value,
+            max_view_attempts=p("max_view_attempts", 3).value))
+        # Frontier goals and camera-view goals fail for different reasons: a view goal that failed must not count
+        # towards giving up a frontier next to it.
         self.blacklist = Blacklist(self.cfg.min_goal_separation_m, self.cfg.goal_blacklist_sec)
+        self.view_blacklist = Blacklist(self.cfg.min_goal_separation_m, self.cfg.goal_blacklist_sec)
         self.map = None
+        self.grid = None
+        self.ginfo = None
+        self.goal_kind = None        # FRONTIER | VIEW
+        self.view_goal = None
+        self.view_arrived = None
+        self.coverage_dirty = False
         self.scores = None
         self.goal_handle = None
         self.goal_xy = None
@@ -51,6 +74,10 @@ class ExplorerNode(Node):
         self.empty_checks = 0
         self.complete_reported = False
         self.focus = None
+        self.view_focus = None
+        self.blocked = []
+        self.skipped = {}
+        self.given_up = []
         self.focus_reported = False
 
         self.tf_buffer = Buffer()
@@ -60,23 +87,49 @@ class ExplorerNode(Node):
         self.create_subscription(OccupancyGrid, "/map", self.on_map, qos)
         self.create_subscription(TraversabilityScores, "/resq/traversability", self.on_scores, 5)
         self.create_subscription(Float64MultiArray, "/resq/exploration/focus", self.on_focus, qos)
+        self.create_subscription(PoseStamped, "/resq/perception/views", self.on_view, 20)
+        self.create_subscription(BlockedRegionArray, "/resq/memory/blocked_regions", self.on_blocked, qos)
         self.create_service(SetBool, "/resq/exploration/enable", self.on_enable)
         self.pub_event = self.create_publisher(MissionEvent, "/resq/events", 20)
         self.pub_markers = self.create_publisher(MarkerArray, "/resq/frontiers", 1)
+        self.pub_coverage = self.create_publisher(OccupancyGrid, "/resq/exploration/coverage", qos)
         self.create_timer(1.0, self.step)
+        self.create_timer(2.0, self.publish_coverage)
 
     def now(self):
         return self.get_clock().now().nanoseconds * 1e-9
 
     def on_map(self, msg):
         self.map = msg
+        info = msg.info
+        if abs(info.origin.orientation.z) > 1e-3:
+            self.grid = None
+            self.get_logger().error("rotated map origin not supported", throttle_duration_sec=30.0)
+            return
+        self.grid = np.asarray(msg.data, dtype=np.int8).reshape(info.height, info.width)
+        self.ginfo = GridInfo(info.resolution, info.origin.position.x, info.origin.position.y, info.width, info.height)
+        self.coverage.on_map(self.grid, self.ginfo, self.now())
+        self.coverage_dirty = True
+
+    def on_blocked(self, msg):
+        self.blocked = [(r.x, r.y, r.radius_m) for r in msg.regions]
+
+    def on_view(self, msg):
+        """Perception searched a frame for people from this camera pose."""
+        q = msg.pose.orientation
+        yaw = 2 * math.atan2(q.z, q.w)
+        stamp = msg.header.stamp.sec + msg.header.stamp.nanosec * 1e-9
+        self.coverage.add_view(msg.pose.position.x, msg.pose.position.y, yaw, stamp, self.grid, self.ginfo)
+        self.coverage_dirty = True
 
     def on_scores(self, msg):
         self.scores = msg
 
     def on_focus(self, msg):
-        """[x, y, radius] restricts frontier choice to that circle; an empty array clears it."""
-        self.focus = tuple(msg.data) if len(msg.data) == 3 else None
+        """[x, y, frontier_radius(, view_radius)] restricts the search to those circles; an empty array clears it."""
+        d = tuple(msg.data)
+        self.focus = d[:3] if len(d) in (3, 4) else None
+        self.view_focus = (d[0], d[1], d[3] if len(d) == 4 else d[2]) if self.focus else None
         self.focus_reported = False
         self.empty_checks = 0
         self.get_logger().info("[EXPLORE] focus " + ("cleared" if self.focus is None else
@@ -90,6 +143,7 @@ class ExplorerNode(Node):
             # Do not cancel: the mission's own goal preempts ours in Nav2, and a cancel
             # racing that preemption would abort the mission goal instead.
             self.goal_handle, self.goal_xy, self.pending = None, None, False
+            self.goal_kind, self.view_goal, self.view_arrived = None, None, None
         else:
             self.complete_reported = False
             self.empty_checks = 0
@@ -100,6 +154,7 @@ class ExplorerNode(Node):
         if self.goal_handle is not None:
             self.goal_handle.cancel_goal_async()
         self.goal_handle, self.goal_xy, self.pending = None, None, False
+        self.goal_kind, self.view_goal, self.view_arrived = None, None, None
 
     def robot_pose(self):
         try:
@@ -128,39 +183,100 @@ class ExplorerNode(Node):
             return self.ml_weight * pb, f"ML {action}={classes.get(action)} p_blocked={pb:.2f}"
         return penalty
 
+    def usable_frontiers(self, robot, honour_cooldown, focus="current"):
+        """Frontiers worth a goal: not given up after repeated failures, reachable from the robot (unmapped cells
+        count as passable, see CameraCoverage.frontier_reach) and, inside find_frontiers, opening into unknown area
+        a person or the robot could occupy. With ``honour_cooldown`` also records what was skipped and why."""
+        skipped = {}
+        focus = self.focus if focus == "current" else focus
+        ctx = self.coverage.frontier_reach(self.grid, self.ginfo, robot[:2])
+        far = None if ctx is None else ctx[1]
+        if honour_cooldown:
+            fs = find_frontiers(self.grid, self.ginfo, robot[:2], self.cfg, self.blacklist, self.now(),
+                                self.ml_penalty(robot), focus, self.blocked, skipped, far, self.blacklist)
+        else:
+            fs = find_frontiers(self.grid, self.ginfo, robot[:2], self.cfg, focus=focus, skipped=skipped, far_free=far,
+                                avoid=self.blacklist)
+        fs, unreachable = self.coverage.reachable_goals(self.grid, self.ginfo, robot[:2], fs, ctx)
+        given = [f for f in fs if self.blacklist.failures(*f.goal_xy) >= self.max_frontier_failures]
+        fs = [f for f in fs if f not in given]
+        self.given_up = given
+        if honour_cooldown:
+            self.skipped = {**skipped, "unreachable": len(unreachable), "given up": len(given)}
+        return fs
+
+    def open_frontiers(self, robot):
+        """Every reachable frontier that opens onto a worthwhile unknown area, whether or not it is a usable goal
+        right now (robot standing at it, failed before, on cooldown): the published coverage marks these so that a
+        region with a place left to explore is never reported viewed."""
+        cfg = dataclasses.replace(self.cfg, min_goal_distance_m=0.0)
+        ctx = self.coverage.frontier_reach(self.grid, self.ginfo, robot[:2])
+        fs = find_frontiers(self.grid, self.ginfo, robot[:2], cfg, far_free=None if ctx is None else ctx[1])
+        return self.coverage.reachable_goals(self.grid, self.ginfo, robot[:2], fs, ctx)[0]
+
     def step(self):
-        if not self.enabled or self.map is None or not self.nav.server_is_ready():
+        if not self.enabled or self.grid is None or not self.nav.server_is_ready():
             return
         robot = self.robot_pose()
         if robot is None:
             return
+        if self.view_arrived is not None:
+            self.finish_view_wait()
+            return
         if self.goal_handle is not None or self.pending:
             self.check_active_goal()
             return
-        info = self.map.info
-        if abs(info.origin.orientation.z) > 1e-3:
-            self.get_logger().error("rotated map origin not supported", throttle_duration_sec=30.0)
-            return
-        grid = np.array(self.map.data, dtype=np.int16).reshape(info.height, info.width)
-        ginfo = GridInfo(info.resolution, info.origin.position.x, info.origin.position.y, info.width, info.height)
-        frontiers = find_frontiers(grid, ginfo, robot[:2], self.cfg, self.blacklist, self.now(),
-                                   self.ml_penalty(robot), self.focus)
+        frontiers = self.usable_frontiers(robot, True)
         self.publish_markers(frontiers)
         if not frontiers:
-            if find_frontiers(grid, ginfo, robot[:2], self.cfg, focus=self.focus):
+            if self.coverage.views > 0:
+                goal = self.coverage.plan_view(self.grid, self.ginfo, robot[:2], self.view_focus, self.view_blacklist,
+                                               self.now())
+                if goal is not None:
+                    self.empty_checks = 0
+                    self.send_view(goal, robot)
+                    return
+            waiting = self.usable_frontiers(robot, False)
+            self.skipped["given up"] = len(self.given_up)   # this call also sees the ones still on cooldown
+            if waiting:
                 self.empty_checks = 0
                 self.get_logger().info("[EXPLORE] all frontiers on failed-goal cooldown; waiting",
                                        throttle_duration_sec=10.0)
                 return
-            self.empty_checks += 1
-            if self.focus is not None:
-                if self.empty_checks >= self.empty_checks_to_finish and not self.focus_reported:
-                    self.focus_reported = True
-                    self.event("EXPLORATION_FOCUS_EXHAUSTED", "", "no reachable frontiers in focus region")
+            text, known = self.coverage.summarize(self.grid, self.ginfo, robot[:2], self.view_focus)
+            if self.coverage.views > 0 and not known:
+                # No coverage statistics (for example the robot is momentarily off navigable space): not a reason
+                # to declare exploration finished.
+                self.empty_checks = 0
+                self.get_logger().info(f"[EXPLORE] nothing to explore but {text}; waiting", throttle_duration_sec=10.0)
                 return
-            if self.empty_checks >= self.empty_checks_to_finish and not self.complete_reported:
+            self.empty_checks += 1
+            if self.empty_checks < self.empty_checks_to_finish:
+                return
+            if self.focus is None and self.given_up and self.retry_rounds_done < self.max_retry_rounds:
+                # Failures also come from load and TF delays: after a pause give every given-up place a fresh set
+                # of tries before calling the exploration finished. Bounded, so it still terminates.
+                if self.retry_due is None:
+                    self.retry_due = self.now() + self.retry_delay_sec
+                if self.now() < self.retry_due:
+                    return
+                self.retry_due = None
+                self.retry_rounds_done += 1
+                for f in self.given_up:
+                    self.blacklist.forgive(*f.goal_xy)
+                self.empty_checks = 0
+                self.get_logger().info(f"[EXPLORE] retrying {len(self.given_up)} given-up frontiers "
+                                       f"(round {self.retry_rounds_done}/{self.max_retry_rounds})")
+                return
+            skipped = ", ".join(f"{n} {why}" for why, n in self.skipped.items() if n)
+            detail = "no usable frontier" + (f" (skipped: {skipped})" if skipped else "") + "; " + text
+            if self.focus is not None:
+                if not self.focus_reported:
+                    self.focus_reported = True
+                    self.event("EXPLORATION_FOCUS_EXHAUSTED", "", detail)
+            elif not self.complete_reported:
                 self.complete_reported = True
-                self.event("EXPLORATION_COMPLETE", "", "no reachable frontiers remain")
+                self.event("EXPLORATION_COMPLETE", "", detail)
             return
         self.empty_checks = 0
         best = frontiers[0]
@@ -170,15 +286,44 @@ class ExplorerNode(Node):
             ml_notes = [f"({f.goal_xy[0]:.1f},{f.goal_xy[1]:.1f}) {n}" for f in frontiers[:4] for n in f.notes
                         if n.startswith("ML")]
             self.event("EXPLORATION_DECISION", "", "chosen=({:.2f},{:.2f}); {}".format(*best.goal_xy, " | ".join(ml_notes)))
+        self.goal_kind = "FRONTIER"
         self.send(best.goal_xy, robot)
 
-    def send(self, xy, robot):
+    def send_view(self, goal, robot):
+        self.goal_kind, self.view_goal = "VIEW", goal
+        self.event("VIEW_GOAL", "", json.dumps({"x": round(goal.x, 2), "y": round(goal.y, 2),
+                                                "yaw": round(goal.yaw, 2), "gain_m2": round(goal.gain_m2, 2)}))
+        self.send((goal.x, goal.y), robot, goal.yaw)
+
+    def finish_view_wait(self):
+        """At a view goal: let a frame be processed from here before driving off."""
+        if self.coverage.last_view_stamp > self.view_arrived or self.now() - self.view_arrived > self.view_wait_sec:
+            goal = self.view_goal
+            self.goal_kind, self.view_goal, self.view_arrived = None, None, None
+            self.coverage.record_attempt(goal)
+
+    def failed_here(self, xy, reason, blacklist=None):
+        """Second failure at one place: tell memory, which publishes the active blocked regions."""
+        if (blacklist or self.blacklist).failures(*xy) == 2:
+            self.event("ROUTE_BLOCKED", "", json.dumps({"x": round(xy[0], 2), "y": round(xy[1], 2),
+                                                        "radius_m": 0.5, "reason": reason}))
+
+    def view_done(self, failed):
+        goal = self.view_goal
+        if failed:
+            self.view_blacklist.add(goal.x, goal.y, self.now())
+            self.failed_here((goal.x, goal.y), "view goal failed twice", self.view_blacklist)
+            self.coverage.record_attempt(goal)
+        self.goal_kind, self.view_goal = None, None
+
+    def send(self, xy, robot, yaw=None):
         goal = NavigateToPose.Goal()
         goal.pose = PoseStamped()
         goal.pose.header.frame_id = self.map_frame
         goal.pose.header.stamp = self.get_clock().now().to_msg()
         goal.pose.pose.position.x, goal.pose.pose.position.y = xy
-        yaw = math.atan2(xy[1] - robot[1], xy[0] - robot[0])
+        if yaw is None:
+            yaw = math.atan2(xy[1] - robot[1], xy[0] - robot[0])
         goal.pose.pose.orientation.z, goal.pose.pose.orientation.w = math.sin(yaw / 2), math.cos(yaw / 2)
         self.goal_xy, self.goal_sent_at, self.pending = xy, self.now(), True
         self.nav.send_goal_async(goal).add_done_callback(lambda f: self.on_goal_response(f, xy))
@@ -189,8 +334,12 @@ class ExplorerNode(Node):
             return
         self.pending = False
         if not handle.accepted:
-            self.blacklist.add(*xy, self.now())
             self.goal_xy = None
+            if self.goal_kind == "VIEW":
+                self.view_done(failed=True)
+            else:
+                self.blacklist.add(*xy, self.now())
+                self.failed_here(xy, "frontier goal rejected twice")
             return
         self.goal_handle = handle
         handle.get_result_async().add_done_callback(lambda f: self.on_result(f, xy))
@@ -199,30 +348,65 @@ class ExplorerNode(Node):
         if self.goal_xy != xy:
             return
         status = fut.result().status
-        if status != GoalStatus.STATUS_SUCCEEDED and self.enabled:
-            self.blacklist.add(*xy, self.now())
-            self.get_logger().warn(f"[EXPLORE] frontier ({xy[0]:.2f}, {xy[1]:.2f}) failed (status {status}); blacklisted")
+        ok = status == GoalStatus.STATUS_SUCCEEDED
+        kind = self.goal_kind
         self.goal_handle, self.goal_xy = None, None
+        if not self.enabled:
+            return
+        if kind == "VIEW":
+            if ok:
+                self.view_arrived = self.now()
+            else:
+                self.get_logger().warn(f"[EXPLORE] view goal ({xy[0]:.2f}, {xy[1]:.2f}) failed (status {status})")
+                self.view_done(failed=True)
+        elif ok:
+            self.blacklist.reached(*xy, self.now())
+        else:
+            self.blacklist.add(*xy, self.now())
+            self.failed_here(xy, f"Nav2 failed twice (status {status})")
+            self.get_logger().warn(f"[EXPLORE] frontier ({xy[0]:.2f}, {xy[1]:.2f}) failed (status {status}); blacklisted")
 
     def check_active_goal(self):
         if self.goal_xy is None:
             return
         if self.now() - self.goal_sent_at > self.goal_timeout:
-            self.get_logger().warn("[EXPLORE] frontier goal timed out; blacklisting")
-            self.blacklist.add(*self.goal_xy, self.now())
+            self.get_logger().warn(f"[EXPLORE] {self.goal_kind or 'frontier'} goal timed out; blacklisting")
+            was_view = self.goal_kind == "VIEW"
+            bl = self.view_blacklist if was_view else self.blacklist
+            bl.add(*self.goal_xy, self.now())
+            self.failed_here(self.goal_xy, "goal timed out twice", bl)
+            if was_view:
+                self.coverage.record_attempt(self.view_goal)
             self.cancel()
             return
-        info = self.map.info
-        ginfo = GridInfo(info.resolution, info.origin.position.x, info.origin.position.y, info.width, info.height)
-        cell = world_to_cell(ginfo, *self.goal_xy)
+        if self.goal_kind == "VIEW":
+            r, c = self.view_goal.cells
+            if self.coverage.seen[r, c].mean() >= 0.8:
+                self.get_logger().info("[EXPLORE] view goal cells now seen; selecting next goal")
+                self.cancel()
+            return
+        cell = world_to_cell(self.ginfo, *self.goal_xy)
         if cell is None:
             return
-        grid = np.array(self.map.data, dtype=np.int16).reshape(info.height, info.width)
+        grid = self.grid
         r, c = cell
         win = frontier_mask(grid[max(0, r - 3):r + 4, max(0, c - 3):c + 4], self.cfg)
         if not win.any() and grid[r, c] >= 0:
             self.get_logger().info("[EXPLORE] goal area now mapped; selecting next frontier")
             self.cancel()
+
+    def publish_coverage(self):
+        """Classify the map against the camera and publish it, whether or not exploration is enabled."""
+        robot = self.robot_pose()
+        if self.grid is None or robot is None or not self.coverage_dirty:
+            return
+        self.coverage_dirty = False
+        out, _ = self.coverage.classify(self.grid, self.ginfo, robot[:2], self.open_frontiers(robot))
+        msg = OccupancyGrid()
+        msg.header.frame_id, msg.header.stamp = self.map_frame, self.get_clock().now().to_msg()
+        msg.info = self.map.info
+        msg.data = out.ravel().tolist()
+        self.pub_coverage.publish(msg)
 
     def event(self, etype, entity, detail):
         msg = MissionEvent(event_type=etype, entity_id=entity, detail=detail)

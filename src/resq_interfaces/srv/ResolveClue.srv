@@ -9,3 +9,7 @@ float32 confidence
 string reason
 uint64 memory_reference_revision
 float64 landmark_first_seen_sec
+nav_msgs/OccupancyGrid region   # 100 = relation holds, 0 = it does not; frame map
+string region_basis             # for example "within 2.5 m of L-0001"
+geometry_msgs/Point focus_center
+float32 focus_radius_m          # circle that encloses the region

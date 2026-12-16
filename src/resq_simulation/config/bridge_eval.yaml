@@ -1,0 +1,7 @@
+# Evaluation only: the contact bumper topic. Not part of bridge.yaml and not started by any launch file;
+# scripts/eval/container_entry.sh starts it next to the mission.
+- ros_topic_name: /resq_eval/contacts
+  gz_topic_name: /resq_eval/contacts
+  ros_type_name: ros_gz_interfaces/msg/Contacts
+  gz_type_name: gz.msgs.Contacts
+  direction: GZ_TO_ROS

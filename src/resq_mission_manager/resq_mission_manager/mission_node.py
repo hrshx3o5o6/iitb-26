@@ -2,6 +2,7 @@
 import json
 import math
 
+import numpy as np
 import rclpy
 from action_msgs.msg import GoalStatus
 from builtin_interfaces.msg import Duration
@@ -11,6 +12,7 @@ from nav2_msgs.srv import ClearEntireCostmap
 from rclpy.action import ActionClient
 from rclpy.node import Node
 from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy
+from nav_msgs.msg import OccupancyGrid
 from std_msgs.msg import Float64MultiArray, String
 from std_srvs.srv import SetBool, Trigger
 from tf2_ros import Buffer, TransformException, TransformListener
@@ -19,6 +21,7 @@ from resq_interfaces.msg import LandmarkRecord, MissionEvent, RescueClue, Surviv
 from resq_interfaces.srv import ConfirmRescue, ResolveClue, UpdateRecordStatus
 
 from .fsm import MissionConfig, MissionLogic, State
+from .region import CoverageView, RegionMask
 
 SOURCE = "mission_manager"
 
@@ -28,6 +31,8 @@ def sec(t) -> float:
 
 
 class MissionNode(Node):
+    sent_token = 0  # token of the newest goal sent to Nav2
+
     def __init__(self):
         super().__init__("mission_manager")
         p = self.declare_parameter
@@ -36,6 +41,7 @@ class MissionNode(Node):
         self.cfg = MissionConfig(
             mission_timeout_sec=p("mission_timeout_sec", 600.0).value,
             return_buffer_sec=p("return_buffer_sec", 90.0).value,
+            return_speed_mps=p("return_speed_mps", 0.14).value,
             base_x=p("base_x", 0.0).value, base_y=p("base_y", 0.0).value, base_yaw=p("base_yaw", 0.0).value,
             target_rescues=p("target_rescues", 2).value,
             approach_standoff_m=p("approach_standoff_m", 0.7).value,
@@ -47,14 +53,18 @@ class MissionNode(Node):
             max_approach_cycles=p("max_approach_cycles", 2).value,
             clue_focus_margin_m=p("clue_focus_margin_m", 1.5).value,
             clue_focus_timeout_sec=p("clue_focus_timeout_sec", 180.0).value,
-            service_reply_timeout_sec=p("service_reply_timeout_sec", 15.0).value)
-        self.landmark_retry_sec = p("landmark_retry_period_sec", 3.0).value
+            clue_spin_viewpoints=p("clue_spin_viewpoints", 8).value,
+            viewed_max_open_m2=p("viewed_max_open_m2", 0.5).value,
+            viewed_min_seen_share=p("viewed_min_seen_share", 0.6).value,
+            landmark_reresolve_sec=p("landmark_retry_period_sec", 5.0).value,
+            service_reply_timeout_sec=p("service_reply_timeout_sec", 15.0).value,
+            person_evidence_max_age_sec=p("person_evidence_max_age_sec", 10.0).value,
+            max_contrary_count=p("max_contrary_count", 3).value)
         self.logic = MissionLogic(self.cfg)
         self.started = False
         self.goal_handle = None
         self.active_client = None
         self.cancelled_upto = 0  # goals with token <= this were cancelled by the mission (e.g. abort)
-        self.last_landmark_retry = -1e9
 
         self.tf_buffer = Buffer()
         self.tf_listener = TransformListener(self.tf_buffer, self)
@@ -75,6 +85,7 @@ class MissionNode(Node):
         latched = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL, reliability=ReliabilityPolicy.RELIABLE)
         self.pub_focus = self.create_publisher(Float64MultiArray, "/resq/exploration/focus", latched)
         self.pub_state = self.create_publisher(String, "/resq/mission_state", 10)
+        self.create_subscription(OccupancyGrid, "/resq/exploration/coverage", self.on_coverage, latched)
         self.create_subscription(SurvivorRecord, "/resq/memory/survivors", self.on_survivor, 50)
         self.create_subscription(LandmarkRecord, "/resq/memory/landmarks", self.on_landmark, 50)
         self.create_subscription(RescueClue, "/resq/clues", self.on_clue, 10)
@@ -137,13 +148,18 @@ class MissionNode(Node):
         if not self.started:
             return
         rec = {"id": msg.survivor_id, "x": msg.pose.pose.position.x, "y": msg.pose.pose.position.y,
-               "status": msg.status, "last_seen": sec(msg.last_seen)}
+               "status": msg.status, "last_seen": sec(msg.last_seen),
+               "last_close_seen": sec(msg.last_close_seen), "contrary_count": int(msg.contrary_count)}
         self.run(self.logic.on_survivor(rec, self.now(), self.xy()))
 
+    def on_coverage(self, msg: OccupancyGrid) -> None:
+        i = msg.info
+        self.logic.coverage = CoverageView(np.asarray(msg.data, dtype=np.int8).reshape(i.height, i.width),
+                                           i.resolution, i.origin.position.x, i.origin.position.y)
+
     def on_landmark(self, msg: LandmarkRecord) -> None:
-        if self.started and msg.status == LandmarkRecord.CONFIRMED and self.now() - self.last_landmark_retry > self.landmark_retry_sec:
-            self.last_landmark_retry = self.now()
-            self.run(self.logic.on_landmark_update(self.now()))
+        if self.started and msg.status == LandmarkRecord.CONFIRMED:
+            self.run(self.logic.on_landmark_update(self.now(), msg.landmark_type, msg.landmark_id))
 
     def on_clue(self, msg: RescueClue) -> None:
         clue = {"clue_id": msg.clue_id, "source_survivor_id": msg.source_survivor_id,
@@ -171,7 +187,8 @@ class MissionNode(Node):
         self.cli_explore.call_async(SetBool.Request(data=True))
 
     def do_set_exploration_focus(self, d) -> None:
-        self.pub_focus.publish(Float64MultiArray(data=[d["x"], d["y"], d["radius"]] if d else []))
+        self.pub_focus.publish(Float64MultiArray(
+            data=[d["x"], d["y"], d["radius"], d.get("view_radius", d["radius"])] if d else []))
 
     def do_stop_exploration(self, _) -> None:
         self.cli_explore.call_async(SetBool.Request(data=False))
@@ -219,6 +236,7 @@ class MissionNode(Node):
             self.run(self.logic.on_nav_result(token, False, self.now(), self.xy()))
             return
         self.active_client = client
+        self.sent_token = token
         fut = client.send_goal_async(goal)
         fut.add_done_callback(lambda f: self._on_goal_response(f, token, client))
 
@@ -234,7 +252,9 @@ class MissionNode(Node):
             # races Nav2's preemption and can abort the new goal); a stale goal on the other server
             # (Spin vs NavigateToPose), or the current goal after the mission cancelled navigation,
             # would keep driving the base, so cancel those.
-            if client is not self.active_client or (dead and token == self.logic.nav_token):
+            # A goal the mission cancelled and replaced with nothing (token is still the newest one sent, e.g. a
+            # return goal interrupted by a clue) must be cancelled here too: no newer goal will preempt it.
+            if client is not self.active_client or (dead and token >= self.sent_token):
                 handle.cancel_goal_async()
             return
         self.goal_handle = handle
@@ -250,11 +270,12 @@ class MissionNode(Node):
         req = ConfirmRescue.Request(survivor_id=d["id"])
         req.survivor_position.x, req.survivor_position.y = float(d["x"]), float(d["y"])
         self.get_logger().info(f"[RESCUE] Confirmation requested for {d['id']}")
-        self.cli_confirm.call_async(req).add_done_callback(lambda f: self._on_confirm(f, d["id"]))
+        self.cli_confirm.call_async(req).add_done_callback(lambda f: self._on_confirm(f, d["id"], d.get("token")))
 
-    def _on_confirm(self, fut, sid) -> None:
+    def _on_confirm(self, fut, sid, token=None) -> None:
         r = fut.result()
-        self.run(self.logic.on_confirmation(sid, r.confirmed, r.confirmation_id, r.reason, self.now(), self.xy()))
+        self.run(self.logic.on_confirmation(sid, r.confirmed, r.confirmation_id, r.reason, self.now(), self.xy(),
+                                            token))
 
     def do_resolve_clue(self, d) -> None:
         c = d["clue"]
@@ -262,9 +283,10 @@ class MissionNode(Node):
         req.clue = RescueClue(clue_id=c["clue_id"], source_survivor_id=c["source_survivor_id"],
                               target_entity_type=c["target_entity_type"], landmark_type=c["landmark_type"],
                               spatial_relation=c["spatial_relation"], search_radius_m=float(c["search_radius_m"]))
-        self.cli_resolve.call_async(req).add_done_callback(self._on_resolution)
+        token = d.get("token")
+        self.cli_resolve.call_async(req).add_done_callback(lambda f: self._on_resolution(f, token))
 
-    def _on_resolution(self, fut) -> None:
+    def _on_resolution(self, fut, token=None) -> None:
         r = fut.result()
         q = lambda p: 2 * math.atan2(p.pose.orientation.z, p.pose.orientation.w)  # noqa: E731
         res = {"status": r.resolution_status, "reason": r.reason, "candidate_ids": list(r.candidate_landmark_ids),
@@ -272,7 +294,12 @@ class MissionNode(Node):
                "radius": r.search_radius_m,
                "search_goals": [(g.pose.position.x, g.pose.position.y, q(g)) for g in r.search_goals],
                "memory_reference_revision": r.memory_reference_revision,
-               "landmark_first_seen": r.landmark_first_seen_sec}
+               "landmark_first_seen": r.landmark_first_seen_sec, "token": token,
+               "basis": r.region_basis, "focus": (r.focus_center.x, r.focus_center.y, float(r.focus_radius_m))}
+        if r.resolution_status == "REGION_READY":
+            g = r.region
+            res["region"] = RegionMask(g.info.resolution, g.info.origin.position.x, g.info.origin.position.y,
+                                       np.asarray(g.data, dtype=np.int8).reshape(g.info.height, g.info.width) > 50)
         if r.resolution_status == "REGION_READY":
             self.get_logger().info(f"[MEMORY] Landmark {res['candidate_ids'][0]} retrieved; first seen "
                                    f"t={r.landmark_first_seen_sec:.1f}s (revision {r.memory_reference_revision})")
@@ -288,11 +315,16 @@ class MissionNode(Node):
     def do_save(self, _) -> None:
         self.cli_save.call_async(Trigger.Request())
 
+    def coverage_summary(self):
+        return self.logic.coverage_summary()
+
     def do_summary(self, _) -> None:
         lg = self.logic
         robot = self.robot_xy()
         summary = {
             "final_state": lg.state.value,
+            "target_rescues": self.cfg.target_rescues,
+            "camera_coverage": self.coverage_summary(),
             "elapsed_sec": round(self.now() - (lg.start_time or self.now()), 1),
             "confirmed_rescues": lg.rescued,
             "survivors_handled": sorted(lg.handled),

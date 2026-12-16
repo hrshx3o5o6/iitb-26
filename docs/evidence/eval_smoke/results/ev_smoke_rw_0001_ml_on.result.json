@@ -1,0 +1,110 @@
+{
+ "batch": "smoke",
+ "blockage": null,
+ "clue_directed_states_entered": false,
+ "clues": [
+  {
+   "clue_directed_goal_sent": false,
+   "clue_id": "C-0001",
+   "index": 1,
+   "outcome": "target_rescued_after",
+   "reason": "survivor S-0004 rescued within 3.0 m of L-0004",
+   "released_at": 81.276,
+   "status": "RESOLVED",
+   "target": "survivor_4",
+   "text": "SURVIVOR,YELLOW_TANK,NEAR,3.0"
+  },
+  {
+   "clue_directed_goal_sent": false,
+   "clue_id": "C-0002",
+   "index": 2,
+   "outcome": "target_rescued_after",
+   "reason": "survivor S-0003 rescued within 2.0 m of L-0002",
+   "released_at": 100.224,
+   "status": "RESOLVED",
+   "target": "survivor_1",
+   "text": "SURVIVOR,YELLOW_CONTAINER,BESIDE,2.0"
+  }
+ ],
+ "collisions": {
+  "episodes": 0,
+  "models": [],
+  "seconds": 0,
+  "survivor_contacts": 0
+ },
+ "commit": "e1387da6aab967e1ba34fdc866ed9062b722dc7b",
+ "contact_estimate": {
+  "basis": "SLAM poses, linearly interpolated, uncertainty about 0.1 m; not simulator contacts",
+  "estimate": true,
+  "min_disc_gap_m": -0.042,
+  "min_legs_gap_m": 0.064,
+  "per_survivor": [
+   {
+    "min_disc_gap_m": 0.184,
+    "min_legs_gap_m": 0.321,
+    "min_wheel_to_plate_m": 0.288,
+    "part": "wheel_left",
+    "survivor": "survivor_1",
+    "wheel_over_plate": false
+   },
+   {
+    "min_disc_gap_m": -0.042,
+    "min_legs_gap_m": 0.064,
+    "min_wheel_to_plate_m": -0.045,
+    "part": "wheel_right",
+    "survivor": "survivor_2",
+    "wheel_over_plate": true
+   },
+   {
+    "min_disc_gap_m": -0.016,
+    "min_legs_gap_m": 0.143,
+    "min_wheel_to_plate_m": 0.116,
+    "part": "wheel_left",
+    "survivor": "survivor_3",
+    "wheel_over_plate": false
+   },
+   {
+    "min_disc_gap_m": 0.105,
+    "min_legs_gap_m": 0.171,
+    "min_wheel_to_plate_m": 0.092,
+    "part": "wheel_right",
+    "survivor": "survivor_4",
+    "wheel_over_plate": false
+   }
+  ],
+  "pose_dt_max_s": 68.0,
+  "pose_dt_median_s": 3.0,
+  "wheel_plate_passes": 1
+ },
+ "dirty": true,
+ "elapsed_sec": 616.6,
+ "false_landmarks": 0,
+ "false_rescues": 0,
+ "final_distance_to_base_m": 0.23998058621723115,
+ "final_state": "MISSION_COMPLETE",
+ "interruptions": [],
+ "lighting": null,
+ "map_coverage": 0.963201194051067,
+ "mission_success": true,
+ "nav_failures": 3,
+ "outcome": "completed",
+ "position_error_m": {
+  "max": 0.09680855195215807,
+  "mean": 0.05953135777432188,
+  "per_match": [
+   0.024737177809997624,
+   0.027586604983228572,
+   0.08899309635190324,
+   0.09680855195215807
+  ]
+ },
+ "rescued": 4,
+ "returned_to_base": true,
+ "run_id": "ev_smoke_rw_0001_ml_on",
+ "seed": 1,
+ "survivors_detected": 4,
+ "survivors_total": 4,
+ "variant": "ml_on",
+ "wall_sec": 667.1,
+ "world": "rw_0001"
+}

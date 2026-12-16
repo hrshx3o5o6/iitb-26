@@ -12,6 +12,8 @@ from dataclasses import dataclass, field
 from enum import Enum
 from typing import Dict, List, Optional, Tuple
 
+from .region import CoverageView
+
 XY = Tuple[float, float]
 
 
@@ -53,6 +55,7 @@ class Action:
 class MissionConfig:
     mission_timeout_sec: float = 600.0
     return_buffer_sec: float = 90.0
+    return_speed_mps: float = 0.14
     base_x: float = 0.0
     base_y: float = 0.0
     base_yaw: float = 0.0
@@ -67,7 +70,13 @@ class MissionConfig:
     max_approach_cycles: int = 2
     clue_focus_margin_m: float = 1.5
     clue_focus_timeout_sec: float = 180.0
+    clue_spin_viewpoints: int = 8
     service_reply_timeout_sec: float = 15.0
+    viewed_max_open_m2: float = 0.5
+    viewed_min_seen_share: float = 0.6
+    landmark_reresolve_sec: float = 5.0
+    person_evidence_max_age_sec: float = 10.0  # newest close PERSON detection may be this old on arrival
+    max_contrary_count: int = 3                # net landmark-instead-of-person frames that refuse a rescue
 
 
 def _d(a: XY, b: XY) -> float:
@@ -108,6 +117,17 @@ class MissionLogic:
         self.return_reason = ""
         self.return_interruptible = False
         self.revisit_evidence: Dict[str, dict] = {}
+        self.coverage: Optional[CoverageView] = None
+        self.spins_done = 0
+        self.rescued_at: Dict[str, dict] = {}
+        self.credited: Dict[str, str] = {}
+        self.known: Dict[str, dict] = {}
+        self.refreshing = False
+        self.refreshed: set = set()
+        self.resolve_token = 0
+        self.confirm_token = 0
+        self.final_retried: set = set()  # deferred clues already re-resolved once at the end of exploration
+        self.due_clues: set = set()  # deferred clue ids whose landmark appeared while we could not act
 
     # ---------------- helpers ----------------
     def _go(self, new: State, reason: str, now: float) -> List[Action]:
@@ -135,8 +155,19 @@ class MissionLogic:
             detail = json.dumps(detail)
         return Action("EVENT", {"type": kind, "entity": entity, "detail": detail})
 
-    def deadline(self) -> float:
-        return (self.start_time or 0.0) + self.cfg.mission_timeout_sec - self.cfg.return_buffer_sec
+    def _target_met(self) -> bool:
+        return self.cfg.target_rescues > 0 and len(self.rescued) >= self.cfg.target_rescues
+
+    def reserve(self, robot_xy: Optional[XY] = None) -> float:
+        """Seconds kept back for the drive home: the larger of the fixed buffer and distance / speed."""
+        buf = self.cfg.return_buffer_sec
+        if robot_xy is None or not all(math.isfinite(v) for v in robot_xy) or self.cfg.return_speed_mps <= 0:
+            return buf
+        dist = math.hypot(robot_xy[0] - self.cfg.base_x, robot_xy[1] - self.cfg.base_y)
+        return max(buf, dist / self.cfg.return_speed_mps)
+
+    def deadline(self, robot_xy: Optional[XY] = None) -> float:
+        return (self.start_time or 0.0) + self.cfg.mission_timeout_sec - self.reserve(robot_xy)
 
     # ---------------- lifecycle ----------------
     def start(self, now: float) -> List[Action]:
@@ -154,16 +185,18 @@ class MissionLogic:
             return []
         if self.clue_focus and self.state == State.SEARCHING_CLUE_REGION and now > self.clue_focus["deadline"]:
             return self._finish_focus("clue region search timed out", now, robot_xy)
-        if self.state != State.RETURNING_TO_BASE and now >= self.deadline():
+        if self.state != State.RETURNING_TO_BASE and now >= self.deadline(robot_xy):
             return self._return_to_base(f"time budget reached at t={now - self.start_time:.0f}s "
-                                        f"(reserving {self.cfg.return_buffer_sec:.0f}s to return)", now)
+                                        f"(reserving {self.reserve(robot_xy):.0f}s to return)", now)
         if self.reply_deadline is not None and now > self.reply_deadline:
             self.reply_deadline = None
             why = f"no reply within {self.cfg.service_reply_timeout_sec:.0f}s"
             if self.state == State.REQUESTING_RESCUE_CONFIRMATION and self.current:
                 self.awaiting_confirmation = None  # a late reply is superseded by the retry
+                self.confirm_token += 1
                 return self.on_confirmation(self.current["id"], False, "", f"rescue adapter: {why}", now, robot_xy)
             if self.state == State.PROCESSING_CLUE and self.active_clue:
+                self.resolve_token += 1  # a reply that arrives later belongs to this abandoned request
                 return self.on_clue_resolution({"status": "PENDING_LANDMARK",
                                                 "reason": f"clue resolver: {why}; deferred"}, now, robot_xy)
         if self.state == State.VERIFYING_SURVIVOR and self.verify_deadline is not None and now > self.verify_deadline:
@@ -182,6 +215,7 @@ class MissionLogic:
         if self.clue_focus:
             acts.append(Action("SET_EXPLORATION_FOCUS", {}))
         self.clue_queue, self.deferred_clues, self.active_clue, self.clue_focus = [], [], None, None
+        self.resolution, self.search_goals = None, []
         return acts + [self._navigate(self.cfg.base_x, self.cfg.base_y, self.cfg.base_yaw, RETURN)]
 
     # ---------------- task selection ----------------
@@ -189,10 +223,14 @@ class MissionLogic:
         acts = self._go(State.RESOLVING_NEXT_TASK, "selecting next task", now)
         if self.pending:
             return acts + self._approach_nearest(now, robot_xy)
+        if self.active_clue and self.resolution:
+            acts += self._try_close_clue(now)  # before the target check: a satisfied clue is RESOLVED, not abandoned
+        if self._target_met():
+            return acts + self._return_to_base(f"all objectives complete ({len(self.rescued)} rescues)", now,
+                                               interruptible=True)
         if self.active_clue and self.clue_focus:
             if self.clue_focus.get("done") or now > self.clue_focus["deadline"]:
-                acts += self._end_clue("UNRESOLVED", self._focus_reason(
-                    self.clue_focus.get("done") or "clue region search timed out"))
+                acts += self._end_unfound(self.clue_focus.get("done") or "clue region search timed out", now)
             else:
                 return acts + self._go(State.SEARCHING_CLUE_REGION, "resuming clue region exploration", now) + \
                     [Action("START_EXPLORATION")]
@@ -200,21 +238,51 @@ class MissionLogic:
             x, y, yaw = self.search_goals[0]
             return acts + self._go(State.REVISITING_LANDMARK, "continuing clue search", now) + [
                 self._navigate(x, y, yaw, REVISIT, self.active_clue["clue_id"])]
+        if self.active_clue and self.resolution and not self.search_goals and not self.clue_focus:
+            return acts + self._focus_clue_region(now)
+        self._requeue_flagged(now)
         if self.clue_queue:
             return acts + self._process_next_clue(now)
-        if len(self.rescued) >= self.cfg.target_rescues and not self.deferred_clues:
-            return acts + self._return_to_base(f"all objectives complete ({len(self.rescued)} rescues)", now)
         if not self.exploration_complete:
             nxt = State.WAITING_FOR_LANDMARK if self.deferred_clues else State.EXPLORING
             return acts + self._go(nxt, "resuming frontier exploration", now) + [Action("START_EXPLORATION")]
         # Not final: a survivor seen on the way home is a new task (the time budget still applies).
-        return acts + self._return_to_base("no reachable frontiers and no remaining tasks", now, interruptible=True)
+        return acts + self._return_to_base("no reachable frontiers and no remaining tasks; "
+                                     f"{self._coverage_text(None)}", now, interruptible=True)
 
     # ---------------- survivors ----------------
+    def _evidence(self, now: float, since: Optional[float], need_close: bool = True) -> Tuple[bool, str]:
+        """Is there enough person evidence on the current record to ask for a rescue confirmation?
+
+        Memory owns the facts (``last_close_seen``, ``contrary_count``); this only compares them. A record without
+        the fields has no evidence; ``last_seen`` is never used instead.
+        close evidence: ``since`` is None -> newest close detection at most person_evidence_max_age_sec old;
+        otherwise it must be at or after ``since``. ``need_close`` False checks the contrary count only.
+        """
+        rec = self.current or {}
+        contrary = int(rec.get("contrary_count", 0) or 0)
+        close = rec.get("last_close_seen")
+        has_close = close is not None and close > 0
+        age = (now - close) if has_close else None
+        text = ("last close person detection " + (f"{age:.1f} s ago" if has_close else "never")
+                + f", contrary frames {contrary}")
+        if contrary >= self.cfg.max_contrary_count:
+            return False, text + f" (limit {self.cfg.max_contrary_count})"
+        if not need_close:
+            return True, text
+        if not has_close:
+            return False, text
+        if since is None:
+            return (age <= self.cfg.person_evidence_max_age_sec), text + f" (max age {self.cfg.person_evidence_max_age_sec:g} s)"
+        return (close >= since), text
+
     def on_survivor(self, rec: dict, now: float, robot_xy: XY) -> List[Action]:
         sid = rec["id"]
+        self.known[sid] = rec
         returning = self.state == State.RETURNING_TO_BASE
         if rec["status"] == "RESCUED" or self.state in TERMINAL or (returning and not self.return_interruptible):
+            return []
+        if returning and now >= self.deadline(robot_xy):
             return []
         if self.current and sid == self.current["id"]:
             return self._update_current(rec, now, robot_xy)
@@ -231,8 +299,10 @@ class MissionLogic:
     def _update_current(self, rec: dict, now: float, robot_xy: XY) -> List[Action]:
         moved = _d((rec["x"], rec["y"]), (self.current["x"], self.current["y"]))
         self.current.update(rec)
-        if self.state == State.VERIFYING_SURVIVOR and rec["last_seen"] >= self.arrival_time:
-            return self._request_confirmation(now, "fresh camera detection at approach pose")
+        if self.state == State.VERIFYING_SURVIVOR:
+            ok, text = self._evidence(now, self.arrival_time)
+            if ok:
+                return self._request_confirmation(now, f"close camera detection at approach pose ({text})")
         if self.state == State.APPROACHING_SURVIVOR and moved > self.cfg.approach_replan_distance_m:
             return [self._event("APPROACH_REPLAN", rec["id"], f"estimate moved {moved:.2f} m")] + \
                 self._approach_actions(robot_xy)
@@ -270,9 +340,11 @@ class MissionLogic:
         self.reply_deadline = now + self.cfg.service_reply_timeout_sec
         sid = self.current["id"]
         self.awaiting_confirmation = sid
+        self.confirm_token += 1
         return (self._go(State.REQUESTING_RESCUE_CONFIRMATION, reason, now)
                 + [Action("SET_SURVIVOR_STATUS", {"id": sid, "status": "AWAITING_CONFIRMATION"}),
-                   Action("REQUEST_CONFIRMATION", {"id": sid, "x": self.current["x"], "y": self.current["y"]})])
+                   Action("REQUEST_CONFIRMATION", {"id": sid, "x": self.current["x"], "y": self.current["y"],
+                                                   "token": self.confirm_token})])
 
     def _verification_failed(self, now: float, robot_xy: XY) -> List[Action]:
         sid = self.current["id"]
@@ -280,18 +352,22 @@ class MissionLogic:
             self.local_searches += 1
             return [self._event("VERIFY_LOCAL_SEARCH", sid, "no fresh detection; bounded local search")] + \
                 [self._spin(VERIFY_SPIN)]
-        acts = [self._event("VERIFY_FAILED", sid, "survivor not re-detected after local search"),
+        _, text = self._evidence(now, self.arrival_time)
+        acts = [self._event("VERIFY_FAILED", sid, f"no close person detection after local search ({text})"),
                 Action("SET_SURVIVOR_STATUS", {"id": sid, "status": "STALE"})]
         self.current = None
         return acts + self._next_task(now, robot_xy)
 
     def on_confirmation(self, sid: str, confirmed: bool, confirmation_id: str, reason: str,
-                        now: float, robot_xy: XY) -> List[Action]:
+                        now: float, robot_xy: XY, token: Optional[int] = None) -> List[Action]:
+        if token is not None and token != self.confirm_token:
+            return [self._event("CONFIRMATION_IGNORED", sid, "reply to an earlier request")]
         if (self.state == State.RETURNING_TO_BASE and confirmed and confirmation_id
                 and sid == self.awaiting_confirmation):
             # Requested before the time budget forced the return: the adapter did confirm it.
             self.awaiting_confirmation = None
             self.rescued.append(sid)
+            self.rescued_at[sid] = {"xy": (self.current["x"], self.current["y"]), "t": now}
             self.current = None
             return [self._event("RESCUE_CONFIRMED", sid, {"confirmation_id": confirmation_id, "reason": reason,
                                                           "note": "reply arrived after return to base began"})]
@@ -301,9 +377,14 @@ class MissionLogic:
         self.awaiting_confirmation = None
         if confirmed and confirmation_id:
             self.rescued.append(sid)
+            self.exploration_complete = False  # the explorer re-reports completion if nothing is left
             acts = [self._event("RESCUE_CONFIRMED", sid, {"confirmation_id": confirmation_id, "reason": reason})]
-            acts += self._check_clue_satisfied((self.current["x"], self.current["y"]), sid, now)
+            self.rescued_at[sid] = {"xy": (self.current["x"], self.current["y"]), "t": now}
             self.current = None
+            closed = self._try_close_clue(now)
+            acts += closed
+            if not closed and self._wants_refresh():
+                return acts + self._start_refresh(now)
             return acts + self._next_task(now, robot_xy)
         self.confirm_attempts += 1
         acts = [self._event("RESCUE_REJECTED", sid, {"attempt": self.confirm_attempts, "reason": reason})]
@@ -317,35 +398,85 @@ class MissionLogic:
 
     # ---------------- clues ----------------
     def on_clue(self, clue: dict, now: float) -> List[Action]:
+        if not clue.get("received_at") or clue["received_at"] <= 0:
+            clue["received_at"] = now  # an unset stamp (0) is not a time
         self.clue_queue.append(clue)
         acts = [self._event("CLUE_RECEIVED", clue["clue_id"],
                             f"{clue['spatial_relation']} {clue['landmark_type']} from {clue.get('source_survivor_id')}")]
         if self.state in (State.EXPLORING, State.WAITING_FOR_LANDMARK, State.CLUE_AMBIGUOUS, State.RESOLVING_NEXT_TASK):
             acts += [Action("STOP_EXPLORATION")] + self._process_next_clue(now)
+        elif self.state == State.RETURNING_TO_BASE:
+            if self.return_interruptible and not self._target_met():
+                # Invalidate the return goal so its cancellation result is ignored.
+                self.nav_token += 1
+                acts += [Action("STOP_EXPLORATION"), Action("CANCEL_NAVIGATION")] + self._process_next_clue(now)
+            else:
+                self.clue_queue.remove(clue)
+                acts.append(Action("SET_CLUE_STATUS", {"id": clue["clue_id"], "status": "UNRESOLVED",
+                                                       "reason": f"mission returning: {self.return_reason}"}))
         return acts
 
     def _process_next_clue(self, now: float) -> List[Action]:
         self.active_clue = self.clue_queue.pop(0)
         self.active_clue.setdefault("received_at", now)
         self.reply_deadline = now + self.cfg.service_reply_timeout_sec
+        self.resolve_token += 1
         return self._go(State.PROCESSING_CLUE, f"resolving clue {self.active_clue['clue_id']}", now) + \
-            [Action("RESOLVE_CLUE", {"clue": self.active_clue})]
+            [Action("RESOLVE_CLUE", {"clue": self.active_clue, "token": self.resolve_token})]
 
-    def on_landmark_update(self, now: float) -> List[Action]:
-        if not self.deferred_clues or self.state not in (State.EXPLORING, State.WAITING_FOR_LANDMARK, State.CLUE_AMBIGUOUS):
+    def _landmark_due(self, clue: dict, ltype: str, lid: str, now: float) -> bool:
+        """A landmark of the clue's type that is not a known ambiguous candidate. Repeats for the same landmark
+        back off (5, 10, 20 ... at most 60 s) so a clue that stays PENDING is not re-resolved in a loop."""
+        if clue["landmark_type"] != ltype or lid in clue.get("ambiguous_ids", ()):
+            return False
+        n, last = clue.get("tries", {}).get(lid, (0, -1e18))
+        return n == 0 or now - last >= min(60.0, self.cfg.landmark_reresolve_sec * 2 ** (n - 1))
+
+    def _requeue(self, clues: List[dict], now: float) -> None:
+        for c in clues:
+            lid = c.pop("due_id", "")
+            n, _ = c.setdefault("tries", {}).get(lid, (0, 0))
+            c["tries"][lid] = (n + 1, now)
+            self.due_clues.discard(c["clue_id"])
+        self.clue_queue.extend(clues)
+        self.deferred_clues = [c for c in self.deferred_clues if c not in clues]
+
+    def on_landmark_update(self, now: float, landmark_type: str = "", landmark_id: str = "") -> List[Action]:
+        if not self.deferred_clues:
             return []
-        self.clue_queue.extend(self.deferred_clues)
-        self.deferred_clues = []
+        if landmark_type or landmark_id:
+            due = [c for c in self.deferred_clues if self._landmark_due(c, landmark_type, landmark_id, now)]
+        else:
+            due = list(self.deferred_clues)
+        if not due:
+            return []
+        for c in due:
+            c["due_id"] = landmark_id
+        if self.state not in (State.EXPLORING, State.WAITING_FOR_LANDMARK, State.CLUE_AMBIGUOUS):
+            for c in due:  # cannot act now: remember it for the next task selection
+                self.due_clues.add(c["clue_id"])
+            return []
+        self._requeue(due, now)
         return [Action("STOP_EXPLORATION")] + self._process_next_clue(now)
+
+    def _requeue_flagged(self, now: float) -> None:
+        flagged = [c for c in self.deferred_clues if c["clue_id"] in self.due_clues]
+        if flagged:
+            self._requeue(flagged, now)
 
     def on_clue_resolution(self, res: dict, now: float, robot_xy: XY) -> List[Action]:
         if self.state != State.PROCESSING_CLUE or not self.active_clue:
             return []
+        if res.get("token") is not None and res["token"] != self.resolve_token:
+            return []  # a late reply to an earlier request
         self.reply_deadline = None
         clue = self.active_clue
         cid, status = clue["clue_id"], res["status"]
+        if self.refreshing:
+            return self._apply_refresh(res, now, robot_xy)
         if status == "REGION_READY":
             self.resolution = res
+            self.spins_done = 0
             self.search_goals = list(res["search_goals"]) or [(res["target"][0], res["target"][1], 0.0)]
             self.revisit_evidence[cid] = {
                 "landmark_id": res["candidate_ids"][0],
@@ -353,13 +484,19 @@ class MissionLogic:
                 "memory_reference_revision": res["memory_reference_revision"],
                 "clue_received_at": clue["received_at"],
                 "landmark_predates_clue": res["landmark_first_seen"] < clue["received_at"],
-                "revisit_goal_sent": True, "revisit_reached": False}
+                "revisit_goal_sent": False, "revisit_reached": False}
+            closed = self._try_close_clue(now)
+            self.revisit_evidence[cid]["revisit_goal_sent"] = not closed
+            acts = [self._event("CLUE_RESOLVED_TO_LANDMARK", cid, {**self.revisit_evidence[cid], "reason": res["reason"]}),
+                    Action("SET_CLUE_STATUS", {"id": cid, "status": "SEARCHING", "reason": res["reason"]})]
+            if closed:
+                return acts + closed + self._next_task(now, robot_xy)
             x, y, yaw = self.search_goals[0]
-            return ([self._event("CLUE_RESOLVED_TO_LANDMARK", cid, {**self.revisit_evidence[cid], "reason": res["reason"]}),
-                     Action("SET_CLUE_STATUS", {"id": cid, "status": "SEARCHING", "reason": res["reason"]})]
-                    + self._go(State.REVISITING_LANDMARK, f"revisiting remembered {clue['landmark_type']}", now)
+            return (acts + self._go(State.REVISITING_LANDMARK, f"revisiting remembered {clue['landmark_type']}", now)
                     + [self._navigate(x, y, yaw, REVISIT, cid)])
         if status in ("PENDING_LANDMARK", "AMBIGUOUS"):
+            if status == "AMBIGUOUS":
+                clue["ambiguous_ids"] = list(res.get("candidate_ids") or [])
             self.deferred_clues.append(clue)
             self.active_clue = None
             nxt = State.WAITING_FOR_LANDMARK if status == "PENDING_LANDMARK" else State.CLUE_AMBIGUOUS
@@ -369,13 +506,87 @@ class MissionLogic:
         return [Action("SET_CLUE_STATUS", {"id": cid, "status": "UNRESOLVED", "reason": res["reason"]})] + \
             self._next_task(now, robot_xy)
 
-    def _check_clue_satisfied(self, survivor_xy: XY, sid: str, now: float) -> List[Action]:
-        if not self.active_clue or not self.resolution:
+    # ---------------- satisfaction ----------------
+    def _in_region(self, xy: XY) -> bool:
+        region = (self.resolution or {}).get("region")
+        return region is not None and region.contains(*xy)
+
+    def _candidates(self) -> List[str]:
+        """Rescued survivors inside the clue region, excluding the clue's source and ones credited elsewhere."""
+        clue = self.active_clue
+        return [sid for sid, r in self.rescued_at.items()
+                if self._in_region(r["xy"]) and sid != clue.get("source_survivor_id")
+                and self.credited.get(sid, clue["clue_id"]) == clue["clue_id"]]
+
+    def _region_viewed(self) -> bool:
+        """The camera looked at the region: no usable frontier in it, little open area, and the seen area is a
+        minimum share of everything in it that is not known to be occupied or unreachable (unmapped counts against)."""
+        region = (self.resolution or {}).get("region")
+        if self.coverage is None or region is None:
+            return False
+        st = self.coverage.stats(region)
+        known = st.seen_m2 + st.unseen_m2 + st.unmapped_m2
+        return (st.frontier_m2 <= 0 and st.open_m2 < self.cfg.viewed_max_open_m2 and st.seen_m2 > 0
+                and st.seen_m2 >= self.cfg.viewed_min_seen_share * known)
+
+    def _unrescued_recorded(self) -> bool:
+        return any(self._in_region((r["x"], r["y"])) and r["status"] not in ("RESCUED", "STALE")
+                   for r in self.known.values())
+
+    def _try_close_clue(self, now: float) -> List[Action]:
+        if not self.active_clue or not self.resolution or self.resolution.get("region") is None:
             return []
-        res = self.resolution
-        if _d(survivor_xy, tuple(res["target"])) > res["radius"]:
+        cands = self._candidates()
+        if not cands:
             return []
-        return self._end_clue("RESOLVED", f"survivor {sid} rescued within {res['radius']:.1f} m of landmark")
+        basis = self.resolution.get("basis", "in the clue region")
+        received = self.active_clue.get("received_at", 0.0)
+        after = [sid for sid in cands if self.rescued_at[sid]["t"] >= received]
+        if after:
+            sid = after[0]
+            self.credited[sid] = self.active_clue["clue_id"]
+            return self._end_clue("RESOLVED", f"survivor {sid} rescued {basis}")
+        if self._region_viewed() and not self._unrescued_recorded():
+            sid = cands[0]
+            self.credited[sid] = self.active_clue["clue_id"]
+            return self._end_clue("RESOLVED", f"{sid} was already rescued {basis} before this clue arrived; "
+                                              f"{self._coverage_text(self.resolution['region'])}; no other person seen")
+        return []
+
+    def _end_unfound(self, why: str, now: float) -> List[Action]:
+        closed = self._try_close_clue(now)
+        if closed:
+            return closed
+        reason = self._focus_reason(why)
+        cands = self._candidates() if self.resolution and self.resolution.get("region") is not None else []
+        if cands and not self._region_viewed():
+            reason += (f"; {cands[0]}, rescued before this clue, is in the region but another person "
+                       "cannot be ruled out")
+        return self._end_clue("UNRESOLVED", reason)
+
+    # ---------------- INSIDE refresh ----------------
+    def _wants_refresh(self) -> bool:
+        return bool(self.active_clue and self.resolution and not self.refreshing
+                    and self.active_clue["spatial_relation"] == "INSIDE")
+
+    def _start_refresh(self, now: float) -> List[Action]:
+        self.refreshing = True
+        self.reply_deadline = now + self.cfg.service_reply_timeout_sec
+        self.resolve_token += 1
+        return self._go(State.PROCESSING_CLUE, "re-resolving INSIDE region as the map grew", now) + \
+            [Action("RESOLVE_CLUE", {"clue": self.active_clue, "token": self.resolve_token})]
+
+    def _apply_refresh(self, res: dict, now: float, robot_xy: XY) -> List[Action]:
+        self.refreshing = False
+        acts: List[Action] = []
+        if res["status"] == "REGION_READY" and self.resolution is not None:
+            for key in ("region", "basis", "focus"):
+                self.resolution[key] = res[key]
+            if self.clue_focus:
+                x, y, r = res["focus"]
+                self.clue_focus.update({"x": x, "y": y, "radius": r + self.cfg.clue_focus_margin_m})
+                acts.append(self._focus_action())
+        return acts + self._next_task(now, robot_xy)
 
     def _end_clue(self, status: str, reason: str) -> List[Action]:
         acts = [Action("SET_CLUE_STATUS", {"id": self.active_clue["clue_id"], "status": status, "reason": reason})]
@@ -384,17 +595,61 @@ class MissionLogic:
         self.active_clue, self.resolution, self.search_goals, self.clue_focus = None, None, [], None
         return acts
 
+    def coverage_summary(self) -> Optional[dict]:
+        """Overall camera coverage for the mission summary, defined as in the log text: seen share of reachable
+        space. The unmapped area (mostly outside the building) is reported separately and labelled."""
+        if self.coverage is None:
+            return None
+        st = self.coverage.stats(None)
+        total = st.seen_m2 + st.unseen_m2
+        return {"seen_fraction": round(st.seen_m2 / total if total > 0 else 0.0, 3),
+                "unseen_m2": round(st.unseen_m2, 1),
+                "unmapped_m2": round(st.unmapped_m2, 1),
+                "unmapped_note": "mapped-as-unknown area, mostly outside the building; not part of seen_fraction"}
+
+    def _coverage_text(self, region) -> str:
+        if self.coverage is None:
+            return "camera coverage unknown"
+        st = self.coverage.stats(region)
+        what = "of the region" if region is not None else "of reachable space"
+        if region is None:  # overall: the unmapped outside of the building is not part of the search space
+            total = st.seen_m2 + st.unseen_m2
+            return f"camera saw {100 * (st.seen_m2 / total if total > 0 else 0.0):.0f}% {what} ({st.unseen_m2:.1f} m2 unseen)"
+        unmapped = f", {st.unmapped_m2:.1f} m2 unmapped" if st.unmapped_m2 > 0 else ""
+        return f"camera saw {100 * st.seen_fraction:.0f}% {what} ({st.unseen_m2:.1f} m2 unseen{unmapped})"
+
     def _focus_reason(self, why: str) -> str:
         ev = self.revisit_evidence.get(self.active_clue["clue_id"]) or {}
-        return f"{why}; viewpoints {'reached' if ev.get('revisit_reached') else 'unreachable'}, no survivor detected"
+        region = (self.resolution or {}).get("region")
+        source = (self.active_clue or {}).get("source_survivor_id")
+        if self._unrescued_recorded():
+            tail = "a person recorded in the region was not rescued"
+        elif source in self.rescued_at and self._in_region(self.rescued_at[source]["xy"]):
+            tail = f"{source}, rescued in the region, is this clue's own source; no other survivor detected"
+        else:
+            tail = "no survivor detected"
+        return (f"{why}; viewpoints {'reached' if ev.get('revisit_reached') else 'unreachable'}; "
+                f"{self._coverage_text(region)}; {tail}")
+
+    def _focus_action(self) -> Action:
+        f = self.clue_focus
+        inside = self.active_clue["spatial_relation"] == "INSIDE"
+        # The room may not be fully mapped yet: for INSIDE the view circle is the frontier circle.
+        view_r = f["radius"] if inside else f["radius"] - self.cfg.clue_focus_margin_m
+        return Action("SET_EXPLORATION_FOCUS", {"x": f["x"], "y": f["y"], "radius": f["radius"], "view_radius": view_r})
 
     def _focus_clue_region(self, now: float) -> List[Action]:
         """Viewpoints are used up: explore the still-unmapped part of the clue region before giving up."""
-        (tx, ty), r = self.resolution["target"], self.resolution["radius"] + self.cfg.clue_focus_margin_m
+        cid = self.active_clue["clue_id"]
+        if self.active_clue["spatial_relation"] == "INSIDE" and cid not in self.refreshed:
+            self.refreshed.add(cid)  # the room grows as it is mapped: ask the resolver once more
+            return self._start_refresh(now)
+        tx, ty, fr = self.resolution["focus"]
+        r = fr + self.cfg.clue_focus_margin_m
         self.clue_focus = {"x": tx, "y": ty, "radius": r, "deadline": now + self.cfg.clue_focus_timeout_sec}
         return self._go(State.SEARCHING_CLUE_REGION,
                         f"viewpoints searched; exploring unmapped part of clue region (r={r:.1f} m)", now) + \
-            [Action("SET_EXPLORATION_FOCUS", {"x": tx, "y": ty, "radius": r}), Action("START_EXPLORATION")]
+            [self._focus_action(), Action("START_EXPLORATION")]
 
     def _finish_focus(self, why: str, now: float, robot_xy: XY) -> List[Action]:
         self.clue_focus["done"] = why
@@ -404,9 +659,9 @@ class MissionLogic:
         if not self.clue_focus:
             return []
         if self.state != State.SEARCHING_CLUE_REGION:
-            self.clue_focus["done"] = "clue region explored"
+            self.clue_focus["done"] = "clue region search finished"
             return []
-        return self._finish_focus("clue region explored", now, robot_xy)
+        return self._finish_focus("clue region search finished", now, robot_xy)
 
     # ---------------- navigation ----------------
     def on_exploration_complete(self, now: float, robot_xy: XY) -> List[Action]:
@@ -414,6 +669,12 @@ class MissionLogic:
         if self.clue_focus:
             return self.on_focus_exhausted(now, robot_xy)
         if self.state in (State.EXPLORING, State.WAITING_FOR_LANDMARK, State.CLUE_AMBIGUOUS):
+            self._requeue_flagged(now)  # a landmark appeared meanwhile: resolve those before giving up
+            # Memory may hold the landmark at a confidence the resolver still rejects, or a resolver call may have
+            # timed out: no update will ever flag such a clue. Re-resolve each deferred clue once before closing it.
+            last = [c for c in self.deferred_clues if c["clue_id"] not in self.final_retried]
+            self.final_retried.update(c["clue_id"] for c in last)
+            self._requeue(last, now)
             acts = [Action("SET_CLUE_STATUS", {"id": c["clue_id"], "status": "UNRESOLVED",
                                                "reason": "exploration exhausted before landmark resolved"})
                     for c in self.deferred_clues]
@@ -437,10 +698,13 @@ class MissionLogic:
         if purpose == APPROACH:
             if succeeded:
                 self.arrival_time = now
-                if self.current["last_seen"] > self.approach_started:
-                    return acts + self._request_confirmation(now, "camera re-detected survivor during approach")
+                # After a distance refusal the camera sees only legs: the second try needs no new close evidence.
+                ok, text = self._evidence(now, None, need_close=self.confirm_attempts == 0)
+                if ok:
+                    return acts + self._request_confirmation(now, f"close person evidence on arrival ({text})")
                 self.verify_deadline = now + self.cfg.verify_timeout_sec
-                return acts + self._go(State.VERIFYING_SURVIVOR, "at approach pose; awaiting fresh detection", now)
+                return acts + self._go(State.VERIFYING_SURVIVOR,
+                                       f"at approach pose; no sufficient person evidence ({text})", now)
             return acts + self._retry_or(now, robot_xy, lambda: self._give_up_survivor(now, robot_xy))
         if purpose == VERIFY_SPIN:
             if self.state == State.VERIFYING_SURVIVOR:
@@ -457,6 +721,12 @@ class MissionLogic:
         if purpose == SEARCH_SPIN:
             if self.search_goals:
                 self.search_goals.pop(0)
+            self.spins_done += 1
+            if self.spins_done >= self.cfg.clue_spin_viewpoints:
+                self.search_goals = []  # coverage-driven views take over from blind spins
+            closed = self._try_close_clue(now)
+            if closed:
+                return acts + closed + self._next_task(now, robot_xy)
             if self.search_goals:
                 x, y, yaw = self.search_goals[0]
                 return acts + self._go(State.REVISITING_LANDMARK, "next viewpoint around landmark", now) + \
@@ -479,7 +749,12 @@ class MissionLogic:
     def _give_up_survivor(self, now: float, robot_xy: XY) -> List[Action]:
         sid = self.current["id"]
         self.current = None
-        return [Action("SET_SURVIVOR_STATUS", {"id": sid, "status": "UNREACHABLE"})] + self._next_task(now, robot_xy)
+        acts = [Action("SET_SURVIVOR_STATUS", {"id": sid, "status": "UNREACHABLE"})]
+        if self.nav_goal is not None:
+            acts.append(self._event("ROUTE_BLOCKED", sid, {"x": self.nav_goal[0], "y": self.nav_goal[1],
+                                                           "radius_m": 0.5,
+                                                           "reason": "gave up approaching survivor after retries"}))
+        return acts + self._next_task(now, robot_xy)
 
     def _revisit_blocked(self, now: float, robot_xy: XY) -> List[Action]:
         x, y, _ = self.search_goals.pop(0)

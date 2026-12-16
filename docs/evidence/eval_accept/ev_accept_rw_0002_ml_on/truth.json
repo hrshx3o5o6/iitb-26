@@ -1,0 +1,273 @@
+{
+ "attempt": 0,
+ "base": [
+  0,
+  0
+ ],
+ "blockage": {
+  "kind": "wide",
+  "sx": 0.3,
+  "sy": 1.0,
+  "sz": 0.6,
+  "x": 1.92,
+  "y": 3.63,
+  "yaw": 2.3562
+ },
+ "bounds": [
+  -1.5,
+  -5.1,
+  11.5,
+  5.6
+ ],
+ "clues": [
+  {
+   "landmark": "blue_tank",
+   "landmark_type": "BLUE_TANK",
+   "radius_m": 3.0,
+   "relation": "WEST_OF",
+   "target": "survivor_2",
+   "text": "SURVIVOR,BLUE_TANK,WEST_OF,3.0"
+  }
+ ],
+ "doors": [
+  {
+   "kind": "corridor",
+   "rooms": [
+    "room_n1",
+    "corridor"
+   ],
+   "wall": "h",
+   "width": 0.9,
+   "x": 5.72,
+   "y": 1.1
+  },
+  {
+   "kind": "corridor",
+   "rooms": [
+    "room_n2",
+    "corridor"
+   ],
+   "wall": "h",
+   "width": 1.0,
+   "x": 10.07,
+   "y": 1.1
+  },
+  {
+   "kind": "corridor",
+   "rooms": [
+    "room_s1",
+    "corridor"
+   ],
+   "wall": "h",
+   "width": 1.0,
+   "x": 9.22,
+   "y": -1.1
+  },
+  {
+   "kind": "corridor",
+   "rooms": [
+    "room_s1",
+    "corridor"
+   ],
+   "wall": "h",
+   "width": 1.0,
+   "x": 0.33,
+   "y": -1.1
+  }
+ ],
+ "family": "spine",
+ "generator_version": 1,
+ "landmarks": [
+  {
+   "h": 1.01,
+   "label": "BLUE_TANK",
+   "name": "blue_tank",
+   "r": 0.36,
+   "rgb": "0.05 0.15 0.8",
+   "shape": "cylinder",
+   "x": 2.23,
+   "y": 4.85,
+   "yaw": 0.0
+  },
+  {
+   "h": 0.92,
+   "label": "RED_TANK",
+   "name": "red_tank",
+   "r": 0.29,
+   "rgb": "0.8 0.05 0.05",
+   "shape": "cylinder",
+   "x": 10.46,
+   "y": 0.01,
+   "yaw": 0.0
+  },
+  {
+   "label": "GREEN_CONTAINER",
+   "name": "green_container",
+   "rgb": "0.05 0.6 0.1",
+   "shape": "box",
+   "sx": 1.16,
+   "sy": 0.52,
+   "sz": 0.65,
+   "x": 9.54,
+   "y": -3.4,
+   "yaw": 0.0
+  }
+ ],
+ "lighting": "dusk",
+ "name": "rw_0002",
+ "obstacles": [
+  {
+   "h": 0.46,
+   "kind": "debris",
+   "name": "debris_1",
+   "r": 0.29,
+   "shape": "cylinder",
+   "x": 7.56,
+   "y": -2.74
+  },
+  {
+   "kind": "debris",
+   "name": "debris_2",
+   "shape": "box",
+   "sx": 0.31,
+   "sy": 0.75,
+   "sz": 0.48,
+   "x": 1.48,
+   "y": -4.17,
+   "yaw": 0.9312
+  }
+ ],
+ "orientation_deg": 0,
+ "rooms": [
+  {
+   "kind": "corridor",
+   "name": "corridor",
+   "sealed": false,
+   "x0": -1.5,
+   "x1": 11.5,
+   "y0": -1.1,
+   "y1": 1.1
+  },
+  {
+   "kind": "room",
+   "name": "room_n1",
+   "sealed": false,
+   "side": "n",
+   "x0": -1.5,
+   "x1": 7.0,
+   "y0": 1.1,
+   "y1": 5.6
+  },
+  {
+   "kind": "room",
+   "name": "room_n2",
+   "sealed": false,
+   "side": "n",
+   "x0": 7.0,
+   "x1": 11.5,
+   "y0": 1.1,
+   "y1": 5.6
+  },
+  {
+   "kind": "room",
+   "name": "room_s1",
+   "sealed": false,
+   "side": "s",
+   "x0": -1.5,
+   "x1": 11.5,
+   "y0": -5.1,
+   "y1": -1.1
+  }
+ ],
+ "schema": 1,
+ "seed": 2,
+ "sun_direction": [
+  0.3,
+  -0.2,
+  -0.9
+ ],
+ "survivors": [
+  {
+   "name": "survivor_1",
+   "room": "room_s1",
+   "x": 0.58,
+   "y": -3.5,
+   "yaw": 3.141593
+  },
+  {
+   "name": "survivor_2",
+   "room": "room_n1",
+   "x": 0.55,
+   "y": 4.63,
+   "yaw": 1.570796
+  }
+ ],
+ "walls": [
+  [
+   -1.5,
+   -5.1,
+   11.5,
+   -5.1
+  ],
+  [
+   -1.5,
+   5.6,
+   11.5,
+   5.6
+  ],
+  [
+   -1.5,
+   -5.1,
+   -1.5,
+   5.6
+  ],
+  [
+   11.5,
+   -5.1,
+   11.5,
+   5.6
+  ],
+  [
+   -1.5,
+   1.1,
+   5.27,
+   1.1
+  ],
+  [
+   6.17,
+   1.1,
+   9.57,
+   1.1
+  ],
+  [
+   10.57,
+   1.1,
+   11.5,
+   1.1
+  ],
+  [
+   -1.5,
+   -1.1,
+   -0.17,
+   -1.1
+  ],
+  [
+   0.83,
+   -1.1,
+   8.72,
+   -1.1
+  ],
+  [
+   9.72,
+   -1.1,
+   11.5,
+   -1.1
+  ],
+  [
+   7.0,
+   1.1,
+   7.0,
+   5.6
+  ]
+ ]
+}

@@ -11,7 +11,7 @@ import os
 import tempfile
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
-from typing import Callable, Dict, List, Optional
+from typing import Callable, Dict, List, Optional, Tuple
 
 SCHEMA_VERSION = 1
 
@@ -46,6 +46,7 @@ class Observation:
     confidence: float
     stamp: float
     uncertainty_m: float = 0.5
+    observer: Optional[Tuple[float, float]] = None  # camera position in map when observed
 
 
 @dataclass
@@ -69,6 +70,8 @@ class LandmarkRecord:
     created_revision: int
     updated_revision: int
     confidence_sum: float = 0.0
+    observer_x: Optional[float] = None  # camera position at the first observation; never updated
+    observer_y: Optional[float] = None
 
 
 @dataclass
@@ -85,6 +88,8 @@ class SurvivorRecord:
     updated_revision: int
     confirmation_id: Optional[str] = None
     confidence_sum: float = 0.0
+    last_close_seen: float = 0.0  # last PERSON detection made within close_range_m of the camera; 0 = never
+    contrary_count: int = 0       # net frames with a landmark on this spot and no person (see note_contrary)
 
 
 @dataclass
@@ -104,6 +109,12 @@ class MemoryConfig:
     landmark_min_confidence: float = 0.65
     min_uncertainty_m: float = 0.1
     stale_after_sec: float = 120.0
+    blocked_region_expiry_sec: float = 120.0
+    close_range_m: float = 2.5          # a person detection from this near counts as close evidence
+    contrary_min_range_m: float = 1.0   # landmark detections closer than this may be legs or a blob
+    contrary_radius_m: float = 0.6      # landmark must lie within this of the survivor record
+    contrary_min_confidence: float = 0.75
+    contrary_cap: int = 6
 
 
 class StatusTransitionError(ValueError):
@@ -177,7 +188,9 @@ class SemanticMemory:
                 pose=Pose2D(obs.x, obs.y), uncertainty_m=obs.uncertainty_m,
                 confidence=0.0, first_seen=obs.stamp, last_seen=obs.stamp,
                 observation_count=1, status=TENTATIVE, created_revision=rev,
-                updated_revision=rev, confidence_sum=max(obs.confidence, 1e-3))
+                updated_revision=rev, confidence_sum=max(obs.confidence, 1e-3),
+                observer_x=obs.observer[0] if obs.observer else None,
+                observer_y=obs.observer[1] if obs.observer else None)
             self.landmarks.append(rec)
         rec.confidence = _aggregate_confidence(rec, cfg.landmark_min_observations)
         if (rec.status == TENTATIVE and rec.observation_count >= cfg.landmark_min_observations
@@ -193,6 +206,40 @@ class SemanticMemory:
         return next((lm for lm in self.landmarks if lm.id == landmark_id), None)
 
     # ---------------- survivors ----------------
+    def _is_close(self, obs: Observation) -> bool:
+        return (obs.observer is not None
+                and _dist(obs.observer[0], obs.observer[1], obs.x, obs.y) <= self.config.close_range_m)
+
+    def _note_close(self, rec: SurvivorRecord, obs: Observation) -> None:
+        """A person seen from close up: remember when, and let the contrary count recover."""
+        if self._is_close(obs):
+            rec.last_close_seen = max(rec.last_close_seen, obs.stamp)
+            rec.contrary_count = max(0, rec.contrary_count - 1)
+
+    def note_contrary(self, obs: Observation) -> Optional[SurvivorRecord]:
+        """A landmark detection on the spot of a (not rescued) survivor record, without a person in the same frame.
+
+        Counts only confident detections from 1.0 to close_range_m: from closer in, legs can look like a blob.
+        The person detections of a frame are published before its landmarks and share the stamp, so
+        ``last_seen == obs.stamp`` means the person was seen in this frame. Returns the record if its count changed.
+        """
+        cfg = self.config
+        if obs.observer is None or obs.confidence < cfg.contrary_min_confidence:
+            return None
+        rng = _dist(obs.observer[0], obs.observer[1], obs.x, obs.y)
+        if not (cfg.contrary_min_range_m <= rng <= cfg.close_range_m):
+            return None
+        cands = [s for s in self.survivors if s.status != RESCUED
+                 and _dist(s.pose.x, s.pose.y, obs.x, obs.y) <= cfg.contrary_radius_m]
+        if not cands:
+            return None
+        rec = min(cands, key=lambda s: _dist(s.pose.x, s.pose.y, obs.x, obs.y))
+        if rec.last_seen == obs.stamp or rec.contrary_count >= cfg.contrary_cap:
+            return None
+        rec.contrary_count += 1
+        rec.updated_revision = self._bump()
+        return rec
+
     def associate_survivor(self, obs: Observation) -> AssociationResult:
         cfg = self.config
         radius = cfg.survivor_association_distance_m
@@ -214,6 +261,7 @@ class SemanticMemory:
                 best.updated_revision = rev
                 return AssociationResult("MATCHED_RESCUED", best, [best.id])
             _fuse(best, obs, cfg, rev)
+            self._note_close(best, obs)
             best.confidence = _aggregate_confidence(best, cfg.survivor_min_observations)
             if best.status in (UNVERIFIED, STALE) and best.observation_count >= cfg.survivor_min_observations:
                 best.status = LOCATED
@@ -233,6 +281,7 @@ class SemanticMemory:
             last_seen=obs.stamp, observation_count=1, status=UNVERIFIED,
             created_revision=rev, updated_revision=rev, confidence_sum=max(obs.confidence, 1e-3))
         rec.confidence = _aggregate_confidence(rec, cfg.survivor_min_observations)
+        self._note_close(rec, obs)
         self.survivors.append(rec)
         self.append_event("SURVIVOR_CANDIDATE", rec.id, f"({obs.x:.2f}, {obs.y:.2f})", obs.stamp)
         return AssociationResult("NEW", rec, [rec.id])
@@ -308,6 +357,21 @@ class SemanticMemory:
         self.blocked_regions.append(entry)
         self._bump()
         return entry
+
+    def active_blocked_regions(self, now: float) -> List[dict]:
+        """Entries still temporarily blocked and younger than the expiry. Nothing is ever deleted."""
+        return [b for b in self.blocked_regions if b["status"] == "temporarily_blocked"
+                and now - b["stamp"] < self.config.blocked_region_expiry_sec]
+
+    def clear_blocked_regions(self, x: float, y: float, stamp: float) -> int:
+        """A goal at (x, y) succeeded: active regions containing it are no longer blocked."""
+        cleared = [b for b in self.active_blocked_regions(stamp) if _dist(b["x"], b["y"], x, y) <= b["radius_m"]]
+        for b in cleared:
+            b["status"] = "cleared"
+            b["cleared_at"] = stamp
+        if cleared:
+            self._bump()
+        return len(cleared)
 
     def append_event(self, event_type: str, entity_id: str, detail: str, stamp: float) -> dict:
         event = {"event_type": event_type, "entity_id": entity_id, "detail": detail,

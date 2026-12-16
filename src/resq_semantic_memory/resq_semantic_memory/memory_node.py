@@ -15,14 +15,15 @@ from std_srvs.srv import Trigger
 from tf2_ros import Buffer, TransformException, TransformListener
 from visualization_msgs.msg import Marker, MarkerArray
 
-from resq_interfaces.msg import (LandmarkRecord as LandmarkMsg, MissionEvent, RescueClue, RescueConfirmation,
+from resq_interfaces.msg import (BlockedRegion, BlockedRegionArray, LandmarkRecord as LandmarkMsg, MissionEvent, RescueClue, RescueConfirmation,
                                  SemanticDetection, SurvivorRecord as SurvivorMsg)
 from resq_interfaces.srv import GetSemanticMemory, UpdateRecordStatus
 
 from .memory import RESCUED, MemoryConfig, Observation, Pose2D, SemanticMemory, StatusTransitionError, write_atomic
 
 EVENT_SOURCE = "semantic_memory"  # MissionEvent.header.frame_id carries the publishing node name
-LANDMARK_COLORS = {"RED_TANK": (0.0, 0.8, 1.0), "BLUE_CONTAINER": (0.0, 0.4, 1.0)}
+_RGB = {"RED": (1.0, 0.1, 0.1), "BLUE": (0.1, 0.3, 1.0), "GREEN": (0.1, 0.9, 0.2), "YELLOW": (1.0, 0.9, 0.1)}
+LANDMARK_COLORS = {f"{c}_{k}": rgb for c, rgb in _RGB.items() for k in ("TANK", "CONTAINER")}
 
 
 def to_time(sec: float) -> Time:
@@ -49,7 +50,13 @@ class MemoryNode(Node):
             survivor_min_observations=p("survivor_min_observations", 3).value,
             landmark_min_observations=p("landmark_min_observations", 3).value,
             landmark_min_confidence=p("landmark_min_confidence", 0.65).value,
-            stale_after_sec=p("stale_after_sec", 120.0).value)
+            stale_after_sec=p("stale_after_sec", 120.0).value,
+            blocked_region_expiry_sec=p("blocked_region_expiry_sec", 120.0).value,
+            close_range_m=p("close_range_m", 2.5).value,
+            contrary_min_range_m=p("contrary_min_range_m", 1.0).value,
+            contrary_radius_m=p("contrary_radius_m", 0.6).value,
+            contrary_min_confidence=p("contrary_min_confidence", 0.75).value,
+            contrary_cap=p("contrary_cap", 6).value)
         self.run_dir = os.path.abspath(os.path.join(out_dir, mission_id))
         if os.path.exists(os.path.join(self.run_dir, "semantic_memory.json")):
             raise RuntimeError(f"{self.run_dir} already has a mission record; refusing to reuse stale data")
@@ -68,6 +75,7 @@ class MemoryNode(Node):
         self.pub_event = self.create_publisher(MissionEvent, "/resq/events", 50)
         latched = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL, reliability=ReliabilityPolicy.RELIABLE)
         self.pub_markers = self.create_publisher(MarkerArray, "/resq/markers", latched)
+        self.pub_blocked = self.create_publisher(BlockedRegionArray, "/resq/memory/blocked_regions", latched)
 
         self.create_subscription(SemanticDetection, "/resq/detections", self.on_detection, 50)
         self.create_subscription(RescueConfirmation, "/resq/rescue_confirmations", self.on_confirmation, 10)
@@ -81,6 +89,7 @@ class MemoryNode(Node):
         self.create_timer(1.0, self.on_pose_timer)
         self.create_timer(p("save_period_sec", 5.0).value, self.save)
         self.create_timer(0.5, self.publish_markers)
+        self.create_timer(2.0, self.publish_blocked)
         self.get_logger().info(f"[MEMORY] new mission record {mission_id} -> {self.memory_path}")
         self.save()
 
@@ -101,13 +110,17 @@ class MemoryNode(Node):
                                    throttle_duration_sec=5.0)
             return
         obs = Observation(msg.class_label, msg.position.point.x, msg.position.point.y, msg.confidence,
-                          stamp_sec(msg.header.stamp), max(msg.position_uncertainty_m, 0.05))
+                          stamp_sec(msg.header.stamp), max(msg.position_uncertainty_m, 0.05),
+                          (msg.observer_position.x, msg.observer_position.y))
         if msg.class_label == "PERSON":
             res = self.mem.associate_survivor(obs)
             if res.record is not None:
                 self.pub_survivor.publish(self.survivor_msg(res.record))
         else:
             self.pub_landmark.publish(self.landmark_msg(self.mem.add_or_update_landmark(obs)))
+            contrary = self.mem.note_contrary(obs)
+            if contrary is not None:
+                self.pub_survivor.publish(self.survivor_msg(contrary))
 
     def on_confirmation(self, msg: RescueConfirmation) -> None:
         if not msg.confirmed or not msg.confirmation_id:
@@ -142,12 +155,23 @@ class MemoryNode(Node):
             g, r = detail["goal"], detail.get("robot") or (math.nan, math.nan)
             self.mem.record_route_attempt(Pose2D(r[0], r[1]), Pose2D(*g), "SUCCEEDED" if detail["succeeded"] else "FAILED",
                                           t, detail.get("purpose", ""))
+            if detail["succeeded"] and self.mem.clear_blocked_regions(g[0], g[1], t):
+                self.publish_blocked()
         elif msg.event_type == "ROUTE_BLOCKED" and "x" in detail:
             self.mem.record_blocked_region(detail["x"], detail["y"], detail.get("radius_m", 0.5), t, detail.get("reason", ""))
+            self.publish_blocked()
         elif msg.event_type == "MISSION_SUMMARY":
             with open(os.path.join(self.run_dir, "mission_summary.json"), "w") as fh:
                 fh.write(json.dumps(detail, indent=2))
             self.save()
+
+    def publish_blocked(self) -> None:
+        msg = BlockedRegionArray()
+        msg.header.frame_id, msg.header.stamp = self.map_frame, self.get_clock().now().to_msg()
+        msg.regions = [BlockedRegion(x=float(b["x"]), y=float(b["y"]), radius_m=float(b["radius_m"]),
+                                     stamp=to_time(b["stamp"]), reason=str(b["reason"]))
+                       for b in self.mem.active_blocked_regions(self.now_sec())]
+        self.pub_blocked.publish(msg)
 
     def on_map(self, msg: OccupancyGrid) -> None:
         self.latest_map = msg
@@ -213,7 +237,8 @@ class MemoryNode(Node):
         m = SurvivorMsg(survivor_id=s.id, status=s.status, confirmation_id=s.confirmation_id or "",
                         detection_confidence=float(s.confidence), position_uncertainty_m=float(s.uncertainty_m),
                         observation_count=s.observation_count, created_revision=s.created_revision,
-                        first_seen=to_time(s.first_seen), last_seen=to_time(s.last_seen))
+                        first_seen=to_time(s.first_seen), last_seen=to_time(s.last_seen),
+                        last_close_seen=to_time(s.last_close_seen), contrary_count=int(s.contrary_count))
         m.pose.pose.position = Point(x=s.pose.x, y=s.pose.y, z=0.0)
         m.pose.pose.orientation.w = 1.0
         m.pose.covariance[0] = m.pose.covariance[7] = float(s.uncertainty_m ** 2)
@@ -227,6 +252,9 @@ class MemoryNode(Node):
         m.pose.pose.position = Point(x=lm.pose.x, y=lm.pose.y, z=0.0)
         m.pose.pose.orientation.w = 1.0
         m.pose.covariance[0] = m.pose.covariance[7] = float(lm.uncertainty_m ** 2)
+        if lm.observer_x is not None and lm.observer_y is not None:
+            m.first_observer_valid = True
+            m.first_observer = Point(x=lm.observer_x, y=lm.observer_y, z=0.0)
         return m
 
     def publish_markers(self) -> None:

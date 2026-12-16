@@ -1,0 +1,29 @@
+{
+ "batch": "block",
+ "block_at": 60.0,
+ "blockage": {
+  "blockage": {
+   "kind": "wide",
+   "sx": 0.3,
+   "sy": 1.0,
+   "sz": 0.6,
+   "x": -0.12,
+   "y": 9.48,
+   "yaw": 1.5708
+  },
+  "output": "data: true",
+  "robot_distance_m": 5.083859316466364,
+  "sim_sec": 60.0,
+  "status": "spawned"
+ },
+ "commit": "e1387da6aab967e1ba34fdc866ed9062b722dc7b",
+ "dirty": true,
+ "interruptions": [],
+ "lighting": null,
+ "outcome": "completed",
+ "run_id": "ev_block_rw_0001_ml_on",
+ "seed": 1,
+ "variant": "ml_on",
+ "wall_sec": 910.2,
+ "world": "rw_0001"
+}

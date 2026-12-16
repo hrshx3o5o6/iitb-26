@@ -1,0 +1,8 @@
+# Published mission brief. No survivor, landmark or room positions.
+mission_manager:
+  ros__parameters:
+    mission_timeout_sec: 900.0
+    target_rescues: 0
+rescue_adapter:
+  ros__parameters:
+    clues: ["SURVIVOR,YELLOW_TANK,NEAR,3.0", "SURVIVOR,YELLOW_CONTAINER,BESIDE,2.0"]

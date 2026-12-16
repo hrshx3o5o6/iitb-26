@@ -1,0 +1,229 @@
+{
+  "final_state": "MISSION_COMPLETE",
+  "target_rescues": 0,
+  "camera_coverage": {
+    "seen_fraction": 0.989,
+    "unseen_m2": 1.4,
+    "unmapped_m2": 348.8,
+    "unmapped_note": "mapped-as-unknown area, mostly outside the building; not part of seen_fraction"
+  },
+  "elapsed_sec": 853.7,
+  "confirmed_rescues": [
+    "S-0001",
+    "S-0002",
+    "S-0003",
+    "S-0004",
+    "S-0005"
+  ],
+  "survivors_handled": [
+    "S-0001",
+    "S-0002",
+    "S-0003",
+    "S-0004",
+    "S-0005"
+  ],
+  "navigation": {
+    "succeeded": 6,
+    "failed": 0
+  },
+  "return_reason": "time budget reached at t=780s (reserving 120s to return)",
+  "returned_to_base": true,
+  "final_distance_to_base_m": 0.23815623254768517,
+  "revisit_evidence": {
+    "C-0002": {
+      "landmark_id": "L-0003",
+      "landmark_first_seen": 358.5,
+      "memory_reference_revision": 351,
+      "clue_received_at": 88.644,
+      "landmark_predates_clue": false,
+      "revisit_goal_sent": false,
+      "revisit_reached": false
+    },
+    "C-0001": {
+      "landmark_id": "L-0004",
+      "landmark_first_seen": 379.3,
+      "memory_reference_revision": 385,
+      "clue_received_at": 71.128,
+      "landmark_predates_clue": false,
+      "revisit_goal_sent": false,
+      "revisit_reached": false
+    }
+  },
+  "revisit_requirement_satisfied": false,
+  "state_history": [
+    {
+      "t": 6.0,
+      "from": "INITIALIZING",
+      "to": "EXPLORING",
+      "reason": "mission started without a map"
+    },
+    {
+      "t": 29.684,
+      "from": "EXPLORING",
+      "to": "APPROACHING_SURVIVOR",
+      "reason": "investigating survivor candidate S-0001 (single sighting)"
+    },
+    {
+      "t": 71.12400000000001,
+      "from": "APPROACHING_SURVIVOR",
+      "to": "REQUESTING_RESCUE_CONFIRMATION",
+      "reason": "camera re-detected survivor during approach"
+    },
+    {
+      "t": 71.14,
+      "from": "REQUESTING_RESCUE_CONFIRMATION",
+      "to": "RESOLVING_NEXT_TASK",
+      "reason": "selecting next task"
+    },
+    {
+      "t": 71.14,
+      "from": "RESOLVING_NEXT_TASK",
+      "to": "APPROACHING_SURVIVOR",
+      "reason": "survivor S-0002 located by perception"
+    },
+    {
+      "t": 88.64,
+      "from": "APPROACHING_SURVIVOR",
+      "to": "REQUESTING_RESCUE_CONFIRMATION",
+      "reason": "camera re-detected survivor during approach"
+    },
+    {
+      "t": 88.652,
+      "from": "REQUESTING_RESCUE_CONFIRMATION",
+      "to": "RESOLVING_NEXT_TASK",
+      "reason": "selecting next task"
+    },
+    {
+      "t": 88.652,
+      "from": "RESOLVING_NEXT_TASK",
+      "to": "PROCESSING_CLUE",
+      "reason": "resolving clue C-0001"
+    },
+    {
+      "t": 88.676,
+      "from": "PROCESSING_CLUE",
+      "to": "WAITING_FOR_LANDMARK",
+      "reason": "no YELLOW_TANK in memory yet"
+    },
+    {
+      "t": 372.204,
+      "from": "WAITING_FOR_LANDMARK",
+      "to": "APPROACHING_SURVIVOR",
+      "reason": "investigating survivor candidate S-0003 (single sighting)"
+    },
+    {
+      "t": 381.572,
+      "from": "APPROACHING_SURVIVOR",
+      "to": "REQUESTING_RESCUE_CONFIRMATION",
+      "reason": "camera re-detected survivor during approach"
+    },
+    {
+      "t": 381.58000000000004,
+      "from": "REQUESTING_RESCUE_CONFIRMATION",
+      "to": "RESOLVING_NEXT_TASK",
+      "reason": "selecting next task"
+    },
+    {
+      "t": 381.58000000000004,
+      "from": "RESOLVING_NEXT_TASK",
+      "to": "PROCESSING_CLUE",
+      "reason": "resolving clue C-0002"
+    },
+    {
+      "t": 381.6,
+      "from": "PROCESSING_CLUE",
+      "to": "RESOLVING_NEXT_TASK",
+      "reason": "selecting next task"
+    },
+    {
+      "t": 381.6,
+      "from": "RESOLVING_NEXT_TASK",
+      "to": "WAITING_FOR_LANDMARK",
+      "reason": "resuming frontier exploration"
+    },
+    {
+      "t": 395.00800000000004,
+      "from": "WAITING_FOR_LANDMARK",
+      "to": "PROCESSING_CLUE",
+      "reason": "resolving clue C-0001"
+    },
+    {
+      "t": 395.02000000000004,
+      "from": "PROCESSING_CLUE",
+      "to": "WAITING_FOR_LANDMARK",
+      "reason": "1 YELLOW_TANK record(s) in memory, none confirmed/confident/fresh"
+    },
+    {
+      "t": 395.504,
+      "from": "WAITING_FOR_LANDMARK",
+      "to": "APPROACHING_SURVIVOR",
+      "reason": "investigating survivor candidate S-0004 (single sighting)"
+    },
+    {
+      "t": 475.31600000000003,
+      "from": "APPROACHING_SURVIVOR",
+      "to": "REQUESTING_RESCUE_CONFIRMATION",
+      "reason": "camera re-detected survivor during approach"
+    },
+    {
+      "t": 475.33200000000005,
+      "from": "REQUESTING_RESCUE_CONFIRMATION",
+      "to": "RESOLVING_NEXT_TASK",
+      "reason": "selecting next task"
+    },
+    {
+      "t": 475.33200000000005,
+      "from": "RESOLVING_NEXT_TASK",
+      "to": "PROCESSING_CLUE",
+      "reason": "resolving clue C-0001"
+    },
+    {
+      "t": 475.34000000000003,
+      "from": "PROCESSING_CLUE",
+      "to": "RESOLVING_NEXT_TASK",
+      "reason": "selecting next task"
+    },
+    {
+      "t": 475.34000000000003,
+      "from": "RESOLVING_NEXT_TASK",
+      "to": "EXPLORING",
+      "reason": "resuming frontier exploration"
+    },
+    {
+      "t": 580.744,
+      "from": "EXPLORING",
+      "to": "APPROACHING_SURVIVOR",
+      "reason": "investigating survivor candidate S-0005 (single sighting)"
+    },
+    {
+      "t": 617.004,
+      "from": "APPROACHING_SURVIVOR",
+      "to": "REQUESTING_RESCUE_CONFIRMATION",
+      "reason": "camera re-detected survivor during approach"
+    },
+    {
+      "t": 617.028,
+      "from": "REQUESTING_RESCUE_CONFIRMATION",
+      "to": "RESOLVING_NEXT_TASK",
+      "reason": "selecting next task"
+    },
+    {
+      "t": 617.028,
+      "from": "RESOLVING_NEXT_TASK",
+      "to": "EXPLORING",
+      "reason": "resuming frontier exploration"
+    },
+    {
+      "t": 786.0,
+      "from": "EXPLORING",
+      "to": "RETURNING_TO_BASE",
+      "reason": "time budget reached at t=780s (reserving 120s to return)"
+    },
+    {
+      "t": 859.74,
+      "from": "RETURNING_TO_BASE",
+      "to": "MISSION_COMPLETE",
+      "reason": "returned to base"
+    }
+  ]
+}

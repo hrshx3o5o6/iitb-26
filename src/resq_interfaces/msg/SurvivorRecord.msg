@@ -16,3 +16,5 @@ builtin_interfaces/Time first_seen
 builtin_interfaces/Time last_seen
 uint32 observation_count
 uint64 created_revision
+builtin_interfaces/Time last_close_seen   # last PERSON detection made from within the close range (zero = never)
+uint32 contrary_count   # net frames in which a landmark was seen on this spot while the person was not (see docs/assumptions_and_limitations.md)

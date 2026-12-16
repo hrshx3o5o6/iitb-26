@@ -7,6 +7,8 @@ Writes <mission_id>.json per run and updates index.json in the output directory.
 Reads only what the mission wrote: semantic_memory.json, mission_summary.json and the saved map
 (map.pgm or map.png + map.yaml). Ground-truth object positions are taken from the world generator
 for comparison in the report only (runtime nodes never read them); --no-truth leaves them out.
+If a run directory has truth.json (a generated evaluation world, copied there after the mission ended), the true
+positions come from that file instead.
 Needs numpy and Pillow.
 """
 import argparse
@@ -55,6 +57,19 @@ def ground_truth():
     out.append({"name": "red tank", "kind": "RED_TANK", "x": mod.RED_TANK[0], "y": mod.RED_TANK[1]})
     out.append({"name": "blue container", "kind": "BLUE_CONTAINER", "x": mod.BLUE_CONTAINER[0],
                 "y": mod.BLUE_CONTAINER[1]})
+    return out
+
+
+def run_truth(run):
+    """True positions from <run>/truth.json when it exists (generated worlds), else None."""
+    path = os.path.join(run, "truth.json")
+    if not os.path.exists(path):
+        return None
+    doc = json.load(open(path))
+    out = [{"name": s["name"].replace("_", " "), "kind": "PERSON", "x": s["x"], "y": s["y"]}
+           for s in doc.get("survivors", [])]
+    out += [{"name": lm["name"].replace("_", " "), "kind": lm["label"], "x": lm["x"], "y": lm["y"]}
+            for lm in doc.get("landmarks", [])]
     return out
 
 
@@ -119,7 +134,8 @@ def main():
         if missing:
             print(f"skip {run}: missing {', '.join(missing)}")
             continue
-        data = collect(run, truth)
+        own = None if a.no_truth else run_truth(run)
+        data = collect(run, truth if own is None else own)
         data["map"] = load_map(run)
         mid = data["mission"]
         if not re.fullmatch(r"[A-Za-z0-9_-]+", mid):
