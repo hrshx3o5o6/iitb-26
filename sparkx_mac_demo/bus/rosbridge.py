@@ -6,9 +6,12 @@ Refuses publish and service calls. Serves 127.0.0.1 only. Throttling: throttle_r
 The server runs its own asyncio loop in a thread. publish() is safe to call from the simulation thread.
 """
 import asyncio
+import collections
 import json
 import threading
 import time
+
+EVENT_TOPICS = ("/sparkx/mission/events", "/sparkx/mission/hints")   # streams: a late viewer gets the recent tail
 
 import websockets
 
@@ -18,6 +21,8 @@ class Bridge:
         self.host, self.port = host, port
         self.loop = asyncio.new_event_loop()
         self.clients = {}                         # websocket -> {topic: (throttle_s, last_sent)}
+        self.latest = {}                          # topic -> last message: a viewer that connects late catches up
+        self.tail = collections.deque(maxlen=80)  # recent events and hints
         self.ready = threading.Event()
         self.thread = threading.Thread(target=self._serve, daemon=True)
 
@@ -45,7 +50,10 @@ class Bridge:
                     continue
                 op = m.get("op")
                 if op == "subscribe":
-                    self.clients[ws][m["topic"]] = (float(m.get("throttle_rate", 0)) / 1000.0, 0.0)
+                    topic = m["topic"]
+                    self.clients[ws][topic] = (float(m.get("throttle_rate", 0)) / 1000.0, 0.0)
+                    for old in self._catch_up(topic):
+                        await ws.send(json.dumps({"op": "publish", "topic": topic, "msg": old}))
                 elif op == "unsubscribe":
                     self.clients[ws].pop(m.get("topic"), None)
                 elif op in ("advertise", "unadvertise"):
@@ -58,8 +66,17 @@ class Bridge:
         finally:
             self.clients.pop(ws, None)
 
+    def _catch_up(self, topic):
+        if topic in EVENT_TOPICS:
+            return [m for t, m in self.tail if t == topic]
+        return [self.latest[topic]] if topic in self.latest else []
+
     def publish(self, topic, msg):
         """Send to every client subscribed to `topic`, respecting each client's throttle. Thread-safe."""
+        if topic in EVENT_TOPICS:
+            self.tail.append((topic, msg))
+        else:
+            self.latest[topic] = msg
         asyncio.run_coroutine_threadsafe(self._send(topic, msg), self.loop)
 
     async def _send(self, topic, msg):
