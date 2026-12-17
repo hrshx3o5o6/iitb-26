@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RESQ: Autonomous Disaster-Response Robot</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --bg:#0d1117; --fg:#e6edf3; --muted:#8b949e; --accent:#3fb950; --blue:#58a6ff; --warn:#d29922;
+          --card:#161b22; --line:#30363d; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--fg); overflow:hidden;
+    font-family:-apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; }
+  .slide { position:absolute; inset:0; padding:5.5vh 7vw 9vh; display:none; flex-direction:column; }
+  .slide.active { display:flex; }
+  .kicker { color:var(--accent); font-size:1rem; letter-spacing:.14em; text-transform:uppercase; margin-bottom:.5rem; }
+  h1 { font-size:3.8rem; margin:0 0 .4rem; }
+  h2 { font-size:2.3rem; margin:0 0 1rem; line-height:1.15; }
+  h3 { font-size:1.2rem; margin:0 0 .5rem; color:var(--blue); font-weight:600; }
+  p, li { font-size:1.3rem; line-height:1.45; margin:.3rem 0; }
+  ul { padding-left:1.2em; margin:0; }
+  li { margin:.35rem 0; }
+  .muted { color:var(--muted); }
+  .warn { color:var(--warn); }
+  .good { color:var(--accent); }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:2vw; }
+  .row3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:1.5vw; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:1.1rem 1.3rem; }
+  .big { font-size:2.8rem; font-weight:700; color:var(--accent); line-height:1.1; }
+  .big.blue { color:var(--blue); }
+  .lbl { font-size:.95rem; color:var(--muted); }
+  pre { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:.9rem 1.1rem;
+    font-size:.98rem; line-height:1.4; color:#c9d1d9; margin:0; white-space:pre; overflow:hidden; }
+  code { font-family:ui-monospace, Menlo, monospace; font-size:.95em; color:#c9d1d9; }
+  table { border-collapse:collapse; width:100%; font-size:1.05rem; }
+  th, td { text-align:left; padding:.45rem .6rem; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-weight:600; }
+  .pill { display:inline-block; padding:.12rem .55rem; border-radius:999px; font-size:.9rem; background:#1f2a1f; color:var(--accent); border:1px solid #2d4a2d; }
+  .pill.warn { background:#2a2414; color:var(--warn); border-color:#4a3d1a; }
+  .steps { counter-reset:s; }
+  .steps li { list-style:none; position:relative; padding-left:2.2rem; }
+  .steps li::before { counter-increment:s; content:counter(s); position:absolute; left:0; top:.05rem;
+    width:1.6rem; height:1.6rem; border-radius:50%; background:var(--accent); color:#0d1117; font-weight:700;
+    font-size:.95rem; display:flex; align-items:center; justify-content:center; }
+  .foot { position:absolute; bottom:2.6vh; left:7vw; right:7vw; display:flex; justify-content:space-between;
+    font-size:.9rem; color:var(--muted); }
+  .dots { display:flex; gap:.4rem; }
+  .dot { width:8px; height:8px; border-radius:50%; background:var(--line); }
+  .dot.on { background:var(--accent); }
+  .hint { position:absolute; top:2.2vh; right:3vw; color:var(--muted); font-size:.85rem; }
+  img.shot { width:100%; border-radius:10px; border:1px solid var(--line); }
+</style>
+</head>
+<body>
+<div class="deck">
+
+  <!-- 1 Title -->
+  <section class="slide">
+    <div class="kicker">Autonomous rescue robot</div>
+    <h1>RESQ</h1>
+    <p class="muted" style="font-size:1.6rem">Explore an unknown building, find people, confirm rescues, follow clues, come home.</p>
+    <p class="muted" style="margin-top:2.5rem">ROS 2 Jazzy · Gazebo Harmonic · Nav2 · SLAM Toolbox · YOLO11n · scikit-learn · OpenCV</p>
+  </section>
+
+  <!-- 2 Problem -->
+  <section class="slide">
+    <div class="kicker">1 · Problem</div>
+    <h2>A robot in an unknown building, with no map and no GPS</h2>
+    <div class="row3">
+      <div class="card"><h3>Explore</h3><p>Build a map from its own sensors.</p></div>
+      <div class="card"><h3>Find and record</h3><p>Spot people and landmarks. Write down where they are.</p></div>
+      <div class="card"><h3>Rescue and return</h3><p>A rescue counts only after confirmation. Follow clues. Come home.</p></div>
+    </div>
+    <p class="muted" style="margin-top:2rem">Scenario: one fixed simulated building, 2 survivors, 1 clue, 1 base.</p>
+  </section>
+
+  <!-- 3 Architecture -->
+  <section class="slide">
+    <div class="kicker">2 · Architecture</div>
+    <h2>Sensors in, decisions out, motion through Nav2</h2>
+    <pre>Gazebo (simulated robot + world)
+  │  /scan (laser)   /camera/*   /odom   TF
+  ▼
+SLAM Toolbox ─────────────► /map  +  map→odom
+  │
+  ├─► frontier_explorer ◄── traversability_classifier (RandomForest, /scan)
+  │        │ goals
+  │        ▼
+  │      Nav2 ── all motion, collision avoidance ──► /cmd_vel
+  │
+  ├─► perception (YOLO11n + depth + HSV) ──► semantic_memory
+  │                                              ▲    │
+  │                             clue_resolver ───┘    │
+  └─► mission_manager (state machine) ◄───────────────┘
+           │ ConfirmRescue            │ events, records
+           ▼                          ▼
+     rescue_adapter (LOCAL_SIMULATION)   runs/&lt;id&gt;/  ·  viewer</pre>
+    <div class="row" style="margin-top:1.4rem">
+      <div class="card"><h3>Rule</h3><p>Nav2 does all motion. Nothing sends raw velocity.</p></div>
+      <div class="card"><h3>Rule</h3><p>Each fact has one owner. Only the adapter confirms rescues. Only memory writes records.</p></div>
+    </div>
+  </section>
+
+  <!-- 4 Mapping -->
+  <section class="slide">
+    <div class="kicker">3 · Mapping</div>
+    <h2>Laser rings colour in a grid. SLAM finds the robot on it.</h2>
+    <div class="row">
+      <div>
+        <ul class="steps">
+          <li><b>Laser ring.</b> 360 distances, about 10 times per second.</li>
+          <li><b>Grid.</b> Cells along each beam are <i>free</i>; the cell where a beam stops is a <i>wall</i>; untouched cells stay <i>unknown</i>.</li>
+          <li><b>Pose.</b> Wheel odometry predicts where the robot moved.</li>
+          <li><b>SLAM Toolbox.</b> Matches the new scan against the map and corrects the pose.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>What it outputs</h3>
+        <p><span class="pill">/map</span> occupancy grid, values 0–100, −1 for unknown</p>
+        <p><span class="pill">map → odom</span> SLAM's correction of drift</p>
+        <p><span class="pill">odom → base</span> wheel odometry</p>
+        <p class="muted" style="margin-top:.8rem">Map is saved at the end of every run (<code>map.pgm</code>, <code>map.yaml</code>).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 Frontiers -->
+  <section class="slide">
+    <div class="kicker">4 · Exploration</div>
+    <h2>Frontiers: where known free space meets the unknown</h2>
+    <div class="row">
+      <div>
+        <ul class="steps">
+          <li><b>Find edges.</b> A frontier cell is free and has an unknown neighbour (4-way check).</li>
+          <li><b>Group them.</b> 8-connected clusters. Drop clusters smaller than 5 cells.</li>
+          <li><b>Pick a goal.</b> Cell in the cluster closest to its centre that has 0.35 m clearance from walls.</li>
+          <li><b>Score it.</b> Utility = size − distance (+ ML penalty), see right.</li>
+          <li><b>Send it.</b> Goal goes to Nav2. Failed goals are blacklisted for 30 s.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="card">
+          <h3>Utility (from <code>frontier.py</code>)</h3>
+          <pre>utility = 1.0 × size_m
+        − 0.5 × distance_m
+        − 3.0 × ML_penalty      (explorer node)</pre>
+          <p class="muted" style="margin-top:.8rem">Big unknown areas win. Close targets win. Directions the ML model calls blocked lose.</p>
+        </div>
+        <div class="card" style="margin-top:1rem">
+          <h3>Stop rules</h3>
+          <p>No frontier left, or 8 empty checks in a row → exploration complete.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 Perception -->
+  <section class="slide">
+    <div class="kicker">5 · Perception</div>
+    <h2>Find people with a pretrained network, then place them on the map</h2>
+    <div class="row3">
+      <div class="card">
+        <h3>People · YOLO11n</h3>
+        <p>Pretrained object detector, exported to ONNX. Runs on the camera image, 640×640, confidence ≥ 0.45.</p>
+        <p class="lbl">~94 ms per frame on CPU</p>
+      </div>
+      <div class="card">
+        <h3>Distance · depth</h3>
+        <p>Median depth inside the box, taken from the nearest surface cluster.</p>
+        <p class="lbl">Gives 3-D position relative to the camera</p>
+      </div>
+      <div class="card">
+        <h3>Landmarks · HSV colour</h3>
+        <p>Colour thresholds and shape checks (red tanks, blue containers). No learning.</p>
+        <p class="lbl">Rule-based, deterministic</p>
+      </div>
+    </div>
+    <p style="margin-top:1.6rem">Position on the map = robot pose (TF at the image timestamp) × camera-to-point offset. Perception only publishes detections. It never decides a rescue.</p>
+  </section>
+
+  <!-- 7 ML -->
+  <section class="slide">
+    <div class="kicker">6 · Machine learning</div>
+    <h2>Two models. One pretrained, one trained by us.</h2>
+    <div class="row">
+      <div class="card">
+        <h3>YOLO11n · pretrained, not ours</h3>
+        <p>Looks at camera images and boxes people.</p>
+        <p class="lbl">Used as-is, exported to ONNX.</p>
+      </div>
+      <div class="card">
+        <h3>RandomForest · trained by us</h3>
+        <p>Input: laser distances in 5 sectors (front, front-left, front-right, left, right), summarised as min, mean, 10th percentile, close fraction, invalid fraction.</p>
+        <p>Output: SAFE, RESTRICTED or BLOCKED for FORWARD, TURN_LEFT, TURN_RIGHT.</p>
+      </div>
+    </div>
+    <div class="row3" style="margin-top:1.4rem">
+      <div class="card"><div class="big">120</div><div class="lbl">trees, max depth 14</div></div>
+      <div class="card"><div class="big blue">0.887</div><div class="lbl">validation accuracy</div></div>
+      <div class="card"><div class="big blue">0.854</div><div class="lbl">macro-F1 on unseen worlds</div></div>
+    </div>
+    <p class="muted" style="margin-top:1rem">Trained on 10,800 labelled samples from 300 simulated worlds, validated on 100 unseen worlds. Trained offline on a 2D simulator, not Gazebo.</p>
+  </section>
+
+  <!-- 8 Memory and clues -->
+  <section class="slide">
+    <div class="kicker">7 · Semantic memory and clues</div>
+    <h2>Believe a thing after three sightings. Use clues to find the next person.</h2>
+    <div class="row">
+      <div class="card">
+        <h3>Fusion</h3>
+        <p>Sightings within 0.8 m (people) or 1.0 m (landmarks) merge into one record.</p>
+        <p>Survivor <span class="pill">LOCATED</span> after 3 observations. Landmark <span class="pill">CONFIRMED</span> after 3 observations and confidence ≥ 0.65.</p>
+        <p class="lbl">Each record keeps first-seen, last-seen and revision numbers.</p>
+      </div>
+      <div class="card">
+        <h3>Clue resolution</h3>
+        <p>A confirmed rescue releases a structured clue, for example <code>SURVIVOR · RED_TANK · BESIDE · 2.5 m</code>.</p>
+        <p>The resolver looks up the remembered tank, picks viewpoints that are free on the current costmap, and the robot revisits them.</p>
+        <p class="lbl">Ambiguous clues are deferred, never guessed.</p>
+      </div>
+    </div>
+    <p style="margin-top:1.4rem">Memory persists to <code>semantic_memory.json</code> with atomic writes (temp file, then <code>os.replace</code>).</p>
+  </section>
+
+  <!-- 9 FSM -->
+  <section class="slide">
+    <div class="kicker">8 · Mission state machine</div>
+    <h2>One state at a time. Events move it.</h2>
+    <pre>INITIALIZING ─► EXPLORING ─┬─► APPROACHING_SURVIVOR ─► REQUESTING_RESCUE_CONFIRMATION
+                  ▲            │                                    │ confirmed
+                  │            │                                    ▼
+                  │            │                         RESOLVING_NEXT_TASK
+                  │            │                                    │ clue
+                  │            │                                    ▼
+                  └────────────┘ ◄─ SEARCHING_CLUE_REGION ◄─ REVISITING_LANDMARK ◄─ PROCESSING_CLUE
+                                                 │
+                                     all done / time out / no frontiers
+                                                 ▼
+                                 RETURNING_TO_BASE ─► MISSION_COMPLETE
+                 (failures: RECOVERING_NAVIGATION · ROUTE_BLOCKED · SAFE_STOP)</pre>
+    <div class="row" style="margin-top:1.2rem">
+      <div class="card"><h3>Non-blocking</h3><p>The FSM returns actions (navigate, spin, request confirmation, save). Nodes run them asynchronously. Each goal has a token, so stale results are ignored.</p></div>
+      <div class="card"><h3>Every move is logged</h3><p>Each transition writes a <code>STATE_TRANSITION</code> line with its reason.</p></div>
+    </div>
+  </section>
+
+  <!-- 10 Live run -->
+  <section class="slide">
+    <div class="kicker">9 · Live evidence</div>
+    <h2>Two full missions, both complete and both rescued 2 of 2</h2>
+    <div class="row3">
+      <div class="card"><div class="big">232.6 s</div><div class="lbl">demo_live · MISSION_COMPLETE · 2 rescues</div></div>
+      <div class="card"><div class="big">238 s</div><div class="lbl">local_live · MISSION_COMPLETE · 2 rescues</div></div>
+      <div class="card"><div class="big blue">0.25 m</div><div class="lbl">rescue position error, within the 1.2 m radius</div></div>
+    </div>
+    <div class="row" style="margin-top:1.2rem">
+      <div class="card">
+        <h3>Sequence (demo_live)</h3>
+        <p>Explore → single sighting → approach → camera re-detects → rescue S-0001 → clue C-0001 → revisit RED_TANK → search → S-0002 → return.</p>
+      </div>
+      <div class="card">
+        <h3>Acceptance matrix</h3>
+        <p><span class="pill">PASS</span> A01–A22 with evidence in a live run, except A16 (unit test only).</p>
+        <p><span class="pill warn">PARTIAL</span> A23 reproducibility: same result, different timings.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 Honesty -->
+  <section class="slide">
+    <div class="kicker">10 · What is real and what is not</div>
+    <h2>Stated up front</h2>
+    <table>
+      <tr><th>Part</th><th>Status</th></tr>
+      <tr><td>ROS 2 nodes, Nav2 motion, SLAM map, FSM, event log</td><td><span class="pill">Real</span></td></tr>
+      <tr><td>YOLO11n person detection</td><td><span class="pill">Real, pretrained by others</span></td></tr>
+      <tr><td>RandomForest traversability</td><td><span class="pill">Trained by us, on a 2D simulator</span></td></tr>
+      <tr><td>Rescue confirmation</td><td><span class="pill warn">Labelled local simulation; organizer API unknown</span></td></tr>
+      <tr><td>World</td><td><span class="pill warn">One fixed layout; no randomisation yet</span></td></tr>
+      <tr><td>Ground truth at runtime</td><td><span class="pill">None. Spawn coordinates are not read by any node.</span></td></tr>
+    </table>
+  </section>
+
+  <!-- 12 SparkX demo -->
+  <section class="slide">
+    <div class="kicker">11 · Second system</div>
+    <h2>SparkX-style rescue demo, pure Python, runs on the Mac in 30 s</h2>
+    <div class="row">
+      <img class="shot" src="assets/sparkx_mission.png" alt="SparkX demo mission map">
+      <div>
+        <div class="card" style="margin-bottom:1rem">
+          <h3>Person classifier (logistic regression)</h3>
+          <p>Thermal only: <span class="big blue" style="font-size:1.8rem">80%</span> accuracy, 36 false positives.</p>
+          <p>Thermal + colour + shape: <span class="big" style="font-size:1.8rem">100%</span> on unseen simulated worlds.</p>
+        </div>
+        <div class="card">
+          <h3>Mission batch (10 smoky worlds)</h3>
+          <p>8 worlds full rescue, 2 at 3/4. Mean score 491.5.</p>
+          <p class="warn">Localisation drifts 1–7 m over 15 minutes. Reports still pass, judged relative to the rover's own estimate.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13 Limits and next -->
+  <section class="slide">
+    <div class="kicker">12 · Limits and next steps</div>
+    <h2>Known gaps, in priority order</h2>
+    <div class="row">
+      <div class="card">
+        <h3>Limits</h3>
+        <ul>
+          <li>One fixed world; no randomised layouts</li>
+          <li>RandomForest trained on 2D simulation only</li>
+          <li>Rescue confirmation is a stand-in</li>
+          <li>Robot can clip a survivor after rescue (one run: −50)</li>
+          <li>Demo drift without loop closure</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Next</h3>
+        <ul>
+          <li>Randomised world generator with seeds</li>
+          <li>Loop closure in SLAM</li>
+          <li>Keep-out zones around rescued people in the costmap</li>
+          <li>Real organizer confirmation interface</li>
+          <li>Data from Gazebo to retrain the traversability model</li>
+        </ul>
+      </div>
+    </div>
+    <p class="muted" style="margin-top:1.6rem">Questions?</p>
+  </section>
+
+  <!-- 14 Appendix: build status -->
+  <section class="slide">
+    <div class="kicker">Appendix · Build status</div>
+    <h2>What happened to the build, and what runs now</h2>
+    <table>
+      <tr><th>Step</th><th>Result</th></tr>
+      <tr><td>Image <code>resq:jazzy</code>, first attempt</td><td><span class="pill warn">Failed: packages.ros.org unreachable</span></td></tr>
+      <tr><td>Second attempt</td><td><span class="pill warn">Failed: ports.ubuntu.com dropped connections</span></td></tr>
+      <tr><td>Fix</td><td>Apt retries (5× with 30 s timeout) added to <code>docker/Dockerfile</code></td></tr>
+      <tr><td>Third attempt</td><td><span class="pill">Built. rosbridge included. numpy 1.26.4, OpenCV 4.6.</span></td></tr>
+      <tr><td>RESQ mission (local_live)</td><td><span class="pill">MISSION_COMPLETE in 238 s, 2 rescues</span></td></tr>
+      <tr><td>RESQ mission (demo_live)</td><td><span class="pill">MISSION_COMPLETE in 232.6 s, 2 rescues</span></td></tr>
+      <tr><td>Viewer</td><td><span class="pill">Running on 127.0.0.1:5173, both runs exported</span></td></tr>
+      <tr><td>Live launcher</td><td><span class="pill">scripts/demo_live.sh added</span></td></tr>
+    </table>
+  </section>
+
+  <div class="hint">← → to move · F for fullscreen</div>
+  <div class="foot"><span id="count"></span><div class="dots" id="dots"></div></div>
+</div>
+
+<script>
+  const slides = [...document.querySelectorAll('.slide')];
+  const dots = document.getElementById('dots');
+  const count = document.getElementById('count');
+  let i = 0;
+  slides.forEach(() => { const d = document.createElement('div'); d.className = 'dot'; dots.appendChild(d); });
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle('active', k === i));
+    [...dots.children].forEach((d, k) => d.classList.toggle('on', k === i));
+    count.textContent = (i + 1) + ' / ' + slides.length;
+    history.replaceState(null, '', '#' + (i + 1));
+  }
+  document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+  document.addEventListener('keydown', e => {
+    if (['ArrowRight','PageDown',' '].includes(e.key)) show(i + 1);
+    if (['ArrowLeft','PageUp'].includes(e.key)) show(i - 1);
+    if (e.key === 'Home') show(0);                      // restart at the title slide
+    if (e.key === 'End') show(slides.length - 1);
+    if (e.key === 'f' || e.key === 'F') {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen(); else document.exitFullscreen();
+    }
+  });
+  const start = parseInt(location.hash.slice(1), 10);
+  show(isNaN(start) ? 0 : start - 1);
+</script>
+</body>
+</html>

@@ -11,8 +11,9 @@ const SPEEDS = [5, 10, 25]
 // three.js is about 1 MB: load it only when the 3D view or the Live tab is opened.
 const Scene3D = lazy(() => import('./components/Scene3D').then(m => ({ default: m.Scene3D })))
 const LiveView = lazy(() => import('./components/LiveView').then(m => ({ default: m.LiveView })))
+const SparkxView = lazy(() => import('./components/SparkxView').then(m => ({ default: m.SparkxView })))
 const loading3d = <p className="band">Loading 3D view…</p>
-type Tab = 'replay' | 'live'
+type Tab = 'replay' | 'live' | 'sparkx'
 type MapMode = '2d' | '3d'
 
 function isReplay(v: unknown): v is Replay {
@@ -33,7 +34,7 @@ export function App() {
   const [error, setError] = useState('')
   const [speed, setSpeed] = useState(10)
   const [showTruth, setShowTruth] = useState(true)
-  const [tab, setTab] = useState<Tab>(() => (location.hash === '#live' ? 'live' : 'replay'))
+  const [tab, setTab] = useState<Tab>(() => (location.hash === '#live' ? 'live' : location.hash === '#sparkx' ? 'sparkx' : 'replay'))
   const [mapMode, setMapMode] = useState<MapMode>('2d')
 
   useEffect(() => {
@@ -56,7 +57,7 @@ export function App() {
   }, [runId, index])
 
   useEffect(() => {
-    const want = tab === 'live' ? 'live' : runId
+    const want = tab === 'live' ? 'live' : tab === 'sparkx' ? 'sparkx' : runId
     if (want && location.hash.slice(1) !== want) history.replaceState(null, '', `#${want}`)
   }, [tab, runId])
 
@@ -64,6 +65,7 @@ export function App() {
     const onHash = () => {
       const h = location.hash.slice(1)
       if (h === 'live') setTab('live')
+      else if (h === 'sparkx') setTab('sparkx')
       else if (index.some(r => r.id === h)) { setTab('replay'); setRunId(h) }
       else if (/^[A-Za-z0-9_-]+$/.test(h))  // a run exported after this page loaded
         fetchJson<RunIndexEntry[]>('./runs/index.json').then(list => {
@@ -89,6 +91,7 @@ export function App() {
         <nav className="tabs" aria-label="View">
           <button type="button" aria-pressed={tab === 'replay'} className={tab === 'replay' ? 'on' : ''} onClick={() => setTab('replay')}>Replay a run</button>
           <button type="button" aria-pressed={tab === 'live'} className={tab === 'live' ? 'on' : ''} onClick={() => setTab('live')}>Live</button>
+          <button type="button" aria-pressed={tab === 'sparkx'} className={tab === 'sparkx' ? 'on' : ''} onClick={() => setTab('sparkx')}>SparkX mission</button>
         </nav>
         {tab === 'replay' && <div className="pick">
           <label htmlFor="run">Run</label>
@@ -106,7 +109,8 @@ export function App() {
         </div>}
         {tab === 'replay' && error && <p className="err" role="alert">{error}</p>}
       </header>
-      {tab === 'live' ? <Suspense fallback={loading3d}><LiveView /></Suspense>
+      {tab === 'sparkx' ? <Suspense fallback={loading3d}><SparkxView /></Suspense>
+        : tab === 'live' ? <Suspense fallback={loading3d}><LiveView /></Suspense>
         : replay ? <Report key={replay.mission + replay.end} replay={replay} speed={speed} setSpeed={setSpeed}
           showTruth={showTruth} setShowTruth={setShowTruth} mapMode={mapMode} setMapMode={setMapMode} />
         : !error && <p className="band">Loading mission replay…</p>}

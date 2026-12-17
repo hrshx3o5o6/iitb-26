@@ -89,5 +89,19 @@
   "rescues": 2,
   "elapsed": 216.7,
   "final_state": "MISSION_COMPLETE"
+ },
+ {
+  "id": "demo_live",
+  "folder": "demo_live",
+  "rescues": 2,
+  "elapsed": 232.6,
+  "final_state": "MISSION_COMPLETE"
+ },
+ {
+  "id": "local_live",
+  "folder": "local_live",
+  "rescues": 2,
+  "elapsed": 238.0,
+  "final_state": "MISSION_COMPLETE"
  }
 ]

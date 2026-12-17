@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RESQ: Autonomous Disaster-Response Robot</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --bg:#0d1117; --fg:#e6edf3; --muted:#8b949e; --accent:#3fb950; --warn:#d29922; --card:#161b22; --line:#30363d; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif; overflow:hidden; }
+  .deck { position:relative; width:100vw; height:100vh; }
+  .slide { position:absolute; inset:0; padding:6vh 8vw; display:none; flex-direction:column; justify-content:center; }
+  .slide.active { display:flex; }
+  .kicker { color:var(--accent); font-size:1.1rem; letter-spacing:.12em; text-transform:uppercase; margin-bottom:.6rem; }
+  h1 { font-size:3.6rem; margin:0 0 .5rem; line-height:1.1; }
+  h2 { font-size:2.6rem; margin:0 0 1.2rem; line-height:1.15; }
+  p, li { font-size:1.45rem; line-height:1.5; color:var(--fg); }
+  .muted { color:var(--muted); }
+  ul { padding-left:1.2em; margin:0; }
+  li { margin:.45rem 0; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:2.5vw; align-items:center; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:1.4rem 1.6rem; }
+  .big { font-size:3.4rem; font-weight:700; color:var(--accent); }
+  .stat p { margin:.2rem 0; }
+  pre { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:1.1rem 1.3rem;
+    font-size:1.05rem; line-height:1.45; overflow:auto; color:#c9d1d9; }
+  img.shot { width:100%; border-radius:12px; border:1px solid var(--line); }
+  .warn { color:var(--warn); }
+  .footer { position:absolute; bottom:2.5vh; left:8vw; right:8vw; display:flex; justify-content:space-between;
+    font-size:.95rem; color:var(--muted); }
+  .dots { display:flex; gap:.45rem; }
+  .dot { width:9px; height:9px; border-radius:50%; background:var(--line); }
+  .dot.on { background:var(--accent); }
+  .step { display:inline-block; min-width:2.2em; color:var(--accent); font-weight:700; }
+  .hint { position:absolute; top:2.5vh; right:3vw; color:var(--muted); font-size:.9rem; }
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+  <!-- 1. Title -->
+  <section class="slide active">
+    <div class="kicker">Autonomous rescue robot</div>
+    <h1>RESQ</h1>
+    <p class="muted">Explore an unknown building, find people, confirm rescues, follow clues, come home.</p>
+    <p class="muted" style="margin-top:2.2rem">ROS 2 Jazzy · Gazebo Harmonic · Nav2 · SLAM Toolbox · YOLO11n · OpenCV</p>
+  </section>
+
+  <!-- 2. Problem -->
+  <section class="slide">
+    <div class="kicker">1 · Problem</div>
+    <h2>A robot in a building with no map</h2>
+    <ul>
+      <li>It starts at the rescue base. No map, no GPS.</li>
+      <li>It must <b>explore</b> and build a map from its own sensors.</li>
+      <li>It must <b>find people</b> and <b>record</b> where they are.</li>
+      <li>A rescue counts only after the <b>confirmation interface</b> says so.</li>
+      <li>A rescued person can give a <b>clue</b> to a second person. The robot must go find them.</li>
+      <li>Then it returns to base.</li>
+    </ul>
+  </section>
+
+  <!-- 3. Architecture -->
+  <section class="slide">
+    <div class="kicker">2 · Architecture</div>
+    <h2>Nav2 moves the robot. Our code decides.</h2>
+    <div class="grid2">
+      <pre>Gazebo (sim) ─ /scan /camera /odom
+   │
+SLAM Toolbox ──► map
+   │                 Nav2  (all motion)
+frontier_explorer ◄── ML traversability
+   │
+mission_manager (FSM) ──► rescue_adapter ──► clues
+   │       ▲
+   │   clue_resolver ◄── semantic_memory ◄── perception
+   └──► records, events, base</pre>
+      <ul>
+        <li><b>Nav2 does all motion.</b> No direct velocity commands.</li>
+        <li><b>The FSM never blocks.</b> It returns actions; nodes execute them.</li>
+        <li><b>Single authority per fact.</b> Only the adapter confirms a rescue. Only memory writes records.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4. Live run -->
+  <section class="slide">
+    <div class="kicker">3 · Live run</div>
+    <h2>Mission complete in 238 s</h2>
+    <div class="grid2">
+      <div class="card stat">
+        <p><span class="step">1</span> Explore from an empty map</p>
+        <p><span class="step">2</span> Landmark confirmed after 3 sightings</p>
+        <p><span class="step">3</span> Person found, robot approaches</p>
+        <p><span class="step">4</span> Rescue <b>S-0001</b> confirmed, position error 0.25 m</p>
+        <p><span class="step">5</span> Clue released, landmark revisited</p>
+        <p><span class="step">6</span> Second rescue <b>S-0002</b> confirmed</p>
+        <p><span class="step">7</span> Returned to base, mission complete</p>
+      </div>
+      <div class="card">
+        <p class="muted">Show this on screen:</p>
+        <p>Viewer, replay <b>#local_live</b></p>
+        <p class="muted" style="margin-top:1.2rem">Point at the event log for each step.</p>
+        <p class="muted">Backup: the recorded video.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Honesty -->
+  <section class="slide">
+    <div class="kicker">4 · What is real and what is not</div>
+    <h2>Stated before anyone asks</h2>
+    <div class="grid2">
+      <div class="card">
+        <p><b>Real:</b> ROS 2 nodes, Nav2 driving, SLAM map, YOLO detections, FSM, event log.</p>
+      </div>
+      <div class="card">
+        <ul>
+          <li class="warn">Rescue confirmation is a labelled local simulation adapter. The organizer API is unknown.</li>
+          <li class="warn">ML model trained on a 2D simulator, not Gazebo data.</li>
+          <li class="warn">Single simulated scenario, one fixed layout.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. SparkX demo -->
+  <section class="slide">
+    <div class="kicker">5 · Second system</div>
+    <h2>SparkX-style rescue demo, runs on a Mac in 30 s</h2>
+    <div class="grid2">
+      <img class="shot" src="assets/sparkx_mission.png" alt="mission map">
+      <div>
+        <ul>
+          <li>Pure Python sim and team stack. No ROS, no GPU.</li>
+          <li>Team code cannot import the simulator. A test enforces it.</li>
+          <li>Person classifier: <b>80%</b> thermal-only, <b>100%</b> with colour and shape (simulated validation).</li>
+          <li>10 worlds: 8 full rescues, mean score 491.5.</li>
+          <li class="warn">Localisation drifts 1–7 m over 15 min. Reports still pass because they are judged relative to the rover's own estimate.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Limits and next steps -->
+  <section class="slide">
+    <div class="kicker">6 · Limits and next steps</div>
+    <h2>What we would do next</h2>
+    <div class="grid2">
+      <div class="card">
+        <p class="muted">Limits</p>
+        <ul>
+          <li>Drift without loop closure</li>
+          <li>No mannequin detector</li>
+          <li>Simulated confirmation, single scenario</li>
+        </ul>
+      </div>
+      <div class="card">
+        <p class="muted">Next</p>
+        <ul>
+          <li>SLAM back end and loop closure</li>
+          <li>Mannequin detection in RGB</li>
+          <li>Real confirmation interface, then field data</li>
+        </ul>
+      </div>
+    </div>
+    <p class="muted" style="margin-top:2rem">Questions?</p>
+  </section>
+
+  <div class="hint">← → to move · F for fullscreen</div>
+  <div class="footer"><span id="count"></span><div class="dots" id="dots"></div></div>
+</div>
+
+<script>
+  const slides = [...document.querySelectorAll('.slide')];
+  const dots = document.getElementById('dots');
+  const count = document.getElementById('count');
+  let i = 0;
+  slides.forEach(() => { const d = document.createElement('div'); d.className = 'dot'; dots.appendChild(d); });
+  function show(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle('active', k === i));
+    [...dots.children].forEach((d, k) => d.classList.toggle('on', k === i));
+    count.textContent = (i + 1) + ' / ' + slides.length;
+    history.replaceState(null, '', '#' + (i + 1));
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') show(i + 1);
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') show(i - 1);
+    if (e.key === 'f' || e.key === 'F') {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen(); else document.exitFullscreen();
+    }
+  });
+  const start = parseInt(location.hash.slice(1), 10);
+  show(isNaN(start) ? 0 : start - 1);
+</script>
+</body>
+</html>

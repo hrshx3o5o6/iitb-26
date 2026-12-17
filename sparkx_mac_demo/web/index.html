@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RESQ · Mission</title>
+<style>
+  :root {
+    --bg: #0b0f14; --panel: #121821; --panel2: #171f2b; --line: #243042;
+    --fg: #e7edf5; --muted: #8a97a8; --accent: #3ddc84; --blue: #5aa9ff;
+    --warn: #f0b429; --bad: #ff6b6b; --cyan: #37d3e6; --mag: #d771ff;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg);
+    font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif; }
+  header { display: flex; align-items: center; gap: 18px; padding: 14px 22px; border-bottom: 1px solid var(--line); }
+  .brand { font-weight: 700; letter-spacing: .08em; }
+  .brand span { color: var(--accent); }
+  .controls { display: flex; align-items: center; gap: 10px; margin-left: auto; flex-wrap: wrap; }
+  select, input, button { font: inherit; color: var(--fg); background: var(--panel2); border: 1px solid var(--line);
+    border-radius: 10px; padding: 8px 12px; }
+  select:focus, input:focus { outline: 1px solid var(--blue); }
+  button.go { background: var(--accent); color: #06130c; border: 0; font-weight: 700; padding: 9px 18px; cursor: pointer; }
+  button.go:disabled { opacity: .45; cursor: default; }
+  label.speed { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+  input[type=range] { accent-color: var(--accent); width: 120px; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 16px; padding: 16px; height: calc(100% - 68px); }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; }
+  .map-card { display: flex; flex-direction: column; min-height: 0; }
+  .map-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px; }
+  .map-head h2 { font-size: 14px; margin: 0; color: var(--muted); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+  .map-head .scn { color: var(--fg); font-weight: 600; }
+  #map { flex: 1; width: 100%; min-height: 380px; border-radius: 10px; background: #0a0e13; display: block; }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; color: var(--muted); font-size: 13px; margin-top: 10px; }
+  .legend i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+  .side { display: flex; flex-direction: column; gap: 16px; min-height: 0; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .stat .k { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+  .stat .v { font-size: 26px; font-weight: 700; margin-top: 2px; }
+  .bar { height: 8px; background: var(--panel2); border-radius: 99px; overflow: hidden; margin-top: 8px; }
+  .bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--blue), var(--accent)); transition: width .4s; }
+  .state { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: var(--panel2);
+    border: 1px solid var(--line); font-weight: 600; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--muted); }
+  .live .dot { background: var(--accent); box-shadow: 0 0 0 4px rgba(61,220,132,.18); animation: pulse 1.6s infinite; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 8px rgba(61,220,132,0); } }
+  .clues { display: flex; flex-direction: column; gap: 8px; }
+  .clue { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; }
+  .chip { font-size: 12px; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+  .chip.s { color: var(--cyan); border-color: #1f4f57; }
+  .chip.r { color: var(--accent); border-color: #1f5136; }
+  .chip.u { color: var(--bad); border-color: #5a2a2a; }
+  .log-card { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .log-card h3 { margin: 0 0 8px; font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; font-weight: 600; }
+  #log { overflow: auto; flex: 1; font-size: 14px; }
+  .ev { display: grid; grid-template-columns: 58px 1fr; gap: 10px; padding: 7px 0; border-bottom: 1px solid #1a2330; }
+  .ev .t { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 12px; padding-top: 2px; }
+  .ev .m b { font-weight: 600; }
+  .ev.good .m b { color: var(--accent); }
+  .ev.bad .m b { color: var(--bad); }
+  .ev.warn .m b { color: var(--warn); }
+  .empty { color: var(--muted); font-size: 14px; padding: 10px 0; }
+  .banner { position: fixed; inset: 0; background: rgba(5,8,12,.72); display: none; align-items: center; justify-content: center; }
+  .banner.show { display: flex; }
+  .result { width: min(520px, 92vw); padding: 26px; }
+  .result h1 { margin: 0 0 4px; font-size: 26px; }
+  .result .sub { color: var(--muted); margin-bottom: 18px; }
+  .result .grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  .result .grid div { background: var(--panel2); border-radius: 10px; padding: 12px; }
+  .result .grid .k { color: var(--muted); font-size: 12px; text-transform: uppercase; }
+  .result .grid .v { font-size: 22px; font-weight: 700; }
+  .result button { margin-top: 18px; width: 100%; }
+  .err { color: var(--bad); font-size: 14px; }
+  @media (max-width: 960px) { main { grid-template-columns: 1fr; height: auto; } #map { min-height: 340px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">RESQ<span>·</span>MISSION</div>
+  <div class="controls">
+    <select id="size"></select>
+    <select id="difficulty"></select>
+    <select id="lighting"></select>
+    <input id="seed" type="number" value="1001" style="width:96px" aria-label="seed">
+    <label class="speed">speed
+      <input id="speed" type="range" min="1" max="30" value="8">
+      <span id="speedv">8×</span>
+    </label>
+    <button class="go" id="start">Start mission</button>
+  </div>
+</header>
+
+<main>
+  <section class="card map-card">
+    <div class="map-head">
+      <h2>Rover map</h2>
+      <span class="scn" id="scenario">—</span>
+    </div>
+    <canvas id="map"></canvas>
+    <div class="legend">
+      <span><i style="background:#3ddc84"></i>located survivor</span>
+      <span><i style="background:#f0b429"></i>candidate</span>
+      <span><i style="background:#5aa9ff"></i>rover</span>
+      <span><i style="background:#d771ff"></i>marker</span>
+      <span><i style="background:#ff6b6b"></i>fire hazard</span>
+      <span><i style="background:#37d3e6"></i>clue search area</span>
+      <span><i style="background:#e7edf5"></i>wall</span>
+    </div>
+  </section>
+
+  <aside class="side">
+    <section class="card">
+      <div class="state" id="state"><span class="dot"></span><span id="statetext">Waiting to start</span></div>
+      <div class="stats" style="margin-top:14px">
+        <div class="stat"><div class="k">Rescued</div><div class="v" id="rescued">0</div></div>
+        <div class="stat"><div class="k">Score</div><div class="v" id="score">0</div></div>
+      </div>
+      <div style="margin-top:14px">
+        <div class="k" style="color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em">Time</div>
+        <div id="timetext" style="margin-top:2px;font-variant-numeric:tabular-nums">—</div>
+        <div class="bar"><i id="timebar"></i></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="k" style="color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">Clues</div>
+      <div class="clues" id="clues"><div class="empty">No clues yet.</div></div>
+    </section>
+
+    <section class="card log-card">
+      <h3>What the rover is doing</h3>
+      <div id="log"><div class="empty">Start a mission to see the rover explore.</div></div>
+    </section>
+  </aside>
+</main>
+
+<div class="banner" id="result">
+  <div class="card result" id="resultcard"></div>
+</div>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const canvas = $("map"), ctx = canvas.getContext("2d");
+  let world = null, frame = null, trail = [], lastEvents = [], running = false;
+
+  // ---------- human wording, so the page never shows internal names
+  const STATE = {
+    INITIALIZING: "Starting up", EXPLORE: "Exploring", LOOK: "Scanning the area",
+    INVESTIGATE: "Approaching a person", DWELL: "Holding still to report", RECOVER: "Backing away",
+    RETURN: "Heading back to base", DONE: "Mission finished"
+  };
+  const humanState = (s) => STATE[s] || (s || "").toLowerCase().replace(/_/g, " ");
+
+  function humanEvent(src, text) {
+    let m;
+    if ((m = text.match(/^RESCUE_CONFIRMED \+?(-?\d+) (S-\d+)/))) return {cls: "good", html: `Rescue confirmed: <b>${m[2]}</b> (+${m[1]})`};
+    if ((m = text.match(/^RESCUE_REJECTED (-?\d+)/))) return {cls: "bad", html: `Report rejected (${m[1]})`};
+    if ((m = text.match(/^SURVIVOR_CONTACT/))) return {cls: "bad", html: "Touched a person or decoy (−50)"};
+    if ((m = text.match(/^COLLISION/))) return {cls: "warn", html: "Bumped into an obstacle (−10)"};
+    if ((m = text.match(/^IDLE/))) return {cls: "warn", html: "Not moving for a while (−10)"};
+    if ((m = text.match(/^AFTERSHOCK/))) return {cls: "warn", html: "Aftershock: rubble blocks a street"};
+    if ((m = text.match(/^RETURN_BONUS/))) return {cls: "good", html: "Back in base with a rescue (+100)"};
+    if ((m = text.match(/^TIME_BONUS/))) return {cls: "good", html: "All rescued and home early (time bonus)"};
+    if ((m = text.match(/^CLUE_BONUS/))) return {cls: "good", html: "Clue-led rescue (+50)"};
+    if ((m = text.match(/^clue (C-\d+) received/))) return {cls: "", html: `New clue <b>${m[1]}</b>`};
+    if ((m = text.match(/^clue (C-\d+): search circle/))) return {cls: "", html: `Searching the area named by <b>${m[1]}</b>`};
+    if ((m = text.match(/^clue (C-\d+) RESOLVED/))) return {cls: "good", html: `Clue <b>${m[1]}</b> solved`};
+    if ((m = text.match(/^clue (C-\d+) UNRESOLVED/))) return {cls: "warn", html: `Clue <b>${m[1]}</b>: nobody found there`};
+    if ((m = text.match(/^(\S+) -> INVESTIGATE (cand-\d+)/))) return {cls: "", html: "Spotted someone, approaching"};
+    if (/^RESCUED cand-/.test(text)) return null;                    // the referee's line says the same thing
+    if ((m = text.match(/^report on .* rejected/))) return {cls: "bad", html: "Report rejected"};
+    if ((m = text.match(/^(\S+) -> RETURN/))) return {cls: "", html: "Heading back to base"};
+    if ((m = text.match(/^RETURN -> DONE in base/))) return {cls: "good", html: "Back in base"};
+    if ((m = text.match(/^no route to base/))) return {cls: "warn", html: "No clear route home yet, looking around"};
+    if ((m = text.match(/-> RECOVER/))) return {cls: "warn", html: "Stuck, backing away"};
+    if ((m = text.match(/^(\S+) -> LOOK/))) return {cls: "", html: "Scanning the area"};
+    if (src === "TEAM" && /-> EXPLORE/.test(text)) return null;      // routine transitions stay out of the log
+    if (src === "REF" && /^[A-Z_]+ /.test(text)) return null;        // anything else technical stays out
+    return {cls: "", html: text.replace(/[<>&]/g, "")};
+  }
+
+  // ---------- map drawing
+  function fit() {
+    const r = canvas.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+    canvas.width = Math.round(r.width * dpr); canvas.height = Math.round(r.height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function view() {
+    const r = canvas.getBoundingClientRect();
+    const pad = world ? Math.max(world.arena.half_x, world.arena.half_y) + 3 : 45;
+    const s = Math.min(r.width, r.height) / (2 * pad);
+    return {r, pad, s, X: (x) => (x + pad) * s + (r.width - 2 * pad * s) / 2, Y: (y) => (pad - y) * s + (r.height - 2 * pad * s) / 2};
+  }
+  function draw() {
+    fit();
+    const v = view(), {r} = v;
+    ctx.fillStyle = "#0a0e13"; ctx.fillRect(0, 0, r.width, r.height);
+    if (world) {
+      // arena outline and streets
+      ctx.strokeStyle = "#1c2633"; ctx.lineWidth = 1;
+      ctx.strokeRect(v.X(-world.arena.half_x), v.Y(world.arena.half_y), 2 * world.arena.half_x * v.s, 2 * world.arena.half_y * v.s);
+      ctx.strokeStyle = "rgba(90,169,255,.07)"; ctx.lineWidth = 6 * v.s;
+      world.streets.x.forEach((x) => { ctx.beginPath(); ctx.moveTo(v.X(x), v.Y(world.arena.half_y)); ctx.lineTo(v.X(x), v.Y(-world.arena.half_y)); ctx.stroke(); });
+      world.streets.y.forEach((y) => { ctx.beginPath(); ctx.moveTo(v.X(-world.arena.half_x), v.Y(y)); ctx.lineTo(v.X(world.arena.half_x), v.Y(y)); ctx.stroke(); });
+    }
+    if (frame && frame.map) {
+      const m = frame.map, c = m.cell * v.s;
+      m.rows.forEach((row, j) => {
+        const y = m.y0 + (m.m - j - 0.5) * m.cell;
+        for (let i = 0; i < row.length; i++) {
+          const ch = row[i];
+          if (ch === "0") continue;
+          const x = m.x0 + (i + 0.5) * m.cell;
+          ctx.fillStyle = ch === "2" ? "#e7edf5" : "#131b25";
+          ctx.fillRect(v.X(x) - c / 2, v.Y(y) - c / 2, c + 0.5, c + 0.5);
+        }
+      });
+    }
+    // trail
+    if (trail.length > 1) {
+      ctx.strokeStyle = "rgba(90,169,255,.55)"; ctx.lineWidth = 2; ctx.beginPath();
+      trail.forEach((p, k) => (k ? ctx.lineTo(v.X(p[0]), v.Y(p[1])) : ctx.moveTo(v.X(p[0]), v.Y(p[1]))));
+      ctx.stroke();
+    }
+    if (frame) {
+      // fire hazards (what the rover has detected)
+      frame.fires.forEach((f) => {
+        ctx.fillStyle = "rgba(255,107,107,.16)"; ctx.beginPath(); ctx.arc(v.X(f.x), v.Y(f.y), 2.5 * v.s, 0, 7); ctx.fill();
+      });
+      // clue search area
+      if (frame.clue_circle) {
+        const c = frame.clue_circle;
+        ctx.strokeStyle = "#37d3e6"; ctx.setLineDash([6, 5]); ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(v.X(c.x), v.Y(c.y), c.r * v.s, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+      }
+      // markers
+      frame.markers.forEach((m) => {
+        const x = v.X(m.x), y = v.Y(m.y);
+        ctx.fillStyle = "#d771ff"; ctx.beginPath(); ctx.moveTo(x, y - 6); ctx.lineTo(x - 5, y + 4); ctx.lineTo(x + 5, y + 4); ctx.fill();
+        ctx.fillStyle = "rgba(215,113,255,.85)"; ctx.font = "11px Inter, sans-serif"; ctx.fillText(m.id, x + 7, y + 3);
+      });
+      // people
+      frame.located.forEach((p) => {
+        ctx.fillStyle = "#3ddc84"; ctx.beginPath(); ctx.arc(v.X(p.x), v.Y(p.y), 7, 0, 7); ctx.fill();
+        ctx.strokeStyle = "#06130c"; ctx.lineWidth = 2; ctx.stroke();
+      });
+      // base
+      ctx.strokeStyle = "#e7edf5"; ctx.setLineDash([3, 4]); ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(v.X(0), v.Y(0), 3 * v.s, 0, 7); ctx.stroke(); ctx.setLineDash([]);
+      // rover
+      const rx = v.X(frame.rover.x), ry = v.Y(frame.rover.y);
+      ctx.fillStyle = "#5aa9ff"; ctx.beginPath(); ctx.arc(rx, ry, 8, 0, 7); ctx.fill();
+      ctx.strokeStyle = "#5aa9ff"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(rx, ry);
+      ctx.lineTo(rx + 16 * Math.cos(frame.rover.th), ry - 16 * Math.sin(frame.rover.th)); ctx.stroke();
+    }
+  }
+
+  // ---------- panels
+  function renderPanels(f) {
+    $("statetext").textContent = humanState(f.state);
+    $("state").classList.toggle("live", running);
+    $("rescued").textContent = f.rescued;
+    $("score").textContent = Math.round(f.score);
+    const left = Math.max(0, f.time_limit - f.t);
+    const mins = (x) => `${Math.floor(x / 60)}:${String(Math.floor(x % 60)).padStart(2, "0")}`;
+    $("timetext").textContent = `${mins(f.t)} of ${mins(f.time_limit)}  ·  ${mins(left)} left`;
+    $("timebar").style.width = `${Math.min(100, (100 * f.t) / f.time_limit).toFixed(1)}%`;
+    const box = $("clues");
+    if (!f.clues.length) box.innerHTML = '<div class="empty">No clues yet.</div>';
+    else box.innerHTML = f.clues.map((c) => {
+      const cls = c.status === "RESOLVED" ? "r" : c.status === "UNRESOLVED" ? "u" : "s";
+      const word = {PENDING: "waiting", SEARCHING: "searching", RESOLVED: "solved", UNRESOLVED: "not found"}[c.status] || c.status;
+      return `<div class="clue"><span>Clue ${c.hint.replace("C-", "#")}</span><span class="chip ${cls}">${word}</span></div>`;
+    }).join("");
+    for (const e of f.events) {
+      const h = humanEvent(e.src, e.text);
+      if (!h) continue;
+      const row = document.createElement("div");
+      row.className = "ev " + h.cls;
+      row.innerHTML = `<div class="t">${mins(f.t)}</div><div class="m">${h.html}</div>`;
+      const log = $("log");
+      if (log.querySelector(".empty")) log.innerHTML = "";
+      log.prepend(row);
+    }
+  }
+
+  function setScenario(s) {
+    $("scenario").textContent = `${s.size} · ${s.difficulty} · ${s.lighting}`;
+  }
+
+  function showResult(d) {
+    const ok = d.rescued > 0;
+    $("resultcard").innerHTML = `
+      <h1>${d.finish.includes("in base") ? "Mission complete" : "Mission ended"}</h1>
+      <div class="sub">${ok ? "The rover rescued people and reported back." : "No one was rescued this time."}</div>
+      <div class="grid">
+        <div><div class="k">Rescued</div><div class="v">${d.rescued}</div></div>
+        <div><div class="k">Score</div><div class="v">${d.score}</div></div>
+        <div><div class="k">Rejected</div><div class="v">${d.rejected}</div></div>
+      </div>
+      <div class="sub" style="margin:14px 0 0">Map ${Math.round(d.map_score)} · record ${Math.round(d.record_score)} · clue bonus ${d.clue_bonus}</div>
+      <div class="sub" style="margin-top:6px">Saved: ${d.artefacts}</div>
+      <button class="go" id="close">Close</button>`;
+    $("result").classList.add("show");
+    $("close").onclick = () => $("result").classList.remove("show");
+  }
+
+  // ---------- connection
+  function connect() {
+    const es = new EventSource("/api/stream");
+    es.onmessage = (ev) => {
+      const m = JSON.parse(ev.data);
+      if (m.type === "setup") {
+        world = m; trail = []; frame = null; lastEvents = [];
+        $("log").innerHTML = ""; $("clues").innerHTML = '<div class="empty">No clues yet.</div>';
+        setScenario(m); draw();
+      } else if (m.type === "frame") {
+        frame = m; running = true;
+        const p = m.rover; trail.push([p.x, p.y]); if (trail.length > 2000) trail.shift();
+        renderPanels(m); draw();
+      } else if (m.type === "done") {
+        running = false; setButton(false); $("statetext").textContent = "Mission finished";
+        $("state").classList.remove("live"); showResult(m); draw();
+      } else if (m.type === "error") {
+        running = false; setButton(false); $("statetext").textContent = "Stopped";
+        $("log").insertAdjacentHTML("afterbegin", `<div class="ev bad"><div class="t"></div><div class="m">Something went wrong: ${m.message}</div></div>`);
+      }
+    };
+    es.onerror = () => { $("statetext").textContent = "Reconnecting…"; };
+  }
+
+  function setButton(busy) {
+    $("start").disabled = busy;
+    $("start").textContent = busy ? "Running…" : "Start mission";
+  }
+
+  async function start() {
+    setButton(true);
+    const body = {seed: Number($("seed").value), size: $("size").value, difficulty: $("difficulty").value,
+                  lighting: $("lighting").value, speed: Number($("speed").value)};
+    const res = await fetch("/api/start", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+    const j = await res.json();
+    if (!res.ok) { setButton(false); alert(j.error || "Could not start"); }
+  }
+
+  async function init() {
+    const o = await (await fetch("/api/options")).json();
+    const fill = (id, list, def) => { $(id).innerHTML = list.map((x) => `<option ${x === def ? "selected" : ""}>${x}</option>`).join(""); };
+    fill("size", o.sizes, "small"); fill("difficulty", o.difficulties, "normal"); fill("lighting", o.lighting, "smoky");
+    $("speed").addEventListener("input", () => ($("speedv").textContent = $("speed").value + "×"));
+    $("start").addEventListener("click", start);
+    window.addEventListener("resize", draw);
+    const st = await (await fetch("/api/state")).json();
+    setButton(st.busy);
+    connect(); draw();
+  }
+  init();
+})();
+</script>
+</body>
+</html>
