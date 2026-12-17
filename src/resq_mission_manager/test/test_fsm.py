@@ -946,12 +946,45 @@ def test_far_only_sighting_15s_before_arrival_is_not_confirmed_and_ends_stale():
     assert m.rescued == []
 
 
-def test_stale_close_evidence_is_refused_and_fresh_is_accepted():
+def test_close_evidence_is_measured_from_approach_start_not_from_arrival():
+    # Changed meaning (was: at most 10 s old at arrival). Evidence from before the approach began must be within
+    # 10 s of the start; evidence made during the approach is accepted however long the drive took.
     m = started(mission_timeout_sec=5000.0)
-    acts = approach_with(m, survivor(last_seen=600.0), survivor(last_seen=605.0), arrive=616.0)  # 11 s old
+    acts = approach_with(m, survivor(last_seen=589.0), arrive=620.0)    # 11 s before approach start (600)
     assert "REQUEST_CONFIRMATION" not in kinds(acts)
     m = started(mission_timeout_sec=5000.0)
-    acts = approach_with(m, survivor(last_seen=600.0), survivor(last_seen=605.0), arrive=614.0)  # 9 s old
+    acts = approach_with(m, survivor(last_seen=591.0), arrive=620.0)    # 9 s before approach start
+    assert "REQUEST_CONFIRMATION" in kinds(acts)
+
+
+def test_close_sighting_during_approach_is_accepted_late_and_very_late():
+    for arrive in (610.1, 640.0):   # seen once at 600.5; arrival 10.1 s and 40 s after the approach start
+        m = started(mission_timeout_sec=5000.0)
+        acts = approach_with(m, survivor(last_seen=599.0), survivor(last_seen=600.5), arrive=arrive)
+        assert "REQUEST_CONFIRMATION" in kinds(acts), arrive
+
+
+def test_s0005_tank_sequence_never_closer_than_3_84_m_is_still_refused_late():
+    m = started(mission_timeout_sec=5000.0)
+    acts = approach_with(m, survivor(last_seen=600.0, last_close_seen=0.0),
+                         survivor(last_seen=602.0, last_close_seen=0.0), arrive=605.0)
+    assert "REQUEST_CONFIRMATION" not in kinds(acts)
+
+
+def test_contrary_three_refuses_even_with_close_evidence_during_approach():
+    m = started(mission_timeout_sec=5000.0)
+    acts = approach_with(m, survivor(last_seen=599.0), survivor(last_seen=600.5, contrary_count=3), arrive=603.0)
+    assert "REQUEST_CONFIRMATION" not in kinds(acts)
+
+
+def test_reopened_stale_record_measures_from_the_new_approach_start():
+    m = started(mission_timeout_sec=5000.0, max_approach_cycles=3)
+    approach_with(m, survivor(last_seen=600.0, last_close_seen=0.0), arrive=603.0)
+    run_verify_out(m, 603.0)          # ends STALE
+    assert m.state == State.EXPLORING
+    m.on_survivor(survivor(last_seen=699.0), 700.0, ROBOT)   # re-seen from close up; new approach starts at 700
+    assert m.state == State.APPROACHING_SURVIVOR and m.approach_started == 700.0
+    acts = nav_ok(m, 730.0, robot=(2.3, 0.0))
     assert "REQUEST_CONFIRMATION" in kinds(acts)
 
 

@@ -79,7 +79,8 @@ class Harness:
         n.grid, n.ginfo = grid.copy(), GridInfo(RES, 0.0, 0.0, grid.shape[1], grid.shape[0])
         n.now = lambda: self.t
         n.nav = MagicMock()
-        n.robot_pose = lambda: (robot[0], robot[1], 0.0)
+        self.robot = robot
+        n.robot_pose = lambda: (self.robot[0], self.robot[1], 0.0)
         n.get_logger = lambda: MagicMock()
         n.get_clock = lambda: MagicMock()
         n.publish_markers = lambda f: None
@@ -264,3 +265,76 @@ def test_failed_goal_moves_along_the_frontier_in_both_modes():
         assert len(second) == 1, f"the frontier vanished after one failure (honour_cooldown={honour_cooldown})"
         g2 = second[0].goal_xy
         assert np.hypot(g2[0] - g1[0], g2[1] - g1[1]) >= n.blacklist.separation_m, (honour_cooldown, g1, g2)
+
+
+# ---------------- goal re-check and no-progress limit ----------------
+def first_goal(h):
+    h.t += 1.0
+    h.n.step()
+    assert h.n.goal_xy is not None, "no goal was sent"
+    return h.n.goal_xy
+
+
+def goal_cell(h):
+    xy = h.n.goal_xy
+    return int(xy[1] / RES), int(xy[0] / RES)
+
+
+def test_wall_appearing_02m_from_the_active_goal_drops_it_without_a_failure():
+    h = Harness(two_rooms("open"))
+    xy = first_goal(h)
+    r, c = goal_cell(h)
+    h.n.grid[r - 12:r + 13, c + 4] = 100          # a wall 0.2 m east of the goal cell
+    h.t += 1.0
+    h.n.step()
+    assert h.n.goal_xy is None and h.n.goal_handle is None, "the goal was kept"
+    assert h.n.blacklist.failures(*xy) == 0, "the first drop must not count as a failure"
+
+
+def test_goal_in_a_09m_door_keeps_its_goal():
+    h = Harness(two_rooms("open"))
+    xy = first_goal(h)
+    r, c = goal_cell(h)
+    h.n.grid[r - 9, c - 12:c + 13] = 100          # walls 0.45 m either side of the goal: a 0.9 m wide passage
+    h.n.grid[r + 9, c - 12:c + 13] = 100
+    h.t += 1.0
+    h.n.step()
+    assert h.n.goal_xy == xy and h.n.goal_handle is not None
+
+
+def hang(h, until, move=None):
+    """Step once a second with the goal never answered; move(t) -> new robot position or None."""
+    while h.t < until and h.n.goal_xy is not None:
+        h.t += 1.0
+        if move:
+            h.robot = move(h.t)
+        h.n.step()
+
+
+def test_motionless_robot_goal_ends_after_40_s_as_a_failure():
+    h = Harness(two_rooms("open"))
+    xy = first_goal(h)
+    t0 = h.n.goal_sent_at
+    hang(h, 200)
+    assert h.n.goal_xy is None
+    assert 40.0 < h.t - t0 <= 43.0, h.t - t0
+    assert h.n.blacklist.failures(*xy) == 1
+
+
+def test_slow_but_moving_robot_is_not_stopped_before_90_s():
+    h = Harness(two_rooms("open"))
+    first_goal(h)
+    t0 = h.n.goal_sent_at
+    hang(h, t0 + 89.0, move=lambda t: (0.75 + 0.02 * (t - t0), 0.75))   # 0.8 m per 40 s
+    assert h.n.goal_xy is not None, "stopped while the robot was still making progress"
+    hang(h, t0 + 100.0, move=lambda t: (0.75 + 0.02 * (t - t0), 0.75))
+    assert h.n.goal_xy is None and h.t - t0 <= 92.0
+
+
+def test_guard_exploration_ends_even_if_every_goal_hangs_without_moving():
+    h = Harness(two_rooms("grazing"))
+    n = h.n
+    while h.t < 20000 and not n.complete_reported:
+        h.t += 1.0
+        n.step()
+    assert n.complete_reported, "exploration never ended"

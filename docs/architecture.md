@@ -32,6 +32,7 @@
 - **Single authority per fact.**
   - SLAM owns `map→odom`; DiffDrive owns `odom→base_footprint`; the URDF owns the sensor frames.
   - Perception owns detections and never decides rescue.
+  - Memory owns the person evidence (`last_close_seen`, `contrary_count`); the mission only compares them with its limits.
   - Memory owns records. `RESCUED` is set only from an adapter `RescueConfirmation`
     with a confirmation ID; the mission's status service refuses it.
   - The adapter owns confirmation and clue release (`ClueGate`).

@@ -87,12 +87,39 @@
 
 ## Limits of the mission logic
 
+- **Evidence before a rescue request (false-rescue rule).** Camera-to-person range of a detection up to 2.5 m counts as
+  close. The mission asks the adapter for a confirmation only if the newest close person detection is no older than 10 s
+  before the approach started (so a detection made during the approach counts however long the drive, a recovery spin or a
+  turn took; arrival time does not matter) (in VERIFYING: made after arrival) and the contrary count is below 3. Contrary evidence is a landmark
+  detection with confidence >= 0.75, seen from 1.0 to 2.5 m, within 0.6 m of the survivor record, in a frame with no
+  person for that record (+1, cap 6; -1 per close person detection). Margins from the logged runs: the closest false
+  person was 3.44 m (limit 2.5 m, margin 0.94 m); genuine rescues had logged detections at 0.61-1.62 m and gaps of 0.7-8.9 s
+  (limit 10 s); the false one had 15 s. A refusal goes to VERIFYING, one local spin, then STALE; any later detection
+  re-opens the record, but only for the two approach cycles the mission allows per survivor. After a distance refusal by the adapter, the second try needs no new close evidence (only legs are
+  visible there) but is still refused at contrary >= 3. Contrary evidence never stops an approach. Left over: one false
+  person detection from close up on something that is not a landmark would still be accepted, and a tank can also be
+  accepted falsely if it is seen as a person from within 2.5 m. A genuine survivor whose
+  close view shows only legs and who was last seen from beyond 2.5 m is refused and only re-opened by a later close detection.
+- **Known limits of the evidence rule (reviewed, not changed).** The contrary range is measured on the landmark, not on
+  the person record. The legs rule (`near_people`) can still suppress a landmark blob next to a real person when the
+  detections were made from a similar range. After a person was hidden behind a tank, the contrary count recovers only
+  with close person detections.
+- **Legs rule.** A colour blob is dropped as "legs" only if three PERSON detections lie within 0.4 m and were made from at
+  most 1.5 m further away than the blob is now, so far false detections cannot hide a close landmark.
+
 - **Seen is not the same as empty.** A person in view can still be missed by the detector. Coverage only says the camera looked.
 - **Low obstacles block coverage**, although the camera may see over them. This errs towards looking again.
 - **At very close range** only legs are visible, so a cell next to the robot may count as seen without a usable view.
 - **Rooms.** Doors wider than about 1.3 m do not separate rooms, and corridors narrower than about 1.4 m are not found as rooms. Both lead to a merged region or the stated circle fallback. Debris against a corridor wall can split it and make the region too small.
 - **BEHIND** depends on the robot's first view of the landmark.
 - **Shape labels** assume tanks taller than wide.
+- **Active frontier goal is re-checked and watched for progress.** Each second the explorer re-applies the frontier
+  clearance rule (0.35 m, occupied cells only) to the goal cell on the newest map. If it fails, the goal is dropped and
+  another is chosen; the first drop records an arrival, not a failure (a repeat at the same place counts as one, so
+  it is bounded). A goal also ends as a failure ("goal timed out: no progress") if the robot moved under 0.5 m in 40 s
+  (`stall_timeout_sec`, `stall_min_move_m`); the 90 s total stays. Not covered: view goals (they already need mapped
+  free cells with 0.35 m distance) and the approach path to the goal; checking the path would risk dropping real doorways.
+  This does not free a robot that is already wedged: it only avoids choosing goals inside a gap the map shows as too narrow.
 - **Time.** An unknown survivor count plus coverage makes missions longer. In large buildings the time budget, not full coverage, will end them. Measured runs in the default world used 643 s (`gen_001`) and 616 s (`gen_002`) of the 900 s sim-time budget, and
   the dim-light run `gen_dusk_002` 585 s; all three ended by themselves with 2 of 2 rescued.
 - **CPU.** View planning is bounded by design (`candidates_per_patch`, `max_patches`) and measured at 40-210 ms per choice on synthetic 15x11 to 50x40 m buildings, on the explorer's single thread. If Nav2 timeouts rise, lower `candidates_per_patch` first. No acknowledge timeouts were seen in `gen_001`.

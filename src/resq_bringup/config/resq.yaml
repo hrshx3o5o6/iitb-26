@@ -27,7 +27,7 @@ mission_manager:
     viewed_max_open_m2: 0.5
     viewed_min_seen_share: 0.6         # seen area / (seen + unseen + unmapped) needed to call a region viewed
     service_reply_timeout_sec: 15.0    # no reply from adapter/resolver: rejection / deferred clue
-    person_evidence_max_age_sec: 10.0  # newest close (<= close_range_m) person detection may be this old on arrival
+    person_evidence_max_age_sec: 10.0  # newest close (<= close_range_m) person detection must be no older than this before the approach started
     max_contrary_count: 3              # net frames of 'landmark here, no person' that refuse a rescue request
     landmark_retry_period_sec: 3.0
 
@@ -41,6 +41,8 @@ frontier_explorer:
     min_goal_separation_m: 0.8
     goal_blacklist_sec: 30.0
     goal_timeout_sec: 90.0
+    stall_timeout_sec: 40.0   # goal fails if the robot moved under stall_min_move_m in this time (the 90 s total stays)
+    stall_min_move_m: 0.5
     empty_checks_to_finish: 8
     ml_penalty_weight: 3.0
     ml_max_age_sec: 2.0

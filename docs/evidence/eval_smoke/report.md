@@ -6,7 +6,7 @@ Runs: planned 1, attempted 1.
 
 | run | world | variant | outcome | rescued | false rescues | detected | false landmarks | clues (outcome, clue-directed goal) | sensed contacts (chassis, guards) | est. wheel passes over plates (min gap m to 0.30 m keep-out disc / to legs; pose spacing) | nav failures | returned | time s | coverage | blockage | success |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ev_smoke_rw_0001_ml_on | rw_0001 | ml_on | completed | 4/4 | 0 | 4 | 0 | target_rescued_after (no goal), target_rescued_after (no goal) | 0 (none) | 1 of 4 (disc -0.04, legs 0.06; poses 3.0 s median, 68.0 s max apart) | 3 | True | 616.6 | 0.96 | - | yes |
+| ev_smoke_rw_0001_ml_on | rw_0001 | ml_on | completed | 4/4 | 0 | 4 | 0 | target_rescued_after (no goal), target_rescued_after (no goal) | 0 (none) | 1 of 4 (disc -0.042, legs 0.064, legs overlap: no; poses 3.0 s median, 68.0 s max apart) | 3 | True | 616.6 | 0.96 | - | yes |
 
 ## Variant ml_on
 

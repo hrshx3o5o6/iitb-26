@@ -256,7 +256,7 @@ class MissionLogic:
 
         Memory owns the facts (``last_close_seen``, ``contrary_count``); this only compares them. A record without
         the fields has no evidence; ``last_seen`` is never used instead.
-        close evidence: ``since`` is None -> newest close detection at most person_evidence_max_age_sec old;
+        close evidence: ``since`` is None -> newest close detection no older than person_evidence_max_age_sec before approach_started;
         otherwise it must be at or after ``since``. ``need_close`` False checks the contrary count only.
         """
         rec = self.current or {}
@@ -273,7 +273,10 @@ class MissionLogic:
         if not has_close:
             return False, text
         if since is None:
-            return (age <= self.cfg.person_evidence_max_age_sec), text + f" (max age {self.cfg.person_evidence_max_age_sec:g} s)"
+            # Measured from the approach start, not from arrival: a recovery spin or a long turn on the way must
+            # not use up the allowance of a real survivor seen up close during the approach.
+            limit = self.approach_started - self.cfg.person_evidence_max_age_sec
+            return (close >= limit), text + f" (must be within {self.cfg.person_evidence_max_age_sec:g} s of approach start)"
         return (close >= since), text
 
     def on_survivor(self, rec: dict, now: float, robot_xy: XY) -> List[Action]:

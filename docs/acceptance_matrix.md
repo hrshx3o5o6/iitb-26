@@ -77,8 +77,8 @@ only the time limit, an unknown survivor count and the clue texts. Wall time was
 about 6 cm is sensed).** Wheels, casters and the 2 cm collision plate under each person are not sensed. From the
 recorded SLAM poses (estimate: median spacing 3.0 s, largest gaps 60 to 83 s, uncertainty about 0.1 m), a wheel very
 likely crossed survivor_2's plate in all three rw_0001 runs (gap -0.045 m); rw_0002 shows none. "Disc" is the gap from the
-robot outline (chassis plus guards) to the 0.30 m keep-out disc around a person, "legs" the gap to the modelled legs;
-negative means inside. Read the 0 as "no chassis or guard contact", not "no collision".
+robot outline (chassis plus guards) to the 0.30 m keep-out disc around a person, "legs" the gap to the modelled legs
+(6 to 40 cm height only; never below 0, where 0 means the outline overlaps them); disc gaps are negative inside. Read the 0 as "no chassis or guard contact", not "no collision".
 
 | Run | World | Outcome | Rescued | False rescues | Clues (all RESOLVED) | Clue-directed goals sent | Sensed contacts | Est. wheel passes (of survivors) | Min gap to disc / legs | Largest pose gap | Returned | Mission time | Coverage |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -87,8 +87,8 @@ negative means inside. Read the 0 as "no chassis or guard contact", not "no coll
 | `ev_accept_rw_0002_ml_on` | rw_0002, dusk | completed | 2/2 | 0 | 1 | 0 of 1 | 0 | 0 of 2 | 0.069 / 0.150 m | 60 s | yes | 623 s | 0.97 |
 | `ev_block_rw_0001_ml_on` (box 1.0 x 0.3 m spawned at 60 s) | rw_0001, dim | completed | 4/4 | **1** | 2 | 0 of 2 | 0 | 1 of 4 | -0.017 / 0.067 m | 83 s | yes | 854 s | 0.97 |
 
-No leg gap is negative, so the poses do not show contact with a person; 0.002 m (accept 1) is far inside the pose
-uncertainty, so it cannot be excluded either.
+Leg overlap is false in all four runs and all four leg gaps are above 0, but accept 1's 0.002 m is within the 0.1 m
+uncertainty, so contact cannot be ruled out. The modelled legs cover 6 to 40 cm height only.
 
 - **No clue was followed.** No revisit or clue-region goal was sent in any of the four missions: exploration reached
   each clue's target first, so "clue RESOLVED" means the target was rescued inside the clue region, not that the clue
@@ -109,3 +109,32 @@ uncertainty, so it cannot be excluded either.
 - A first attempt of the `smoke` batch crashed after 5 s because `scripts/eval/container_entry.sh` used `set -u` with
   the ROS setup scripts. That was a defect in the tooling, not a mission result; its files are kept outside the
   batch as `runs/eval/discarded_smoke_entry_script_bug` and the batch was run again after the fix.
+
+
+## Person evidence rule (bug A: false rescue of a tank), runs after the change
+
+Rule: close person detection (camera within 2.5 m) at most 10 s old on arrival, contrary count below 3
+(`docs/assumptions_and_limitations.md`). Bug B (stuck places) is not fixed in these runs. Raw files are in `runs/`.
+
+| run | what | result |
+|---|---|---|
+| `fix_default` (original map, `launch_demo.sh`) | MISSION_COMPLETE, 521 s, returned to base | 2/2 rescued, no false rescue; last close detection 1.5 s and 0.2 s before the request; 4 planner failures, 1 goal timeout, no long stall |
+| `ev_fix_block_rw_0001_ml_on` (`--batch fix_block`, box at 60 s) | completed, 768 s, returned to base (before: time budget) | 4/4 rescued, `false_rescues` 0. The false record S-0004 (3.61, 1.56) was refused: never seen within 2.5 m (closest 3.44 m), contrary count 6, ended STALE. Last close detection before the request 2.0, 1.0, 1.7, 2.6 s; largest gap between close detections 1.8 s (full-rate recording `detections.csv`) |
+| `ev_fix_new3_rw_0003_ml_on` (`--batch fix_new3`) | completed, 620 s, returned to base | 2/2 rescued, 0 false rescues; last close detection 1.0 s and 0.8 s before the request; clue C-0001 `stale_at_release` (goal sent, closed UNRESOLVED); 4 failed goals. Full-rate recording failed (recorder started before the topic existed); ages come from memory |
+
+Unit tests: 332 in the final run (327 right after this change: 310 before + 17 new; 5 more came from other work in resq_simulation). New tests fail on the old code (7 + 7 + 1; two guard tests pass on both).
+One existing test (`test_verify_failure_allows_bounded_requeue`) was changed: its re-located record now says it was
+seen only from far away (`last_close_seen=0`), which keeps its meaning under the new rule.
+
+### Wedge measurement (plan step 0.2), original map, robot in the slot between blue_container and the north wall
+
+Goal A (10.49, 4.51) then goal B (8.0, 2.0); five trials per launch. Variants were applied by mounting a modified copy of
+`nav2_params.yaml` read-only; the values were read back from the running nodes (`ros2 param get`, costmap `info.resolution`).
+Baseline: 4 of 5 trials stuck in each of two launches (one launch without contact sensor); the fifth freed the robot
+after 0 s / 70.8 s. P1 (`failure_tolerance` 2.0 s): 0 of 5 freed. P1+P2 (local costmap 0.025 m): 0 of 5 freed.
+No contact was sensed in any trial window (chassis and wheel guards only; the sensor was proven with a positive control).
+
+Fix round 1 (age measured from the approach start instead of from arrival): in `runs/review_live_001` the genuine S-0002 was
+accepted at 8.8 s after its only close sighting (0.63 m, during a Nav2 recovery spin). At 10.1 s the first rule sent it to
+VERIFYING and STALE. New rule: accepted at any arrival time if the close sighting was made during the approach. Host
+unit tests (mission manager): 83 passed. Not re-run in missions.

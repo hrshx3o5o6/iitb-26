@@ -225,6 +225,46 @@ def test_estimate_legs_are_inside_the_keep_out_disc():
     assert inside["min_disc_gap_m"] < 0 < inside["min_legs_gap_m"]       # inside the keep-out zone, legs not touched
 
 
+def test_legs_overlap_flag_for_drive_through_parked_on_and_clear_pass():
+    person = one_survivor()
+    through = score.contact_estimate(person, poses_along([(-1.0, 0.0, 0.0), (1.0, 0.0, 0.0)], 3.0))
+    on_top = score.contact_estimate(person, poses_along([(0.0, 0.0, 0.0), (0.0, 0.0, 0.0)], 3.0))
+    clear = score.contact_estimate(person, poses_along([(-1.0, 1.5, 0.0), (1.0, 1.5, 0.0)], 3.0))
+    for e in (through, on_top):
+        assert e["legs_overlap"] is True and e["per_survivor"][0]["legs_overlap"] is True
+        assert e["min_legs_gap_m"] == 0.0                      # the gap is clipped at 0: the flag is what tells overlap
+    assert clear["legs_overlap"] is False and clear["min_legs_gap_m"] > 0.8
+
+
+def test_legs_overlap_is_in_the_run_result_and_report():
+    mem = memory([("S-0001", 1.0, 10.0)], [])
+    mem["visited_poses"] = poses_along([(-1.0, 0.0, 0.0), (1.0, 0.0, 0.0)], 3.0)
+    truth = one_survivor()
+    r = score.score_run(truth, None, mem, None, None, None, {"run_id": "x", "variant": "ml_on"})
+    assert r["legs_overlap"] is True
+    assert score.score_run(truth, None, None, None, None, None, {})["legs_overlap"] is None
+    assert "legs overlap: yes" in score.to_markdown([r], score.aggregate([r]))
+
+
+def test_legs_gap_uses_the_survivor_yaw():
+    # Person 0.55 m ahead. Turned 90 degrees, the legs' near edge is about 0.49 m away (gap about 0.29), not 0.34.
+    e = est(one_survivor(0.55, 0.0, math.pi / 2), [(0.0, 0.0, 0.0), (0.0, 0.0, 0.0)])
+    assert 0.25 < e["min_legs_gap_m"] < 0.33
+
+
+def test_legs_gap_is_unchanged_when_the_whole_scene_is_turned():
+    # Turning robot and person together by 30 degrees must not change the gap; a sign error in the robot heading
+    # (or an ignored yaw) would. Heading 90 degrees alone cannot show it, the outline being symmetric.
+    def gap(turn):
+        c, s_ = math.cos(turn), math.sin(turn)
+        px, py = 0.55 * c - 0.10 * s_, 0.55 * s_ + 0.10 * c
+        return est(one_survivor(px, py, 0.3 + turn), [(0.0, 0.0, turn), (0.0, 0.0, turn)])["min_legs_gap_m"]
+    base = gap(0.0)
+    assert 0.05 < base < 0.2
+    for turn in (math.radians(30), math.radians(-50), math.radians(115)):
+        assert abs(gap(turn) - base) < 0.012, turn
+
+
 def test_estimate_reports_pose_spacing_and_clearance_geometry_matches_the_xacro():
     full = score.contact_estimate(one_survivor(), [{"x": 0, "y": 0, "yaw": 0, "stamp": t} for t in (0, 3, 6, 89)])
     assert full["pose_dt_median_s"] == 3.0 and full["pose_dt_max_s"] == 83.0
@@ -391,13 +431,19 @@ def test_batch_without_a_run_list_falls_back_to_seeds_and_variants(tmp_path):
     assert len(doc["aggregate"]["not_run"]) == 4 and "planned 6, attempted 2" in md
 
 
+def test_report_command_prints_its_warnings(tmp_path, capsys):
+    (tmp_path / "batch.json").write_text(json.dumps({"batch": "b", "seeds": [1], "variants": ["ml_on"]}))
+    assert score.main(["report", "--batch-dir", str(tmp_path)]) == 0
+    assert "WARNING: not run: ev_b_rw_0001_ml_on" in capsys.readouterr().out
+
+
 def test_report_shows_extra_columns_and_clue_goals():
     r = result("a", "completed", True, clues=[{"outcome": "target_rescued_after", "clue_directed_goal_sent": False}],
                false_landmarks=2, survivors_detected=2, nav_failures=3,
-               contact_estimate={"wheel_plate_passes": 1, "per_survivor": [{}, {}], "min_disc_gap_m": -0.1, "min_legs_gap_m": 0.02,
+               contact_estimate={"wheel_plate_passes": 1, "per_survivor": [{}, {}], "min_disc_gap_m": -0.1, "min_legs_gap_m": 0.02, "legs_overlap": False,
                              "pose_dt_median_s": 3.0, "pose_dt_max_s": 83.0})
     md = score.to_markdown([r], score.aggregate([r]))
-    for text in ("false landmarks", "detected", "nav failures", "no goal", "1 of 2 (disc -0.10, legs 0.02; poses 3.0 s median, 83.0 s max apart)", "ESTIMATED", "nothing lower than about 6 cm"):
+    for text in ("false landmarks", "detected", "nav failures", "no goal", "1 of 2 (disc -0.100, legs 0.020, legs overlap: no; poses 3.0 s median, 83.0 s max apart)", "ESTIMATED", "nothing lower than about 6 cm"):
         assert text in md, text
 
 

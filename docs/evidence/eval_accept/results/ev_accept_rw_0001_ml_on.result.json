@@ -36,10 +36,12 @@
  "contact_estimate": {
   "basis": "SLAM poses, linearly interpolated, uncertainty about 0.1 m; not simulator contacts",
   "estimate": true,
+  "legs_overlap": false,
   "min_disc_gap_m": -0.112,
   "min_legs_gap_m": 0.002,
   "per_survivor": [
    {
+    "legs_overlap": false,
     "min_disc_gap_m": -0.008,
     "min_legs_gap_m": 0.106,
     "min_wheel_to_plate_m": 0.078,
@@ -48,6 +50,7 @@
     "wheel_over_plate": false
    },
    {
+    "legs_overlap": false,
     "min_disc_gap_m": -0.112,
     "min_legs_gap_m": 0.002,
     "min_wheel_to_plate_m": -0.045,
@@ -56,6 +59,7 @@
     "wheel_over_plate": true
    },
    {
+    "legs_overlap": false,
     "min_disc_gap_m": -0.039,
     "min_legs_gap_m": 0.117,
     "min_wheel_to_plate_m": 0.09,
@@ -64,6 +68,7 @@
     "wheel_over_plate": false
    },
    {
+    "legs_overlap": false,
     "min_disc_gap_m": 0.255,
     "min_legs_gap_m": 0.347,
     "min_wheel_to_plate_m": 0.384,
@@ -83,6 +88,7 @@
  "final_distance_to_base_m": 0.23667539167671794,
  "final_state": "MISSION_COMPLETE",
  "interruptions": [],
+ "legs_overlap": false,
  "lighting": null,
  "map_coverage": 0.9683007871497361,
  "mission_success": true,

@@ -64,7 +64,7 @@ separately; it is not part of this work and has not been made.
   lower than about 6 cm. Wheels, casters and the 2 cm collision plate under each simulated person are not sensed. From
   recorded poses (estimate, pose uncertainty about 0.1 m), a wheel very likely crossed survivor_2's plate in all three
   rw_0001 runs, while the sensed count was 0; the closest approach of the robot outline to the modelled legs was 0.064,
-  0.002, 0.150 and 0.067 m in the four runs (never negative) and inside the 0.30 m keep-out disc in three of the four runs. "0 contacts" means none on the
+  0.002, 0.150 and 0.067 m in the four runs (all above 0, but accept 1's 0.002 m is within the 0.1 m uncertainty, so contact cannot be ruled out; the modelled legs cover 6 to 40 cm height only) and inside the 0.30 m keep-out disc in three of the four runs. "0 contacts" means none on the
   chassis or guards; it does not show that the robot never touched a person.
 
 ## Oversight

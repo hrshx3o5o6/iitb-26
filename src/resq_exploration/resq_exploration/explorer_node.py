@@ -20,12 +20,20 @@ from visualization_msgs.msg import Marker, MarkerArray
 from resq_interfaces.msg import BlockedRegionArray, MissionEvent, TraversabilityScores
 
 from .coverage import CameraCoverage, CoverageConfig
-from .frontier import Blacklist, FrontierConfig, GridInfo, find_frontiers, frontier_mask, world_to_cell
+from .frontier import (Blacklist, FrontierConfig, GridInfo, find_frontiers, frontier_mask, has_clearance,
+                       world_to_cell)
 
 SOURCE = "explorer"
 
 
 class ExplorerNode(Node):
+    # Class-level defaults: tests and the closed-loop simulator build the node with __new__ and skip __init__.
+    stall_timeout_sec = 40.0     # a goal ends as failed if the robot moved less than stall_min_move_m in this time
+    stall_min_move_m = 0.5
+    _prog_key = None             # (goal_xy, goal_sent_at) the progress anchor belongs to
+    _prog_xy = None
+    _prog_t = 0.0
+
     def __init__(self):
         super().__init__("frontier_explorer")
         p = self.declare_parameter
@@ -40,6 +48,8 @@ class ExplorerNode(Node):
             min_goal_separation_m=p("min_goal_separation_m", 0.8).value,
             goal_blacklist_sec=p("goal_blacklist_sec", 30.0).value)
         self.goal_timeout = p("goal_timeout_sec", 60.0).value
+        self.stall_timeout_sec = p("stall_timeout_sec", 40.0).value
+        self.stall_min_move_m = p("stall_min_move_m", 0.5).value
         self.empty_checks_to_finish = p("empty_checks_to_finish", 5).value
         self.ml_weight = p("ml_penalty_weight", 3.0).value
         self.ml_max_age = p("ml_max_age_sec", 2.0).value
@@ -366,18 +376,41 @@ class ExplorerNode(Node):
             self.failed_here(xy, f"Nav2 failed twice (status {status})")
             self.get_logger().warn(f"[EXPLORE] frontier ({xy[0]:.2f}, {xy[1]:.2f}) failed (status {status}); blacklisted")
 
+    def fail_goal(self, why):
+        """Give up the active goal as a failure (timeout or no progress): cooldown, blocked-region report, cancel."""
+        self.get_logger().warn(f"[EXPLORE] {self.goal_kind or 'frontier'} goal timed out: {why}; blacklisting")
+        was_view = self.goal_kind == "VIEW"
+        bl = self.view_blacklist if was_view else self.blacklist
+        bl.add(*self.goal_xy, self.now())
+        self.failed_here(self.goal_xy, "goal timed out twice", bl)
+        if was_view:
+            self.coverage.record_attempt(self.view_goal)
+        self.cancel()
+
+    def stalled(self):
+        """True if the robot has moved less than stall_min_move_m for stall_timeout_sec on this goal.
+
+        The anchor is per goal (goal_xy, goal_sent_at) and moves on whenever the robot has covered the distance."""
+        robot = self.robot_pose()
+        if robot is None:
+            return False
+        key, now = (self.goal_xy, self.goal_sent_at), self.now()
+        if key != self._prog_key or self._prog_xy is None:
+            self._prog_key, self._prog_xy, self._prog_t = key, robot[:2], now
+            return False
+        if math.hypot(robot[0] - self._prog_xy[0], robot[1] - self._prog_xy[1]) >= self.stall_min_move_m:
+            self._prog_xy, self._prog_t = robot[:2], now
+            return False
+        return now - self._prog_t > self.stall_timeout_sec
+
     def check_active_goal(self):
         if self.goal_xy is None:
             return
         if self.now() - self.goal_sent_at > self.goal_timeout:
-            self.get_logger().warn(f"[EXPLORE] {self.goal_kind or 'frontier'} goal timed out; blacklisting")
-            was_view = self.goal_kind == "VIEW"
-            bl = self.view_blacklist if was_view else self.blacklist
-            bl.add(*self.goal_xy, self.now())
-            self.failed_here(self.goal_xy, "goal timed out twice", bl)
-            if was_view:
-                self.coverage.record_attempt(self.view_goal)
-            self.cancel()
+            self.fail_goal(f"{self.goal_timeout:g} s")
+            return
+        if self.stalled():
+            self.fail_goal(f"no progress, under {self.stall_min_move_m:g} m moved in {self.stall_timeout_sec:g} s")
             return
         if self.goal_kind == "VIEW":
             r, c = self.view_goal.cells
@@ -390,6 +423,15 @@ class ExplorerNode(Node):
             return
         grid = self.grid
         r, c = cell
+        radius_cells = max(1, int(math.ceil(self.cfg.clearance_m / self.ginfo.resolution)))
+        if not has_clearance(grid, r, c, radius_cells, self.cfg.occupied_threshold):
+            # The newest map shows an obstacle where the goal was thought to be clear (an unmapped edge appeared).
+            # An arrival record, not a failure: a repeat at the same place counts as one, so this is bounded.
+            self.get_logger().info(f"[EXPLORE] frontier goal ({self.goal_xy[0]:.2f}, {self.goal_xy[1]:.2f}) no longer has "
+                                   f"{self.cfg.clearance_m:g} m clearance on the map; selecting next frontier")
+            self.blacklist.reached(*self.goal_xy, self.now())
+            self.cancel()
+            return
         win = frontier_mask(grid[max(0, r - 3):r + 4, max(0, c - 3):c + 4], self.cfg)
         if not win.any() and grid[r, c] >= 0:
             self.get_logger().info("[EXPLORE] goal area now mapped; selecting next frontier")

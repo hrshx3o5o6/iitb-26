@@ -122,8 +122,9 @@ def contact_estimate(truth: Optional[dict], poses: Optional[Sequence[dict]]) -> 
 
     * ``min_wheel_to_plate_m``: smallest gap between a wheel or caster and the plate (<= 0: ``wheel_over_plate``);
     * ``min_disc_gap_m``: smallest gap between the robot outline (chassis and guards) and the 0.30 m keep-out disc;
-    * ``min_legs_gap_m``: the same to the modelled legs. Negative means inside that zone; only a negative leg gap
-      would suggest contact with the person.
+    * ``min_legs_gap_m``: the same to the modelled legs (6 to 40 cm height only). It is clipped at 0 and never
+      below 0: 0 means the robot outline overlaps the modelled legs, and ``legs_overlap`` says so explicitly (true
+      for a drive-through or a robot parked on a person). The disc gap is negative inside the keep-out zone.
 
     ``null`` if poses or truth are missing.
     """
@@ -136,6 +137,7 @@ def contact_estimate(truth: Optional[dict], poses: Optional[Sequence[dict]]) -> 
         wx = q["x"] + cq * _LEG_PTS[:, 0] - sq * _LEG_PTS[:, 1]
         wy = q["y"] + sq * _LEG_PTS[:, 0] + cq * _LEG_PTS[:, 1]
         gap_plate, part_at, gap_disc, gap_legs = math.inf, None, math.inf, math.inf
+        overlap = False
         for a, b in zip(poses, poses[1:]):
             dyaw = (b["yaw"] - a["yaw"] + math.pi) % (2 * math.pi) - math.pi
             for k in range(10):
@@ -155,10 +157,13 @@ def contact_estimate(truth: Optional[dict], poses: Optional[Sequence[dict]]) -> 
                 gap_disc = min(gap_disc, min(float(_rect_dist(bx, by, *o)) for o in OUTLINE) - KEEP_OUT_R)
                 lx_ = ch * (wx - x) + sh * (wy - y)
                 ly_ = -sh * (wx - x) + ch * (wy - y)
-                gap_legs = min(gap_legs, min(float(_rect_dist(lx_, ly_, *o).min()) for o in OUTLINE))
+                g_legs = min(float(_rect_dist(lx_, ly_, *o).min()) for o in OUTLINE)
+                overlap = overlap or g_legs <= 1e-9
+                gap_legs = min(gap_legs, g_legs)
         r3 = lambda v: None if v == math.inf else round(v, 3)   # noqa: E731
         per.append({"survivor": q["name"], "min_wheel_to_plate_m": r3(gap_plate), "part": part_at,
-                    "wheel_over_plate": gap_plate <= 0.0, "min_disc_gap_m": r3(gap_disc), "min_legs_gap_m": r3(gap_legs)})
+                    "wheel_over_plate": gap_plate <= 0.0, "min_disc_gap_m": r3(gap_disc), "min_legs_gap_m": r3(gap_legs),
+                    "legs_overlap": overlap})
     discs = [p["min_disc_gap_m"] for p in per if p["min_disc_gap_m"] is not None]
     legs = [p["min_legs_gap_m"] for p in per if p["min_legs_gap_m"] is not None]
     return {"estimate": True,
@@ -166,6 +171,7 @@ def contact_estimate(truth: Optional[dict], poses: Optional[Sequence[dict]]) -> 
             "pose_dt_median_s": round(statistics.median(dts), 2), "pose_dt_max_s": round(max(dts), 2),
             "wheel_plate_passes": sum(1 for p in per if p["wheel_over_plate"]),
             "min_disc_gap_m": min(discs) if discs else None, "min_legs_gap_m": min(legs) if legs else None,
+            "legs_overlap": any(p["legs_overlap"] for p in per),
             "per_survivor": per}
 
 
@@ -263,6 +269,7 @@ def score_run(truth: Optional[dict], summary: Optional[dict], memory: Optional[d
     parts = [p for p in parts if p is not None]
     res["nav_failures"] = sum(parts) if parts else None
     res["contact_estimate"] = contact_estimate(truth, (memory or {}).get("visited_poses"))
+    res["legs_overlap"] = (res["contact_estimate"] or {}).get("legs_overlap")
     res["map_coverage"] = coverage
     res["mission_success"] = bool(
         outcome.get("outcome") == "completed" and res["rescued"] is not None
@@ -359,9 +366,9 @@ def to_markdown(results: Sequence[dict], agg: dict, title: str = "Evaluation rep
             for c in r["clues"]) or "none"
         ce = r.get("contact_estimate")
         est = "not estimated" if not ce else (
-            f"{ce['wheel_plate_passes']} of {len(ce['per_survivor'])} (disc {_fmt(ce['min_disc_gap_m'], 2)}, "
-            f"legs {_fmt(ce['min_legs_gap_m'], 2)}; poses {_fmt(ce['pose_dt_median_s'])} s median, "
-            f"{_fmt(ce['pose_dt_max_s'])} s max apart)")
+            f"{ce['wheel_plate_passes']} of {len(ce['per_survivor'])} (disc {ce['min_disc_gap_m']:.3f}, "
+            f"legs {ce['min_legs_gap_m']:.3f}, legs overlap: {'yes' if ce['legs_overlap'] else 'no'}; "
+            f"poses {_fmt(ce['pose_dt_median_s'])} s median, {_fmt(ce['pose_dt_max_s'])} s max apart)")
         status = r.get("outcome") if not r.get("scoring_status") else f"{r.get('outcome')} ({r['scoring_status']})"
         coll = "not measured" if r.get("collisions") is None else (
             f"{r['collisions']['episodes']} ({', '.join(r['collisions']['models']) or 'none'})")
@@ -548,6 +555,8 @@ def main(argv=None) -> int:
     else:
         doc = write_report(a.batch_dir)
         print(f"wrote report for {len(doc['runs'])} run(s) in {a.batch_dir}")
+        for w in doc["aggregate"]["warnings"]:
+            print(f"WARNING: {w}")
         return 0
     return 0
 

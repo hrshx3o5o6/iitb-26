@@ -6,8 +6,8 @@ Runs: planned 2, attempted 2.
 
 | run | world | variant | outcome | rescued | false rescues | detected | false landmarks | clues (outcome, clue-directed goal) | sensed contacts (chassis, guards) | est. wheel passes over plates (min gap m to 0.30 m keep-out disc / to legs; pose spacing) | nav failures | returned | time s | coverage | blockage | success |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| ev_accept_rw_0001_ml_on | rw_0001 | ml_on | completed | 4/4 | 0 | 4 | 0 | target_rescued_after (no goal), target_rescued_after (no goal) | 0 (none) | 1 of 4 (disc -0.11, legs 0.00; poses 3.0 s median, 63.0 s max apart) | 3 | True | 600.6 | 0.97 | - | yes |
-| ev_accept_rw_0002_ml_on | rw_0002 | ml_on | completed | 2/2 | 0 | 2 | 0 | target_rescued_after (no goal) | 0 (none) | 0 of 2 (disc 0.07, legs 0.15; poses 3.0 s median, 60.0 s max apart) | 1 | True | 622.7 | 0.97 | - | yes |
+| ev_accept_rw_0001_ml_on | rw_0001 | ml_on | completed | 4/4 | 0 | 4 | 0 | target_rescued_after (no goal), target_rescued_after (no goal) | 0 (none) | 1 of 4 (disc -0.112, legs 0.002, legs overlap: no; poses 3.0 s median, 63.0 s max apart) | 3 | True | 600.6 | 0.97 | - | yes |
+| ev_accept_rw_0002_ml_on | rw_0002 | ml_on | completed | 2/2 | 0 | 2 | 0 | target_rescued_after (no goal) | 0 (none) | 0 of 2 (disc 0.069, legs 0.150, legs overlap: no; poses 3.0 s median, 60.0 s max apart) | 1 | True | 622.7 | 0.97 | - | yes |
 
 ## Variant ml_on
 
